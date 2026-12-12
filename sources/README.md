@@ -28,6 +28,12 @@ The following are leads or bibliographic checks. No proof depends on them.
 - [bounded2026](https://doi.org/10.4230/LIPIcs.FSCD.2026.17) treats bounded inhabitation with vectors and information flow. This suggests a search parameter for [Q007](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/7). We found no bound on the number of simultaneous demands required for this problem.
 - [Trebor-Huang/sect](https://github.com/Trebor-Huang/sect/tree/4ee7ed859a8c22eb984d82edd16d5233cbb3f913) records an Agda formalization of the equation-free correspondence. The README and module map were checked. Neither external proof project was run.
 
+## The three-step restriction
+
+The ordinary characterization and the printed example have earlier sources above. We searched for the combination of a single redex, application to the identity, a normal function and shortest normalizing paths, including searches for factorization into two normal forms. We did not locate a source establishing the sharp restriction with all these hypotheses. This search was limited to accessible indexed text. We claim no priority for the underlying untyped encoding or the bound.
+
+The two notions of termination matter here. The [worked example](../research/claims/C006.md) has a short path to I while also allowing infinite reduction inside an erased argument. [One ordinary match](../research/claims/C007.md) retains this distinction even at a fixed theory.
+
 ## Search scope
 
 We compared the original PDF and HTML and searched for the exact title, submitter, displayed pair under renamed atoms, system D with recursive equations, positivity, filter semantics, deduction modulo, strong versus head normalization, and one-redex factorization. We checked arXiv records, publisher pages, linked references, public formalizations and recent TLCA work. No source located in this pass established the general strong-normalization criterion here. That finding does not establish priority. The most consequential overlap is the explicit 2009 statement about the example.

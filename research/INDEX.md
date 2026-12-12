@@ -14,9 +14,9 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: See Q007 for effective recognition.
 
-- [A003: What can one application to the identity conceal?](../research/approaches/A003.md) (active)
-  - Owner: p11-sharp
-  - Next: Check the lower bound and the scope of the type test.
+- [A003: What can one application to the identity conceal?](../research/approaches/A003.md) (completed)
+  - Owner: unassigned
+  - Next: No remaining obligation in this scope.
 
 ## Claims
 
@@ -39,6 +39,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C005: Signed pairs with an optional extra conjunct are safe](../research/claims/C005.md) (established)
   - Owner: unassigned
   - Next: Use this as a positive control for Q007.
+
+- [C006: Every failure has a witness with shortest normalizing path three](../research/claims/C006.md) (established)
+  - Owner: unassigned
+  - Next: No remaining obligation in this scope.
+
+- [C007: One ordinary match can encode strong normalization of any term](../research/claims/C007.md) (established)
+  - Owner: unassigned
+  - Next: Keep decidability of safety separate in Q007.
 
 ## Experiments
 
@@ -90,22 +98,22 @@ No records yet.
   - Owner: unassigned
   - Next: No remaining obligation in this scope.
 
-- [Q012: How much of the original question does the semantic criterion answer?](../research/questions/Q012.md) (open)
-  - Owner: p11-sharp
-  - Next: Assess individual test difficulty.
+- [Q012: How much of the original question does the semantic criterion answer?](../research/questions/Q012.md) (resolved)
+  - Owner: unassigned
+  - Next: The algorithm question remains with Q007.
 
-- [Q013: Is three the shortest normalizing path for a divergent call F I?](../research/questions/Q013.md) (open)
-  - Owner: p11-sharp
-  - Next: Prove or refute the lower bound.
+- [Q013: Is three the shortest normalizing path for a divergent call F I?](../research/questions/Q013.md) (resolved)
+  - Owner: unassigned
+  - Next: No remaining obligation in this scope.
 
-- [Q014: Can the one-redex proof be checked on its own?](../research/questions/Q014.md) (open)
-  - Owner: p11-sharp
-  - Next: Audit an isolated proof archive.
+- [Q014: Can the one-redex proof be checked on its own?](../research/questions/Q014.md) (resolved)
+  - Owner: unassigned
+  - Next: No remaining obligation in this scope.
 
-- [Q015: Can a reader reconstruct the whole argument in four pages?](../research/questions/Q015.md) (open)
-  - Owner: p11-sharp
-  - Next: Rebuild and inspect four pages.
+- [Q015: Can a reader reconstruct the whole argument in four pages?](../research/questions/Q015.md) (resolved)
+  - Owner: unassigned
+  - Next: No remaining obligation in this scope.
 
-- [Q016: Does the revised paper survive a fresh source-first review?](../research/questions/Q016.md) (open)
-  - Owner: p11-sharp
-  - Next: Check frozen revisions independently.
+- [Q016: Does the revised paper survive a fresh source-first review?](../research/questions/Q016.md) (resolved)
+  - Owner: unassigned
+  - Next: No remaining obligation in this scope.

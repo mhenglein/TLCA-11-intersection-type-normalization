@@ -1,18 +1,22 @@
 # Research state
 
-12 December 2026 · [Main theorem](research/claims/C004.md) · [Paper](output/pdf/one-redex-is-enough.pdf) · [Proof source](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/tree/e9bc59c4b4ad99f97d7eb86a13885625beb93dfc/formal)
+12 December 2026 · [Exact condition](research/claims/C004.md) · [Four-page paper](output/pdf/one-redex-is-enough.pdf) · [Checked proof snapshot](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/tree/fbd20c752275cbb462a7147eff23ade5dc9c937d)
 
-Lean checks a necessary-and-sufficient condition for [our reading of the question](research/problem.md). It considers an unbounded class of tables built without any reduction relation. Every failure has a one-redex witness with a three-step path to I. [The printed example](research/claims/C001.md) is safe, as reported in 2009.
+For [our reading of TLCA 11](research/problem.md), Lean proves an exact semantic characterization. The base calculus is Curry-style system D with fixed equations. The table construction uses only types, yet it still encodes normal forms. No terminating test for arbitrary finite E is claimed.
 
-The [clean run](results/proof-check.json) passed the formal and infrastructure checks. No empirical experiments are required for these theorems. Two independent AI readers [checked the scope and the proofs](reviews/2026-12-12-source-and-proof.md). The result is a semantic characterization for system D. External peer review and any determination by the TLCA list are outside this record.
+- [Every failure](research/claims/C006.md) has a closed normal witness applied to the identity with shortest normalizing path exactly three. [Run the proof by itself](standalone/README.md).
+- [One ordinary match](research/claims/C007.md) can already encode strong normalization of any raw term for one fixed unsafe theory. This leaves the decision problem about E separate.
+- [The printed pair](research/claims/C001.md), already reported safe by David and Nour, is an instance of a [signed sufficient pattern](research/claims/C005.md). [Balanced occurrence counts](research/claims/C003.md) alone fail.
 
-## Current work
+The [clean proof run](results/sharp-check.json) passed the infrastructure and formal checks. The [review record](reviews/2026-12-12-sharpness-and-scope.md) distinguishes source, paper and kernel checks. These AI-assisted reviews do not constitute external peer review or acceptance by the TLCA list.
 
-[p11-sharp](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/16) owns [A003](research/approaches/A003.md), the proof split, sharpness attempt, paper, audit, independent reviews and ledgers. Status of the proposed new results is pending.
+## Integration
+
+[A003](research/approaches/A003.md) covers the sharp bound, standalone package, scope and revised paper. [Issue 16](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/16) records integration and release of the shared files for issues 12–16. Check the latest issue comments before claiming a path.
 
 ## Separate open questions
 
 - [Q004](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/4) asks whether every safe theory admits an exact candidate interpretation. A [fixed-context construction](notes/2026-12-12-candidates.md) fails. The table proof avoids this assumption.
 - [Q007](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/7) asks for an effective test on arbitrary finite input. Try the [signed family](research/claims/C005.md) and the [balanced counterexample](research/claims/C003.md) before proposing a graph criterion.
 
-[Issue 1](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/1) records integration and ownership releases. See the [index](research/INDEX.md) and check the [issue tracker](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues) before claiming work.
+[Issue 1](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/1) records the earlier integration and ownership releases. See the [index](research/INDEX.md) and check the [issue tracker](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues) before claiming work.

@@ -160,10 +160,13 @@
         "standalone/OneRedex/Rules.lean",
         "formal/FrontierResearch/Sound.lean",
         "formal/FrontierResearch/Example.lean",
-        "standalone/OneRedex/Controls.lean"
+        "standalone/OneRedex/Controls.lean",
+        "formal/FrontierResearch/Signed.lean",
+        "results/sharp-check.json"
       ],
       "reviews": [
-        "reviews/2026-12-12-source-and-proof.md"
+        "reviews/2026-12-12-source-and-proof.md",
+        "reviews/2026-12-12-sharpness-and-scope.md"
       ]
     },
     {
@@ -266,11 +269,14 @@
         "formal/FrontierResearch/Basis.lean",
         "formal/FrontierResearch/Identity.lean",
         "formal/FrontierResearch/Witness.lean",
-        "results/proof-check.json",
-        "output/pdf/one-redex-is-enough.pdf"
+        "output/pdf/one-redex-is-enough.pdf",
+        "standalone/OneRedex/Guard.lean",
+        "standalone/OneRedex.lean",
+        "results/sharp-check.json"
       ],
       "reviews": [
-        "reviews/2026-12-12-source-and-proof.md"
+        "reviews/2026-12-12-source-and-proof.md",
+        "reviews/2026-12-12-sharpness-and-scope.md"
       ]
     },
     {
@@ -286,85 +292,117 @@
       ],
       "evidence": [
         "formal/FrontierResearch/Signed.lean",
-        "results/proof-check.json"
+        "formal/FrontierResearch/Example.lean",
+        "results/sharp-check.json"
       ],
       "reviews": [
-        "reviews/2026-12-12-source-and-proof.md"
+        "reviews/2026-12-12-source-and-proof.md",
+        "reviews/2026-12-12-sharpness-and-scope.md"
       ]
     },
     {
       "id": "Q012",
       "title": "How much of the original question does the semantic criterion answer?",
       "path": "research/questions/Q012.md",
-      "status": "open",
-      "owner": "p11-sharp",
-      "next_step": "Assess individual test difficulty.",
+      "status": "resolved",
+      "owner": "",
+      "next_step": "The algorithm question remains with Q007.",
       "depends_on": [
         "C004"
       ],
-      "evidence": [],
-      "reviews": []
+      "evidence": [
+        "formal/FrontierResearch/Scope.lean",
+        "research/problem.md"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-sharpness-and-scope.md"
+      ]
     },
     {
       "id": "Q013",
       "title": "Is three the shortest normalizing path for a divergent call F I?",
       "path": "research/questions/Q013.md",
-      "status": "open",
-      "owner": "p11-sharp",
-      "next_step": "Prove or refute the lower bound.",
+      "status": "resolved",
+      "owner": "",
+      "next_step": "No remaining obligation in this scope.",
       "depends_on": [
         "C004"
       ],
-      "evidence": [],
-      "reviews": []
+      "evidence": [
+        "standalone/OneRedex/Optimal.lean",
+        "standalone/OneRedex.lean",
+        "formal/FrontierResearch/Boundary.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-sharpness-and-scope.md"
+      ]
     },
     {
       "id": "Q014",
       "title": "Can the one-redex proof be checked on its own?",
       "path": "research/questions/Q014.md",
-      "status": "open",
-      "owner": "p11-sharp",
-      "next_step": "Audit an isolated proof archive.",
+      "status": "resolved",
+      "owner": "",
+      "next_step": "No remaining obligation in this scope.",
       "depends_on": [
         "Q013"
       ],
-      "evidence": [],
-      "reviews": []
+      "evidence": [
+        "standalone/check.sh",
+        "standalone/Audit.lean",
+        "formal/lakefile.toml",
+        "results/sharp-check.json"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-sharpness-and-scope.md"
+      ]
     },
     {
       "id": "Q015",
       "title": "Can a reader reconstruct the whole argument in four pages?",
       "path": "research/questions/Q015.md",
-      "status": "open",
-      "owner": "p11-sharp",
-      "next_step": "Rebuild and inspect four pages.",
+      "status": "resolved",
+      "owner": "",
+      "next_step": "No remaining obligation in this scope.",
       "depends_on": [
         "Q012",
         "Q013"
       ],
-      "evidence": [],
-      "reviews": []
+      "evidence": [
+        "paper/build.py",
+        "paper/README.md",
+        "output/pdf/one-redex-is-enough.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-sharpness-and-scope.md"
+      ]
     },
     {
       "id": "Q016",
       "title": "Does the revised paper survive a fresh source-first review?",
       "path": "research/questions/Q016.md",
-      "status": "open",
-      "owner": "p11-sharp",
-      "next_step": "Check frozen revisions independently.",
+      "status": "resolved",
+      "owner": "",
+      "next_step": "No remaining obligation in this scope.",
       "depends_on": [
         "Q014",
         "Q015"
       ],
-      "evidence": [],
-      "reviews": []
+      "evidence": [
+        "results/sharp-check.json",
+        "output/pdf/one-redex-is-enough.pdf",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-sharpness-and-scope.md"
+      ]
     },
     {
       "id": "A003",
       "title": "What can one application to the identity conceal?",
       "path": "research/approaches/A003.md",
-      "owner": "p11-sharp",
-      "status": "active",
+      "owner": "",
+      "status": "completed",
       "depends_on": [
         "Q012",
         "Q013",
@@ -372,9 +410,63 @@
         "Q015",
         "Q016"
       ],
-      "next_step": "Check the lower bound and the scope of the type test.",
-      "evidence": [],
-      "reviews": []
+      "next_step": "No remaining obligation in this scope.",
+      "evidence": [
+        "standalone/OneRedex/Optimal.lean",
+        "standalone/OneRedex.lean",
+        "formal/FrontierResearch/Scope.lean",
+        "results/sharp-check.json",
+        "output/pdf/one-redex-is-enough.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-sharpness-and-scope.md"
+      ]
+    },
+    {
+      "id": "C006",
+      "title": "Every failure has a witness with shortest normalizing path three",
+      "path": "research/claims/C006.md",
+      "status": "established",
+      "owner": "",
+      "next_step": "No remaining obligation in this scope.",
+      "depends_on": [
+        "Q013"
+      ],
+      "evidence": [
+        "standalone/OneRedex/Terms.lean",
+        "standalone/OneRedex/Rules.lean",
+        "standalone/OneRedex/Guard.lean",
+        "standalone/OneRedex/Optimal.lean",
+        "standalone/OneRedex/Controls.lean",
+        "standalone/OneRedex.lean",
+        "formal/FrontierResearch/Boundary.lean",
+        "results/sharp-check.json"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-sharpness-and-scope.md"
+      ]
+    },
+    {
+      "id": "C007",
+      "title": "One ordinary match can encode strong normalization of any term",
+      "path": "research/claims/C007.md",
+      "status": "established",
+      "owner": "",
+      "next_step": "Keep decidability of safety separate in Q007.",
+      "depends_on": [
+        "Q012",
+        "C004"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Scope.lean",
+        "standalone/OneRedex/Guard.lean",
+        "formal/FrontierResearch/Witness.lean",
+        "formal/FrontierResearch/Complete.lean",
+        "results/sharp-check.json"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-sharpness-and-scope.md"
+      ]
     }
   ]
 }

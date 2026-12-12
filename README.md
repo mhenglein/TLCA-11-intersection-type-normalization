@@ -1,39 +1,55 @@
 # TLCA 11 · Equations on intersection types and strong normalization
 
-[Read the four-page paper](output/pdf/one-redex-is-enough.pdf) · [Check the theorem in Lean](formal/FrontierResearch/Identity.lean) · [Original problem](https://tlca.di.unito.it/opltlca/problem11.pdf)
+[Four-page paper](output/pdf/one-redex-is-enough.pdf) · [Standalone proof](standalone/README.md) · [Full Lean proof](formal/README.md) · [Original question](https://tlca.di.unito.it/opltlca/problem11.pdf)
 
-**One redex is enough.** If any typed term can run forever, a closed function with no reductions inside it can do so when applied to the identity I = λx.x. Yet the same call can return I in three steps.
+**One redex is enough. Three steps are optimal.** If any typed term can run forever, so can a closed, normal function applied to the identity I. The same call can return I in three steps. No such divergent call can reach any normal form in two.
+
+The idea is to give a function a computation it can discard. Replace every application P Q in that computation by z P′ Q′. A variable at the head prevents reduction. Substituting I for z lets us recover everything. One intersection type for z collects what all those uses need.
 
 ```text
-(λz. z (λu.I) B) I  →  I (λu.I) B[I/z]  →  (λu.I) B[I/z]  →  I
+I = λx.x       K = λu.I       δ = λx.x x       H = λx.z x x       B = z H H
+
+(λz.z K B) I  →  I K B[I/z]  →  K B[I/z]
+                                 ├─ discard the argument  →  I
+                                 └─ reduce inside it      →* K (δ δ) → K (δ δ) → …
 ```
 
-The last step discards the argument. Reducing inside it instead can expose an entire divergent computation. To hide that computation in a normal form, replace each application P Q by z P′ Q′. One intersection type for z serves every call.
+After the forced first step, every redex has the form I V. Contracting it keeps V and every competing redex. If a second step finishes the term, there could be no competing step. [Proof and boundary cases](research/claims/C006.md).
 
-## The general result
+## How far this answers TLCA 11
 
-For every finite set of fixed equations E, [the main theorem](research/claims/C004.md) gives a necessary and sufficient condition using only operations on types. Build two tables by the same rules, with and without the equations. At arity zero, whenever the first admits the prescribed identity input and fixed result, the second must admit *some* match with the identity.
+For every finite set E of fixed equations we give an **exact, infinite condition** in [Curry-style system D](research/problem.md). We use binary intersection, conversion by congruence and no universal type. The source leaves the base calculus implicit.
 
-This is an **infinite characterization**. The family of tests encodes normal forms. We do not have a terminating algorithm for arbitrary E. The [source](research/problem.md) leaves the base rules implicit. We use Curry-style system D with binary intersection, no universal type, and conversion by congruence. We make no claim about priority or acceptance by the TLCA list.
+Build a type table for a closed normal function twice using **one construction**, once with E and once without equations. Whenever the first gives the function the prescribed input and result, the second must accept the identity at some types. [Theorem 2](research/claims/C004.md) proves that this holds exactly when every E-typable term strongly normalizes.
 
-| Result | Read | Check |
+The tables still encode normal forms. [Even one match](research/claims/C007.md) can encode strong normalization of an arbitrary lambda term. This gives no algorithm for deciding safety from E and leaves [decidability](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/7) open. We make no claim about priority or acceptance by the TLCA list.
+
+| Result | Argument | Lean |
 | --- | --- | --- |
-| Exact condition and the three-step reduction | [Proof](research/claims/C004.md) | [tlca11 and three_iff](formal/FrontierResearch/Identity.lean) |
-| Alternative characterization by simulation | [Proof](research/claims/C002.md) | [simulation_iff](formal/FrontierResearch/Simulation.lean) |
-| The two equations on the problem sheet are safe | [Why the extra arrow is harmless](research/claims/C001.md) | [printed_safe](formal/FrontierResearch/Example.lean) |
-| A whole family of finite sufficient certificates | [Signed pairs](research/claims/C005.md) | [signed_safe](formal/FrontierResearch/Signed.lean) |
-| A size-preserving equation can still type a loop | [Counterexample](research/claims/C003.md) | [Negative and positive controls](formal/FrontierResearch/Witness.lean) |
+| Sharp reduction to a single call | [Three steps](research/claims/C006.md) | [finite_three_iff and sharp_probe](standalone/OneRedex.lean) |
+| Exact condition on E | [Synchronized tables](research/claims/C004.md) | [tlca11](formal/FrontierResearch/Identity.lean) |
+| What one match can encode | [Limit and counterexample](research/claims/C007.md) | [individual_test](formal/FrontierResearch/Scope.lean) |
+| Alternative characterization | [Simulation](research/claims/C002.md) | [simulation_iff](formal/FrontierResearch/Simulation.lean) |
+| The two equations on the sheet are safe | [Why the extra arrow is harmless](research/claims/C001.md) | [printed_safe](formal/FrontierResearch/Example.lean) |
+| A sufficient pattern for finite systems | [Signed pairs](research/claims/C005.md) | [signed_safe](formal/FrontierResearch/Signed.lean) |
+| A size-preserving equation can type a loop | [Counterexample](research/claims/C003.md) | [Checked witnesses](formal/FrontierResearch/Witness.lean) |
 
-David and Nour already reported the printed example as strongly normalizing in [§6 of their 2009 preprint](https://arxiv.org/pdf/0905.1032#page=13). The [source guide](sources/README.md) distinguishes that result from the general question and from recent results on subtyping and head normalization.
+David and Nour already reported the printed example as strongly normalizing in [§6, item 1 of their preprint](https://arxiv.org/pdf/0905.1032#page=13). The [source guide](sources/README.md) distinguishes the general question from related results on subtyping and head normalization.
 
-## Reproduce and contribute
+## Verify and contribute
 
-Use Python 3.12 and [Lean 4.33.1](formal/lean-toolchain) via elan. From a clean checkout run
+With [Lean 4.33.1](standalone/lean-toolchain) installed, check Theorem 1 and the examples from the root.
+
+```sh
+./standalone/check.sh
+```
+
+For all results, use Python 3.12 and Lean via elan in a clean checkout. Choose a new output directory outside it.
 
 ```sh
 python3.12 scripts/reproduce.py --formal --output ../tlca11-reproduction
 ```
 
-Choose a new output directory outside the checkout. The [proof receipt](results/proof-check.json) records the formal and infrastructure checks separately. [Independent checks](reviews/2026-12-12-source-and-proof.md) · [Lean guide](formal/README.md) · [Rebuild the paper](paper/README.md) · [State](STATE.md) · [Index](research/INDEX.md) · [Issues](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues) · [Contributing](CONTRIBUTING.md)
+[Clean proof receipt](results/sharp-check.json) · [Independent checks](reviews/2026-12-12-sharpness-and-scope.md) · [Rebuild the paper](paper/README.md) · [Research state](STATE.md) · [Index](research/INDEX.md) · [Issues](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues) · [Contributing](CONTRIBUTING.md)
 
-AI-assisted research and formalization using the [frontier research template](https://github.com/mhenglein/frontier-research-template). Cite the exact revision and the original sources.
+AI-assisted research and formalization using the [frontier research template](https://github.com/mhenglein/frontier-research-template). Cite the exact revision and original sources.
