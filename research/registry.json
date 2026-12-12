@@ -115,7 +115,7 @@
         "Q001"
       ],
       "evidence": [
-        "formal/FrontierResearch/Controls.lean"
+        "standalone/OneRedex/Controls.lean"
       ],
       "reviews": []
     },
@@ -157,10 +157,10 @@
         "A001"
       ],
       "evidence": [
-        "formal/FrontierResearch/Rules.lean",
+        "standalone/OneRedex/Rules.lean",
         "formal/FrontierResearch/Sound.lean",
         "formal/FrontierResearch/Example.lean",
-        "formal/FrontierResearch/Controls.lean"
+        "standalone/OneRedex/Controls.lean"
       ],
       "reviews": [
         "reviews/2026-12-12-source-and-proof.md"
@@ -229,7 +229,7 @@
       ],
       "evidence": [
         "formal/FrontierResearch/Balanced.lean",
-        "formal/FrontierResearch/Controls.lean"
+        "standalone/OneRedex/Controls.lean"
       ],
       "reviews": [
         "reviews/2026-12-12-source-and-proof.md"

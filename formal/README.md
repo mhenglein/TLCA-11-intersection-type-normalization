@@ -4,12 +4,12 @@ From the root use `python3.12 scripts/check_formal.py`. The script builds the li
 
 | Read in this order | What to check |
 | --- | --- |
-| [Terms](FrontierResearch/Terms.lean) | Raw lambda terms, de Bruijn indices, substitution, all four one-step rules and accessibility. |
-| [Rules](FrontierResearch/Rules.lean) | Fixed equations, congruence, seven rules, total environments and the equivalent finite statement. |
+| [Terms](../standalone/OneRedex/Terms.lean) | Raw lambda terms, de Bruijn indices, substitution, all four one-step rules and accessibility. |
+| [Rules](../standalone/OneRedex/Rules.lean) | Fixed equations, congruence, seven rules, total environments and the equivalent finite statement. |
 | [Candidates](FrontierResearch/Candidates.lean) | Closure, beta expansion, universal quantification over renamings. |
 | [Sound](FrontierResearch/Sound.lean) | Arbitrary model implies strong normalization. This is a one-way theorem. |
 | [Example](FrontierResearch/Example.lean) | Least pair, comparison with its swap, redundant conjunct, two exact equations. |
-| [Controls](FrontierResearch/Controls.lean) | A literal self-step, its typing and failure of accessibility. |
+| [Controls](../standalone/OneRedex/Controls.lean) | A literal self-step, its typing and failure of accessibility. |
 | [Contexts](FrontierResearch/Contexts.lean) | Strengthening, inverse substitution, head expansion with a typed argument. |
 | [Tables](FrontierResearch/Tables.lean) | Type operations and their exact correspondence with derivations. |
 | [Complete](FrontierResearch/Complete.lean) | Ordinary typability iff strong normalization. |
