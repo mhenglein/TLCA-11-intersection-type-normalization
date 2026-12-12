@@ -24,6 +24,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: p11-foundations
   - Next: Check the quantifiers independently and sharpen to a restricted test.
 
+- [C003: A size-preserving equation can type a self-loop](../research/claims/C003.md) (supported)
+  - Owner: p11-foundations
+  - Next: Review the exact hypotheses and generality.
+
 ## Experiments
 
 No records yet.
@@ -52,7 +56,7 @@ No records yet.
 
 - [Q006: Which earlier results cover fixed equations with intersection?](../research/questions/Q006.md) (open)
   - Owner: unassigned
-  - Next: Compare each theorem against the exact assignment system.
+  - Next: Check for direct prior results on the stronger one-argument criterion.
 
 - [Q007: Is there an effective test on finite equations?](../research/questions/Q007.md) (open)
   - Owner: unassigned
@@ -61,3 +65,11 @@ No records yet.
 - [Q008: Can the unrestricted conversion rule type a looping term?](../research/questions/Q008.md) (open)
   - Owner: unassigned
   - Next: Review the looping negative control.
+
+- [Q009: Can balanced equations with no atom unfolding still type a loop?](../research/questions/Q009.md) (open)
+  - Owner: p11-foundations
+  - Next: Review the negative result C003.
+
+- [Q010: Does the swap proof scale to any finite family of recursive types?](../research/questions/Q010.md) (open)
+  - Owner: p11-foundations
+  - Next: Construct the least pair of indexed families.

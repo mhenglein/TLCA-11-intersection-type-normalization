@@ -76,11 +76,15 @@
       "status": "open",
       "path": "research/questions/Q006.md",
       "owner": "",
-      "next_step": "Compare each theorem against the exact assignment system.",
+      "next_step": "Check for direct prior results on the stronger one-argument criterion.",
       "depends_on": [
         "Q001"
       ],
-      "evidence": [],
+      "evidence": [
+        "sources/README.md",
+        "sources/references.bib",
+        "sources/checksums.tsv"
+      ],
       "reviews": []
     },
     {
@@ -171,6 +175,49 @@
         "formal/FrontierResearch/Complete.lean",
         "formal/FrontierResearch/Contexts.lean",
         "formal/FrontierResearch/Tables.lean"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "Q009",
+      "title": "Can balanced equations with no atom unfolding still type a loop?",
+      "path": "research/questions/Q009.md",
+      "status": "open",
+      "owner": "p11-foundations",
+      "next_step": "Review the negative result C003.",
+      "depends_on": [
+        "Q007",
+        "Q008"
+      ],
+      "evidence": [],
+      "reviews": []
+    },
+    {
+      "id": "Q010",
+      "title": "Does the swap proof scale to any finite family of recursive types?",
+      "path": "research/questions/Q010.md",
+      "status": "open",
+      "owner": "p11-foundations",
+      "next_step": "Construct the least pair of indexed families.",
+      "depends_on": [
+        "Q002"
+      ],
+      "evidence": [],
+      "reviews": []
+    },
+    {
+      "id": "C003",
+      "title": "A size-preserving equation can type a self-loop",
+      "path": "research/claims/C003.md",
+      "status": "supported",
+      "owner": "p11-foundations",
+      "next_step": "Review the exact hypotheses and generality.",
+      "depends_on": [
+        "Q009"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Balanced.lean",
+        "formal/FrontierResearch/Controls.lean"
       ],
       "reviews": []
     }
