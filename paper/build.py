@@ -17,7 +17,7 @@ from reportlab.pdfgen import canvas
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "output/pdf/one-redex-is-enough.pdf"
-LOCAL = "https://github.com/mhenglein/TLCA-11-intersection-type-normalization/blob/e9bc59c4b4ad99f97d7eb86a13885625beb93dfc/"
+LOCAL = "https://github.com/mhenglein/TLCA-11-intersection-type-normalization/blob/fbd20c752275cbb462a7147eff23ade5dc9c937d/"
 TLCA = "https://tlca.di.unito.it/opltlca/problem11.pdf"
 DAVID = "https://arxiv.org/pdf/0905.1032#page=13"
 ORDINARY = "https://arxiv.org/pdf/2503.09831#page=18"
@@ -55,6 +55,11 @@ def lean(unit, name):
     return source("formal/FrontierResearch/" + unit + ".lean", name)
 
 
+def core(unit, name):
+    suffix = "/" + unit if unit else ""
+    return source("standalone/OneRedex" + suffix + ".lean", name)
+
+
 def width(t, font, size):
     return pdfmetrics.stringWidth(t, font, size)
 
@@ -89,7 +94,7 @@ class Page:
             self.links.append(url)
 
     def para(self, body, *, lead=False):
-        font, size, line = ("Sans", 12.25, 17.4) if lead else ("Text", 11.2, 16.2)
+        font, size, line = ("Sans", 12.25, 17.4) if lead else ("Text", 11.2, 15.7 if self.number == 3 else 16.2)
         row = ""
         for word in body.split():
             added = (row + " " + word).strip()
@@ -117,6 +122,30 @@ class Page:
             self.y += 20
         self.y += 14 if highlight else 6
 
+    def fork(self):
+        """Both reductions start at precisely the same subterm K B′."""
+        y = self.y + 2
+        shape = self.pdf
+        shape.setFillColor(TINT)
+        shape.rect(L, H-y-85, R-L, 100, fill=1, stroke=0)
+        self.put(W/2, y+6, "(λz.z K B) I    →    I K B′    →    K B′", "Sans", 13.5, INK, "center")
+        point = W/2 + width("(λz.z K B) I    →    I K B′    →    ", "Sans", 13.5)/2
+        shape.setStrokeColor(SEA)
+        shape.setLineWidth(1.05)
+        for dest, caption, formula in [(L+115, "Discard B′", "I"),
+                                      (R-126, "Reduce inside B′", "K (δ δ)  →  K (δ δ)  →  …")]:
+            path = shape.beginPath()
+            path.moveTo(point, H-y-12)
+            path.lineTo(point, H-y-19)
+            path.lineTo(dest, H-y-19)
+            path.lineTo(dest, H-y-34)
+            shape.drawPath(path)
+            for dx in (-3.2, 3.2):
+                shape.line(dest+dx, H-y-30, dest, H-y-34)
+            self.put(dest, y+48, caption, "Bold", 9.75, SEA, "center")
+            self.put(dest, y+69, formula, "Sans", 13.0, INK, "center")
+        self.y = y + 105
+
     def finish(self, rows):
         print(f"Page {self.number} ends at {self.y:.0f} pt")
         if self.y > 741:
@@ -141,128 +170,125 @@ def compose():
     pdf.setAuthor("TLCA 11 project")
     pdf.setSubject("A condition on type equations for strong normalization in system D")
 
-    p = Page(pdf, 1, "The question", TITLE, links)
-    p.para("Suppose some typed term can run forever. Then a closed function "
-           "with no work left inside it can do the same when given the identity "
-           "function. Yet that very call can return the identity in three steps.", lead=True)
+    p = Page(pdf, 1, "The result", TITLE, links)
+    p.para("If the equations let any typed term run forever, they let a closed, "
+           "normal function do so on the identity. The very same call can return "
+           "the identity in three steps. Three is the shortest possible exit.", lead=True)
 
-    p.heading("What could go wrong in three steps?")
-    p.para("Write I = λx.x. Hide a computation inside an argument B that the function "
-           "λu.I will discard. In B, put a fresh variable z in front of every call. "
-           "The only initial redex, a place where beta reduction can start, is the outer call.")
-    p.math("(λz. z (λu.I) B) I    →    I (λu.I) B[I/z]",
-           "→    (λu.I) B[I/z]    →    I", highlight=True)
-    p.para("At the last step we can instead work inside B[I/z]. Replacing z by I "
-           "has unlocked the entire hidden computation. Strong normalization "
-           "requires every choice of reductions to finish, including that one.")
+    p.heading("One call, two choices")
+    p.para("Let I = λx.x, K = λu.I and δ = λx.x x. Then δ δ reduces to itself. "
+           "Put H = λx.z x x, B = z H H. Every application in B has a variable "
+           "at its head. Only the outer call below is a redex, a place where "
+           "β-reduction can start. Write B′ = B[I/z], replacing z by I.")
+    p.fork()
+    p.para("On the right, reduce both I x calls under the lambdas in B′, then "
+           "I δ. This recovers δ δ. On the left, K discards the argument. "
+           "Strong normalization requires every reduction sequence to end, "
+           "including those inside discarded arguments.")
 
-    p.heading("Which equations are safe?")
-    p.para("TLCA problem 11 asks for a condition on a finite set E of equations "
-           "between intersection types. We use Curry-style system D on pure lambda terms. "
-           "Types are atoms, arrows and binary intersections. The rules are variable "
-           "lookup, arrow introduction and elimination, pairing two typings of the "
-           "same term, and either projection. There is no universal type.")
-    p.para("Conversion can replace a result type by any type in its congruence class "
-           "under E. The atoms in the equations are fixed. We add no substitution "
-           "schema or subtyping rule. E is safe if every typable term in every finite "
-           "context strongly normalizes, including under binders.")
-    p.heading("The result")
-    p.para("It suffices to test the calls above, all at the same result type o → o. "
-           "Page 2 proves the reduction. Page 3 gives an equivalent condition using "
-           "only operations on types. It is an infinite criterion. Page 4 gives a "
-           "finite sufficient test that covers the original example.")
-    p.heading("What changes when the equations are removed?")
-    p.para("Ask whether the same call can still be typed, allowing all of its "
-           "types to change. Without equations, typability is equivalent to strong "
-           "normalization. The key is that we need this comparison only for a fixed "
-           "family of closed normal functions with one prescribed input.")
-    p.finish([("Question", [("Urzyczyn, TLCA problem 11", TLCA), ("Rules", lean("Rules","Has")),
-                             ("Congruence", lean("Rules","Equal"))]),
-              ("Lean", [("Full reduction", lean("Terms","Step")), ("Finite contexts", lean("Rules","finite_iff")),
-                         ("Three-step theorem", lean("Identity","three_iff"))])])
+    p.heading("The question and our conventions")
+    p.para("TLCA problem 11 asks which finite sets E of type equations are safe. "
+           "Safety means that every typable term in every finite context strongly "
+           "normalizes. Use Curry-style system D on pure lambda terms, with atoms, "
+           "arrows and binary intersections. Use lookup, arrow introduction and "
+           "elimination, intersection introduction on the same term, and both "
+           "projections. There is no universal type.")
+    p.para("Conversion replaces a result type by any type equal in the least "
+           "congruence generated by E. Atoms are fixed. We add neither substitution "
+           "instances of the equations nor a subtyping rule.")
 
-    p = Page(pdf, 2, "The reduction", "How to hide any computation", links)
-    p.para("Given a derivation of M at any type, abstract over its free variables "
-           "to get a closed N. Any infinite reduction of M persists under these "
-           "lambdas. Put U = (λu.I) N. Whatever the type of N, we can give U "
-           "the fixed type o → o, with o any one chosen atom.")
+    p.heading("Theorem 1   /   A sharp restriction")
+    p.para("Fix an atom o. E is safe if and only if the following holds for every "
+           "closed β-normal F. If F I has type o → o under E and has a three-step "
+           "path to I, then F I strongly normalizes. For normal F, any path from F I to "
+           "any normal form in at most two steps already forces strong normalization.")
+    p.para("The type criterion on page 3 is exact and infinite. It gives no algorithm.")
+    p.finish([("Question", [("Urzyczyn, TLCA problem 11", TLCA), ("Rules", core("Rules","Has")),
+                             ("Congruence", core("Rules","Equal")), ("Full reduction", core("Terms","Step"))]),
+              ("Lean", [("Finite contexts", core("Rules","finite_iff")), ("Theorem 1", core("","finite_three_iff")),
+                         ("Sharp witness", core("","sharp_example")), ("Lower bound", core("Optimal","two_steps_force_strong"))])])
+
+    p = Page(pdf, 2, "The proof", "How to hide any computation", links)
+    p.para("Take any E-typing of M. Bind all free variables to obtain a closed "
+           "term N. The typing extends by arrow introduction. Any infinite reduction "
+           "of M persists under the new lambdas. Put U = K N. Since K ignores N, "
+           "we can type U at A = o → o whatever the type of N.")
 
     p.heading("One fresh variable delays every application")
-    p.para("Use a fresh z throughout. Rename bound variables to avoid capture. "
-           "Write G for the following operation, with application read from the left.")
+    p.para("Use the same fresh variable z throughout, renaming binders to avoid "
+           "capture. Read applications from the left.")
     p.math("G(x) = x                 G(λx.P) = λx.G(P)",
            "G(P Q) = z G(P) G(Q)", highlight=True)
-    p.para("Every new application has head z. Induction gives a beta-normal "
-           "G(U), even under binders. Thus F = λz.G(U) is closed and normal. "
-           "Taking B = G(N) gives the three steps on page 1. Alternatively, "
-           "after the first step, contract just the introduced identity calls. "
-           "This recovers U and lets us keep reducing N.")
+    p.para("All applications now have head z. Hence F = λz.G(U) is closed and "
+           "normal. As G(K) = K, page 1 gives the three steps with B = G(N). "
+           "Alternatively, after the first step, contract just the inserted identity "
+           "calls, innermost first. Induction on U gives back U. We can now reduce N "
+           "inside K N, so strong normalization of F I implies that of M.")
 
-    p.heading("An example that really can loop")
-    p.para("Take N = δ δ, where δ = λx.x x. For D₀ = λx.z x x, the hidden "
-           "argument B becomes z D₀ D₀. It has no redex. Substituting I for z "
-           "and contracting the three inserted calls recovers δ δ, which reduces "
-           "to itself. Page 4 gives one equation that lets us type this example.")
+    p.heading("Why one declaration for z works")
+    p.para("At each application rule let S be the arrow type of its function. "
+           "To pass that function through z unchanged, request S → S. Take one "
+           "intersection D of all requests in the finite derivation, using A → A "
+           "if there are none. At each use, project just the component needed.")
+    p.para("At intersection introduction, include requests from both premises. "
+           "Both type the same G(P) because G depends only on syntax. Weakening "
+           "under a binder keeps z available. Conversion reuses the original "
+           "equality. Thus F has type D → A. The identity has every component "
+           "of D without equations, so F I has type A.")
+    p.para("This proves the hard direction. For the converse, safety applies to "
+           "each such call directly. Neither direction needs subject reduction.")
 
-    p.heading("Why a single declaration for z suffices")
-    p.para("At each application rule, the function has some type A = S → T. "
-           "To pass it through z unchanged we need z at A → A. Collect these "
-           "requests from the finite derivation into one intersection D. Use a "
-           "dummy request (o → o) → (o → o) when there are none.")
-    p.para("Project each needed component of D at its use. At an intersection "
-           "introduction collect requests from both derivations. Both now type the "
-           "same G(P) under the same declaration. Under a lambda the same z "
-           "remains free. Conversion simply reinstates the original equality.")
-    p.math("⊢ F : D → (o → o)             ⊢ I : D             ⊢ F I : o → o")
-    p.para("I has each component by arrow introduction alone. Pair these typings "
-           "to get D. If every such F I strongly normalizes then U, N and M must "
-           "do so. Conversely, safety includes every such call. No preservation "
-           "of types along beta reduction was assumed.")
-    p.finish([("Lean", [("Close M", lean("Identity","close_term")), ("Normality", lean("Identity","guard_normal")),
-                         ("Typing", lean("Identity","guarded")), ("Recover U", lean("Identity","single_reduces"))]),
-              ("Witness", [("Three steps", lean("Identity","erase_in_three")), ("All obligations", lean("Identity","make_probe")),
-                            ("Failing instance", lean("Witness","balanced_failure"))])])
+    p.heading("Why two steps can never suffice for a divergent call")
+    p.para("For normal F, either F I is normal or its only first step substitutes "
+           "I into a normal body. Every redex then present has form I V. Contracting "
+           "one preserves every other one. Disjoint calls are untouched, calls in V "
+           "survive, and an enclosing call still has head I. If the second step "
+           "finishes, there was no competing choice. All paths therefore finish. "
+           "Page 1 attains three. This lower bound needs no typing or closedness.")
+    p.finish([("Lean", [("Close M", core("Guard","close_term")), ("Normality", core("Guard","guard_normal")),
+                         ("Typing", core("Guard","guarded")), ("Recover U", core("Guard","single_reduces"))]),
+              ("Checks", [("Build F", core("Guard","make_probe")), ("Exact length", core("","sharp_probe")),
+                         ("Two steps", core("","two_example")), ("Change I", lean("Boundary","different_argument")),
+                         ("Drop normality", lean("Boundary","nonnormal_head"))])])
 
-    p = Page(pdf, 3, "The characterization", "A condition on types alone", links)
-    p.para("Build type tables X. At a context g, X(g) is a set of result types. "
-           "Write cl for closure under pairing, projection and conversion. "
-           "Define three operations. Here a :: g adds the first declaration.")
+    p = Page(pdf, 3, "The criterion", "What the type tables must agree on", links)
+    p.para("X(g) is a set of types in context g. Write cl for closure under pairing, "
+           "projection and conversion, and a :: g for adding a first declaration.")
     p.math("Pᵢ(g) = cl { g(i) }",
            "L(X)(g) = cl { a → b  |  b ∈ X(a :: g) }",
            "(X · Y)(g) = cl { b  |  some a has a → b ∈ X(g) and a ∈ Y(g) }")
-    p.para("Generate two classes at each arity k. A head table starts as Pᵢ "
-           "for 0 ≤ i < k and may be multiplied on the right by a full table of "
-           "arity k. A full table is a head table or L of a full table at arity "
-           "k + 1. Only finite constructions count. Run the same construction "
-           "twice, with closure under E on the left and no equations on the right.")
+    p.para("At arity k a head is Pᵢ (0 ≤ i < k) or a head times "
+           "a full table of arity k on its right. A full table is a head or L of a full table at arity k + 1.")
+    p.heading("Theorem 2   /   An exact condition on E")
+    p.para("Evaluate one finite full construction of arity zero twice, with E for X "
+           "and without equations for Y. E is safe iff the following holds in the empty "
+           "context for every such construction. Take A = o → o and let D be any "
+           "nonempty finite intersection of types (a→b)→(a→b).")
+    p.math("If D → A ∈ X, then some c → d ∈ Y has c ∈ L(P₀) without equations.", highlight=True)
+    p.para("In L(L(P₀)), representing λz.I, the inner L gives A by binding x at o. "
+           "The outer L may bind z at any type. Use D = A → A to get D → A on the "
+           "left. On the right use A to get A → A. The ordinary L(P₀) contains A.")
 
-    p.heading("Theorem. E is safe exactly when the following test holds.")
-    p.para("For every resulting pair X, Y of full tables at arity zero, use the "
-           "empty context. If X contains D → (o → o) for some nonempty intersection "
-           "D of types (a → b) → (a → b), then Y must contain some c → d with "
-           "c in the ordinary table L(P₀). Neither c nor d is prescribed.")
-    p.para("Every generated Y already contains an ordinary type. What matters is "
-           "whether some arrow in Y accepts the identity. The constructions have "
-           "unbounded size, so this test gives no decision procedure.")
-
-    p.heading("Why it works")
-    p.para("These operations compute all typings exactly. Read back past the last "
-           "intersection and conversion rules to reach lookup, abstraction or application. "
-           "Replaying those final rules gives precisely cl. A head table represents "
-           "a variable with normal arguments. Full tables represent all normal forms. "
-           "Arity zero makes them closed. Both tables represent the same F.")
-    p.para("The left premise types F I using page 2. If E is safe, F I strongly "
-           "normalizes, so it has an ordinary intersection typing. The application "
-           "rule gives the desired match with L(P₀), the ordinary table of I. "
-           "Conversely the match types F I without equations, so it strongly "
-           "normalizes. Page 2 then gives safety for every original derivation.")
-    p.para("The ordinary equivalence is checked from scratch. For completeness, "
-           "undo head reduction using a type for the argument even when erased. "
-           "Intersect demands on each substituted variable. For soundness use "
-           "the candidate interpretation on page 4 with no equations.")
-    p.finish([("Lean", [("Tables", lean("Tables","table_app")), ("Generation", lean("Basis","Basis.realize")),
-                         ("Completeness", lean("Complete","ordinary_iff")), ("Main iff", lean("Identity","tlca11"))]),
-              ("Related", [("Barenbaum et al., Corollary 4.1", ORDINARY), ("Inverse substitution", lean("Contexts","Has.inverse")), ("Nonempty", lean("Basis","Basis.ordinary"))])])
+    p.heading("Why the two evaluations must stay together")
+    p.para("Strip final intersections and conversions from a typing. Lookup, "
+           "abstraction and application give the operations above when cl restores "
+           "those rules. Heads are variables with normal arguments. Thus arity zero "
+           "gives exactly the closed normal forms. X and Y describe the same F.")
+    p.para("If E is safe, the premise types F I under E. Hence it strongly normalizes "
+           "and ordinary D types it. Reading back the application rule gives the match. "
+           "Conversely, a match types F I in ordinary D, implying strong normalization. "
+           "Page 2 constructs such an F satisfying the premise for every original typing.")
+    p.heading("The cost of a single match")
+    p.para("Fix E = {o = o → o}. By induction every raw M has type o. Page 2 "
+           "therefore yields a table satisfying the premise. Its match implies strong normalization "
+           "of M. Conversely, if M strongly normalizes, type it in ordinary D and "
+           "repeat page 2. Syntax gives the same F. One match thus encodes arbitrary "
+           "strong normalization. Deciding safety from E alone remains open here.")
+    p.finish([("Lean", [("Operations", lean("Tables","table_app")), ("Same F", lean("Basis","Basis.realize")),
+                         ("Match", lean("Basis","accepts_iff")), ("Theorem 2", lean("Identity","tlca11")),
+                         ("Example", lean("Witness","worked_table"))]),
+              ("Details", [("Ordinary D", lean("Complete","ordinary_iff")), ("Barenbaum et al., Cor. 4.1", ORDINARY),
+                           ("One match", lean("Scope","individual_test")), ("Exact transfer", lean("Scope","probe_strong_iff"))])])
 
     p = Page(pdf, 4, "Two applications", "Why the extra arrow is harmless", links)
     p.para("The problem sheet asks about the following pair. David and Nour "
@@ -282,22 +308,24 @@ def compose():
     p.para("Swapping its components gives another fixed point. Leastness gives "
            "(A,B) ≤ (B,A), hence A ⊆ B. A function accepting every B already "
            "accepts every A. Restoring the omitted conjunct changes nothing.")
-    p.heading("A finite family of certificates")
+    p.heading("A sufficient pattern for finite systems")
     p.para("Given expressions Tᵢ, split each atom xᵢ into Aᵢ and Bᵢ. For the "
            "equation defining Aᵢ, take Tᵢ and use A names in positive positions "
            "and B names in negative ones, reversing signs at arrow inputs. Swap "
-           "names to define Bᵢ. At the least fixed point, Aᵢ ⊆ Bᵢ for every i. "
-           "In each first equation we may therefore conjoin Tᵢ with all names "
-           "set to A. Taking one expression x → x gives the printed pair.")
+           "names to define Bᵢ. The same fixed point argument gives Aᵢ ⊆ Bᵢ. "
+           "By induction on Tᵢ, using only A names gives a set between the two "
+           "signed interpretations. The arrow case reverses the input inclusion. "
+           "So we may intersect any first equation’s right side with this all-A "
+           "version. Doing so for one expression x → x gives the printed pair.")
     p.heading("A small failure with balanced occurrence counts")
     p.math("a ∩ (a → (b → b)) = (a ∩ (a → b)) → b")
     p.para("Give x the type a ∩ (a → b). Then δ = λx.x x has the type on the "
            "right. Convert to the left and project both components. Now δ δ "
            "has type b → b and reduces to itself. Even the sign counts of each "
            "atom agree on the two sides. That balance alone cannot ensure safety.")
-    p.finish([("Source", [("David and Nour, §6, item 1", DAVID), ("Model soundness", lean("Sound","Models.safe"))]),
-              ("Lean", [("Swap", lean("Example","nested")),
-                         ("Example", lean("Example","printed_safe")), ("Families", lean("Signed","signed_safe")),
+    p.finish([("Source", [("David and Nour, §6, item 1", DAVID), ("Model soundness", lean("Sound","Models.safe")), ("Inclusions", lean("Signed","sandwich"))]),
+              ("Lean", [("Swap", lean("Signed","nestedVec")),
+                         ("Printed pair", lean("Example","printed_safe")), ("Instance", lean("Example","Signed.printed_instance")), ("Families", lean("Signed","signed_safe")),
                          ("Loop", lean("Balanced","balanced_unsafe"))])])
     pdf.save()
     return stream.getvalue(), links
