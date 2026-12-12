@@ -7,7 +7,7 @@ a₁ = (a₂ → a₁) ∩ (a₁ → a₁)
 a₂ = a₁ → a₂
 ```
 
-**Yes for this example.** [The short proof](research/claims/C001.md) is [checked in Lean](formal/FrontierResearch/Example.lean). [David and Nour](https://arxiv.org/pdf/0905.1032#page=13) already reported this result in 2009. We are working on the [general question](research/problem.md). [Current results](STATE.md).
+**Yes for this example.** [The short proof](research/claims/C001.md) is [checked in Lean](formal/FrontierResearch/Example.lean). [David and Nour](https://arxiv.org/pdf/0905.1032#page=13) already reported this result in 2009. For the [general question](research/problem.md), Lean checks an [exact criterion on type tables](research/claims/C002.md). It is an infinite test. Review is pending. [Current results](STATE.md).
 
 - [The example](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/2) · The least pair lies below its swap, so the extra arrow adds no restriction.
 - [The general question](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/3) · Compare which applications are possible with and without equations. A decision procedure is a [separate objective](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/7).

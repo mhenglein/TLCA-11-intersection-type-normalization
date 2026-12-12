@@ -33,11 +33,13 @@
       "status": "open",
       "path": "research/questions/Q003.md",
       "owner": "",
-      "next_step": "Prove both implications or find a missing synchronization constraint.",
+      "next_step": "Review both directions and the strength of the criterion.",
       "depends_on": [
         "Q001"
       ],
-      "evidence": [],
+      "evidence": [
+        "formal/FrontierResearch/Simulation.lean"
+      ],
       "reviews": []
     },
     {
@@ -46,11 +48,13 @@
       "status": "open",
       "path": "research/questions/Q004.md",
       "owner": "",
-      "next_step": "Test necessity on equated arrows.",
+      "next_step": "Seek a model beyond fixed-context typability.",
       "depends_on": [
         "Q001"
       ],
-      "evidence": [],
+      "evidence": [
+        "notes/2026-12-12-candidates.md"
+      ],
       "reviews": []
     },
     {
@@ -127,7 +131,7 @@
       "status": "active",
       "path": "research/approaches/A002.md",
       "owner": "p11-foundations",
-      "next_step": "Prove both implications or find a missing synchronization constraint.",
+      "next_step": "Restrict the test to one closed normal form and the identity.",
       "depends_on": [
         "Q003"
       ],
@@ -149,6 +153,24 @@
         "formal/FrontierResearch/Sound.lean",
         "formal/FrontierResearch/Example.lean",
         "formal/FrontierResearch/Controls.lean"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C002",
+      "title": "An exact simulation criterion on types",
+      "path": "research/claims/C002.md",
+      "status": "supported",
+      "owner": "p11-foundations",
+      "next_step": "Check the quantifiers independently and sharpen to a restricted test.",
+      "depends_on": [
+        "A002"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Simulation.lean",
+        "formal/FrontierResearch/Complete.lean",
+        "formal/FrontierResearch/Contexts.lean",
+        "formal/FrontierResearch/Tables.lean"
       ],
       "reviews": []
     }

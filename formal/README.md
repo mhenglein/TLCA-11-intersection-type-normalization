@@ -10,5 +10,9 @@ From the root use `python3.12 scripts/check_formal.py`. The script builds the li
 | [Sound](FrontierResearch/Sound.lean) | Arbitrary model implies strong normalization. This is a one-way theorem. |
 | [Example](FrontierResearch/Example.lean) | Least pair, comparison with its swap, redundant conjunct, two exact equations. |
 | [Controls](FrontierResearch/Controls.lean) | A literal self-step, its typing and failure of accessibility. |
+| [Contexts](FrontierResearch/Contexts.lean) | Strengthening, inverse substitution, head expansion with a typed argument. |
+| [Tables](FrontierResearch/Tables.lean) | Type operations and their exact correspondence with derivations. |
+| [Complete](FrontierResearch/Complete.lean) | Ordinary typability iff strong normalization. |
+| [Simulation](FrontierResearch/Simulation.lean) | A relation on the two type algebras characterizes safety in both directions. |
 
 The proof checker validates formal declarations. Compare them separately with [the source question](../research/problem.md).

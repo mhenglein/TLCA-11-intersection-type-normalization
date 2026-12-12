@@ -12,13 +12,17 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A002: Compare type tables by a local application test](../research/approaches/A002.md) (active)
   - Owner: p11-foundations
-  - Next: Prove both implications or find a missing synchronization constraint.
+  - Next: Restrict the test to one closed normal form and the identity.
 
 ## Claims
 
 - [C001: The printed equations preserve strong normalization](../research/claims/C001.md) (supported)
   - Owner: p11-foundations
   - Next: Get an independent reading of the theorem statements and the proof.
+
+- [C002: An exact simulation criterion on types](../research/claims/C002.md) (supported)
+  - Owner: p11-foundations
+  - Next: Check the quantifiers independently and sharpen to a restricted test.
 
 ## Experiments
 
@@ -36,11 +40,11 @@ No records yet.
 
 - [Q003: Can ordinary intersection type information characterize exactly the safe equations?](../research/questions/Q003.md) (open)
   - Owner: unassigned
-  - Next: Prove both implications or find a missing synchronization constraint.
+  - Next: Review both directions and the strength of the criterion.
 
 - [Q004: Must every normalizing equation set have a solution in reducibility candidates?](../research/questions/Q004.md) (open)
   - Owner: unassigned
-  - Next: Test necessity on equated arrows.
+  - Next: Seek a model beyond fixed-context typability.
 
 - [Q005: Can every failure be concentrated at one application to the identity?](../research/questions/Q005.md) (open)
   - Owner: unassigned
