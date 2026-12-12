@@ -22,3 +22,37 @@ import FrontierResearch
 #print axioms FrontierResearch.ordinary_iff
 #check FrontierResearch.simulation_iff
 #print axioms FrontierResearch.simulation_iff
+#check FrontierResearch.balanced_typing
+#print axioms FrontierResearch.balanced_typing
+#check FrontierResearch.balanced_unsafe
+#print axioms FrontierResearch.balanced_unsafe
+#check FrontierResearch.balanced_atom
+#print axioms FrontierResearch.balanced_atom
+#check FrontierResearch.balanced_weight
+#print axioms FrontierResearch.balanced_weight
+#check FrontierResearch.balanced_leaves
+#print axioms FrontierResearch.balanced_leaves
+#check FrontierResearch.Signed.signed_safe
+#print axioms FrontierResearch.Signed.signed_safe
+#check FrontierResearch.Signed.printed_instance
+#print axioms FrontierResearch.Signed.printed_instance
+#check FrontierResearch.make_probe
+#print axioms FrontierResearch.make_probe
+#check FrontierResearch.Basis.ordinary
+#print axioms FrontierResearch.Basis.ordinary
+#check FrontierResearch.probe_iff
+#print axioms FrontierResearch.probe_iff
+#check FrontierResearch.identity_iff
+#print axioms FrontierResearch.identity_iff
+#check FrontierResearch.restricted_iff
+#print axioms FrontierResearch.restricted_iff
+#check FrontierResearch.tlca11
+#print axioms FrontierResearch.tlca11
+#check FrontierResearch.three_iff
+#print axioms FrontierResearch.three_iff
+#check FrontierResearch.balanced_failure
+#print axioms FrontierResearch.balanced_failure
+#check FrontierResearch.marked_safe_control
+#print axioms FrontierResearch.marked_safe_control
+#check FrontierResearch.printed_passes
+#print axioms FrontierResearch.printed_passes

@@ -1,3 +1,2 @@
-import FrontierResearch.Example
-import FrontierResearch.Controls
+import FrontierResearch.Witness
 import FrontierResearch.Simulation
