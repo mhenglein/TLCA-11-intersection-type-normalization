@@ -1,31 +1,14 @@
-# Optional Lean lane
+# Lean verification
 
-This directory is an optional proof lane for a frontier-research repository.
-The included theorem is an infrastructure smoke test. It says nothing about a
-future project's scientific problem.
+From the root use `python3.12 scripts/check_formal.py`. The script builds the library, checks the exact axioms of the [listed declarations](audit.json) against [Lean's reports](AxiomAudit.lean), then replays their import closure with `lake env leanchecker --fresh AxiomAudit`. The pin is [Lean 4.33.1](lean-toolchain). There are no third-party Lean dependencies. To inspect the theorem types directly, run `lake build && lake env lean AxiomAudit.lean` here.
 
-The pinned toolchain is Lean `v4.33.1`. From the repository root, run:
+| Read in this order | What to check |
+| --- | --- |
+| [Terms](FrontierResearch/Terms.lean) | Raw lambda terms, de Bruijn indices, substitution, all four one-step rules and accessibility. |
+| [Rules](FrontierResearch/Rules.lean) | Fixed equations, congruence, seven rules, total environments and the equivalent finite statement. |
+| [Candidates](FrontierResearch/Candidates.lean) | Closure, beta expansion, universal quantification over renamings. |
+| [Sound](FrontierResearch/Sound.lean) | Arbitrary model implies strong normalization. This is a one-way theorem. |
+| [Example](FrontierResearch/Example.lean) | Least pair, comparison with its swap, redundant conjunct, two exact equations. |
+| [Controls](FrontierResearch/Controls.lean) | A literal self-step, its typing and failure of accessibility. |
 
-```sh
-python3 scripts/check_formal.py
-```
-
-The check builds the package, checks the runtime version, audits every
-declaration listed in `formal/audit.json`, and runs `lake env leanchecker
-FrontierResearch` against the compiled `.olean`. `leanchecker` replays the
-compiled declaration through Lean's kernel; it does not replace an independent
-mathematical review.
-
-When adding a reviewed formal claim:
-
-1. Put definitions and theorems in a named module under `formal/`.
-2. Add an `#print axioms` line for the declaration to `AxiomAudit.lean`.
-3. Add its fully qualified name, source module, and permitted axioms to
-   `formal/audit.json`.
-4. Record the exact statement, quantifiers, hypotheses, and semantic mapping in
-   the relevant research claim and review files.
-
-The audit inventory is intentionally explicit. A declaration is not covered by
-the formal check until it appears in both the Lean audit module and the JSON
-inventory. A passing build or kernel replay does not promote a conjecture to an
-established research result.
+The proof checker validates formal declarations. Compare them separately with [the source question](../research/problem.md).

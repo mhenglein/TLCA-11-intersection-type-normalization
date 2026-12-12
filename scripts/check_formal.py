@@ -1,10 +1,5 @@
 #!/usr/bin/env python3
-"""Build the optional Lean project and audit a named theorem's axioms.
-
-This is a proof-tool check, not a scientific completeness check. It fails when
-the pinned Lean toolchain is unavailable, when the project does not build, or
-when the smoke theorem acquires an unexpected axiom.
-"""
+"""Build the Lean project, audit the listed theorems, and replay their modules."""
 from __future__ import annotations
 
 import argparse
@@ -101,7 +96,10 @@ def main() -> int:
     for module in sorted(modules):
         run(["lake", "build", f"+{module}"], cwd=FORMAL)
 
-    audit = run(["lake", "env", "lean", "AxiomAudit.lean"], cwd=FORMAL)
+    # Compile the file that imports and names every audited declaration. Its
+    # import closure lets one fresh kernel replay cover all of their proofs.
+    audit = run(["lake", "env", "lean", "-o", ".lake/build/lib/lean/AxiomAudit.olean",
+                 "AxiomAudit.lean"], cwd=FORMAL)
     for entry in declarations:
         name = entry["name"]
         allowed = set(entry["allowed_axioms"])
@@ -121,10 +119,7 @@ def main() -> int:
                 f"found {sorted(actual) if actual is not None else 'unreported'}"
             )
 
-    # Recheck each compiled module with Lean's kernel checker. This consumes the
-    # .olean emitted by `lake build`; it does not re-elaborate source files.
-    for module in sorted(modules):
-        run(["lake", "env", "leanchecker", module], cwd=FORMAL)
+    run(["lake", "env", "leanchecker", "--fresh", "AxiomAudit"], cwd=FORMAL)
     print(f"formal checks: PASS ({TOOLCHAIN}; {len(names)} audited declaration(s); kernel replay)")
     return 0
 

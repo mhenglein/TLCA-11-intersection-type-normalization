@@ -7,9 +7,9 @@ a₁ = (a₂ → a₁) ∩ (a₁ → a₁)
 a₂ = a₁ → a₂
 ```
 
-Work in progress. [Read the exact target](research/problem.md) and [current results](STATE.md). Two routes are under investigation.
+**Yes for this example.** [The short proof](research/claims/C001.md) is [checked in Lean](formal/FrontierResearch/Example.lean). [David and Nour](https://arxiv.org/pdf/0905.1032#page=13) already reported this result in 2009. We are working on the [general question](research/problem.md). [Current results](STATE.md).
 
-- [The example](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/2) · Compare two sets of terms, ordered in opposite directions, to explain why the second occurrence of a₁ as input may be harmless.
+- [The example](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/2) · The least pair lies below its swap, so the extra arrow adds no restriction.
 - [The general question](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/3) · Compare which applications are possible with and without equations. A decision procedure is a [separate objective](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/7).
 
 ## Check and contribute

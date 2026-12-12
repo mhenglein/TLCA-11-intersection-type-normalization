@@ -8,7 +8,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A001: Interpret the equations by sets of terms](../research/approaches/A001.md) (active)
   - Owner: p11-foundations
-  - Next: Build a model and check both equations literally.
+  - Next: Review C001 and consider Q004.
 
 - [A002: Compare type tables by a local application test](../research/approaches/A002.md) (active)
   - Owner: p11-foundations
@@ -16,7 +16,9 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 ## Claims
 
-No records yet.
+- [C001: The printed equations preserve strong normalization](../research/claims/C001.md) (supported)
+  - Owner: p11-foundations
+  - Next: Get an independent reading of the theorem statements and the proof.
 
 ## Experiments
 
@@ -30,7 +32,7 @@ No records yet.
 
 - [Q002: Does a mixed-variance fixed point settle the printed example?](../research/questions/Q002.md) (open)
   - Owner: unassigned
-  - Next: Build a model and check both equations literally.
+  - Next: Review the proof of C001 against the source.
 
 - [Q003: Can ordinary intersection type information characterize exactly the safe equations?](../research/questions/Q003.md) (open)
   - Owner: unassigned
@@ -54,4 +56,4 @@ No records yet.
 
 - [Q008: Can the unrestricted conversion rule type a looping term?](../research/questions/Q008.md) (open)
   - Owner: unassigned
-  - Next: Check the loop with and without the equation.
+  - Next: Review the looping negative control.

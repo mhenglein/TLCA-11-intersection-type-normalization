@@ -20,7 +20,7 @@
       "status": "open",
       "path": "research/questions/Q002.md",
       "owner": "",
-      "next_step": "Build a model and check both equations literally.",
+      "next_step": "Review the proof of C001 against the source.",
       "depends_on": [
         "Q001"
       ],
@@ -98,11 +98,13 @@
       "status": "open",
       "path": "research/questions/Q008.md",
       "owner": "",
-      "next_step": "Check the loop with and without the equation.",
+      "next_step": "Review the looping negative control.",
       "depends_on": [
         "Q001"
       ],
-      "evidence": [],
+      "evidence": [
+        "formal/FrontierResearch/Controls.lean"
+      ],
       "reviews": []
     },
     {
@@ -111,7 +113,7 @@
       "status": "active",
       "path": "research/approaches/A001.md",
       "owner": "p11-foundations",
-      "next_step": "Build a model and check both equations literally.",
+      "next_step": "Review C001 and consider Q004.",
       "depends_on": [
         "Q002",
         "Q008"
@@ -130,6 +132,24 @@
         "Q003"
       ],
       "evidence": [],
+      "reviews": []
+    },
+    {
+      "id": "C001",
+      "title": "The printed equations preserve strong normalization",
+      "path": "research/claims/C001.md",
+      "status": "supported",
+      "owner": "p11-foundations",
+      "next_step": "Get an independent reading of the theorem statements and the proof.",
+      "depends_on": [
+        "A001"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Rules.lean",
+        "formal/FrontierResearch/Sound.lean",
+        "formal/FrontierResearch/Example.lean",
+        "formal/FrontierResearch/Controls.lean"
+      ],
       "reviews": []
     }
   ]
