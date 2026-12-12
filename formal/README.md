@@ -14,5 +14,12 @@ From the root use `python3.12 scripts/check_formal.py`. The script builds the li
 | [Tables](FrontierResearch/Tables.lean) | Type operations and their exact correspondence with derivations. |
 | [Complete](FrontierResearch/Complete.lean) | Ordinary typability iff strong normalization. |
 | [Simulation](FrontierResearch/Simulation.lean) | A relation on the two type algebras characterizes safety in both directions. |
+| [Basis](FrontierResearch/Basis.lean) | One family of head and full tables for all E. Realization in both directions and nonempty ordinary results. |
+| [Identity](FrontierResearch/Identity.lean) | The closed normal form, fixed output, identity argument, three-step path and main equivalence. |
+| [Balanced](FrontierResearch/Balanced.lean) | Literal self-loop despite invariant signed counts, sizes and leaf order. |
+| [Signed](FrontierResearch/Signed.lean) | Sufficient pattern on arbitrary lists of expressions. |
+| [Witness](FrontierResearch/Witness.lean) | Inhabited tests on both sides, including a weakly normalizing expression that fails strong normalization. |
+
+The [clean receipt](../results/proof-check.json) records the infrastructure and formal checks at the proof revision. The [inventory](audit.json) lists 28 declarations. Their only reported axioms are `propext` and `Quot.sound`, with smaller sets for some. The template's top-level `INFRASTRUCTURE_ONLY` label reflects the absence of registered numerical experiments. Read the separate `formal` field for the kernel replay.
 
 The proof checker validates formal declarations. Compare them separately with [the source question](../research/problem.md).

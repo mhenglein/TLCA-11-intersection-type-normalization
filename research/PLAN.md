@@ -1,5 +1,8 @@
-# Plan
+# Proof routes and next work
 
-Start with the [problem](problem.md). Check [the issue claims](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues) before writing. [A001](approaches/A001.md) and [A002](approaches/A002.md) give end-to-end proof plans.
+Start with the [original target and conventions](problem.md). The [claims](INDEX.md) and [review](../reviews/2026-12-12-source-and-proof.md) record the completed steps.
 
-Check the system against the primary source, then test every proof on the empty theory, a self-loop and the exact example. Audit hypotheses, proof dependencies and the converse independently. Keep the scope of any semantic test separate from its computability. Record the status of each question in [the index](INDEX.md).
+- [A001](approaches/A001.md) interprets equations by candidates. It gives the example and a family of finite sufficient certificates.
+- [A002](approaches/A002.md) compares type tables. Its restricted form gives [the exact semantic test](claims/C004.md).
+
+The two further questions are independent. [Q004](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/4) concerns complete candidate models. [Q007](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/7) concerns decidability. Before claiming new work read [the state](../STATE.md), the relevant record and issue comments. Keep limitations of any effective subclass separate from the unrestricted theorem.

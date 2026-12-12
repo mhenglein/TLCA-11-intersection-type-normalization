@@ -6,27 +6,35 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 ## Approaches
 
-- [A001: Interpret the equations by sets of terms](../research/approaches/A001.md) (active)
-  - Owner: p11-foundations
-  - Next: Review C001 and consider Q004.
+- [A001: Interpret the equations by sets of terms](../research/approaches/A001.md) (completed)
+  - Owner: unassigned
+  - Next: See Q004 for candidate necessity.
 
-- [A002: Compare type tables by a local application test](../research/approaches/A002.md) (active)
-  - Owner: p11-foundations
-  - Next: Restrict the test to one closed normal form and the identity.
+- [A002: Compare type tables by a local application test](../research/approaches/A002.md) (completed)
+  - Owner: unassigned
+  - Next: See Q007 for effective recognition.
 
 ## Claims
 
-- [C001: The printed equations preserve strong normalization](../research/claims/C001.md) (supported)
-  - Owner: p11-foundations
-  - Next: Get an independent reading of the theorem statements and the proof.
+- [C001: The printed equations preserve strong normalization](../research/claims/C001.md) (established)
+  - Owner: unassigned
+  - Next: Use C005 for the extension to finite families.
 
-- [C002: An exact simulation criterion on types](../research/claims/C002.md) (supported)
-  - Owner: p11-foundations
-  - Next: Check the quantifiers independently and sharpen to a restricted test.
+- [C002: An exact simulation criterion on types](../research/claims/C002.md) (established)
+  - Owner: unassigned
+  - Next: Use C004 for the sharper restriction.
 
-- [C003: A size-preserving equation can type a self-loop](../research/claims/C003.md) (supported)
-  - Owner: p11-foundations
-  - Next: Review the exact hypotheses and generality.
+- [C003: A size-preserving equation can type a self-loop](../research/claims/C003.md) (established)
+  - Owner: unassigned
+  - Next: Use this as a control for Q007.
+
+- [C004: One normal function and one identity argument suffice](../research/claims/C004.md) (established)
+  - Owner: unassigned
+  - Next: Investigate the effective version in Q007.
+
+- [C005: Signed pairs with an optional extra conjunct are safe](../research/claims/C005.md) (established)
+  - Owner: unassigned
+  - Next: Use this as a positive control for Q007.
 
 ## Experiments
 
@@ -34,42 +42,46 @@ No records yet.
 
 ## Questions
 
-- [Q001: Which rules and quantifiers constitute TLCA 11?](../research/questions/Q001.md) (open)
+- [Q001: Which rules and quantifiers constitute TLCA 11?](../research/questions/Q001.md) (resolved)
   - Owner: unassigned
-  - Next: Review the conventions against the original statement.
+  - Next: No remaining obligation in this scope.
 
-- [Q002: Does a mixed-variance fixed point settle the printed example?](../research/questions/Q002.md) (open)
+- [Q002: Does a mixed-variance fixed point settle the printed example?](../research/questions/Q002.md) (resolved)
   - Owner: unassigned
-  - Next: Review the proof of C001 against the source.
+  - Next: No remaining obligation in this scope.
 
-- [Q003: Can ordinary intersection type information characterize exactly the safe equations?](../research/questions/Q003.md) (open)
+- [Q003: Can ordinary intersection type information characterize exactly the safe equations?](../research/questions/Q003.md) (resolved)
   - Owner: unassigned
-  - Next: Review both directions and the strength of the criterion.
+  - Next: No remaining obligation in this scope.
 
 - [Q004: Must every normalizing equation set have a solution in reducibility candidates?](../research/questions/Q004.md) (open)
   - Owner: unassigned
-  - Next: Seek a model beyond fixed-context typability.
+  - Next: Seek an interpretation beyond fixed-context typability or a counterexample to necessity.
 
-- [Q005: Can every failure be concentrated at one application to the identity?](../research/questions/Q005.md) (open)
+- [Q005: Can every failure be concentrated at one application to the identity?](../research/questions/Q005.md) (resolved)
   - Owner: unassigned
-  - Next: Check a shared identity at all application sites.
+  - Next: No remaining obligation in this scope.
 
-- [Q006: Which earlier results cover fixed equations with intersection?](../research/questions/Q006.md) (open)
+- [Q006: Which earlier results cover fixed equations with intersection?](../research/questions/Q006.md) (resolved)
   - Owner: unassigned
-  - Next: Check for direct prior results on the stronger one-argument criterion.
+  - Next: Recheck if a direct prior solution appears.
 
 - [Q007: Is there an effective test on finite equations?](../research/questions/Q007.md) (open)
   - Owner: unassigned
-  - Next: Find a terminating decision test or establish a lower bound.
+  - Next: Find an effective test for all finite inputs or a rigorous obstruction.
 
-- [Q008: Can the unrestricted conversion rule type a looping term?](../research/questions/Q008.md) (open)
+- [Q008: Can the unrestricted conversion rule type a looping term?](../research/questions/Q008.md) (resolved)
   - Owner: unassigned
-  - Next: Review the looping negative control.
+  - Next: No remaining obligation in this scope.
 
-- [Q009: Can balanced equations with no atom unfolding still type a loop?](../research/questions/Q009.md) (open)
-  - Owner: p11-foundations
-  - Next: Review the negative result C003.
+- [Q009: Can balanced equations with no atom unfolding still type a loop?](../research/questions/Q009.md) (resolved)
+  - Owner: unassigned
+  - Next: No remaining obligation in this scope.
 
-- [Q010: Does the swap proof scale to any finite family of recursive types?](../research/questions/Q010.md) (open)
-  - Owner: p11-foundations
-  - Next: Construct the least pair of indexed families.
+- [Q010: Does the swap proof scale to any finite family of recursive types?](../research/questions/Q010.md) (resolved)
+  - Owner: unassigned
+  - Next: No remaining obligation in this scope.
+
+- [Q011: Does a single output type suffice in the identity test?](../research/questions/Q011.md) (resolved)
+  - Owner: unassigned
+  - Next: No remaining obligation in this scope.

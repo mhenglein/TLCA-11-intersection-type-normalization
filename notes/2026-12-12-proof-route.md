@@ -1,0 +1,9 @@
+# Proof development · 12 December 2026
+
+Base [e25abb6](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/tree/e25abb69d1a0442a0ab4394dd50d02033d910628) · branch `codex/p11-foundations` · initial [claim](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/1).
+
+1. The printed pair led to [a sufficient candidate model](../research/claims/C001.md). The 2009 text changed the historical assessment. Its authors already knew the example, so the proof here serves as a check and a basis for [the signed extension](../research/claims/C005.md).
+2. Recovering exact arrow interpretations from sets of terms of fixed types [did not work](2026-12-12-candidates.md). A different route compared observations in two type algebras. [That criterion](../research/claims/C002.md) is exact but can reproduce all term structure.
+3. To isolate where a failure happens, delay each application with one variable. Deriving a type for that variable by a function that recursively inspects a proposition-valued Lean typing proof fails. Such elimination into data is restricted. The proof instead shows existence of a finite intersection by induction, retaining one statement in Prop. There is no need to compute a syntax tree from a proof.
+4. A constant function applied to the computation fixes the output type without hiding divergent reductions. This gives [the restricted test](../research/claims/C004.md), [checked witnesses](../formal/FrontierResearch/Witness.lean) and the exact three-step path. The type construction uses a fixed, infinite family of tests. Whether a finite algorithm exists remains [open here](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/7).
+5. A size and polarity argument would miss [a single equation admitting a self-loop](../research/claims/C003.md). That failure uses an equation between two compound types. It does not transfer to every restricted recursive definition system.

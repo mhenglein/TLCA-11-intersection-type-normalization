@@ -4,10 +4,10 @@
     {
       "id": "Q001",
       "title": "Which rules and quantifiers constitute TLCA 11?",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q001.md",
       "owner": "",
-      "next_step": "Review the conventions against the original statement.",
+      "next_step": "No remaining obligation in this scope.",
       "depends_on": [],
       "evidence": [
         "research/problem.md"
@@ -17,23 +17,25 @@
     {
       "id": "Q002",
       "title": "Does a mixed-variance fixed point settle the printed example?",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q002.md",
       "owner": "",
-      "next_step": "Review the proof of C001 against the source.",
+      "next_step": "No remaining obligation in this scope.",
       "depends_on": [
         "Q001"
       ],
-      "evidence": [],
+      "evidence": [
+        "formal/FrontierResearch/Example.lean"
+      ],
       "reviews": []
     },
     {
       "id": "Q003",
       "title": "Can ordinary intersection type information characterize exactly the safe equations?",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q003.md",
       "owner": "",
-      "next_step": "Review both directions and the strength of the criterion.",
+      "next_step": "No remaining obligation in this scope.",
       "depends_on": [
         "Q001"
       ],
@@ -48,7 +50,7 @@
       "status": "open",
       "path": "research/questions/Q004.md",
       "owner": "",
-      "next_step": "Seek a model beyond fixed-context typability.",
+      "next_step": "Seek an interpretation beyond fixed-context typability or a counterexample to necessity.",
       "depends_on": [
         "Q001"
       ],
@@ -60,23 +62,25 @@
     {
       "id": "Q005",
       "title": "Can every failure be concentrated at one application to the identity?",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q005.md",
       "owner": "",
-      "next_step": "Check a shared identity at all application sites.",
+      "next_step": "No remaining obligation in this scope.",
       "depends_on": [
         "Q001"
       ],
-      "evidence": [],
+      "evidence": [
+        "formal/FrontierResearch/Identity.lean"
+      ],
       "reviews": []
     },
     {
       "id": "Q006",
       "title": "Which earlier results cover fixed equations with intersection?",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q006.md",
       "owner": "",
-      "next_step": "Check for direct prior results on the stronger one-argument criterion.",
+      "next_step": "Recheck if a direct prior solution appears.",
       "depends_on": [
         "Q001"
       ],
@@ -93,7 +97,7 @@
       "status": "open",
       "path": "research/questions/Q007.md",
       "owner": "",
-      "next_step": "Find a terminating decision test or establish a lower bound.",
+      "next_step": "Find an effective test for all finite inputs or a rigorous obstruction.",
       "depends_on": [
         "Q001"
       ],
@@ -103,10 +107,10 @@
     {
       "id": "Q008",
       "title": "Can the unrestricted conversion rule type a looping term?",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q008.md",
       "owner": "",
-      "next_step": "Review the looping negative control.",
+      "next_step": "No remaining obligation in this scope.",
       "depends_on": [
         "Q001"
       ],
@@ -118,10 +122,10 @@
     {
       "id": "A001",
       "title": "Interpret the equations by sets of terms",
-      "status": "active",
+      "status": "completed",
       "path": "research/approaches/A001.md",
-      "owner": "p11-foundations",
-      "next_step": "Review C001 and consider Q004.",
+      "owner": "",
+      "next_step": "See Q004 for candidate necessity.",
       "depends_on": [
         "Q002",
         "Q008"
@@ -132,10 +136,10 @@
     {
       "id": "A002",
       "title": "Compare type tables by a local application test",
-      "status": "active",
+      "status": "completed",
       "path": "research/approaches/A002.md",
-      "owner": "p11-foundations",
-      "next_step": "Restrict the test to one closed normal form and the identity.",
+      "owner": "",
+      "next_step": "See Q007 for effective recognition.",
       "depends_on": [
         "Q003"
       ],
@@ -146,9 +150,9 @@
       "id": "C001",
       "title": "The printed equations preserve strong normalization",
       "path": "research/claims/C001.md",
-      "status": "supported",
-      "owner": "p11-foundations",
-      "next_step": "Get an independent reading of the theorem statements and the proof.",
+      "status": "established",
+      "owner": "",
+      "next_step": "Use C005 for the extension to finite families.",
       "depends_on": [
         "A001"
       ],
@@ -158,15 +162,17 @@
         "formal/FrontierResearch/Example.lean",
         "formal/FrontierResearch/Controls.lean"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/2026-12-12-source-and-proof.md"
+      ]
     },
     {
       "id": "C002",
       "title": "An exact simulation criterion on types",
       "path": "research/claims/C002.md",
-      "status": "supported",
-      "owner": "p11-foundations",
-      "next_step": "Check the quantifiers independently and sharpen to a restricted test.",
+      "status": "established",
+      "owner": "",
+      "next_step": "Use C004 for the sharper restriction.",
       "depends_on": [
         "A002"
       ],
@@ -176,42 +182,48 @@
         "formal/FrontierResearch/Contexts.lean",
         "formal/FrontierResearch/Tables.lean"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/2026-12-12-source-and-proof.md"
+      ]
     },
     {
       "id": "Q009",
       "title": "Can balanced equations with no atom unfolding still type a loop?",
       "path": "research/questions/Q009.md",
-      "status": "open",
-      "owner": "p11-foundations",
-      "next_step": "Review the negative result C003.",
+      "status": "resolved",
+      "owner": "",
+      "next_step": "No remaining obligation in this scope.",
       "depends_on": [
         "Q007",
         "Q008"
       ],
-      "evidence": [],
+      "evidence": [
+        "formal/FrontierResearch/Balanced.lean"
+      ],
       "reviews": []
     },
     {
       "id": "Q010",
       "title": "Does the swap proof scale to any finite family of recursive types?",
       "path": "research/questions/Q010.md",
-      "status": "open",
-      "owner": "p11-foundations",
-      "next_step": "Construct the least pair of indexed families.",
+      "status": "resolved",
+      "owner": "",
+      "next_step": "No remaining obligation in this scope.",
       "depends_on": [
         "Q002"
       ],
-      "evidence": [],
+      "evidence": [
+        "formal/FrontierResearch/Signed.lean"
+      ],
       "reviews": []
     },
     {
       "id": "C003",
       "title": "A size-preserving equation can type a self-loop",
       "path": "research/claims/C003.md",
-      "status": "supported",
-      "owner": "p11-foundations",
-      "next_step": "Review the exact hypotheses and generality.",
+      "status": "established",
+      "owner": "",
+      "next_step": "Use this as a control for Q007.",
       "depends_on": [
         "Q009"
       ],
@@ -219,7 +231,66 @@
         "formal/FrontierResearch/Balanced.lean",
         "formal/FrontierResearch/Controls.lean"
       ],
+      "reviews": [
+        "reviews/2026-12-12-source-and-proof.md"
+      ]
+    },
+    {
+      "id": "Q011",
+      "title": "Does a single output type suffice in the identity test?",
+      "path": "research/questions/Q011.md",
+      "status": "resolved",
+      "owner": "",
+      "next_step": "No remaining obligation in this scope.",
+      "depends_on": [
+        "Q003",
+        "Q005"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Identity.lean"
+      ],
       "reviews": []
+    },
+    {
+      "id": "C004",
+      "title": "One normal function and one identity argument suffice",
+      "path": "research/claims/C004.md",
+      "status": "established",
+      "owner": "",
+      "next_step": "Investigate the effective version in Q007.",
+      "depends_on": [
+        "A002",
+        "Q011"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Basis.lean",
+        "formal/FrontierResearch/Identity.lean",
+        "formal/FrontierResearch/Witness.lean",
+        "results/proof-check.json",
+        "output/pdf/one-redex-is-enough.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-source-and-proof.md"
+      ]
+    },
+    {
+      "id": "C005",
+      "title": "Signed pairs with an optional extra conjunct are safe",
+      "path": "research/claims/C005.md",
+      "status": "established",
+      "owner": "",
+      "next_step": "Use this as a positive control for Q007.",
+      "depends_on": [
+        "Q010",
+        "C001"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Signed.lean",
+        "results/proof-check.json"
+      ],
+      "reviews": [
+        "reviews/2026-12-12-source-and-proof.md"
+      ]
     }
   ]
 }
