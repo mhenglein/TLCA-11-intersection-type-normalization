@@ -132,8 +132,8 @@ class Page:
         point = W/2 + width("(λz.z K B) I    →    I K B′    →    ", "Sans", 13.5)/2
         shape.setStrokeColor(SEA)
         shape.setLineWidth(1.05)
-        for dest, caption, formula in [(L+115, "Discard B′", "I"),
-                                      (R-126, "Reduce inside B′", "K (δ δ)  →  K (δ δ)  →  …")]:
+        for dest, caption, formula in [(L+115, "Discard B′   ·   1 step", "I"),
+                                      (R-126, "Reduce inside B′   ·   3 steps", "K (δ δ)  →  K (δ δ)  →  …")]:
             path = shape.beginPath()
             path.moveTo(point, H-y-12)
             path.lineTo(point, H-y-19)
@@ -176,10 +176,10 @@ def compose():
            "the identity in three steps. Three is the shortest possible exit.", lead=True)
 
     p.heading("One call, two choices")
-    p.para("Let I = λx.x, K = λu.I and δ = λx.x x. Then δ δ reduces to itself. "
-           "Put H = λx.z x x, B = z H H. Every application in B has a variable "
-           "at its head. Only the outer call below is a redex, a place where "
-           "β-reduction can start. Write B′ = B[I/z], replacing z by I.")
+    p.para("Let I = λx.x, K = λu.I and δ = λx.x x. The term δ δ reduces to itself. "
+           "To hide that loop, set H = λx.z x x and B = z H H. Every application "
+           "in B has a variable at its head. Only the outer call below is a redex, "
+           "a place where β-reduction can start. Write B′ = B[I/z], replacing z by I.")
     p.fork()
     p.para("On the right, reduce both I x calls under the lambdas in B′, then "
            "I δ. This recovers δ δ. On the left, K discards the argument. "
@@ -244,7 +244,7 @@ def compose():
            "one preserves every other one. Disjoint calls are untouched, calls in V "
            "survive, and an enclosing call still has head I. If the second step "
            "finishes, there was no competing choice. All paths therefore finish. "
-           "Page 1 attains three. This lower bound needs no typing or closedness.")
+           "This needs no typing or closedness. Page 1 attains three, and o = o → o on page 3 makes that example typable.")
     p.finish([("Lean", [("Close M", core("Guard","close_term")), ("Normality", core("Guard","guard_normal")),
                          ("Typing", core("Guard","guarded")), ("Recover U", core("Guard","single_reduces"))]),
               ("Checks", [("Build F", core("Guard","make_probe")), ("Exact length", core("","sharp_probe")),
@@ -257,17 +257,18 @@ def compose():
     p.math("Pᵢ(g) = cl { g(i) }",
            "L(X)(g) = cl { a → b  |  b ∈ X(a :: g) }",
            "(X · Y)(g) = cl { b  |  some a has a → b ∈ X(g) and a ∈ Y(g) }")
-    p.para("At arity k a head is Pᵢ (0 ≤ i < k) or a head times "
-           "a full table of arity k on its right. A full table is a head or L of a full table at arity k + 1.")
+    p.para("At arity k a head is Pᵢ (0 ≤ i < k) or a product head · full at k. A full "
+           "table is a head or L of a full table at arity k + 1.")
     p.heading("Theorem 2   /   An exact condition on E")
-    p.para("Evaluate one finite full construction of arity zero twice, with E for X "
-           "and without equations for Y. E is safe iff the following holds in the empty "
-           "context for every such construction. Take A = o → o and let D be any "
-           "nonempty finite intersection of types (a→b)→(a→b).")
-    p.math("If D → A ∈ X, then some c → d ∈ Y has c ∈ L(P₀) without equations.", highlight=True)
-    p.para("In L(L(P₀)), representing λz.I, the inner L gives A by binding x at o. "
-           "The outer L may bind z at any type. Use D = A → A to get D → A on the "
-           "left. On the right use A to get A → A. The ordinary L(P₀) contains A.")
+    p.para("Take any finite tree of these rules giving a full table at arity zero. "
+           "Evaluate that same tree with E for X and without equations for Y. Read "
+           "all tables at the empty context. Let J be L(P₀) without equations, "
+           "the set of types of I. E is safe iff the following holds for every tree.")
+    p.math("If D → A ∈ X, then some c → d ∈ Y has c ∈ J.", highlight=True)
+    p.para("Fix A = o → o. D ranges over nonempty finite intersections of types "
+           "(a→b)→(a→b). For example, L(L(P₀)) represents λz.I. Bind x at o to get A. "
+           "On the left bind z at D = A → A to obtain D → A. On the right bind z "
+           "at A to obtain A → A. This matches because A belongs to J.")
 
     p.heading("Why the two evaluations must stay together")
     p.para("Strip final intersections and conversions from a typing. Lookup, "
@@ -279,11 +280,11 @@ def compose():
            "Conversely, a match types F I in ordinary D, implying strong normalization. "
            "Page 2 constructs such an F satisfying the premise for every original typing.")
     p.heading("The cost of a single match")
-    p.para("Fix E = {o = o → o}. By induction every raw M has type o. Page 2 "
-           "therefore yields a table satisfying the premise. Its match implies strong normalization "
-           "of M. Conversely, if M strongly normalizes, type it in ordinary D and "
-           "repeat page 2. Syntax gives the same F. One match thus encodes arbitrary "
-           "strong normalization. Deciding safety from E alone remains open here.")
+    p.para("Fix E = {o = o → o}. Induction types every M at o, so page 2 gives "
+           "the premise. A match implies M strongly normalizes. If it does, type M "
+           "in ordinary D and repeat page 2 to get the same F and hence a match. "
+           "This encodes arbitrary strong normalization in one tree. Deciding safety "
+           "from E alone remains open here.")
     p.finish([("Lean", [("Operations", lean("Tables","table_app")), ("Same F", lean("Basis","Basis.realize")),
                          ("Match", lean("Basis","accepts_iff")), ("Theorem 2", lean("Identity","tlca11")),
                          ("Example", lean("Witness","worked_table"))]),

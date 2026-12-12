@@ -2,7 +2,14 @@
 
 [Read the four-page PDF](../output/pdf/one-redex-is-enough.pdf). This is a short research note, with [proof details](../research/claims/C004.md) and [literature](../sources/README.md). It states the calculus we use, explains the one-call reduction, gives the condition on types, and works two examples. The project is AI-assisted. This is not a peer-reviewed publication.
 
-The Lean links name declarations in [the checked proof revision](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/tree/e9bc59c4b4ad99f97d7eb86a13885625beb93dfc/formal). The source and typesetter are both in [build.py](build.py). Its layout helpers are adapted from [TLCA 12](https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/640e51034b547f65bfe92a5a3e16169ff4055ca4/paper/build.py), MIT.
+| Page | Claim | Lean entry point |
+| --- | --- | --- |
+| 1 | The three-step criterion and sharp witness | [finite_three_iff, sharp_probe and sharp_example](../standalone/OneRedex.lean) |
+| 2 | The same variable works at every application. Two steps force termination. | [guarded and make_probe](../standalone/OneRedex/Guard.lean) · [two_steps_force_strong](../standalone/OneRedex/Optimal.lean) |
+| 3 | One construction, two evaluations and a fixed-theory limit | [tlca11](../formal/FrontierResearch/Identity.lean) · [worked_table](../formal/FrontierResearch/Witness.lean) · [individual_test](../formal/FrontierResearch/Scope.lean) |
+| 4 | A signed construction proves the printed pair safe. Balanced counts can fail. | [signed_safe](../formal/FrontierResearch/Signed.lean) · [printed_safe](../formal/FrontierResearch/Example.lean) · [balanced_unsafe](../formal/FrontierResearch/Balanced.lean) |
+
+The Lean links name declarations in [the checked proof revision](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/tree/fbd20c752275cbb462a7147eff23ade5dc9c937d). The PDF pins the Lean snapshot separately from the paper. The linked files are byte-identical in both revisions. This lets readers inspect the checked definitions even if documentation changes later. The source and typesetter are both in [build.py](build.py). Its layout helpers are adapted from [TLCA 12](https://github.com/mhenglein/TLCA-12-typability-hierarchy/blob/640e51034b547f65bfe92a5a3e16169ff4055ca4/paper/build.py), MIT.
 
 Use Python 3.12 in a fresh environment. From the repository root run
 
