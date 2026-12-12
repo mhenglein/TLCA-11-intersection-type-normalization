@@ -56,3 +56,25 @@ import FrontierResearch
 #print axioms FrontierResearch.marked_safe_control
 #check FrontierResearch.printed_passes
 #print axioms FrontierResearch.printed_passes
+#check FrontierResearch.finite_three_iff
+#print axioms FrontierResearch.finite_three_iff
+#check FrontierResearch.two_steps_force_strong
+#print axioms FrontierResearch.two_steps_force_strong
+#check FrontierResearch.sharp_probe
+#print axioms FrontierResearch.sharp_probe
+#check FrontierResearch.sharp_example
+#print axioms FrontierResearch.sharp_example
+#check FrontierResearch.two_example
+#print axioms FrontierResearch.two_example
+#check FrontierResearch.individual_test
+#print axioms FrontierResearch.individual_test
+#check FrontierResearch.probe_strong_iff
+#print axioms FrontierResearch.probe_strong_iff
+#check FrontierResearch.worked_table
+#print axioms FrontierResearch.worked_table
+#check FrontierResearch.Boundary.nonnormal_head
+#print axioms FrontierResearch.Boundary.nonnormal_head
+#check FrontierResearch.Boundary.different_argument
+#print axioms FrontierResearch.Boundary.different_argument
+#check FrontierResearch.Signed.signed_model
+#print axioms FrontierResearch.Signed.signed_model

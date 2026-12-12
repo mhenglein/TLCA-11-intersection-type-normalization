@@ -1,4 +1,4 @@
-import FrontierResearch.Terms
+import OneRedex.Terms
 
 /-! System D with conversion by the congruence of a list of fixed equations.
 A total environment supplies default types beyond any finite set of variables.
@@ -33,6 +33,8 @@ inductive Has (E : Theory) : Ctx → Term → Ty → Prop where
   | left : Has E g m (.meet a b) → Has E g m a
   | right : Has E g m (.meet a b) → Has E g m b
   | conv : Has E g m a → Equal E a b → Has E g m b
+
+def Typed (E : Theory) (m : Term) := ∃ g a, Has E g m a
 
 def Safe (E : Theory) : Prop := ∀ ⦃g m a⦄, Has E g m a → Strong m
 
@@ -78,5 +80,29 @@ theorem finite_iff (E : Theory) : FiniteSafe E ↔ Safe E := by
     rw [lookup, List.getElem?_eq_getElem bound]
     simp [xs]
   · exact fun h _ _ _ _ t => h t
+
+theorem Has.ren (t : Has E g m a) {h : Ctx} (r : Nat → Nat) (e : ∀ i, h (r i) = g i) :
+    Has E h (rename r m) a := by
+  induction t generalizing h r with
+  | var _ i => rw [← e i]; exact .var _ _
+  | lam _ ih =>
+    apply Has.lam
+    apply ih
+    intro i
+    cases i with
+    | zero => rfl
+    | succ i => exact e i
+  | app _ _ ih iu => exact .app (ih r e) (iu r e)
+  | pair _ _ ih ik => exact .pair (ih r e) (ik r e)
+  | left _ ih => exact .left (ih r e)
+  | right _ ih => exact .right (ih r e)
+  | conv _ eq ih => exact .conv (ih r e) eq
+
+theorem Has.weaken (t : Has E g m a) (b : Ty) :
+    Has E (push b g) (rename Nat.succ m) a := t.ren _ (fun _ => rfl)
+
+def tailCtx (g : Ctx) : Ctx := fun i => g (i+1)
+theorem push_tail (g : Ctx) : push (g 0) (tailCtx g) = g := by
+  funext i; cases i <;> rfl
 
 end FrontierResearch

@@ -1,4 +1,4 @@
-import FrontierResearch.Controls
+import OneRedex.Controls
 
 /-! Equal size, exact leaf order and balanced polarities do not suffice. -/
 namespace FrontierResearch

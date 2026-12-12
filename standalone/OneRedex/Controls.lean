@@ -1,4 +1,4 @@
-import FrontierResearch.Rules
+import OneRedex.Rules
 
 namespace FrontierResearch
 
@@ -8,12 +8,11 @@ def omegaTerm : Term := .app d d
 theorem loop : Step omegaTerm omegaTerm :=
   .beta (.app (.var 0) (.var 0)) d
 
-theorem not_strong_omega : ¬ Strong omegaTerm := by
-  have noLoop : ∀ m, Strong m → Step m m → False := by
-    intro m h
-    induction h with
-    | intro _ _ ih => exact fun s => ih _ s s
-  exact fun h => noLoop _ h loop
+theorem Strong.no_loop (h : Strong m) : ¬ Step m m := by
+  induction h with
+  | intro _ _ ih => exact fun s => ih _ s s
+
+theorem not_strong_omega : ¬ Strong omegaTerm := fun h => Strong.no_loop h loop
 
 def bad : Theory := [(.atom 0, .arr (.atom 0) (.atom 0))]
 

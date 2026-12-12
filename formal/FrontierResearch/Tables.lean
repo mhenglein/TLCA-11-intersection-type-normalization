@@ -1,4 +1,4 @@
-import FrontierResearch.Rules
+import OneRedex.Rules
 
 /-! Operations on sets of types. Each table maps a context to a set of result
 types. All four operations below refer solely to types and the equations. -/
@@ -78,8 +78,6 @@ theorem table_lam (E m) : table E (.lam m) = curry E (table E m) :=
 
 theorem table_app (E f u) : table E (.app f u) = product E (table E f) (table E u) :=
   funext fun _ => funext fun _ => propext ⟨Has.view,build (m := .app f u)⟩
-
-def Typed (E : Theory) (m : Term) := ∃ g a, Has E g m a
 
 theorem Has.inputs (h : Has E g (.app f u) c) :
     ∃ a b, Has E g f (.arr a b) ∧ Has E g u a := by

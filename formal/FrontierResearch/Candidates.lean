@@ -1,4 +1,4 @@
-import FrontierResearch.Terms
+import OneRedex.Terms
 
 /- Adapted from TLCA 12, MIT. See sources/README.md for pinned files. -/
 /-! Reducibility candidates for strong normalization of unannotated terms.
@@ -6,6 +6,21 @@ Candidates contain variables, stay closed under reduction and renaming,
 and admit a non-lambda if every immediate reduct belongs. At an arrow the
 function may be renamed before application, so open terms work under binders. -/
 namespace FrontierResearch
+
+theorem subst_vars (m : Term) (r : Nat → Nat) :
+    subst (fun i => .var (r i)) m = rename r m := by
+  induction m generalizing r with
+  | var => rfl
+  | app f t hf ht => simp [subst, rename, hf, ht]
+  | lam b ih =>
+    simp only [subst, rename, Term.lam.injEq]
+    rw [← ih]
+    congr 1
+    funext i
+    cases i <;> rfl
+
+@[simp] theorem subst_var (m : Term) : subst Term.var m = m :=
+  (subst_vars m id).trans (rename_id _)
 
 private theorem rename_rename (m : Term) (r s : Nat → Nat) :
     rename s (rename r m) = rename (fun i => s (r i)) m := by

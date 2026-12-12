@@ -70,23 +70,10 @@ theorem rename_id (m : Term) : rename id m = m := by
   | lam m ih => simp [rename, shift, ih]
   | app f u hf hu => simp [rename, hf, hu]
 
-
-theorem subst_vars (m : Term) (r : Nat → Nat) :
-    subst (fun i => .var (r i)) m = rename r m := by
-  induction m generalizing r with
-  | var => rfl
-  | app f t hf ht => simp [subst, rename, hf, ht]
-  | lam b ih =>
-    simp only [subst, rename, Term.lam.injEq]
-    rw [← ih]
-    congr 1
-    funext i
-    cases i <;> rfl
-
-@[simp] theorem subst_var (m : Term) : subst Term.var m = m :=
-  (subst_vars m id).trans (rename_id _)
-
 /-- Strong normalization for beta reduction, including under binders. -/
 abbrev Strong (m : Term) := Acc (fun n m => Step m n) m
+
+def ident : Term := .lam (.var 0)
+def Normal (m : Term) : Prop := ∀ n, ¬ Step m n
 
 end FrontierResearch

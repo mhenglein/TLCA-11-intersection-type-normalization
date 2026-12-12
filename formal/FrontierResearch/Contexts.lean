@@ -1,27 +1,7 @@
-import FrontierResearch.Rules
+import OneRedex.Rules
 
 /-! Transport of derivations. No decomposition of equal arrows is used. -/
 namespace FrontierResearch
-
-theorem Has.ren (t : Has E g m a) {h : Ctx} (r : Nat → Nat) (e : ∀ i, h (r i) = g i) :
-    Has E h (rename r m) a := by
-  induction t generalizing h r with
-  | var _ i => rw [← e i]; exact .var _ _
-  | lam _ ih =>
-    apply Has.lam
-    apply ih
-    intro i
-    cases i with
-    | zero => rfl
-    | succ i => exact e i
-  | app _ _ ih iu => exact .app (ih r e) (iu r e)
-  | pair _ _ ih ik => exact .pair (ih r e) (ik r e)
-  | left _ ih => exact .left (ih r e)
-  | right _ ih => exact .right (ih r e)
-  | conv _ eq ih => exact .conv (ih r e) eq
-
-theorem Has.weaken (t : Has E g m a) (b : Ty) :
-    Has E (push b g) (rename Nat.succ m) a := t.ren _ (fun _ => rfl)
 
 /-- Read a derivation backwards along a renaming. The new declarations
 need only support the old ones. This includes projection out of a meet. -/
@@ -57,10 +37,6 @@ theorem merge_l (E g h) : Refines E (merge g h) g :=
   fun i => .left (.var (merge g h) i)
 theorem merge_r (E g h) : Refines E (merge g h) h :=
   fun i => .right (.var (merge g h) i)
-
-def tailCtx (g : Ctx) : Ctx := fun i => g (i+1)
-theorem push_tail (g : Ctx) : push (g 0) (tailCtx g) = g := by
-  funext i; cases i <;> rfl
 
 /-- Every substituted variable has a default type, even when unused. -/
 def Realizes (E : Theory) (g : Ctx) (s : Nat → Term) (k : Ctx) :=

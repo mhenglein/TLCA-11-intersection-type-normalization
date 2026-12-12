@@ -7,3 +7,7 @@ version = "0.1.0"
 
 [[lean_lib]]
 name = "FrontierResearch"
+
+[[lean_lib]]
+name = "OneRedex"
+srcDir = "../standalone"

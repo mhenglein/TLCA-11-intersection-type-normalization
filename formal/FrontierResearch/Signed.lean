@@ -1,10 +1,47 @@
-import FrontierResearch.Example
+import FrontierResearch.Sound
 
 /-! A finite syntactic certificate. Start with any family of expressions.
 Split each variable into a positive and a negative copy. Optionally conjoin
 the original, unsplit expression to the positive equation. -/
-namespace FrontierResearch.Signed
-open Mixed
+namespace FrontierResearch
+
+def Sub (a b : Candidate) : Prop := ∀ ⦃m⦄, a.holds m → b.holds m
+
+theorem Sub.antisymm {a b : Candidate} (l : Sub a b) (r : Sub b a) : a = b := by
+  have h : a.holds = b.holds := funext fun _ => propext ⟨fun h => l h, fun h => r h⟩
+  cases a; cases b
+  cases h
+  rfl
+
+theorem arrow_mono (domain : Sub c a) (range : Sub b d) :
+    Sub (arrow a b) (arrow c d) :=
+  fun _ h => ⟨h.1, fun r u hu => range (h.2 r u (domain hu))⟩
+
+/-- Include the top candidate to make the empty intersection well defined. -/
+def glb (P : Candidate → Prop) : Candidate :=
+  intersect (α := {x : Candidate // P x ∨ x = base}) ⟨base, .inr rfl⟩ Subtype.val
+
+theorem glb_le (P : Candidate → Prop) {a} (ha : P a) : Sub (glb P) a :=
+  fun _ h => h ⟨a, .inl ha⟩
+
+theorem le_glb (P : Candidate → Prop) {a} (h : ∀ b, P b → Sub a b) : Sub a (glb P) := by
+  intro m hm x
+  rcases x with ⟨b, hb | rfl⟩
+  · exact h b hb hm
+  · exact a.strong hm
+
+def lub (P : Candidate → Prop) : Candidate := glb (fun b => ∀ a, P a → Sub a b)
+
+theorem le_lub (P : Candidate → Prop) {a} (ha : P a) : Sub a (lub P) :=
+  le_glb _ (fun _ h => h a ha)
+
+theorem lub_le (P : Candidate → Prop) {a} (h : ∀ b, P b → Sub b a) : Sub (lub P) a :=
+  glb_le _ h
+
+namespace Signed
+abbrev Pair := Candidate × Candidate
+def Below (p q : Pair) := Sub p.1 q.1 ∧ Sub q.2 p.2
+def swap (p : Pair) : Pair := (p.2, p.1)
 
 abbrev Vector := Nat → Pair
 
@@ -107,10 +144,12 @@ def laws (xs : Spec) (i : Nat) : Theory :=
    (neg i, label false t)]
 def generate (xs : Spec) : Theory := (List.range xs.length).flatMap (laws xs)
 
-theorem signed_safe (xs : Spec) : Safe (generate xs) := by
+def solution (xs : Spec) := read (leastVec (fun i => (entry xs i).1))
+
+theorem signed_model (xs : Spec) : Models (generate xs) (solution xs) := by
   let T := fun i => (entry xs i).1
   let p := leastVec T
-  apply Models.safe (v := read p)
+  change Models (generate xs) (read p)
   intro a b hab
   obtain ⟨i,_,eq⟩ := List.mem_flatMap.mp hab
   have hi : sides (T i) p = p i := congrFun (fixedVec T) i
@@ -129,6 +168,7 @@ theorem signed_safe (xs : Spec) : Safe (generate xs) := by
     · exact h₁.symm
   · rw [read_neg]; exact h₂.symm
 
-theorem printed_instance : generate [(.arr (.atom 0) (.atom 0),true)] = printed := rfl
+theorem signed_safe (xs : Spec) : Safe (generate xs) := (signed_model xs).safe
 
-end FrontierResearch.Signed
+end Signed
+end FrontierResearch

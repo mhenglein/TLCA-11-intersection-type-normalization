@@ -1,6 +1,6 @@
 import FrontierResearch.Identity
 import FrontierResearch.Balanced
-import FrontierResearch.Signed
+import FrontierResearch.Example
 
 namespace FrontierResearch
 
@@ -11,30 +11,30 @@ theorem balanced_failure :
       Marked (profile f) balanced ∧ ¬ AcceptsUnit (profile f) [] ∧
       Has balanced defaultCtx (.app f ident) target ∧
       ThreeToId (.app f ident) ∧ ¬ Strong (.app f ident) := by
-  obtain ⟨f,w,nf,mark,short,reflect⟩ := make_probe
+  obtain ⟨w,nf,mark,short,reflect⟩ := make_probe
     (m := omegaTerm) (E := balanced) ⟨_,_,balanced_typing defaultCtx⟩
+  let f := probeFn omegaTerm
   have fail : ¬ Strong (.app f ident) := fun s => not_strong_omega (reflect s)
   refine ⟨f,w,nf,(basis_of_normal f (Nat.le_of_eq w) nf).1,mark,?_,?_,short,fail⟩
   · intro passes
     exact fail ((ordinary_iff _).mp ((accepts_iff w []).mp passes))
-  · obtain ⟨d,hd,tf⟩ := mark
-    exact .app tf (hd.identity _ _)
+  · exact mark.call
 
-/-- The normal table test is nonvacuous even for safe theories. -/
+/-- L(L(P₀)) represents λz.I. On the left use D = A → A, with
+A = o → o. On the right the identity itself has type A. -/
+def constantTable : Family := fun E => curry E (curry E (project E 0))
+
+theorem worked_table (E : Theory) :
+    Basis 0 .full constantTable ∧ Marked constantTable E ∧ AcceptsUnit constantTable [] := by
+  have col (T : Theory) (a : Ty) : constantTable T defaultCtx (.arr a target) :=
+    .seed ⟨a,target,rfl,.seed ⟨.atom 0,.atom 0,rfl,.seed rfl⟩⟩
+  exact ⟨.bind (.bind (.includeHead (.coord 0 (by decide)))),
+    ⟨.arr target target, .unit _ _, col E _⟩,
+    ⟨target,target,col [] _,.seed ⟨.atom 0,.atom 0,rfl,.seed rfl⟩⟩⟩
+
 theorem marked_safe_control (E : Theory) :
-    ∃ X, Basis 0 .full X ∧ Marked X E ∧ AcceptsUnit X [] := by
-  let ix := Ty.arr target target
-  let f := Term.lam ident
-  have normal : Normal f := by
-    intro _ st
-    unfold f ident at st
-    cases st with
-    | lam s => cases s with
-      | lam t => cases t
-  refine ⟨profile f,(basis_of_normal f (k := 0) (by decide) normal).1,?_,?_⟩
-  · exact ⟨ix,.unit _ _,.lam (.lam (.var _ _))⟩
-  · apply (accepts_iff (m := f) (by decide) []).mpr
-    exact ⟨defaultCtx,target,.app (a := target) (.lam (.lam (.var _ _))) (.lam (.var _ _))⟩
+    ∃ X, Basis 0 .full X ∧ Marked X E ∧ AcceptsUnit X [] :=
+  ⟨constantTable, worked_table E⟩
 
 theorem printed_passes : RestrictedTest printed :=
   (restricted_iff printed).mp printed_safe

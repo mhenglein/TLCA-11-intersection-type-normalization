@@ -1,4 +1,4 @@
-import FrontierResearch.Rules
+import OneRedex.Rules
 import FrontierResearch.Candidates
 
 namespace FrontierResearch
