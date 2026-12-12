@@ -1,4 +1,136 @@
 {
   "version": 1,
-  "records": []
+  "records": [
+    {
+      "id": "Q001",
+      "title": "Which rules and quantifiers constitute TLCA 11?",
+      "status": "open",
+      "path": "research/questions/Q001.md",
+      "owner": "",
+      "next_step": "Review the conventions against the original statement.",
+      "depends_on": [],
+      "evidence": [
+        "research/problem.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "Q002",
+      "title": "Does a mixed-variance fixed point settle the printed example?",
+      "status": "open",
+      "path": "research/questions/Q002.md",
+      "owner": "",
+      "next_step": "Build a model and check both equations literally.",
+      "depends_on": [
+        "Q001"
+      ],
+      "evidence": [],
+      "reviews": []
+    },
+    {
+      "id": "Q003",
+      "title": "Can ordinary intersection type information characterize exactly the safe equations?",
+      "status": "open",
+      "path": "research/questions/Q003.md",
+      "owner": "",
+      "next_step": "Prove both implications or find a missing synchronization constraint.",
+      "depends_on": [
+        "Q001"
+      ],
+      "evidence": [],
+      "reviews": []
+    },
+    {
+      "id": "Q004",
+      "title": "Must every normalizing equation set have a solution in reducibility candidates?",
+      "status": "open",
+      "path": "research/questions/Q004.md",
+      "owner": "",
+      "next_step": "Test necessity on equated arrows.",
+      "depends_on": [
+        "Q001"
+      ],
+      "evidence": [],
+      "reviews": []
+    },
+    {
+      "id": "Q005",
+      "title": "Can every failure be concentrated at one application to the identity?",
+      "status": "open",
+      "path": "research/questions/Q005.md",
+      "owner": "",
+      "next_step": "Check a shared identity at all application sites.",
+      "depends_on": [
+        "Q001"
+      ],
+      "evidence": [],
+      "reviews": []
+    },
+    {
+      "id": "Q006",
+      "title": "Which earlier results cover fixed equations with intersection?",
+      "status": "open",
+      "path": "research/questions/Q006.md",
+      "owner": "",
+      "next_step": "Compare each theorem against the exact assignment system.",
+      "depends_on": [
+        "Q001"
+      ],
+      "evidence": [],
+      "reviews": []
+    },
+    {
+      "id": "Q007",
+      "title": "Is there an effective test on finite equations?",
+      "status": "open",
+      "path": "research/questions/Q007.md",
+      "owner": "",
+      "next_step": "Find a terminating decision test or establish a lower bound.",
+      "depends_on": [
+        "Q001"
+      ],
+      "evidence": [],
+      "reviews": []
+    },
+    {
+      "id": "Q008",
+      "title": "Can the unrestricted conversion rule type a looping term?",
+      "status": "open",
+      "path": "research/questions/Q008.md",
+      "owner": "",
+      "next_step": "Check the loop with and without the equation.",
+      "depends_on": [
+        "Q001"
+      ],
+      "evidence": [],
+      "reviews": []
+    },
+    {
+      "id": "A001",
+      "title": "Interpret the equations by sets of terms",
+      "status": "active",
+      "path": "research/approaches/A001.md",
+      "owner": "p11-foundations",
+      "next_step": "Build a model and check both equations literally.",
+      "depends_on": [
+        "Q002",
+        "Q008"
+      ],
+      "evidence": [],
+      "reviews": []
+    },
+    {
+      "id": "A002",
+      "title": "Compare type tables by a local application test",
+      "status": "active",
+      "path": "research/approaches/A002.md",
+      "owner": "p11-foundations",
+      "next_step": "Prove both implications or find a missing synchronization constraint.",
+      "depends_on": [
+        "Q003"
+      ],
+      "evidence": [],
+      "reviews": []
+    }
+  ]
 }

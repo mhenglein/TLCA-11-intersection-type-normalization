@@ -6,7 +6,13 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 ## Approaches
 
-No records yet.
+- [A001: Interpret the equations by sets of terms](../research/approaches/A001.md) (active)
+  - Owner: p11-foundations
+  - Next: Build a model and check both equations literally.
+
+- [A002: Compare type tables by a local application test](../research/approaches/A002.md) (active)
+  - Owner: p11-foundations
+  - Next: Prove both implications or find a missing synchronization constraint.
 
 ## Claims
 
@@ -18,4 +24,34 @@ No records yet.
 
 ## Questions
 
-No records yet.
+- [Q001: Which rules and quantifiers constitute TLCA 11?](../research/questions/Q001.md) (open)
+  - Owner: unassigned
+  - Next: Review the conventions against the original statement.
+
+- [Q002: Does a mixed-variance fixed point settle the printed example?](../research/questions/Q002.md) (open)
+  - Owner: unassigned
+  - Next: Build a model and check both equations literally.
+
+- [Q003: Can ordinary intersection type information characterize exactly the safe equations?](../research/questions/Q003.md) (open)
+  - Owner: unassigned
+  - Next: Prove both implications or find a missing synchronization constraint.
+
+- [Q004: Must every normalizing equation set have a solution in reducibility candidates?](../research/questions/Q004.md) (open)
+  - Owner: unassigned
+  - Next: Test necessity on equated arrows.
+
+- [Q005: Can every failure be concentrated at one application to the identity?](../research/questions/Q005.md) (open)
+  - Owner: unassigned
+  - Next: Check a shared identity at all application sites.
+
+- [Q006: Which earlier results cover fixed equations with intersection?](../research/questions/Q006.md) (open)
+  - Owner: unassigned
+  - Next: Compare each theorem against the exact assignment system.
+
+- [Q007: Is there an effective test on finite equations?](../research/questions/Q007.md) (open)
+  - Owner: unassigned
+  - Next: Find a terminating decision test or establish a lower bound.
+
+- [Q008: Can the unrestricted conversion rule type a looping term?](../research/questions/Q008.md) (open)
+  - Owner: unassigned
+  - Next: Check the loop with and without the equation.

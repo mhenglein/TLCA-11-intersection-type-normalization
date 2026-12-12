@@ -1,37 +1,11 @@
-# Current research state
+# Research state
 
-This file is intentionally short. It is the first page a new researcher reads.
-Update it when the frontier changes, and keep exact evidence in the linked
-records.
+12 December 2026. The [general question](research/problem.md) is under investigation. The Lean files in the template currently check infrastructure only.
 
-## Problem
+| Route | Open obligation |
+| --- | --- |
+| [A001](research/approaches/A001.md) | Check the printed example and a looping control. |
+| [A002](research/approaches/A002.md) | Derive a two-way test on type tables. |
+| [Sources](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/6) | Check the scope of the normalization and subtyping literature. |
 
-Replace this paragraph with the one-sentence problem from `research/problem.md`.
-
-## Established
-
-- None yet. Add links to `Cxxx` records only when the record has the required evidence and independent review.
-
-## Supported but unproved
-
-- None yet.
-
-## Refuted or superseded
-
-- None yet. Preserve the reason and link the replacement or counterexample.
-
-## Open frontier
-
-- Write the current discriminating questions here.
-- Name the route that would most change the project if resolved.
-
-## Active work and ownership
-
-| Record | Owner/session | Scope | Base commit | Next obligation | Status |
-|---|---|---|---|---|---|
-| None | None | None | None | Create the first scoped investigation | READY |
-
-## Last integration
-
-No research result has been integrated yet. Record the main commit, checks,
-reviewed records, and remaining branches after the first integration.
+[Issue 1](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/1) records the integrator's scope on `codex/p11-foundations`. Check [the issue tracker](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues) before claiming work. The [registry](research/INDEX.md) tracks stable IDs.
