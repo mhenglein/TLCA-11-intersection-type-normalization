@@ -14,6 +14,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: See Q007 for effective recognition.
 
+- [A003: What can one application to the identity conceal?](../research/approaches/A003.md) (active)
+  - Owner: p11-sharp
+  - Next: Check the lower bound and the scope of the type test.
+
 ## Claims
 
 - [C001: The printed equations preserve strong normalization](../research/claims/C001.md) (established)
@@ -85,3 +89,23 @@ No records yet.
 - [Q011: Does a single output type suffice in the identity test?](../research/questions/Q011.md) (resolved)
   - Owner: unassigned
   - Next: No remaining obligation in this scope.
+
+- [Q012: How much of the original question does the semantic criterion answer?](../research/questions/Q012.md) (open)
+  - Owner: p11-sharp
+  - Next: Assess individual test difficulty.
+
+- [Q013: Is three the shortest normalizing path for a divergent call F I?](../research/questions/Q013.md) (open)
+  - Owner: p11-sharp
+  - Next: Prove or refute the lower bound.
+
+- [Q014: Can the one-redex proof be checked on its own?](../research/questions/Q014.md) (open)
+  - Owner: p11-sharp
+  - Next: Audit an isolated proof archive.
+
+- [Q015: Can a reader reconstruct the whole argument in four pages?](../research/questions/Q015.md) (open)
+  - Owner: p11-sharp
+  - Next: Rebuild and inspect four pages.
+
+- [Q016: Does the revised paper survive a fresh source-first review?](../research/questions/Q016.md) (open)
+  - Owner: p11-sharp
+  - Next: Check frozen revisions independently.

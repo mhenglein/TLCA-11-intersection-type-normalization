@@ -6,6 +6,10 @@ Lean checks a necessary-and-sufficient condition for [our reading of the questio
 
 The [clean run](results/proof-check.json) passed the formal and infrastructure checks. No empirical experiments are required for these theorems. Two independent AI readers [checked the scope and the proofs](reviews/2026-12-12-source-and-proof.md). The result is a semantic characterization for system D. External peer review and any determination by the TLCA list are outside this record.
 
+## Current work
+
+[p11-sharp](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/16) owns [A003](research/approaches/A003.md), the proof split, sharpness attempt, paper, audit, independent reviews and ledgers. Status of the proposed new results is pending.
+
 ## Separate open questions
 
 - [Q004](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/4) asks whether every safe theory admits an exact candidate interpretation. A [fixed-context construction](notes/2026-12-12-candidates.md) fails. The table proof avoids this assumption.

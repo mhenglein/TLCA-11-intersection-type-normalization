@@ -291,6 +291,90 @@
       "reviews": [
         "reviews/2026-12-12-source-and-proof.md"
       ]
+    },
+    {
+      "id": "Q012",
+      "title": "How much of the original question does the semantic criterion answer?",
+      "path": "research/questions/Q012.md",
+      "status": "open",
+      "owner": "p11-sharp",
+      "next_step": "Assess individual test difficulty.",
+      "depends_on": [
+        "C004"
+      ],
+      "evidence": [],
+      "reviews": []
+    },
+    {
+      "id": "Q013",
+      "title": "Is three the shortest normalizing path for a divergent call F I?",
+      "path": "research/questions/Q013.md",
+      "status": "open",
+      "owner": "p11-sharp",
+      "next_step": "Prove or refute the lower bound.",
+      "depends_on": [
+        "C004"
+      ],
+      "evidence": [],
+      "reviews": []
+    },
+    {
+      "id": "Q014",
+      "title": "Can the one-redex proof be checked on its own?",
+      "path": "research/questions/Q014.md",
+      "status": "open",
+      "owner": "p11-sharp",
+      "next_step": "Audit an isolated proof archive.",
+      "depends_on": [
+        "Q013"
+      ],
+      "evidence": [],
+      "reviews": []
+    },
+    {
+      "id": "Q015",
+      "title": "Can a reader reconstruct the whole argument in four pages?",
+      "path": "research/questions/Q015.md",
+      "status": "open",
+      "owner": "p11-sharp",
+      "next_step": "Rebuild and inspect four pages.",
+      "depends_on": [
+        "Q012",
+        "Q013"
+      ],
+      "evidence": [],
+      "reviews": []
+    },
+    {
+      "id": "Q016",
+      "title": "Does the revised paper survive a fresh source-first review?",
+      "path": "research/questions/Q016.md",
+      "status": "open",
+      "owner": "p11-sharp",
+      "next_step": "Check frozen revisions independently.",
+      "depends_on": [
+        "Q014",
+        "Q015"
+      ],
+      "evidence": [],
+      "reviews": []
+    },
+    {
+      "id": "A003",
+      "title": "What can one application to the identity conceal?",
+      "path": "research/approaches/A003.md",
+      "owner": "p11-sharp",
+      "status": "active",
+      "depends_on": [
+        "Q012",
+        "Q013",
+        "Q014",
+        "Q015",
+        "Q016"
+      ],
+      "next_step": "Check the lower bound and the scope of the type test.",
+      "evidence": [],
+      "reviews": []
     }
   ]
 }
