@@ -15,11 +15,16 @@ cp OneRedex.lean Audit.lean "$work/"
 cd "$work"
 export LEAN_PATH="$PWD"
 
-for mod in OneRedex/{Terms,Rules,Guard,Optimal,Controls} OneRedex Audit; do
+for mod in OneRedex/{Terms,Rules,Guard,Optimal,Controls,Certificates,Depth,Effective} OneRedex Audit; do
   "$bin/lean" -DwarningAsError=true -o "$mod.olean" "$mod.lean" | tee "$mod.log"
 done
-for name in finite_iff make_probe finite_three_iff sharp_probe sharp_example; do
+for name in finite_iff make_probe finite_three_iff sharp_probe sharp_example \
+    Effective.{mem_next,stops_succ,strong_iff,finite_test_iff,loop_control}; do
   grep -Fxq "'FrontierResearch.$name' depends on axioms: [propext, Quot.sound]" Audit.log ||
+    { echo "Unexpected axioms or missing theorem: $name" >&2; exit 1; }
+done
+for name in Effective.{conversion_iff,derivation_iff,finite_controls}; do
+  grep -Fxq "'FrontierResearch.$name' depends on axioms: [propext]" Audit.log ||
     { echo "Unexpected axioms or missing theorem: $name" >&2; exit 1; }
 done
 for name in two_steps_force_strong two_example; do
@@ -27,4 +32,4 @@ for name in two_steps_force_strong two_example; do
     { echo "Unexpected axioms or missing theorem: $name" >&2; exit 1; }
 done
 "$bin/leanchecker" --fresh Audit
-echo "Standalone proof: PASS (7 exact axiom checks, fresh kernel replay)"
+echo "Standalone proof: PASS (15 exact axiom checks, fresh kernel replay)"

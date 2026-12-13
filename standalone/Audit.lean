@@ -1,4 +1,5 @@
 import OneRedex
+import OneRedex.Effective
 
 #check FrontierResearch.finite_iff
 #print axioms FrontierResearch.finite_iff
@@ -14,3 +15,20 @@ import OneRedex
 #print axioms FrontierResearch.sharp_example
 #check FrontierResearch.two_example
 #print axioms FrontierResearch.two_example
+
+#check FrontierResearch.Effective.conversion_iff
+#print axioms FrontierResearch.Effective.conversion_iff
+#check FrontierResearch.Effective.derivation_iff
+#print axioms FrontierResearch.Effective.derivation_iff
+#check FrontierResearch.Effective.mem_next
+#print axioms FrontierResearch.Effective.mem_next
+#check FrontierResearch.Effective.stops_succ
+#print axioms FrontierResearch.Effective.stops_succ
+#check FrontierResearch.Effective.strong_iff
+#print axioms FrontierResearch.Effective.strong_iff
+#check FrontierResearch.Effective.finite_test_iff
+#print axioms FrontierResearch.Effective.finite_test_iff
+#check FrontierResearch.Effective.loop_control
+#print axioms FrontierResearch.Effective.loop_control
+#check FrontierResearch.Effective.finite_controls
+#print axioms FrontierResearch.Effective.finite_controls

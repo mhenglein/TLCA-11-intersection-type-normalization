@@ -78,3 +78,19 @@ import FrontierResearch
 #print axioms FrontierResearch.Boundary.different_argument
 #check FrontierResearch.Signed.signed_model
 #print axioms FrontierResearch.Signed.signed_model
+#check FrontierResearch.Effective.conversion_iff
+#print axioms FrontierResearch.Effective.conversion_iff
+#check FrontierResearch.Effective.derivation_iff
+#print axioms FrontierResearch.Effective.derivation_iff
+#check FrontierResearch.Effective.mem_next
+#print axioms FrontierResearch.Effective.mem_next
+#check FrontierResearch.Effective.stops_succ
+#print axioms FrontierResearch.Effective.stops_succ
+#check FrontierResearch.Effective.strong_iff
+#print axioms FrontierResearch.Effective.strong_iff
+#check FrontierResearch.Effective.finite_test_iff
+#print axioms FrontierResearch.Effective.finite_test_iff
+#check FrontierResearch.Effective.loop_control
+#print axioms FrontierResearch.Effective.loop_control
+#check FrontierResearch.Effective.finite_controls
+#print axioms FrontierResearch.Effective.finite_controls

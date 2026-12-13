@@ -20,3 +20,7 @@ python3.12 -m venv .venv
 ```
 
 Omit `--check` to regenerate the PDF. The builder uses curl to fetch the DejaVu 2.37 font archive and checks its SHA-256. For an offline build supply `--fonts /path/to/dejavu-fonts-ttf-2.37.zip`. It checks glyph coverage, margins, page count, text, link annotations, and unique declaration anchors. The check mode also compares the bytes. Update the pinned proof revision when changing a linked declaration. The Lean audit is [separate](../formal/README.md).
+
+## Decision question
+
+[How deep can a typed term reduce?](../output/pdf/certificates-and-depth.pdf) gives the [packet theorem](../research/claims/C008.md). With the same dependencies and optional font archive run `.venv/bin/python paper/depth.py --check` from the root. The [source](depth.py) reuses the first paper's layout. The 11 annotations include the original problem, nine Lean anchors pinned to the checked proof and a related first-order result. The coding corollary is on paper.

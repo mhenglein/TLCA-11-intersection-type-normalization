@@ -146,7 +146,7 @@ class Page:
             self.put(dest, y+69, formula, "Sans", 13.0, INK, "center")
         self.y = y + 105
 
-    def finish(self, rows):
+    def finish(self, rows, *, date="12 December 2026", pages=4):
         print(f"Page {self.number} ends at {self.y:.0f} pt")
         if self.y > 741:
             raise ValueError("Text too close to source notes")
@@ -157,8 +157,8 @@ class Page:
             for label, target in refs:
                 self.put(x, y, label, "Sans", 9.15, SEA, url=target)
                 x += width(label, "Sans", 9.15) + 16
-        self.put(L, 811, "12 December 2026     /     TLCA 11 project     /     AI-assisted research and formalization", "Sans", 8.6, GREY)
-        self.put(R, 811, f"{self.number}   /   4", "Bold", 9, INK, "right")
+        self.put(L, 811, f"{date}     /     TLCA 11 project     /     AI-assisted research and formalization", "Sans", 8.6, GREY)
+        self.put(R, 811, f"{self.number}   /   {pages}", "Bold", 9, INK, "right")
         self.pdf.showPage()
 
 

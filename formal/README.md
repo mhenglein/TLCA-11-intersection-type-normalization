@@ -24,7 +24,10 @@ For Theorem 1 alone, [run the standalone proof](../standalone/README.md). For th
 | [Signed](FrontierResearch/Signed.lean) | Least fixed point, swap, redundant conjunct and sufficient pattern on lists of expressions. |
 | [Witness](FrontierResearch/Witness.lean) | Inhabited tests on both sides, including a weakly normalizing expression that fails strong normalization. |
 | [Scope](FrontierResearch/Scope.lean) | The ordinary match on a single tree can encode any raw normalization question. |
+| [Certificates](../standalone/OneRedex/Certificates.lean) | Exact checks for equality and typing. |
+| [Depth](../standalone/OneRedex/Depth.lean) | All beta successors and finite bounds. |
+| [Effective](../standalone/OneRedex/Effective.lean) | Packet theorem and executable controls. |
 
-The [clean receipt](../results/sharp-check.json) records the infrastructure and formal checks at the proof revision. The [inventory](audit.json) lists 39 declarations. Their only reported axioms are `propext` and `Quot.sound`, with smaller sets for some. The template's top-level `INFRASTRUCTURE_ONLY` label reflects the absence of registered numerical experiments. Read the separate `formal` field for the kernel replay.
+The [clean receipt](../results/depth-check.json) records the infrastructure and formal checks at the proof revision. The [inventory](audit.json) lists 47 declarations. Their only reported axioms are `propext` and `Quot.sound`, with smaller sets for some. The template's top-level `INFRASTRUCTURE_ONLY` label reflects the absence of registered numerical experiments. Read the separate `formal` field for the kernel replay.
 
 The [dependency comparison](../reviews/2026-12-12-sharpness-and-scope.md) counts lines in each import closure, including the source defining the theorem. The proof checker validates formal declarations. Compare them separately with [the source question](../research/problem.md).
