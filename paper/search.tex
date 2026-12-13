@@ -1,7 +1,7 @@
 \section{Non-recognizability of unsafety and diagonal search}
 \label{c27}
 
-The first result answers the opposite question. No program accepts exactly the
+We now consider recognition of unsafety. No program accepts exactly the
 unsafe finite equation lists. This remains true for lists printed from
 combinator trees, so the obstruction is not an artifact of arbitrary syntax.
 The argument uses full $\beta$-reduction in system $D$, including reductions under
@@ -9,7 +9,7 @@ abstractions and in both children of an application. The open-term lemma uses
 finite branching as in \cref{c4} and the head-expansion argument of
 \cref{c6}.
 
-\subsubsection{Why a terminating computation matters}
+\subsection{Why a terminating computation matters}
 \label{c27a}
 
 For each register program $Q$ we compute a finite equation list $E$ from an
@@ -36,7 +36,7 @@ verified in \cref{c29}--\cref{c31}, and the model, substitution, printer and
 head-path arguments appear in \cref{c32}--\cref{c34}. In particular,
 nonacceptance reduces to unsafety.
 
-\subsubsection{One input gives a contradiction}
+\subsection{One input gives a contradiction}
 \label{c27b}
 
 Suppose that a register program $R$ accepts exactly the unsafe lists using the
@@ -341,7 +341,7 @@ described by Urzyczyn \cite{urzyczyn2003sn}.
 \section{Open-term columns and primitive recursion}
 \label{c32}
 
-\subsubsection{All choices use one column}
+\subsection{All choices use one column}
 \label{c32a}
 
 Fix the schedule used in the tree construction of \cref{c25}. All columns and
@@ -383,7 +383,7 @@ region $U$ as well. The basic transport statement is
   whenever $X\sqsubseteq Y$.
 \end{proposition}
 
-\subsubsection{Transporting an exposure from right to left}
+\subsection{Transporting an exposure from right to left}
 \label{c32b}
 
 To prove inclusion, take any exposure of the new column and retain its $G,H$.
@@ -576,7 +576,7 @@ Safety is $\Pi^0_2$-complete. One finite list can ask whether a computation
 succeeds on every natural number, while the list remains fixed. Terms built
 with it supply the different inputs.
 
-\subsubsection{What the theorem means}
+\subsection{What the theorem means}
 \label{c35a}
 
 Let $\mathrm{Safe}$ be the natural numbers coding safe finite lists in the
@@ -613,7 +613,7 @@ accept on zero for yes or on a positive result for no. The compiler of
 \cref{c3} gives finite programs. Thus the same bound holds for arbitrary
 register-decidable relations.
 
-\subsubsection{The upper bound by comparing two proofs}
+\subsection{The upper bound by comparing two proofs}
 \label{c35b}
 
 For a valid list $E$, safety says precisely that every subject typable with
@@ -624,7 +624,7 @@ require an ordinary proof if the first passes, and always require evidence of
 list syntax. The numerical test is given in \cref{c45}, while \cref{c4}
 supplies a separate path argument.
 
-\subsubsection{A worked family}
+\subsection{A worked family}
 \label{c35c}
 
 Consider the test that accepts exactly when $k=n$ and $p\ne n+1$. For $p=0$,
@@ -866,7 +866,7 @@ A row is an infinite bit string. A column depends only on its first $d$ bits
 for some finite $d$, and therefore takes at most $2^d$ values. This covers
 regions, truth values, contexts, types and all witnesses below.
 
-\subsubsection{One simultaneous test}
+\subsection{One simultaneous test}
 \label{c39a}
 
 Write $\operatorname{Part}(A,B)$ when $B$ follows from $A$ by zero or more
@@ -914,7 +914,7 @@ $i$ supplies $i$ or a requested arrow. The unmarked $i$ fails both alternatives
 of $\operatorname{View}$. Backwards, take $Z=G\to H$, which is a column since
 $G$ and $H$ are columns.
 
-\subsubsection{Well-founded recursion}
+\subsection{Well-founded recursion}
 \label{c39b}
 
 Give $o$ level $0$, $X$ level $2$, active marks level $3$, and other atoms
@@ -1361,7 +1361,7 @@ No register program recognizes exactly the unsafe single equations. In fact,
 safety is $\Pi^0_2$-complete even with one equation. One equation can perform
 the work of a whole tree.
 
-\subsubsection{Keeping the inputs fixed}
+\subsection{Keeping the inputs fixed}
 \label{c46a}
 
 Take two equations $x=x'$ and $y=y'$, where the letters stand for fixed
@@ -1397,7 +1397,7 @@ proof. Replay the typing derivation to obtain exactly the same judgment under
 $E$. This covers arbitrary terms, open contexts, reverse conversions and
 mixtures of projections.
 
-\subsubsection{Reading out either result}
+\subsection{Reading out either result}
 \label{c46b}
 
 Given $m:x$ and $u:y$ in one context, form the usual pair and selectors with
@@ -1545,8 +1545,7 @@ $t$, and only now take $n=h(t)$. The preceding results give
 \label{eq:singleton-diagonal}
 \end{equation}
 Indeed, $Q$ accepts $n$ exactly when its translated search on that numeral
-normalizes strongly. This is exactly when the singleton is safe. By the
-assumption on $R$, it is also exactly when the singleton is unsafe. Therefore
+normalizes strongly. This is exactly when the singleton is safe. By assumption, $R$ accepts the printed code exactly when the singleton is unsafe. Therefore
 every program that avoids false positives on the promised inputs must miss an
 unsafe singleton from this family. The argument supplies no particular missed
 input.
@@ -1640,7 +1639,7 @@ classification, including the register convention of \cref{c35}.
 Must every safe theory have an exact candidate model? No. Even one safe
 equation can become unsafe when we add a law that every such model satisfies.
 
-\subsubsection{A counterexample}
+\subsection{A counterexample}
 \label{c50a}
 
 Use the candidates of \cref{c11}, with literal intersection and an arrow
@@ -1674,7 +1673,7 @@ equation alone is safe. In $E$ alone one may duplicate a result of type $b$ by
 pairing, but changing a domain inside an arrow requires equality. Safety is
 proved by an interpretation that remembers this difference.
 
-\subsubsection{A fresh variable as a test}
+\subsection{A fresh variable as a test}
 \label{c50b}
 
 Call a term inert if, at every type, it has some ordinary D typing, with the
