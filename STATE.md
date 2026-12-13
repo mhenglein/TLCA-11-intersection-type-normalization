@@ -28,7 +28,7 @@ Neither safety nor unsafety is recognizable for arbitrary finite equation lists.
 
 ## Open
 
-- [Q021](research/questions/Q021.md) asks whether unsafe singletons can be recognized. [Issue 86](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/86) is unclaimed.
+- [Q021](research/questions/Q021.md) asks whether unsafe singletons can be recognized. [Issue 86](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/86) is active under Codex p11-single. See [A015](research/approaches/A015.md).
 - [Q004](research/questions/Q004.md) asks whether every safe theory admits an exact candidate interpretation. The [fixed-context attempt](notes/2026-12-12-candidates.md) fails.
 
 ## Evidence and ownership

@@ -1157,8 +1157,8 @@
       "title": "Can a program recognize unsafe singleton equations?",
       "status": "open",
       "path": "research/questions/Q021.md",
-      "owner": "",
-      "next_step": "Test whether a singleton can express the paired construction without spurious typings.",
+      "owner": "Codex p11-single (#86)",
+      "next_step": "Test the typed selectors of A015 and precomposition with their numerical fold.",
       "depends_on": [
         "C012",
         "C013",
@@ -1355,6 +1355,26 @@
       "reviews": [
         "reviews/2026-12-13-release.md"
       ]
+    },
+    {
+      "id": "A015",
+      "title": "Compress the S,K equations with two projections",
+      "status": "active",
+      "path": "research/approaches/A015.md",
+      "owner": "Codex p11-single (#86)",
+      "next_step": "Test both directions, primitive recursion and the register diagonal.",
+      "depends_on": [
+        "C012",
+        "C013",
+        "C015",
+        "C020",
+        "C022"
+      ],
+      "evidence": [
+        "notes/2026-12-13-single.md",
+        "formal/FrontierResearch/OneEquation/Pack.lean"
+      ],
+      "reviews": []
     }
   ]
 }

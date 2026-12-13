@@ -62,6 +62,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Keep both LaTeX manuscripts and their checked PDFs together. Verify each release on GitHub as in issue 96.
 
+- [A015: Compress the S,K equations with two projections](../research/approaches/A015.md) (active)
+  - Owner: Codex p11-single (#86)
+  - Next: Test both directions, primitive recursion and the register diagonal.
+
 ## Claims
 
 - [C001: The printed equations preserve strong normalization](../research/claims/C001.md) (established)
@@ -259,8 +263,8 @@ No records yet.
   - Next: C020 proves the paired tree equivalence by simultaneous typings.
 
 - [Q021: Can a program recognize unsafe singleton equations?](../research/questions/Q021.md) (open)
-  - Owner: unassigned
-  - Next: Test whether a singleton can express the paired construction without spurious typings.
+  - Owner: Codex p11-single (#86)
+  - Next: Test the typed selectors of A015 and precomposition with their numerical fold.
 
 - [Q022: Is the Π⁰₂ upper bound for safety sharp?](../research/questions/Q022.md) (resolved)
   - Owner: unassigned
