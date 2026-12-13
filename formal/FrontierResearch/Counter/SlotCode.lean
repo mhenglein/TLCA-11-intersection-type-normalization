@@ -1,4 +1,4 @@
-import FrontierResearch.Counter.TypeCode
+import FrontierResearch.Counter.TraceCode
 
 namespace FrontierResearch.Counter.Coding
 open Trace hiding n
