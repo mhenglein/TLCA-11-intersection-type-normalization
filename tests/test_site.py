@@ -4,6 +4,7 @@ from pathlib import Path
 import re
 import tempfile
 import unittest
+from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 spec = spec_from_file_location("reader_site", ROOT / "scripts/site.py")
@@ -29,6 +30,11 @@ class ReaderSiteTests(unittest.TestCase):
                     self.assertTrue((root / path).is_file(), link)
                 if anchor and not anchor.startswith("page="):
                     self.assertIn(f'id="{anchor}"', proofs, link)
+            with ZipFile(root / "tlca11-latex.zip") as archive:
+                self.assertIn("tlca11-latex.zip", home)
+                self.assertEqual(archive.namelist(), list(site.MANUSCRIPTS))
+                for file in site.MANUSCRIPTS:
+                    self.assertEqual(archive.read(file), (ROOT / file).read_bytes())
             for file in site.PAPERS:
                 self.assertEqual((root / file).read_bytes(), (ROOT / "output/pdf" / file).read_bytes())
 

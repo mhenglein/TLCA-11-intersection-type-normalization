@@ -6,12 +6,17 @@ from pathlib import Path
 import re
 from shutil import copyfile
 import subprocess
+from zipfile import ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 REPO = "https://github.com/mhenglein/TLCA-11-intersection-type-normalization"
 SITE = ROOT / "site"
 ASSETS = ("paths.svg", "style.css", "search.js")
 PAPERS = ("tlca11.pdf", "tlca11-safety.pdf")
+MANUSCRIPTS = (
+    "paper/tlca11.tex", "paper/tlca11-safety.tex", "paper/tlca11.sty",
+    "paper/build.py", "paper/requirements.txt", "paper/README.md", "sources/references.bib", "LICENSE",
+)
 
 
 def statements(signature_rows, audits, source):
@@ -58,6 +63,10 @@ def build(out):
     for file in PAPERS:
         copyfile(ROOT / "output/pdf" / file, out / file)
     copyfile(ROOT / "CITATION.cff", out / "CITATION.cff")
+    # Omit local timestamps and permissions so rebuilds produce the same archive.
+    with ZipFile(out / "tlca11-latex.zip", "w") as bundle:
+        for file in MANUSCRIPTS:
+            bundle.writestr(ZipInfo(file, (2026, 12, 13, 0, 0, 0)), (ROOT / file).read_bytes())
     print(f"Built {len(audits)} Lean statements at {sha}")
 
 
