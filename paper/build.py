@@ -564,20 +564,22 @@ def compose():
                ("Scope", [("Theorem", lean("Uniform/Tests","safe")), ("Self-application", lean("Uniform/Controls","self_control")), ("Repeated atom", lean("Uniform/Controls","alias_cycle")), ("Exact pair", lean("Uniform/Controls","exact_pair"))])])
 
     p = Page(pdf, 20, "Proof H   /   application", "Why the same tests fail for S", links)
-    p.para("Even the safe tree S S rules out the model of page 19 with unrestricted marks on four inputs. Its tests admit a term with a hidden loop after application.", lead=True)
+    p.para("The equations for S S are safe, but the tests on page 19 cannot validate them. Passing a test means semantic membership. It gives no typing derivation.", lead=True)
     p.math("S = λf g x.f x (g x)           δ = λx.x x           I = λx.x",
            "T(A,B,C,D) = (A → B → C) → (D → B) → (A ∩ D) → C",
            "G(u) = λf g x.(λw.f x (g x)) (f u u)", highlight=True)
     p.heading("What passes the tests")
-    p.para("Use page 19. Call a predicate stable if it implies cleanliness, contains quiet terms and is closed under world maps and the stated backwards steps. Assume all atoms are stable. Suppose A and B each admit a fresh marked variable in every world. Its realization can be any strongly normalizing term.")
-    p.para("Take f in A → B → C. Extend twice, first with a fresh A variable, then with a fresh B variable. Shift f and the first variable as needed. Applying f to these variables gives a clean term. Extend each old realization by any two strongly normalizing terms. Thus f u u is clean for each closed strongly normalizing u.")
-    p.para("After any world maps, take f, g, x meeting the successive demands in T. Then f x (g x) belongs to C. Expand at the discarded argument f u u, then at each of the three abstractions using cleanliness of its input. This proves G(u) passes T. Omitting the discarded call proves S passes T even without fresh marks.")
-    p.para("So G(δ) passes T for every choice of atomic tests on page 19. Yet at A = D = B → C, the ordinary S type accepts I first. G(δ) I leaves I δ δ under two binders. Reduce there to δ δ and repeat. Cleanliness already fails after this first argument.")
+    p.para("Stable predicates imply cleanliness, admit quiet terms and respect world maps and backwards steps as on page 19. Assume stable atoms. First suppose A and B each admit a fresh marked variable in every world.")
+    p.para("Apply f in A → B → C to a fresh A mark and then a fresh B mark, shifting old indices each time. The result in C is clean. Each realization extends by assigning both marks any closed strongly normalizing u. So f u u is clean.")
+    p.para("After any world maps, take f, g, x as in T. Then f x (g x) belongs to C. Expand at the discarded f u u, then at all three abstractions using clean inputs. Thus G(u) passes T. Without the discarded call S passes T even without fresh marks.")
+    p.para("Thus G(δ) passes T for all atomic tests on page 19. It fails a different test. Set A = D = B → C, keeping B,C atomic. We make no fresh mark assumption on this A. Now S still passes T and I passes its first domain (B → C) → B → C. But G(δ) I leaves I δ δ under two binders. Reduce there to δ δ and repeat. This violates cleanliness of the remaining arrow type.")
     p.heading("Three safe equations exclude the model")
-    p.para("Use fresh atoms L, R, O. Form U and V, each a meet of two copies of T. Use sixteen fresh, distinct atoms. Write X ≤ Y for the single equation X = X ∩ Y.")
+    p.para("Use fresh L, R, O and four copies of T on sixteen other distinct atoms. Let U and V be the meets of the first and last pairs. Write X ≤ Y for X = X ∩ Y.")
     p.math("U ≤ L                      V ≤ R                      L ≤ R → O")
     p.para("Only A and B in each left copy need fresh marks. With k = λx.δ the equations force G(k) S at O. Under two binders its discarded S k k reduces to λx.δ δ. This contradicts cleanliness at the plain world with identity realization.")
-    p.para("Yet S has both U and V. Conversion and projection type S S at O. For safety use ordinary candidates, writing B for all strongly normalizing terms. Interpret all right labels by B, giving P = T(B,B,B,B) = X → Y → Z. Both left copies receive T(X,Y,Z,B) = P → W. Interpret R, L, O by P, P → W, W. Idempotence of intersection validates all equations, so soundness covers every typing. Safety for arbitrary terminating trees remains open.")
+    p.para("In the calculus S has both U and V. Conversion and projection type S S at O. For an ordinary candidate model let N denote all strongly normalizing terms. Set")
+    p.math("X = N → N → N       Y = N → N       Z = (N ∩ N) → N", "P = X → Y → Z                W = (N → Y) → (X ∩ N) → Z", size=11.6)
+    p.para("In V give both copies T(N,N,N,N) = P. In U give both T(X,Y,Z,N) = P → W. Assign R = P, L = P → W, O = W. Thus U = L and V = R by idempotence, and L = R → O. Soundness proves safety for every typing here. The case of all terminating trees on S and K = λx y.x with two tests per leaf remains open.")
     finish(p, [("Tests", [("S type", lean("SProbe/Source","S_typed")), ("Fresh marks", lean("SProbe/Source","Free")), ("Two inputs", lean("SProbe/Source","twice")), ("G", lean("SProbe/Source","G_passes")), ("Failure at I", lean("SProbe/Target","obstruction"))]),
                ("Tree", [("Equations", lean("SProbe/Tree","tree")), ("Loop", lean("SProbe/Target","tree_failure")), ("Exclusion", lean("SProbe/Tree","excluded")), ("Model", lean("SProbe/Tree","solved")), ("Theorem", lean("SProbe/Tree","separation"))])])
 
