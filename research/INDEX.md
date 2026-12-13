@@ -12,7 +12,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A002: Compare type tables by a local application test](../research/approaches/A002.md) (completed)
   - Owner: unassigned
-  - Next: See C010 for the decision result.
+  - Next: See C010 and C012 for the decision results.
 
 - [A003: What can one application to the identity conceal?](../research/approaches/A003.md) (completed)
   - Owner: unassigned
@@ -20,9 +20,13 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A004: Finite certificates and reduction depth](../research/approaches/A004.md) (completed)
   - Owner: unassigned
-  - Next: See C010 for the decision result.
+  - Next: See C010 and C012 for the decision results.
 
 - [A005: Recognize shared programs by one equation](../research/approaches/A005.md) (completed)
+  - Owner: unassigned
+  - Next: No remaining obligation in this scope.
+
+- [A006: Compile register acceptance and run a safety recognizer on its own code](../research/approaches/A006.md) (completed)
   - Owner: unassigned
   - Next: No remaining obligation in this scope.
 
@@ -38,15 +42,15 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C003: A size-preserving equation can type a self-loop](../research/claims/C003.md) (established)
   - Owner: unassigned
-  - Next: See C010 for the decision result.
+  - Next: See C010 and C012 for the decision results.
 
 - [C004: One normal function and one identity argument suffice](../research/claims/C004.md) (established)
   - Owner: unassigned
-  - Next: See C010 for the decision result.
+  - Next: See C010 and C012 for the decision results.
 
 - [C005: Signed pairs with an optional extra conjunct are safe](../research/claims/C005.md) (established)
   - Owner: unassigned
-  - Next: See C010 for the decision result.
+  - Next: See C010 and C012 for the decision results.
 
 - [C006: Every failure has a witness with shortest normalizing path three](../research/claims/C006.md) (established)
   - Owner: unassigned
@@ -54,17 +58,33 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C007: One ordinary match can encode strong normalization of any term](../research/claims/C007.md) (established)
   - Owner: unassigned
-  - Next: See C010 for the decision result.
+  - Next: See C010 and C012 for the decision results.
 
 - [C008: Safety has a computable universal-existential test](../research/claims/C008.md) (established)
   - Owner: unassigned
-  - Next: See C010 for the decision result.
+  - Next: See C010 and C012 for the decision results.
 
 - [C009: A single equation recognizes one shared program](../research/claims/C009.md) (established)
   - Owner: unassigned
   - Next: No remaining obligation in this scope.
 
 - [C010: Safety is undecidable even for a single equation](../research/claims/C010.md) (established)
+  - Owner: unassigned
+  - Next: No remaining obligation in this scope.
+
+- [C011: Register acceptance is equivalent to unsafety of one equation](../research/claims/C011.md) (established)
+  - Owner: unassigned
+  - Next: No remaining obligation in this scope.
+
+- [C012: No register program recognizes safe singleton equations](../research/claims/C012.md) (established)
+  - Owner: unassigned
+  - Next: No remaining obligation in this scope.
+
+- [C013: Safe members of the covered image are Π⁰₁-complete](../research/claims/C013.md) (established)
+  - Owner: unassigned
+  - Next: No remaining obligation in this scope.
+
+- [C014: Covered failures reach a cycle but some divergent subjects never repeat](../research/claims/C014.md) (established)
   - Owner: unassigned
   - Next: No remaining obligation in this scope.
 
@@ -100,7 +120,7 @@ No records yet.
 
 - [Q007: Is there an effective test on finite equations?](../research/questions/Q007.md) (resolved)
   - Owner: unassigned
-  - Next: No general algorithm exists. See C010.
+  - Next: Resolved by C010. C012 proves the stronger nonrecognizability result.
 
 - [Q008: Can the unrestricted conversion rule type a looping term?](../research/questions/Q008.md) (resolved)
   - Owner: unassigned
@@ -120,7 +140,7 @@ No records yet.
 
 - [Q012: How much of the original question does the semantic criterion answer?](../research/questions/Q012.md) (resolved)
   - Owner: unassigned
-  - Next: See C010 for the decision result.
+  - Next: See C010 and C012 for the decision results.
 
 - [Q013: Is three the shortest normalizing path for a divergent call F I?](../research/questions/Q013.md) (resolved)
   - Owner: unassigned
@@ -137,3 +157,11 @@ No records yet.
 - [Q016: Does the revised paper survive a fresh source-first review?](../research/questions/Q016.md) (resolved)
   - Owner: unassigned
   - Next: No remaining obligation in this scope.
+
+- [Q017: Is failure of safety recognizable for all finite equation lists?](../research/questions/Q017.md) (open)
+  - Owner: unassigned
+  - Next: Seek a complete failure certificate or a higher lower bound on arbitrary inputs.
+
+- [Q018: Must some typable term under each unsafe theory reach a finite beta cycle?](../research/questions/Q018.md) (open)
+  - Owner: unassigned
+  - Next: Find another cyclic subject for the growing theory or exclude all its typable cycles.

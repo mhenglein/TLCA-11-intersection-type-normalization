@@ -1,12 +1,16 @@
 # TLCA 11 · Equations on intersection types and strong normalization
 
-[Decision paper](output/pdf/one-equation.pdf) · [One redex is enough](output/pdf/one-redex-is-enough.pdf) · [Standalone proof](standalone/README.md) · [Full Lean proof](formal/README.md) · [Original question](https://tlca.di.unito.it/opltlca/problem11.pdf)
+[Read the paper](output/pdf/tlca11-safety.pdf) · [Run the standalone proof](standalone/README.md) · [Full Lean proof](formal/README.md) · [Original question](https://tlca.di.unito.it/opltlca/problem11.pdf)
 
-**Safety is undecidable, even for one equation T = T ∩ U.** No algorithm always tells whether all typable terms strongly normalize in the [fixed system D](research/problem.md). The two types vary with the input.
+**No algorithm recognizes exactly the safe equations, even for one equation T = T ∩ U.** Safety means that every reduction of every typable term ends. A program cannot say yes eventually on every safe input while avoiding yes on every unsafe one.
 
-For example, the rules 00 → 12 and 20 → 11 turn 000 into 111. The [construction](research/claims/C010.md) turns the rules alone into an unsafe equation. With just 20 → 11 it gives a safe one. [The key lemma](research/claims/C009.md) excludes shortcuts through arbitrary free variables and conversions. Lean checks both directions of the reduction. The [source undecidability theorem](sources/README.md#source-of-the-lower-bound) is external.
+For example, take a program that must decrement a counter twice to succeed. Starting at one, it gets stuck. Starting at two, it accepts. The [compiler](research/claims/C011.md) produces a safe equation in the first case and an unsafe one in the second. [Lean checks both](formal/FrontierResearch/Counter/Controls.lean), as well as the general result for all programs and inputs.
 
-[Decision proof and checks](reviews/2026-12-13-reduction.md) · [Clean receipt](results/reduction-check.json) · [Issue 7](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/7)
+Now suppose a program could recognize safe equations. Feed it the equation for a program running on its own code. Running the resulting program on its own code gives a contradiction. [The proof](research/claims/C012.md) checks the number encoding, the finite implementation of preprocessing and the contradiction in Lean. It uses no external undecidability theorem.
+
+**What remains open here?** [One decidable family](research/claims/C013.md) has a complete Π⁰₁ safety problem. On that family a program can recognize every failure. Whether this works [for all finite inputs](research/questions/Q017.md) is still open. [The cycle test](research/claims/C014.md) gives one possible route.
+
+[Proof checks and review](reviews/2026-12-13-register.md) · [Clean receipt](results/register-check.json) · [Issue 7](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/7)
 
 ## The semantic characterization
 
@@ -28,15 +32,19 @@ After the forced first step, every redex has the form I V. Contracting it keeps 
 
 For every finite set E of fixed equations we give an **exact, infinite condition** in [Curry-style system D](research/problem.md). We use binary intersection, conversion by congruence and no universal type. The source leaves the base calculus implicit.
 
-Build a type table for a closed normal function twice using **one construction**, once with E and once without equations. Whenever the first gives the function the prescribed input and result, the second must accept the identity at some types. [Theorem 2](research/claims/C004.md) proves that this holds exactly when every E-typable term strongly normalizes.
+Build a type table for a closed normal function twice using **one construction**, once with E and once without equations. Whenever the first gives the function the prescribed input and result, the second must accept the identity at some types. [The exact criterion](research/claims/C004.md) proves that this holds exactly when every E-typable term strongly normalizes.
 
-The tables still encode normal forms. [Even one match](research/claims/C007.md) can encode strong normalization of an arbitrary lambda term. That result holds at a fixed E. The [decision proof](research/claims/C010.md) varies E. We make no claim about priority or acceptance by the TLCA list.
+The tables still encode normal forms. [Even one match](research/claims/C007.md) can encode strong normalization of an arbitrary lambda term. That result holds at a fixed E. The [decision proof](research/claims/C012.md) varies E. We make no claim about priority or acceptance by the TLCA list.
 
 | Result | Argument | Lean |
 | --- | --- | --- |
-| Undecidability on singletons | [Four-page proof](output/pdf/one-equation.pdf) | [reduction and reverse_correct](formal/FrontierResearch/SSTS/Reduction.lean) |
+| Nonrecognizability on singletons | [Direct diagonal](research/claims/C012.md) | [no_singleton_recognizer](formal/FrontierResearch/Counter/Diagonal.lean) |
+| Register simulation | [Control, guard and units](research/claims/C011.md) | [safe_iff](formal/FrontierResearch/Counter/Equivalence.lean) |
+| Exact degree of the covered family | [Recover a table](research/claims/C013.md) | [universal and hard](formal/FrontierResearch/Degree/Boundary.lean) |
+| Cycle witnesses and their limits | [Divergence without repetition](research/claims/C014.md) | [Covered](formal/FrontierResearch/Period/TraceCycle.lean) and [growing](formal/FrontierResearch/Period/Growing.lean) |
+| Earlier proof from rewriting | [SSTS01 reduction](research/claims/C010.md) | [reduction and reverse_correct](formal/FrontierResearch/SSTS/Reduction.lean) |
 | Covered table equivalence | [Shared program](research/claims/C009.md) | [safe_iff_no_program](formal/FrontierResearch/Extract/Equivalence.lean) |
-| Effective upper bound for the decision question | [Certificates and depth](output/pdf/certificates-and-depth.pdf) | [finite_test_iff](standalone/OneRedex/Effective.lean) |
+| Effective upper bound for the decision question | [Certificates and depth](research/claims/C008.md) | [finite_test_iff](standalone/OneRedex/Effective.lean) |
 | Sharp reduction to a single call | [Three steps](research/claims/C006.md) | [finite_three_iff and sharp_probe](standalone/OneRedex.lean) |
 | Exact condition on E | [Synchronized tables](research/claims/C004.md) | [tlca11](formal/FrontierResearch/Identity.lean) |
 | What one match can encode | [Limit and counterexample](research/claims/C007.md) | [individual_test](formal/FrontierResearch/Scope.lean) |
@@ -49,7 +57,7 @@ David and Nour already reported the printed example as strongly normalizing in [
 
 ## Verify and contribute
 
-With [Lean 4.33.1](standalone/lean-toolchain) installed, check the decision reduction from the root.
+With [Lean 4.33.1](standalone/lean-toolchain) installed, check the standalone decision proof from the root.
 
 ```sh
 ./standalone/check-reduction.sh

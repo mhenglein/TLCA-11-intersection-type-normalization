@@ -1,9 +1,15 @@
 # Lean verification
 
-For the decision reduction use `./standalone/check-reduction.sh` at the root. For Theorem 1 alone, [run the standalone proof](../standalone/README.md). For the full development, from the root use `python3.12 scripts/check_formal.py`. The script builds the library, checks the exact axioms of the [listed declarations](audit.json) against [Lean's reports](AxiomAudit.lean), then replays their import closure with `lake env leanchecker --fresh AxiomAudit`. The pin is [Lean 4.33.1](lean-toolchain). There are no third-party Lean dependencies. To inspect the theorem types directly, run `lake build && lake env lean AxiomAudit.lean` here.
+For the decision reduction use `./standalone/check-reduction.sh` at the root. For the sharp-witness theorem alone, [run the standalone proof](../standalone/README.md). For the full development, from the root use `python3.12 scripts/check_formal.py`. The script builds the library, checks the exact axioms of the [listed declarations](audit.json) against [Lean's reports](AxiomAudit.lean), then replays their import closure with `lake env leanchecker --fresh AxiomAudit`. The pin is [Lean 4.33.1](lean-toolchain). There are no third-party Lean dependencies. To inspect the theorem types directly, run `lake build && lake env lean AxiomAudit.lean` here.
 
 | Read in this order | What to check |
 | --- | --- |
+| [Diagonal](FrontierResearch/Counter/Diagonal.lean) and [Machine](FrontierResearch/Counter/Machine.lean) | [C012](../research/claims/C012.md) rules out a finite register program accepting exactly safe singleton inputs. |
+| [Table](FrontierResearch/Counter/Table.lean), [Equivalence](FrontierResearch/Counter/Equivalence.lean) and [Controls](FrontierResearch/Counter/Controls.lean) | [C011](../research/claims/C011.md) compiles runs into shared traces and recovers a run from any successful trace. |
+| [Compile](FrontierResearch/Counter/Compile.lean) and [TypeCode](FrontierResearch/Counter/TypeCode.lean) | Numerical effectivity and injectivity of the actual ordered input syntax. |
+| [Blocks](FrontierResearch/Counter/Blocks.lean), [iteration](FrontierResearch/Counter/BlocksExpr.lean) and [handoff](FrontierResearch/Counter/BlocksExit.lean) | Preprocessing for arbitrary finite register continuations. |
+| [Inverse](FrontierResearch/Degree/Inverse.lean), [Check](FrontierResearch/Degree/Check.lean) and [Boundary](FrontierResearch/Degree/Boundary.lean) | [C013](../research/claims/C013.md) checks the data-level upper test and hardness map. The hierarchy interpretation is on paper. |
+| [TraceCycle](FrontierResearch/Period/TraceCycle.lean) and [Growing](FrontierResearch/Period/Growing.lean) | [C014](../research/claims/C014.md) separates a cycle in one typable witness from repetition below a particular term. |
 | [Source](FrontierResearch/SSTS/Source.lean) and [Reduction](FrontierResearch/SSTS/Reduction.lean) | Start here for [C010](../research/claims/C010.md). The rule list alone determines one equation. |
 | [Columns](FrontierResearch/SSTS/Columns.lean), [Word](FrontierResearch/SSTS/Word.lean), [Decode](FrontierResearch/SSTS/Decode.lean), [Growth](FrontierResearch/SSTS/Growth.lean) | Initial width, edge invariant, guard, encoding and decoding. [Four controls](FrontierResearch/SSTS/Controls.lean). |
 | [Trace](FrontierResearch/Trace/Tables.lean) and [Run](FrontierResearch/Trace/Run.lean) | One shared program gives a typed loop. |
@@ -24,7 +30,7 @@ For the decision reduction use `./standalone/check-reduction.sh` at the root. Fo
 | [Complete](FrontierResearch/Complete.lean) | Ordinary typability iff strong normalization. |
 | [Simulation](FrontierResearch/Simulation.lean) | A relation on the two type algebras characterizes safety in both directions. |
 | [Basis](FrontierResearch/Basis.lean) | One family of head and full tables for all E. Realization in both directions and nonempty ordinary results. |
-| [Identity](FrontierResearch/Identity.lean) | Theorem 2 combines the standalone construction and the table criterion. |
+| [Identity](FrontierResearch/Identity.lean) | The criterion combines the standalone construction and the table criterion. |
 | [Balanced](FrontierResearch/Balanced.lean) | Literal self-loop despite invariant signed counts, sizes and leaf order. |
 | [Signed](FrontierResearch/Signed.lean) | Least fixed point, swap, redundant conjunct and sufficient pattern on lists of expressions. |
 | [Witness](FrontierResearch/Witness.lean) | Inhabited tests on both sides, including a weakly normalizing expression that fails strong normalization. |
@@ -33,6 +39,6 @@ For the decision reduction use `./standalone/check-reduction.sh` at the root. Fo
 | [Depth](../standalone/OneRedex/Depth.lean) | All beta successors and finite bounds. |
 | [Effective](../standalone/OneRedex/Effective.lean) | Packet theorem and executable controls. |
 
-The [clean receipt](../results/reduction-check.json) records the infrastructure and formal checks at the proof revision. The [inventory](audit.json) lists 72 declarations. Their only reported axioms are `propext`, `Classical.choice` and `Quot.sound`, with smaller sets for some. The template's top-level `INFRASTRUCTURE_ONLY` label reflects the absence of registered numerical experiments. Read the separate `formal` field for the kernel replay.
+The [clean receipt](../results/register-check.json) records the infrastructure and formal checks at the proof revision. The [inventory](audit.json) lists 102 declarations. Their only reported axioms are `propext`, `Classical.choice` and `Quot.sound`, with smaller sets for some. The template's top-level `INFRASTRUCTURE_ONLY` label reflects the absence of registered numerical experiments. Read the separate `formal` field for the kernel replay.
 
 The [dependency comparison](../reviews/2026-12-12-sharpness-and-scope.md) counts lines in each import closure, including the source defining the theorem. The proof checker validates formal declarations. Compare them separately with [the source question](../research/problem.md).
