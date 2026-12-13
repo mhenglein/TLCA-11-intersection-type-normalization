@@ -21,7 +21,7 @@ from reportlab.pdfgen import canvas
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "output/pdf/tlca11-safety.pdf"
-REV = "82325f34722ceb1ac34969887983edf7ac98c2c3"
+REV = "badc35c2d275cdf3a24b8a29c380152de4f3465a"
 LOCAL = f"https://github.com/mhenglein/TLCA-11-intersection-type-normalization/blob/{REV}/"
 TLCA = "https://tlca.di.unito.it/opltlca/problem11.pdf"
 DAVID = "https://arxiv.org/pdf/0905.1032#page=13"
@@ -35,7 +35,7 @@ W, H = A4
 L, R = 49, W - 49
 INK, SEA, GREY, FAINT, TINT = map(HexColor, ["#172943", "#006960", "#40576A", "#BFCFD3", "#EEF6F4"])
 TITLE = "Safety of equations on intersection types"
-PAGES = 20
+PAGES = 24
 DATE = "13 December 2026"
 
 
@@ -54,7 +54,7 @@ def fonts(archive):
 def source(file, name):
     """Link to one named declaration and detect line drift on rebuild."""
     lines = (ROOT / file).read_text().splitlines()
-    pattern = re.compile(r"(?:theorem|def|abbrev|inductive) " + re.escape(name) + r"(?=$|\s)")
+    pattern = re.compile(r"(?:theorem|def|noncomputable def|abbrev|inductive|structure) " + re.escape(name) + r"(?=$|\s)")
     hits = [i for i, line in enumerate(lines, 1) if pattern.match(line)]
     if len(hits) != 1:
         raise ValueError(f"Cannot locate {name} in {file}")
@@ -174,7 +174,7 @@ def compose():
     p.heading("Why this scales")
     p.para("For a register program P on input x we build a finite table. All its tests must accept the same instruction sequence. T checks the sequence and U runs it as above. The crucial converse rules out every unintended divergent typing, including those using free variables. Pages 5 to 8 prove this for any covered table.")
     p.math("P accepts x    ⇔    the table succeeds    ⇔    { T = T ∩ U } is unsafe.", highlight=True, size=12.1)
-    p.para("Feed this compiler to a proposed recognizer and run the resulting program on its own code. Pages 2 and 3 give the contradiction. Page 4 gives the exact complexity for the covered inputs. Pages 9 to 12 give the characterization, examples and a second reduction. Pages 13 to 20 cover cycles, growth and tests for I and S.")
+    p.para("Feed this compiler to a proposed recognizer and run the resulting program on its own code. Pages 2 and 3 give the contradiction. Page 4 gives the exact complexity for the covered inputs. Pages 9 to 12 give the characterization, examples and a second reduction. Pages 13 to 20 cover cycles, growth and tests for I and S. Pages 21 to 24 reduce strong normalization of S,K trees to safety.")
     finish(p, [("Source", [("Original question", TLCA), ("Assignment", core("Rules","Has")), ("Equality", core("Rules","Equal")), ("Finite contexts", core("Rules","finite_iff"))]),
                ("Lean", [("Table lemma", lean("Extract/Equivalence","safe_iff_no_program")), ("Register reduction", lean("Counter/Equivalence","safe_iff")), ("No recognizer", lean("Counter/Diagonal","no_singleton_recognizer"))])])
 
@@ -438,7 +438,7 @@ def compose():
            "always belong to the stated alphabet by induction.")
     p.para("This singleton is unsafe exactly when the word problem has a positive answer. A safety test would decide it by negation. The choice of word length belongs to the trace. The finite compilation uses the rule list alone.")
     p.heading("Verification")
-    p.para("Run ./standalone/check-reduction.sh with Lean 4.33.1. The source links point to proof revision 82325f34722c. The repository includes the independent sharp-witness checker and a complete audit. These are AI-assisted results. We make no priority claim.")
+    p.para("Run ./standalone/check-reduction.sh with Lean 4.33.1. The source links point to proof revision badc35c2d275. The repository includes the independent sharp-witness checker and a complete audit. These are AI-assisted results. We make no priority claim.")
     finish(p, [("Sources", [("Dudenhefner and Rehof", DR), ("SSTS01", SSTS+"SSTS.v#L23-L38"),
                             ("Undecidability", SSTS+"SSTS_undec.v#L19-L25")]),
                ("Lean", [("Row rules", lean("Trace/Tables","Checks")), ("Tables", lean("SSTS/Source","ops")),
@@ -579,10 +579,69 @@ def compose():
     p.para("Only A and B in each left copy need fresh marks. With k = λx.δ the equations force G(k) S at O. Under two binders its discarded S k k reduces to λx.δ δ. This contradicts cleanliness at the plain world with identity realization.")
     p.para("In the calculus S has both U and V. Conversion and projection type S S at O. For an ordinary candidate model let N denote all strongly normalizing terms. Set")
     p.math("X = N → N → N       Y = N → N       Z = (N ∩ N) → N", "P = X → Y → Z                W = (N → Y) → (X ∩ N) → Z", size=11.6)
-    p.para("In V give both copies T(N,N,N,N) = P. In U give both T(X,Y,Z,N) = P → W. Assign R = P, L = P → W, O = W. Thus U = L and V = R by idempotence, and L = R → O. Soundness proves safety for every typing here. The case of all terminating trees on S and K = λx y.x with two tests per leaf remains open.")
+    p.para("In V give both copies T(N,N,N,N) = P. In U give both T(X,Y,Z,N) = P → W. Assign R = P, L = P → W, O = W. Thus U = L and V = R by idempotence, and L = R → O. Soundness proves safety for every typing here. A different interpretation covers all S,K trees on pages 21 to 24.")
     finish(p, [("Tests", [("S type", lean("SProbe/Source","S_typed")), ("Fresh marks", lean("SProbe/Source","Free")), ("Two inputs", lean("SProbe/Source","twice")), ("G", lean("SProbe/Source","G_passes")), ("Failure at I", lean("SProbe/Target","obstruction"))]),
                ("Tree", [("Equations", lean("SProbe/Tree","tree")), ("Loop", lean("SProbe/Target","tree_failure")), ("Exclusion", lean("SProbe/Tree","excluded")), ("Model", lean("SProbe/Tree","solved")), ("Theorem", lean("SProbe/Tree","separation"))])])
 
+    p = Page(pdf, 21, "Proof I   /   the reduction", "A tree as a list of equations", links)
+    p.para("For every application tree M with leaves S and K, we can print a finite list E(M) that is safe exactly when M strongly normalizes. Two copies at each leaf suffice, however often reduction duplicates that leaf.", lead=True)
+    p.math("S = λf g x.f x (g x)                    K = λx y.x",
+           "T(A,B,C,D) = (A → B → C) → (D → B) → (A ∩ D) → C",
+           "J(A,B) = A → B → A", highlight=True)
+    p.para("Safety quantifies over every term at any type in any context under the equations. We use pure lambda terms, full β including under binders and system D as on page 1. Application trees here are closed and fully expanded as lambda terms.")
+    p.heading("The printer")
+    p.para("Give each node a fresh atom. Write X ≤ Y for the one equation X = X ∩ Y. At an application with function, argument and parent atoms f,u,v print f ≤ u → v. At a leaf q print U ≤ q. Here U is the meet of two copies of T for S, or J for K. Use fresh atoms for the parameters in each copy, distinct even across leaves.")
+    p.para("Ordinary lookup and application give S and K the stated types. Pair the two typings at a leaf, convert and project. At each application convert the function, project the arrow and apply. Thus M has its root type. If it can run forever, the theory is unsafe.")
+    p.heading("Two worked inputs")
+    p.para("Abbreviate S K K by I and S I I by D, expanding the tree each time. I (I K) gives thirteen equations. I has X → X for every X. Indeed type S with a single input x at X for both uses and take the two K arguments at X → (X → X) → X and X → X → X. Thus I (I K) is ordinarily typable and strongly normalizes. By the theorem all thirteen equations together are safe.")
+    p.para("D D gives twenty-seven equations. I reduces to λx.x, hence D reduces to δ = λx.x x. Now D D reaches δ δ, a one-step cycle. Its theory is unsafe.")
+    p.heading("The hard direction")
+    p.para("Suppose M strongly normalizes. Take an ordinary typing. It may demand many types at a single leaf. Give each demand its own binary choice in an infinite table of simultaneous typings of a term. Old choices remain fixed while the two copies of a leaf are tested together. Every row must still take part, even for an argument that will be erased.")
+    p.para("Pages 22 and 23 prove the test laws. Page 24 supplies all demands from the typing of M and proves safety for every typable term. The binary choices are used only in the proof. The printer needs no typing or termination bound. This reduction concerns recognizing unsafe inputs. The opposite question was answered on pages 1 to 3.")
+    finish(p, [("Tree", [("Syntax", lean("Cube/Tree","Tree")), ("Equations", lean("Cube/Tree","Tree.code")), ("Typing", lean("Cube/Tree","Tree.typed")), ("Equivalence", lean("Cube/Safety","Tree.safe_iff"))]),
+               ("Examples", [("Nested", lean("Cube/Controls","nested_safe")), ("Reduction", lean("Cube/Controls","D_path")), ("Both lists", lean("Cube/Controls","controls"))])])
+
+    p = Page(pdf, 22, "Proof I   /   synchronized tests", "One term in every row", links)
+    p.para("A row is an infinite string of bits. A column F assigns a type to each row using only a fixed finite prefix. A region is any set decided by such a prefix. A cylinder at depth n fixes the first n bits, leaving bit n free, starting at 0.")
+    p.para("Use o for ordinary atoms. Keep distinct pairs of marked letters, one pair per parameter of each leaf. At every depth assign an ordinary type over o to each pair. These assignments cycle through a finite schedule. For a cylinder at depth n, the test for a pair a₀,a₁ asks for a₀ or a₁ according to bit n throughout that cylinder. Its value is the type assigned to the pair at n.")
+    p.heading("When F exposes an arrow G → H")
+    p.para("Select a component in each row by zero or more outer meet projections of F. These choices must form one column Z. Require the following at every row r, always with the same Z. Either Z(r) is G(r) → H(r), or Z passes a pair test on an entire cylinder containing r and G(r) → H(r) is a component of its value.")
+    p.para("Let P(F) contain the strongly normalizing terms satisfying every exposed arrow P(G) → P(H), using the ordinary candidate arrow with renamings. Give o height zero, each mark height above all scheduled types, meets the maximum height and arrows one more than the maximum. Both column heights decrease strictly, taking the maximum over the finitely many row values. So P is defined and is a reducibility candidate by intersection. A column of literal arrows exposes just its displayed arrow.")
+    p.para("Concretely P(G) → P(H) requires strong normalization and that every renaming of the function takes each input in P(G) into P(H). Use the candidates on page 11. Neutral expansion means that a term other than a λ belongs whenever all its immediate reducts belong.")
+    p.heading("What an intersection requires")
+    p.para("On any region put X ∩ Y, leaving arbitrary entries elsewhere. Membership is equivalent to membership for every finite-prefix choice of one side there. Projections only remove exposures. Conversely fix an exposure. Choose a side supplying Z in each row, preferring the left if possible. Z cannot itself be a meet. The choice uses only a finite prefix and preserves every test on the same cylinders.")
+    p.para("Write X ⊑ Y if changing X to Y throughout any region, in any surrounding column, preserves membership. Then meet is a greatest lower bound. The projections were just proved. If W ⊑ X and W ⊑ Y, fix any choice of sides. Replace W by X on the first region and by Y on the remaining one. The second replacement permits the changed surroundings. All choices work, so W ⊑ X ∩ Y.")
+    p.para("Membership for the two constant choices alone would miss a mixed arrow. Take an arrow on the first half of the rows and o elsewhere, then reverse the halves. Only the mixed choice can select that arrow everywhere.")
+    finish(p, [("Rows", [("Columns", lean("Cube/Rows","Field")), ("Tests", lean("Cube/Tests","Expose")), ("Height", lean("Cube/Tests","Expose.down")), ("Candidate", lean("Cube/Meaning","interp"))]),
+               ("Meets", [("Choices", lean("Cube/Change","choose_meet")), ("Replacement", lean("Cube/Change","Change")), ("All regions", lean("Cube/Order","Refines")), ("Bound", lean("Cube/Order","Refines.both"))])])
+
+    p = Page(pdf, 23, "Proof I   /   fresh choices", "How two copies serve many calls", links)
+    p.heading("Arrow laws in arbitrary surroundings")
+    p.para("An exposed arrow uses the literal domains and results wherever the column already consists of arrows. No pair test can cross such a row. Changing those arrows therefore leaves the other rows of that exposure untouched. To pass the new exposure from the old one, take an input satisfying the new domains. Transfer it to the old domains, apply, then transfer the old results to the new. This proves contravariance and covariance. It works even for implications valid only on one entire specified cylinder.")
+    p.math("(X → Y) ∩ (X → Z)  ⊑  X → (Y ∩ Z)")
+    p.para("For an exposure on the right take its input. To obtain any choice of the two results, select the corresponding arrows on the left row by row. The domains agree and other rows keep their exposures. Apply and use the meet law. These are semantic laws only. In particular they add no type conversion rule.")
+    p.heading("A single demand")
+    p.para("On a depth n cylinder put a₀ or a₁ according to bit n. Call this column on the cylinder a*. We can interchange a* and its scheduled value A there in arbitrary surroundings. A test overlapping this cylinder must use bit n. A proper subcylinder sees bit n fixed. A proper ancestor prescribes a constant letter here. Both are impossible since the two letters differ. Intersecting cylinders are nested.")
+    p.para("Thus the only possible test on a* uses the whole cylinder and its own pair. Its arrow choices are exactly the projections available from A. In either direction replace the chosen components on this cylinder accordingly. No outside test is disturbed, since A is unmarked. This interchange requires the entire cylinder.")
+    p.para("For S we also need to pass from A ∩ D to a* ∩ d*. Any exposure of the latter must test one pair on the whole cylinder. The same depth argument works because the two sets of letters at bits 0 and 1 are disjoint. Either pair gives projections available from A ∩ D. This is the direction needed at the negative occurrence, the domain of the last arrow.")
+    p.para("For example, let one use select bit 0 and a later one bit 1. Their columns show 00, 01, 10, 11. An older argument can agree on the first and last rows but cannot impersonate the new mark on both middle rows. Keeping only 00 and 11 would lose this distinction.")
+    p.heading("Use the two printed copies")
+    p.para("Select the copy indicated by bit n. The arrow laws and the preceding whole-cylinder implications give the scheduled T or J there. To meet one request on an arbitrary region, choose a scheduled depth beyond its defining prefix. The region is a finite union of whole cylinders at that depth. Select copies by projection and transfer on one cylinder at a time. Thus U from page 21 implies each scheduled instance under ⊑, hence also their meet.")
+    finish(p, [("Laws", [("Arrows", lean("Cube/Change","Change.arrow")), ("Distribution", lean("Cube/Order","Refines.dist")), ("Depth", lean("Cube/Letters","match_depth")), ("Meet", lean("Cube/Letters","accept_meet"))]),
+               ("Copies", [("S", lean("Cube/Copies","s_instance")), ("K", lean("Cube/Copies","k_instance")), ("Any region", lean("Cube/Copies","specialize")), ("Schedule", lean("Cube/Jobs","schedule_exists"))])])
+
+    p = Page(pdf, 24, "Proof I   /   soundness", "From one typing to safety", links)
+    p.heading("Read the ordinary derivation")
+    p.para("Replace ordinary atoms by o. At an application typed V collect its final application rules below meet rules. Each gives typings F,U of the children with F ⊑ U → V for that conclusion. At a pairing take the meet of the two function types and the meet of the two input types. Each old arrow still works on that input. Distribution gives the desired result meet. Projection uses covariance. Thus choose one ordinary typing per child and continue recursively.")
+    p.para("At a leaf strip the abstractions. For a fixed prefix of argument types, take the meet of the lists of instances supplying two result requests. Distribution once per arrow supplies the meet of the results. Projection uses covariance. Hence it suffices to handle the separate introductions, extending the prefix at each λ. For K with x,y declared at X,Y, use J(X,Y). Each result type derived for x follows from X by the meet laws.")
+    p.para("For S let F,G,H declare f,g,x. Consider a final application giving Z from f x at B → Z and g x at B. Then F ⊑ H → B → Z and G ⊑ H → B. Indeed for a variable applied to x, each application premise uses projections or meets from their declarations. Use variance and combine results as above. So T(H,B,Z,H) implies F → G → H → Z. Take all such requests.")
+    p.para("Cycle through all these requests, one leaf instance per depth, assigning o to unused pairs. Interpret each node atom by its requested type, replacing ordinary atoms by o, and send unused atoms to o. Extend through both constructors. The application calculation and page 23 give X ⊑ Y at each printed inclusion. Hence X and X ∩ Y imply each other. Congruence follows by the meet and arrow laws.")
+    p.heading("A simultaneous substitution lemma")
+    p.para("Use a finite-prefix family of derivations of the same term, with contexts and conclusions varying by row. If a substitution gives each variable a member of P of its declaration column after translation, the substituted term belongs to P of the translated results.")
+    p.para("Induct on the term. Strip final meet rules and conversions to expose a syntax rule in each row. It suffices to handle every finite-prefix selection of such rules. Induct on maximum height above them. Keep finished rows, take the premise for projection or conversion, and choose either premise in each pairing row. Height drops. Restore conversions and projections region by region for the finitely many distinct proofs. Restore pairings by the meet law for all choices. Every split still has a finite prefix bound, since the proof family is finite and the new choice has such a bound.")
+    p.para("Lookup uses the hypothesis. Application uses the literal arrow and both inductions. For abstraction rename the substitution and extend it by any input in the domain candidate. Apply body induction and candidate abstraction, which uses normalization of the input even if erased. For clarity, testing on a variable proves that the body normalizes. For any offered input the contractum belongs by induction. Restore the redex by neutral expansion and induction on reductions of body and input. A constant family and identity substitution prove safety.")
+    finish(p, [("Requests", [("Distribution", lean("Cube/Ordinary","from_seeds")), ("S", lean("Cube/Ordinary","s_request")), ("Application", lean("Cube/Ordinary","both_inputs")), ("Nodes", lean("Cube/Safety","Tree.realized"))]),
+               ("Typing", [("Mixed rules", lean("Cube/Lift","across")), ("Induction", lean("Cube/Sound","simultaneous")), ("Safety", lean("Cube/Sound","Sound.safe")), ("Theorem", lean("Cube/Safety","Tree.safe_iff"))])])
     pdf.save()
     return stream.getvalue(), links
 
@@ -593,7 +652,7 @@ def check_pdf(data, links):
         raise ValueError(f"Expected {PAGES} pages")
     actual = []
     keys = [TITLE, "each increment", "its own code", "failures can we",
-            "readings of one trace", "substitution can reveal", "symbolic terms count", "shared trace", "One call", "type tables", "extra arrow", "each letter", "An unsafe theory", "Typing and the head", "another term cannot", "finite test for growing", "path can hide", "loop in a discarded", "tests cover every", "same tests fail"]
+            "readings of one trace", "substitution can reveal", "symbolic terms count", "shared trace", "One call", "type tables", "extra arrow", "each letter", "An unsafe theory", "Typing and the head", "another term cannot", "finite test for growing", "path can hide", "loop in a discarded", "tests cover every", "same tests fail", "tree as a list", "term in every row", "two copies serve", "one typing to safety"]
     for page, key in zip(reader.pages, keys, strict=True):
         text = page.extract_text()
         if key not in text or "\ufffd" in text or len(text) < 900:
