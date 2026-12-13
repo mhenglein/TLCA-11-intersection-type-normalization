@@ -162,8 +162,8 @@ state.  Reversal handles right folds.  Therefore the loader, row maps, filtering
 intersection, and the two arrow chains used in the table are total on all numbers.
 
 For completeness, compile the bounded operations into the register model itself.  A
-block occupies a fresh interval of source locations.  A program with exactly its
-outgoing edges preserves acceptance from the block entry to its exit.  Consecutive
+block occupies a fresh interval of source locations.  In any program with exactly its edges
+there, acceptance at entry is equivalent to acceptance at exit with the resulting registers.  Consecutive
 disjoint blocks compose.  Clear a register by repeatedly decrementing it.  To copy a
 register, clear a target and a temporary register, drain the source into both, then
 drain the temporary back into the source.  Paired decrement and zero-test edges force
@@ -231,7 +231,8 @@ these operations.  Loading unary input is done by decrementing its register.  Th
 simulation and the resulting hierarchy comparison are ordinary arguments.
 
 There is also an exact bound on the covered image.  Let $\mathcal C$ be the class of
-literal singleton lists printed from covered tables.  From the component $U$ of $T=T\cap U$, recover the number of slots from the final arrow ending in the meet $N$.  Earlier
+literal singleton lists printed from covered tables.
+From the component $U$ of $T=T\cap U$, recover the number of slots from the final arrow ending in the meet $N$.  Earlier
 domains $Y,H,K,W$ identify the slot kinds.  Read the corresponding domains of $T$.
 A bundle ends at its head after a right-nested tail, and no row starts with a meet.  Strip
 the meets, recover all rows, and invert the role and label indices.  Induction recovers
@@ -786,7 +787,8 @@ For arrows, append the test argument to the spine or the step. Induction
 on typing validates every substitution whose variables pass the context tests.  Under a
 lambda, retain the previous tests, extend the context by the offered argument, apply the
 induction, and undo the head contraction.  Use the identity substitution at level one. Membership there implies $W$
-by induction on types: test an arrow on a variable and use $W(f\,u)\Rightarrow W(f)$.  Thus every typable term reaches weak head form,
+by induction on types: test an arrow on a variable and use $W(f\,u)\Rightarrow W(f)$.
+Thus every typable term reaches weak head form,
 while \cref{eq:guarded-growth} gives an infinite reduction.
 
 \subsection{Preservation along the path to a cycle}\label{c14}
@@ -1405,10 +1407,11 @@ Write $\operatorname{Part}(X,Y)$ if $Y$ follows from $X$ by zero or more outer m
 finite-prefix columns $F,G,H$, an exposure chooses a finite-prefix column $Z$ with
 $\operatorname{Part}(F(r),Z(r))$ everywhere.  Put
 $B=G(r)\to H(r)$.  For every $r$, either $Z(r)=B$ or there are an index $i$
-and a depth $n$ such that
+and a depth $n$ such that, throughout the cylinder of rows $s$ agreeing with $r$
+below $n$,
 \begin{equation}
   Z(s)=\operatorname{mark}(i,s(n))
-  \quad\text{for every }s\text{ agreeing with }r\text{ below }n,
+  \quad(s_{<n}=r_{<n}),
   \qquad
   \operatorname{Part}(\operatorname{value}(n,i),B).
   \label{eq:traces-column-exposure}

@@ -138,9 +138,10 @@ maximum of the successor bounds, with empty maximum zero. Conversely
 induct on the bound.
 
 For soundness, a \emph{candidate} is a subset of \(\SN\) closed under
-reduction and every free-variable renaming. It contains every
-non-abstraction all of whose immediate reducts belong to it, hence
-every variable. Interpret atoms by \(\SN\), meets by set intersection
+reduction, every free-variable renaming and \emph{neutral expansion}.
+The last clause requires membership of any non-abstraction whose
+immediate reducts all belong to the set. Thus every variable belongs.
+Interpret atoms by \(\SN\), meets by set intersection
 and arrows by
 \[
  X\Rightarrow Y =
@@ -439,20 +440,38 @@ Define
 \\
  M_b&=\lambda p\,n.\mathsf{Search}\,(Q\,p\,n).
 \end{align*}
-For normalizing \(s\) and representatives \(x,y\), a round
-\(F\,s\,x\,y\) reaches \(I\) on success and \(s\,s\,x\,(U\,y)\)
-on failure. The recursive continuation has variable head \(r\) in
-its body and normalizing arguments. Both continuations therefore
-normalize before selection. Only the selected one receives \(s\).
+A round has a nonempty path of reversible head steps. More precisely,
+for \(s\in\SN\) and representatives \(x,y\) of \(i,k\) we have
+\[
+ F\,s\,x\,y\longrightarrow^+
+ \begin{cases}
+ I & b(i,k)=0,\\
+ s\,s\,x\,(U\,y) & b(i,k)\ne 0 .
+ \end{cases}
+\]
+The first three contractions consume \(s,x,y\), all in \(\SN\).
+Follow the Boolean path with the two continuations and \(s\) still
+as arguments. Each continuation is in \(\SN\) even before we know
+which is selected. In the recursive one the head \(r\) is a variable,
+so reductions under its binder can only reduce the arguments, including
+the representative \(U\,y\). The Boolean consumes these two normalizing
+continuations. Only then does the selected one consume \(s\).
+This accounts for every contracted argument along the path.
 
-First test a variable \(s\) and both inputs \(Z\). The failure endpoint
-has variable head \(s\) and normalizing arguments \(s,Z,U\,Z\).
-The success endpoint is \(I\). Reversal gives normalization of the
-whole test, hence of its subterm \(F\). Now put \(s=F\).
-If there is a witness, reverse the rounds from \(I\) at the first
-success. Otherwise concatenate the nonempty failing rounds.
-The initial steps of \(M_b\,N(p)\,N(n)\) are also reversible. Their
-arguments are representatives, including \(Q\,N(p)\,N(n)\) for \(L(p,n)\).
+First take a variable \(s\) and \(x=y=Z\). Both possible endpoints
+normalize, since the second has variable head and normalizing arguments.
+Reversing the path gives normalization of the whole test and hence of
+its subterm \(F\). We may now use \(s=F\).
+
+Fix \(x\) and a witness \(j\) for \(i\). For \(k\le j\), induct on
+\(j-k\) to prove \(F\,F\,x\,N(k)\in\SN\). At \(k=j\) the endpoint
+is \(I\). At a smaller index it is \(I\) or the next call, in \(\SN\)
+by induction. Reverse the round step by step. Each reversal proves
+strong normalization of the entire source, including reductions
+outside the chosen path. Without a witness, concatenate the nonempty
+failing rounds. Finally, the initial steps of \(M_b\,N(p)\,N(n)\)
+are reversible, since their arguments are representatives, including
+\(Q\,N(p)\,N(n)\) for \(L(p,n)\).
 \end{proof}
 
 Translate closed terms to application trees of
@@ -543,6 +562,10 @@ Assign each node atom all painted ordinary result types of its subtree
 as \emph{requests}. Give \(D_n=16n+14\) all such requests for \(V_n\).
 Give \(X\) exactly the requests \(D_n\to o\). Other atoms have empty
 request sets. Write \(\mathcal R\) for this assignment.
+The row index never selects a different term. Only the types and the
+typing derivations may vary. In particular, when an application
+introduces a fresh choice, every earlier finite-prefix choice must
+remain available. This is why we quantify over all rows at once.
 Only node atoms, \(D_n\) and \(X\) will require collection of requests.
 These sets are nonempty. Indeed, \(t\,V_0\) contains \(t,Z_0\) and
 \(t\,V_1\) also contains \(U_0\). All their subtrees and each \(V_n\)
@@ -1224,6 +1247,19 @@ machine proof for unsafety, as well as the earlier reductions and
 their separate dependencies. No theorem of this article imports an
 external undecidability theorem.
 
+In \cref{thm:tables}, \texttt{Basis} generates a family of tables,
+one for each equation list, by the four grammar rules. The two
+evaluations are at \(E\) and the empty list. The formal context
+defaults to atom \(0\) beyond its finite prefix. A closed subject
+uses none of these entries. The constructors of \texttt{Bundle}
+give exactly the nonempty binary meets of self-arrows on arrows.
+Thus \texttt{Marked} says that some such \(D\) gives \(D\to A\in X\).
+The predicate \texttt{AcceptsUnit} at the empty list expands to
+\(\exists c,d,\ c\to d\in Y\ \land\ c\in J\). It is independent of
+\(D\), so moving the existential in the premise to a universal
+outside the implication gives exactly \texttt{RestrictedTest} in
+the displayed form.
+
 Lean~4.33.1 checks the formalization with no third-party Lean library.
 The \href{https://github.com/mhenglein/TLCA-11-intersection-type-normalization/blob/47b350d482f499d27d9d6abe51e9d43ae28f4d04/formal/audit.json}{axiom inventory}
 specifies the exact dependencies for each of \(391\) declarations.
@@ -1245,7 +1281,8 @@ No priority or external peer review is claimed.
 \noindent\textit{Main results} (\cref{m1}).
 \Lean{formal/FrontierResearch/Complete.lean}{safe_iff_no_new_terms}{88}{Term inclusion},
 \Lean{formal/FrontierResearch/Identity.lean}{tlca11}{53}{Type criterion},
-\Lean{formal/FrontierResearch/OneEquation/Conflict.lean}{no_unsafe_singleton_recognizer}{21}{Recognition},
+\Lean{formal/FrontierResearch/Counter/Diagonal.lean}{no_singleton_recognizer}{21}{Safety recognition},
+\Lean{formal/FrontierResearch/OneEquation/Conflict.lean}{no_unsafe_singleton_recognizer}{21}{Unsafety recognition},
 \Lean{formal/FrontierResearch/OneEquation/Degree.lean}{pi_two_complete}{69}{One equation}.
 
 \noindent\textit{Assignment and normalization} (\cref{m2}).
@@ -1270,6 +1307,10 @@ No priority or external peer review is claimed.
 \noindent\textit{Type tables} (\cref{m4}).
 \Lean{formal/FrontierResearch/Tables.lean}{table_app}{79}{Operations},
 \Lean{formal/FrontierResearch/Basis.lean}{Basis}{11}{Grammar},
+\Lean{standalone/OneRedex/Guard.lean}{Bundle}{10}{Bundle},
+\Lean{formal/FrontierResearch/Identity.lean}{Marked}{8}{Premise},
+\Lean{formal/FrontierResearch/Basis.lean}{AcceptsUnit}{20}{Conclusion},
+\Lean{formal/FrontierResearch/Identity.lean}{RestrictedTest}{11}{Test},
 \Lean{formal/FrontierResearch/Basis.lean}{Basis.realize}{40}{Realization},
 \Lean{formal/FrontierResearch/Basis.lean}{accepts_iff}{94}{Match},
 \Lean{formal/FrontierResearch/Identity.lean}{tlca11}{53}{Exact condition},
@@ -1427,5 +1468,5 @@ and \href{https://arxiv.org/pdf/2603.04004\#page=15}{sensibility}.
 \phantomsection
 \addcontentsline{toc}{section}{References}
 \bibliographystyle{plain}
-\bibliography{references}
+{\small\interlinepenalty=10000\bibliography{references}}
 \end{document}

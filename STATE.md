@@ -1,12 +1,12 @@
 # Research state
 
-13 December 2026 · [Main paper](output/pdf/tlca11.pdf) · [Companion](output/pdf/tlca11-safety.pdf) · [LaTeX and build](paper/README.md) · [Original problem](research/problem.md) · [Proof revision](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/tree/47b350d482f499d27d9d6abe51e9d43ae28f4d04) · [Latest review](reviews/2026-12-13-models.md)
+13 December 2026 · [Main paper](output/pdf/tlca11.pdf) · [Companion](output/pdf/tlca11-safety.pdf) · [LaTeX and build](paper/README.md) · [Original problem](research/problem.md) · [Proof revision](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/tree/47b350d482f499d27d9d6abe51e9d43ae28f4d04) · [Latest review](reviews/2026-12-13-journal.md)
 
 **Which equations are safe?** In the chosen Curry-style system D, exactly those that type [no new terms](research/claims/C027.md). The [test on type tables](research/claims/C004.md) checks one shape of call. It is exact and infinite. The [original sheet](https://tlca.di.unito.it/opltlca/problem11.pdf) asks for a condition and leaves the base typing rules implicit.
 
-**Can an algorithm decide safety?** Safety is Π⁰₂-complete. [Q022](research/questions/Q022.md) is resolved. See [pages 35–45](output/pdf/tlca11-safety.pdf#page=35), the [Lean theorem](formal/FrontierResearch/Total/Completeness.lean) and [issue 87](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/87). The classification covers all finite lists and both primitive and register-decidable tests. The tape and register comparison is an [ordinary argument](sources/README.md#exact-degree-for-finite-lists).
+**Can an algorithm decide safety?** Safety is Π⁰₂-complete. [Q022](research/questions/Q022.md) is resolved. See [Companion, §§9–10](output/pdf/tlca11-safety.pdf#page=32), the [Lean theorem](formal/FrontierResearch/Total/Completeness.lean) and [issue 87](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/87). The classification covers all finite lists and both primitive and register-decidable tests. The tape and register comparison is an [ordinary argument](sources/README.md#exact-degree-for-finite-lists).
 
-Neither safety nor unsafety is recognizable for arbitrary finite equation lists. [Q007](research/questions/Q007.md) and [Q017](research/questions/Q017.md) are resolved. Both results hold for **one equation**. [Q021](research/questions/Q021.md) is resolved. See [the proof on pp. 46–49](output/pdf/tlca11-safety.pdf#page=46), [the exact register theorem](formal/FrontierResearch/OneEquation/Conflict.lean) and [issue 86](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/86).
+Neither safety nor unsafety is recognizable for arbitrary finite equation lists. [Q007](research/questions/Q007.md) and [Q017](research/questions/Q017.md) are resolved. Both results hold for **one equation**. [Q021](research/questions/Q021.md) is resolved. See [the proof in §11](output/pdf/tlca11-safety.pdf#page=43), [the exact register theorem](formal/FrontierResearch/OneEquation/Conflict.lean) and [issue 86](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/86).
 
 ## What is proved
 
@@ -30,9 +30,11 @@ Neither safety nor unsafety is recognizable for arbitrary finite equation lists.
 
 ## Scope and remaining work
 
-All questions in the current [registry](research/INDEX.md) have an outcome. The [answer to issue 4](output/pdf/tlca11.pdf#page=13) concerns literal intersection and the specified arrow on candidates. Other operations or a different congruence would be separate problems. The [fixed-context attempt](notes/2026-12-12-candidates.md) remains a useful failed construction. External peer review is outstanding.
+All questions in the current [registry](research/INDEX.md) have an outcome. The [answer to issue 4](output/pdf/tlca11.pdf#page=11) concerns literal intersection and the specified arrow on candidates. Other operations or a different congruence would be separate problems. The [fixed-context attempt](notes/2026-12-12-candidates.md) remains a useful failed construction. External peer review is outstanding.
 
 ## Evidence and ownership
+
+[Issue 123](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/123) records the journal-style edition, the [internal reading and checks](reviews/2026-12-13-journal.md) and the public source archive. The [publication rules](AGENTS.md#publishing-the-papers) apply to both manuscripts. The mathematical claims and audited Lean sources are unchanged.
 
 [A016](research/approaches/A016.md) records [issue 4](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/4). [Issue 119](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/119) records the academic edition. The [full audit](formal/audit.json) checks 391 declarations with Lean 4.33.1. The [standalone checks](standalone/README.md) cover 332 decision and model results and 15 witness results. All three include fresh kernel replay. See the [clean proof receipt](results/models-check.json), [model review](reviews/2026-12-13-models.md), [singleton review](reviews/2026-12-13-single.md), [branch inventory](notes/2026-12-13-branches.md) and [proof guide](https://mhenglein.github.io/TLCA-11-intersection-type-normalization/proofs.html).
 

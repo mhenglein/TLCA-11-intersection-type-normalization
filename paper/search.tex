@@ -257,11 +257,13 @@ Compile a primitive expression to an open term taking representatives for all
 its free variables. Constants use $N$, projections use variables, and
 successor uses $U$. For a loop of length $l$ starting at $a$, let $B(i,x)$ be
 the compiled body with current index $i$, accumulator $x$, and the old inputs.
-Apply the representative of $l$ to the step below and the initial pair of
-$Z$ and the representative of $a$. Project the second component with $Z$.
+For representatives $m$ of $l$ and $v$ of $a$, use the step $H$ and
+compile the entire loop as
 \[
-  \lambda p.\,p\,(\lambda i\,x.\,p\,\langle U\,i,B(i,x)\rangle).
+  H=\lambda p.\,p\,(\lambda i\,x.\,\langle U\,i,B(i,x)\rangle),
+  \qquad m\,H\,\langle Z,v\rangle\,Z .
 \]
+The initial pair carries index zero. The last $Z$ projects the final accumulator.
 At stage $j$, use the predicate for $(j,\text{actual accumulator})$. The
 body induction sends each representative pair of inputs to the required next
 pair. The handler normalizes by testing it on canonical numerals and taking a
@@ -305,18 +307,17 @@ meta-level substitution. Let $I=\lambda x.x$ and let $U$ be as in
 \]
 
 Throughout, normalization means strong normalization. Suppose $s$ normalizes
-and $x,y$ represent $n,k$. The following path has at least one admissible
-step, with all its other arguments normalizing:
+and $x,y$ represent $n,k$. The following nonempty path consists entirely of admissible head steps.
 \begin{equation}
   F\,s\,x\,y
-  \;\longrightarrow^{*}\;
+  \;\longrightarrow^{+}\;
   \begin{cases}
     I, & T(n,k)=0,\\
     s\,s\,x\,(U\,y), & T(n,k)\ne0.
   \end{cases}
 \label{eq:search-round}
 \end{equation}
-The selected Boolean receives the two continuations and then $s$. Both
+The Boolean selects one of the two continuations. Only that continuation receives $s$. Both
 continuations normalize. For the recursive continuation, its body has a
 variable head and normalizing arguments, including $U\,y$. It duplicates its
 own input only when it receives $s$, and the resulting term need not
@@ -503,13 +504,14 @@ at $i$ with right child at $j$, let $R(i,j)$ be the code of the pair
   X,\quad X\cap(a(j)\to a(i)),
   \qquad X=a(i+1).
 \]
-Let $C(t,i)$ be the encoded list of $t$ at $i$, and put
-$p(r,b)=\operatorname{atom}(16i+2r+1+b)$. For $S$, use
+Let $C(t,i)$ be the encoded list of $t$ starting at node $i$.
+At a leaf with index $i$, set
+$p_i(r,b)=\operatorname{atom}(16i+2r+1+b)$. For $S$, use
 \[
-  W(b)=T(p(0,b),p(1,b),p(2,b),p(3,b)),
+  W_i(b)=T(p_i(0,b),p_i(1,b),p_i(2,b),p_i(3,b)),
 \]
-and for $K$ use $W(b)=J(p(0,b),p(1,b))$, as in \cref{c21}. At a leaf take
-$X=W(0)\cap W(1)$. With type codes from \cref{c3}, and with $++$ denoting
+and for $K$ use $W_i(b)=J(p_i(0,b),p_i(1,b))$, as in \cref{c21}. Take
+$X=W_i(0)\cap W_i(1)$. With type codes from \cref{c3}, and with $++$ denoting
 coded append,
 \[
 \begin{aligned}
@@ -698,7 +700,8 @@ More explicitly, let
 and output the header followed by
 $C(Z,1)++C(U,i)++C(t,j)$. Here $C(\mathord{-},\mathord{-})$ denotes the
 list from \cref{c34}. Its variable final part puts the first numeral node at
-$j+1+\operatorname{size}(M)$, and each successor layer advances by
+$j+1+\operatorname{size}(\widehat M)$, where $\widehat M$ is the
+translated tree of $M$. Each successor layer advances by
 $1+\operatorname{size}(U)$.
 
 \subsubsection{Safety implies that all calls terminate}
@@ -903,9 +906,10 @@ Define $P$ on columns by well-founded recursion. Its defining property is
 \label{eq:candidate-recursion}
 \end{equation}
 At a slot $i$, these are precisely the tests where, in each row, some
-$T\in R(i)$ has $G(r)\to H(r)$ as a part. Forwards, $\operatorname{Pick}$ at
-$i$ supplies $i$ or a requested arrow. The unmarked $i$ fails both alternatives
-of $\operatorname{View}$. Backwards, take $Z=G\to H$, which is a column since
+$T\in R(i)$ has $G(r)\to H(r)$ as a part. Indeed, leaving $Z(r)=i$ without opening a request satisfies neither
+branch of $\operatorname{View}$. A request must be opened, and none of its
+parts is an active mark. Thus the selection must be a literal arrow.
+Conversely, take $Z=G\to H$, which is a column since
 $G$ and $H$ are columns.
 
 \subsection{Well-founded recursion}
@@ -1534,7 +1538,8 @@ $t$, and only now take $n=h(t)$. The preceding results give
   Q\text{ does not accept }n.
 \]
 Indeed, $Q$ accepts $n$ exactly when its translated search on that numeral
-normalizes strongly. This is exactly when the singleton is safe. By assumption, $R$ accepts the printed code exactly when the singleton is unsafe. Therefore
+normalizes strongly. This is exactly when the singleton is safe. By assumption,
+$R$ accepts the printed code exactly when the singleton is unsafe. Therefore
 every program that avoids false positives on the promised inputs must miss an
 unsafe singleton from this family. The argument supplies no particular missed
 input.
@@ -1601,8 +1606,9 @@ $[P(E)]$. No converse for arbitrary lists is needed.
 By the preceding recovery argument, safety forces strong normalization of
 each $t\,V_n$. By \cref{c36} each such call strongly normalizes precisely
 when its search has a witness. When all searches succeed the model gives
-safety of the list, so \cref{lem:pack} proves safety of its packing. Both
-the list printer and the recursion defining $P$ are primitive recursive.
+safety of the list, so \cref{lem:pack} proves safety of its packing. The list
+printer and the numerical packing map $E\mapsto P(E)$ of \cref{c48}
+are both primitive recursive.
 \end{proof}
 
 For example, require $p\ne n+1$ and $k=n$. At $p=0$, the equation is safe

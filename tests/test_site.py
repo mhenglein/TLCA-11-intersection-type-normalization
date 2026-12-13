@@ -38,6 +38,21 @@ class ReaderSiteTests(unittest.TestCase):
             for file in site.PAPERS:
                 self.assertEqual((root / file).read_bytes(), (ROOT / "output/pdf" / file).read_bytes())
 
+    def test_archive_has_manuscript_inputs(self):
+        files = set(site.MANUSCRIPTS)
+        for pdf in site.PAPERS:
+            tex = Path("paper", pdf).with_suffix(".tex")
+            self.assertIn(str(tex), files)
+            source = (ROOT / tex).read_text()
+            self.assertIn(r"\documentclass[11pt,a4paper]{article}", source)
+            self.assertIn(r"\usepackage{tlca11}", source)
+            self.assertIn(r"\bibliography{references}", source)
+        self.assertIn("paper/tlca11.sty", files)
+        self.assertIn("sources/references.bib", files)
+        for tex in (ROOT / "paper").glob("*.tex"):
+            for name in re.findall(r"\\input\{([^}]+)\}", tex.read_text()):
+                self.assertIn(str(Path("paper", name).with_suffix(".tex")), files)
+
     def test_wrong_declaration_or_stale_position_fails(self):
         item = {"name": "FrontierResearch.tlca11", "file": "formal/FrontierResearch/Identity.lean",
                 "line": 99999, "type": "FiniteSafe E ↔ RestrictedTest E"}

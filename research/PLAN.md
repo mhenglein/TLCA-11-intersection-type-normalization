@@ -26,3 +26,5 @@ The [academic edition](https://github.com/mhenglein/TLCA-11-intersection-type-no
 ## Publication requirement
 
 From 13 December 2026 onward, [issue 107](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/107) requires editable, compilable LaTeX for both current papers and every later revision. Keep each source, its local style, figures, references and matching compiled PDF on public main. The README must link directly to the sources and PDFs. Build from clean source, verify the layout and citations, then verify public bytes and links before declaring publication complete.
+
+Follow the [publication rules](../AGENTS.md#publishing-the-papers) for this edition and later updates. [Issue 123](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/123) records the conversion, the [internal reading](../reviews/2026-12-13-journal.md), both clean builds and the public download. Keep the technical companion and main article consistent.

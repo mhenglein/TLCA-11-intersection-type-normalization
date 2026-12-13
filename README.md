@@ -1,12 +1,12 @@
 # TLCA 11 · Which equations preserve normalization?
 
-[**Read the paper**](output/pdf/tlca11.pdf) · [Main LaTeX](paper/tlca11.tex) · [Technical companion](output/pdf/tlca11-safety.pdf) · [Companion LaTeX](paper/tlca11-safety.tex) · [Browse Lean proofs](https://mhenglein.github.io/TLCA-11-intersection-type-normalization/proofs.html) · [Results](docs/results.md) · [Verify](#verify) · [Cite](CITATION.cff)
+[**Read the paper**](output/pdf/tlca11.pdf) · [Main LaTeX](paper/tlca11.tex) · [Technical companion](output/pdf/tlca11-safety.pdf) · [Companion LaTeX](paper/tlca11-safety.tex) · [LaTeX download](https://mhenglein.github.io/TLCA-11-intersection-type-normalization/tlca11-latex.zip) · [Browse Lean proofs](https://mhenglein.github.io/TLCA-11-intersection-type-normalization/proofs.html) · [Results](docs/results.md) · [Verify](#verify) · [Cite](CITATION.cff)
 
 **Safety is [Π⁰₂-complete even for one equation](formal/FrontierResearch/OneEquation/Degree.lean).** One fixed equation can ask whether a search succeeds on every input. [No program recognizes exactly the unsafe ones](formal/FrontierResearch/OneEquation/Conflict.lean), even if it may run forever on safe cases. Correctness is required only on valid codes of lists of length one.
 
 **What does TLCA 11 ask?** [Which equations preserve strong normalization?](https://tlca.di.unito.it/opltlca/problem11.pdf) In [our Curry-style system D](research/problem.md) with fixed atoms, the answer is [exactly those that type no new terms](formal/FrontierResearch/Complete.lean). Context and type may change. The [type-table test](research/claims/C004.md) is infinite. [David and Nour, §6(1)](https://arxiv.org/pdf/0905.1032#page=13) already reported the printed pair safe.
 
-**New for [issue 4](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/4)** · One safe equation has no model in the exact [candidate interpretation](formal/FrontierResearch/Sound.lean). Each of two equations is safe alone. Together they type a loop. [Proof, pp. 13–14](output/pdf/tlca11.pdf#page=13) · [Lean counterexample](formal/FrontierResearch/ShapeTest/Separation.lean)
+**New for [issue 4](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/4)** · One safe equation has no model in the exact [candidate interpretation](formal/FrontierResearch/Sound.lean). Each of two equations is safe alone. Together they type a loop. [Proof in §7](output/pdf/tlca11.pdf#page=11) · [Lean counterexample](formal/FrontierResearch/ShapeTest/Separation.lean)
 
 ## One term, two outcomes
 
@@ -18,13 +18,15 @@ Here `H = λx.z x x`, `B = z H H`, `F = λz.z W B` and `B′ = B[I/z]`. Every un
 
 ## Verify
 
+With Tectonic 0.17.0 and Python 3.12, follow the [setup instructions](paper/README.md#rebuild) and run `.venv/bin/python paper/build.py --check` to compare both PDFs with clean builds.
+
 With [Lean 4.33.1](formal/lean-toolchain) and Python 3.12, run the complete library check and fresh kernel replay.
 
 ```sh
 python3.12 scripts/check_formal.py
 ```
 
-[Build both PDFs](paper/README.md#rebuild) · [Download the LaTeX project](https://mhenglein.github.io/TLCA-11-intersection-type-normalization/tlca11-latex.zip) · [Standalone Bash checks](standalone/README.md) · [Clean reproduction](docs/reproduction.md) · [Axiom inventory](formal/audit.json) · [Review](reviews/2026-12-13-models.md) · [Research state](STATE.md) · [Contribute](CONTRIBUTING.md)
+[Build both PDFs](paper/README.md#rebuild) · [Publication checks](reviews/2026-12-13-journal.md) · [Standalone Bash checks](standalone/README.md) · [Clean reproduction](docs/reproduction.md) · [Axiom inventory](formal/audit.json) · [Review](reviews/2026-12-13-models.md) · [Research state](STATE.md) · [Contribute](CONTRIBUTING.md)
 
 [![Lean checks](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/actions/workflows/formal.yml/badge.svg?branch=main)](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/actions/workflows/formal.yml)
 

@@ -1,37 +1,47 @@
-# Which equations preserve normalization?
+# Strong normalization with one intersection-type equation
 
-Read the [20-page paper](../output/pdf/tlca11.pdf) first. The [51-page companion](../output/pdf/tlca11-safety.pdf) expands the proof. Both PDFs have bookmarks. Footer links open specific Lean declarations and cited sources. The paper states separately which comparisons with standard computability theory are on paper.
+Read the [main article](../output/pdf/tlca11.pdf) first. The [technical companion](../output/pdf/tlca11-safety.pdf) gives the full constructions and negative examples. Both PDFs have clickable references, bookmarks and a verification appendix with links to Lean.
 
-Edit the [main paper](tlca11.tex) and [companion](tlca11-safety.tex) directly in LaTeX. Both use [one local style](tlca11.sty). All displays, examples and citations are in the manuscripts. Neither needs external figures or a bibliography processor. The [BibTeX file](../sources/references.bib) gives the full reference data.
-
-| Question | Paper | Companion |
+| Question | Main article | Companion |
 | --- | --- | --- |
-| What exactly is the condition? | [pp. 1–4](../output/pdf/tlca11.pdf) | [pp. 9–10](../output/pdf/tlca11-safety.pdf#page=9) |
-| Why is the printed pair safe? | [p. 5](../output/pdf/tlca11.pdf#page=5) | [p. 11](../output/pdf/tlca11-safety.pdf#page=11) |
-| Can a program decide safety? | [pp. 6–10](../output/pdf/tlca11.pdf#page=6) | [pp. 35–45](../output/pdf/tlca11-safety.pdf#page=35) |
-| Can one equation express the same problem? | [pp. 11–12](../output/pdf/tlca11.pdf#page=11) | [pp. 46–49](../output/pdf/tlca11-safety.pdf#page=46) |
-| Are candidate solutions necessary? | [pp. 13–14](../output/pdf/tlca11.pdf#page=13) | [pp. 50–51](../output/pdf/tlca11-safety.pdf#page=50) |
-| Where are the induction details? | [pp. 15–18](../output/pdf/tlca11.pdf#page=15) | [pp. 28–31](../output/pdf/tlca11-safety.pdf#page=28) and [pp. 39–44](../output/pdf/tlca11-safety.pdf#page=39) |
-| What is formalized? | [pp. 19–20](../output/pdf/tlca11.pdf#page=19) | [Register model, p. 4](../output/pdf/tlca11-safety.pdf#page=4) and [numerical proof check, p. 45](../output/pdf/tlca11-safety.pdf#page=45) |
+| Which equations are safe? | [§3.1](../output/pdf/tlca11.pdf#page=3) | [§3](../output/pdf/tlca11-safety.pdf#page=9) |
+| Why is the example on the sheet safe? | [§3.3](../output/pdf/tlca11.pdf#page=5) | [§3.2](../output/pdf/tlca11-safety.pdf#page=11) |
+| Can an algorithm decide safety? | [§4.1](../output/pdf/tlca11.pdf#page=5) | [§9](../output/pdf/tlca11-safety.pdf#page=32) |
+| How does the proof handle all typings? | [§5.1](../output/pdf/tlca11.pdf#page=8) | [§10](../output/pdf/tlca11-safety.pdf#page=36) |
+| Why is one equation enough? | [§6.1](../output/pdf/tlca11.pdf#page=10) | [§11](../output/pdf/tlca11-safety.pdf#page=43) |
+| Is an exact candidate model necessary? | [§7](../output/pdf/tlca11.pdf#page=11) | [§12](../output/pdf/tlca11-safety.pdf#page=46) |
+| Where are the induction details? | [Appendix A](../output/pdf/tlca11.pdf#page=14) | [§7.3](../output/pdf/tlca11-safety.pdf#page=25) |
+| What did Lean check? | [Appendix C](../output/pdf/tlca11.pdf#page=17) | [Appendix A](../output/pdf/tlca11-safety.pdf#page=48) |
 
-For the earlier single-equation reduction see companion pp. 1–8 and 12. Pages 13–20 examine cycles, growth and discarded arguments. Pages 21–26 cover the paired types for S,K trees. Pages 27–34 give the diagonal argument, bracket abstraction, search and coding. The [source guide](../sources/README.md) records prior work, hypotheses and the ordinary tape comparison.
+The companion develops the earlier register reduction in §§1–2 and the rewriting alternative in §3.3. Sections 4–5 examine cycles, growing terms and discarded arguments. Sections 6–8 develop the tree reduction, diagonal search and coding. The [source guide](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/blob/main/sources/README.md) records attribution, hypotheses and the ordinary tape comparison.
 
 ## Rebuild
 
-Use [Tectonic 0.17.0](https://github.com/tectonic-typesetting/tectonic/releases/tag/tectonic%400.17.0) and Python 3.12 at the root of the repository or the [source download](https://mhenglein.github.io/TLCA-11-intersection-type-normalization/tlca11-latex.zip). The first run fetches TeX packages and DejaVu fonts through Tectonic. The archive contains only project files.
+Install [Tectonic 0.17.0](https://github.com/tectonic-typesetting/tectonic/releases/tag/tectonic%400.17.0) and Python 3.12. From the repository root or the root of the extracted [LaTeX project](https://mhenglein.github.io/TLCA-11-intersection-type-normalization/tlca11-latex.zip), set up the Python environment once.
 
 ```sh
 python3.12 -m venv .venv
 .venv/bin/python -m pip install -r paper/requirements.txt
+```
+
+Build both PDFs with one command.
+
+```sh
 .venv/bin/python paper/build.py
 ```
 
-The command builds both manuscripts in sequence, then writes the results in `output/pdf/`. To edit just one paper, run `tectonic tlca11.tex` or `tectonic tlca11-safety.tex` inside `paper/`. Use the Python command for release builds. It fixes the build date and rejects layout warnings, missing glyphs, incorrect bookmarks, incomplete pages and link mismatches.
+The first run fetches TeX packages and Latin Modern fonts through Tectonic. The script stages the manuscripts, local style and bibliography in a fresh directory, runs LaTeX and BibTeX, checks both results and writes them to `output/pdf/`. Add `--offline` once all resources are cached. A build from the download needs no Lean installation or Git checkout.
 
-In a full checkout, verify both tracked PDFs without modifying them.
+In a full checkout, compare clean builds with the published files without modifying them.
 
 ```sh
 .venv/bin/python paper/build.py --check
 ```
 
-This also checks every named Lean link against the local declaration and line. Keep the [proof revision](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/tree/47b350d482f499d27d9d6abe51e9d43ae28f4d04) in the style, paper p. 19 and companion p. 12 in sync when linked declarations move. Use `--offline` once Tectonic has cached all resources. The source download can build both papers without the Lean files. Use the [repository](https://github.com/mhenglein/TLCA-11-intersection-type-normalization) for proof checks, the checked PDFs and the linked research records.
+The checks cover page geometry, text, missing glyphs, references, bookmarks, link positions and targets. In the full repository they also compare each linked Lean declaration name and line with the local source. For the proof and axiom checks see the [reproduction guide](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/blob/main/docs/reproduction.md).
+
+## Editing
+
+The authoritative sources are the [article](tlca11.tex) and [companion](tlca11-safety.tex). The companion includes [trace and tree arguments](traces.tex) and [search, classification and model arguments](search.tex). Both papers use the [shared style](tlca11.sty) and [BibTeX database](../sources/references.bib). There are no external figures.
+
+Follow the [publication rules](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/blob/main/AGENTS.md#publishing-the-papers). Keep the [proof revision](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/tree/47b350d482f499d27d9d6abe51e9d43ae28f4d04) in the style and the printed verification appendices in sync. Inspect the rendered pages and update reading-guide links after changes. Run `python3.12 scripts/site.py` in a committed checkout to generate the public guide and `work/site/tlca11-latex.zip`.
