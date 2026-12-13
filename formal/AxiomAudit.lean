@@ -480,3 +480,165 @@ import FrontierResearch
 #print axioms FrontierResearch.SNDiag.no_unsafe_recognizer
 #check FrontierResearch.SNDiag.missed
 #print axioms FrontierResearch.SNDiag.missed
+#check FrontierResearch.Total.search_at
+#print axioms FrontierResearch.Total.search_at
+#check FrontierResearch.Total.pairApply_at
+#print axioms FrontierResearch.Total.pairApply_at
+#check FrontierResearch.Total.binary_test
+#print axioms FrontierResearch.Total.binary_test
+#check FrontierResearch.Total.binary
+#print axioms FrontierResearch.Total.binary
+#check FrontierResearch.Total.comp_typed
+#print axioms FrontierResearch.Total.comp_typed
+#check FrontierResearch.Total.tower_fun
+#print axioms FrontierResearch.Total.tower_fun
+#check FrontierResearch.Total.iter_steps
+#print axioms FrontierResearch.Total.iter_steps
+#check FrontierResearch.Total.iter_eq_num
+#print axioms FrontierResearch.Total.iter_eq_num
+#check FrontierResearch.Total.controls
+#print axioms FrontierResearch.Total.controls
+#check FrontierResearch.Total.calls
+#print axioms FrontierResearch.Total.calls
+#check FrontierResearch.Total.encode
+#print axioms FrontierResearch.Total.encode
+#check FrontierResearch.Cube.Fan.View.down
+#print axioms FrontierResearch.Cube.Fan.View.down
+#check FrontierResearch.Cube.Fan.holds_iff
+#print axioms FrontierResearch.Cube.Fan.holds_iff
+#check FrontierResearch.Cube.Fan.holds_arr
+#print axioms FrontierResearch.Cube.Fan.holds_arr
+#check FrontierResearch.Cube.Fan.split_meet
+#print axioms FrontierResearch.Cube.Fan.split_meet
+#check FrontierResearch.Cube.Fan.Shift.arrow
+#print axioms FrontierResearch.Cube.Fan.Shift.arrow
+#check FrontierResearch.Cube.Fan.Leq.dist
+#print axioms FrontierResearch.Cube.Fan.Leq.dist
+#check FrontierResearch.Cube.Fan.Leq.request
+#print axioms FrontierResearch.Cube.Fan.Leq.request
+#check FrontierResearch.Cube.Fan.Leq.top
+#print axioms FrontierResearch.Cube.Fan.Leq.top
+#check FrontierResearch.Cube.Fan.restore
+#print axioms FrontierResearch.Cube.Fan.restore
+#check FrontierResearch.Cube.Fan.Leq.collect
+#print axioms FrontierResearch.Cube.Fan.Leq.collect
+#check FrontierResearch.Cube.Fan.read_job
+#print axioms FrontierResearch.Cube.Fan.read_job
+#check FrontierResearch.Cube.Fan.test_jobs
+#print axioms FrontierResearch.Cube.Fan.test_jobs
+#check FrontierResearch.Cube.Fan.give_job
+#print axioms FrontierResearch.Cube.Fan.give_job
+#check FrontierResearch.Cube.Fan.give_two
+#print axioms FrontierResearch.Cube.Fan.give_two
+#check FrontierResearch.Cube.Fan.specialize_pair
+#print axioms FrontierResearch.Cube.Fan.specialize_pair
+#check FrontierResearch.Cube.Fan.plentiful
+#print axioms FrontierResearch.Cube.Fan.plentiful
+#check FrontierResearch.Cube.Fan.leaf_s
+#print axioms FrontierResearch.Cube.Fan.leaf_s
+#check FrontierResearch.Cube.Fan.leaf_k
+#print axioms FrontierResearch.Cube.Fan.leaf_k
+#check FrontierResearch.Cube.Fan.req_s
+#print axioms FrontierResearch.Cube.Fan.req_s
+#check FrontierResearch.Cube.Fan.req_k
+#print axioms FrontierResearch.Cube.Fan.req_k
+#check FrontierResearch.Cube.Fan.Models.equal
+#print axioms FrontierResearch.Cube.Fan.Models.equal
+#check FrontierResearch.Cube.Fan.restore_rules
+#print axioms FrontierResearch.Cube.Fan.restore_rules
+#check FrontierResearch.Cube.Fan.fundamental
+#print axioms FrontierResearch.Cube.Fan.fundamental
+#check FrontierResearch.Cube.Fan.Models.safe
+#print axioms FrontierResearch.Cube.Fan.Models.safe
+#check FrontierResearch.Cube.Fan.Profile.call
+#print axioms FrontierResearch.Cube.Fan.Profile.call
+#check FrontierResearch.Cube.Fan.Profile.apply
+#print axioms FrontierResearch.Cube.Fan.Profile.apply
+#check FrontierResearch.Cube.Fan.assign_tree
+#print axioms FrontierResearch.Cube.Fan.assign_tree
+#check FrontierResearch.Total.rich_model
+#print axioms FrontierResearch.Total.rich_model
+#check FrontierResearch.Total.instance_at
+#print axioms FrontierResearch.Total.instance_at
+#check FrontierResearch.Total.All.start
+#print axioms FrontierResearch.Total.All.start
+#check FrontierResearch.Total.All.shift
+#print axioms FrontierResearch.Total.All.shift
+#check FrontierResearch.Total.All.finish
+#print axioms FrontierResearch.Total.All.finish
+#check FrontierResearch.Total.All.realized
+#print axioms FrontierResearch.Total.All.realized
+#check FrontierResearch.Total.all_safe
+#print axioms FrontierResearch.Total.all_safe
+#check FrontierResearch.Total.all_iff
+#print axioms FrontierResearch.Total.all_iff
+#check FrontierResearch.Total.instance_iff
+#print axioms FrontierResearch.Total.instance_iff
+#check FrontierResearch.Total.reduction
+#print axioms FrontierResearch.Total.reduction
+#check FrontierResearch.Total.hard
+#print axioms FrontierResearch.Total.hard
+#check FrontierResearch.Total.sections
+#print axioms FrontierResearch.Total.sections
+#check FrontierResearch.Total.trial_prim
+#print axioms FrontierResearch.Total.trial_prim
+#check FrontierResearch.Total.trial_iff
+#print axioms FrontierResearch.Total.trial_iff
+#check FrontierResearch.Total.unbounded
+#print axioms FrontierResearch.Total.unbounded
+#check FrontierResearch.Total.examples
+#print axioms FrontierResearch.Total.examples
+#check FrontierResearch.Numerical.grab_prim
+#print axioms FrontierResearch.Numerical.grab_prim
+#check FrontierResearch.Numerical.check_prim
+#print axioms FrontierResearch.Numerical.check_prim
+#check FrontierResearch.Numerical.verified
+#print axioms FrontierResearch.Numerical.verified
+#check FrontierResearch.Numerical.proof_prefix
+#print axioms FrontierResearch.Numerical.proof_prefix
+#check FrontierResearch.Numerical.exact_check
+#print axioms FrontierResearch.Numerical.exact_check
+#check FrontierResearch.Numerical.controls
+#print axioms FrontierResearch.Numerical.controls
+#check FrontierResearch.Numerical.tm_inj
+#print axioms FrontierResearch.Numerical.tm_inj
+#check FrontierResearch.Numerical.certified
+#print axioms FrontierResearch.Numerical.certified
+#check FrontierResearch.Numerical.print_list
+#print axioms FrontierResearch.Numerical.print_list
+#check FrontierResearch.Numerical.print_equal
+#print axioms FrontierResearch.Numerical.print_equal
+#check FrontierResearch.Numerical.print_has
+#print axioms FrontierResearch.Numerical.print_has
+#check FrontierResearch.Numerical.print_subject
+#print axioms FrontierResearch.Numerical.print_subject
+#check FrontierResearch.Numerical.rules_work
+#print axioms FrontierResearch.Numerical.rules_work
+#check FrontierResearch.Numerical.read_back
+#print axioms FrontierResearch.Numerical.read_back
+#check FrontierResearch.Numerical.list_iff
+#print axioms FrontierResearch.Numerical.list_iff
+#check FrontierResearch.Numerical.subject_iff
+#print axioms FrontierResearch.Numerical.subject_iff
+#check FrontierResearch.Numerical.inclusion_iff
+#print axioms FrontierResearch.Numerical.inclusion_iff
+#check FrontierResearch.Numerical.primitive
+#print axioms FrontierResearch.Numerical.primitive
+#check FrontierResearch.Numerical.compare_iff
+#print axioms FrontierResearch.Numerical.compare_iff
+#check FrontierResearch.Numerical.upper
+#print axioms FrontierResearch.Numerical.upper
+#check FrontierResearch.Numerical.examples
+#print axioms FrontierResearch.Numerical.examples
+#check FrontierResearch.Total.register_of_primitive
+#print axioms FrontierResearch.Total.register_of_primitive
+#check FrontierResearch.Total.primitive_of_acceptance
+#print axioms FrontierResearch.Total.primitive_of_acceptance
+#check FrontierResearch.Total.register_iff
+#print axioms FrontierResearch.Total.register_iff
+#check FrontierResearch.Total.member
+#print axioms FrontierResearch.Total.member
+#check FrontierResearch.Total.pi_two_complete
+#print axioms FrontierResearch.Total.pi_two_complete
+#check FrontierResearch.Total.register_complete
+#print axioms FrontierResearch.Total.register_complete

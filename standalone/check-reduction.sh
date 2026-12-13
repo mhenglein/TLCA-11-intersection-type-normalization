@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Check just the decision reduction from a clean set of Lean source files.
+# Check the decision and complexity theorems from a clean set of Lean source files.
 set -euo pipefail
 cd "$(dirname "$0")"
 bin="$(lean --print-prefix)/bin"
@@ -9,10 +9,10 @@ version="$("$bin/lean" --version)"
 echo "$version"
 work="$(mktemp -d "${TMPDIR:-/tmp}/one-equation.XXXXXXXX")"
 trap 'rm -rf "$work"' EXIT
-mkdir -p "$work/OneRedex" "$work/FrontierResearch"/{Trace,Marker,Probe,Extract,SSTS,Counter,Degree,Period,Guarded,Loops,Drift,Copy,Uniform,SProbe,Cube,Bracket,SNDiag,Suffix,Choices}
+mkdir -p "$work/OneRedex" "$work/FrontierResearch"/{Trace,Marker,Probe,Extract,SSTS,Counter,Degree,Period,Guarded,Loops,Drift,Copy,Uniform,SProbe,Cube,Bracket,SNDiag,Suffix,Choices,Total,Fan,Numerical}
 cp OneRedex/{Terms,Rules,Guard,Controls,Depth,Certificates,Effective}.lean "$work/OneRedex/"
 cp ../formal/FrontierResearch/{Candidates,Contexts,Tables,Sound,Complete}.lean "$work/FrontierResearch/"
-for folder in Trace Marker Probe Extract SSTS Counter Degree Period Guarded Loops Drift Copy Uniform SProbe Cube Bracket SNDiag Suffix Choices; do
+for folder in Trace Marker Probe Extract SSTS Counter Degree Period Guarded Loops Drift Copy Uniform SProbe Cube Bracket SNDiag Suffix Choices Total Fan Numerical; do
   cp "../formal/FrontierResearch/$folder/"*.lean "$work/FrontierResearch/$folder/"
 done
 cd "$work"
@@ -39,7 +39,13 @@ for mod in OneRedex/{Terms,Rules,Guard,Controls,Depth,Certificates,Effective} \
     FrontierResearch/SNDiag/{Head,Numeral,Pair,Primitive,Choice,Search,Accept} \
     FrontierResearch/Suffix/{Fixed,Iteration,Code} \
     FrontierResearch/Choices/{Run,Storage,Test} \
-    FrontierResearch/SNDiag/{Family,Conflict}; do
+    FrontierResearch/SNDiag/{Family,Conflict} \
+    FrontierResearch/Total/{Syntax,Calls,Encode,Simulation} \
+    FrontierResearch/Fan/{Profiles,Rank,Shift,Order,Requests,Marks,Schedule,Instances} \
+    FrontierResearch/Fan/{Sound,Trees,Alphabet,Closure,Safety} \
+    FrontierResearch/Total/{Hardness,Examples,Matrix} \
+    FrontierResearch/Numerical/{Horn,Types,Rules,Print,Read,Upper,Controls} \
+    FrontierResearch/Total/Completeness; do
   "$bin/lean" -DwarningAsError=true -o "$mod.olean" "$mod.lean"
 done
 cat > ReductionAudit.lean <<'LEAN'
@@ -56,15 +62,18 @@ import FrontierResearch.Uniform.Controls
 import FrontierResearch.SProbe.Tree
 import FrontierResearch.Cube.Controls
 import FrontierResearch.SNDiag.Conflict
+import FrontierResearch.Total.Completeness
 LEAN
 pure=(SSTS.single Counter.singleton growM_not_strong Guarded.start_diverges Guarded.single_start Drift.parameter
       Copy.source Copy.fake_type Copy.cycle
       SProbe.S_typed SProbe.id_failure SProbe.tree_failure SProbe.ordinary Cube.D_path
-      SNDiag.num_closed SNDiag.descent Choices.sound SNDiag.junction)
+      SNDiag.num_closed SNDiag.descent Choices.sound SNDiag.junction
+      Total.comp_typed Total.iter_eq_num Total.controls)
 prop=(growM_typed growM_unsafe Guarded.start_type Guarded.reverse_control
       Guarded.single_equation Guarded.transfer_typing Loops.controls
       Uniform.function_type Uniform.alias_type Uniform.alias_cycle
-      SProbe.tree_typed Cube.Tree.typed Cube.schedule_exists)
+      SProbe.tree_typed Cube.Tree.typed Cube.schedule_exists
+      Total.tower_fun)
 small=(Trace.accepted_unsafe Marker.Valid.safe Marker.transfer Probe.slot_typed SSTS.covered
        Degree.roundtrip Degree.image Degree.checked accepted_reaches_omega
        growTree_step growM_no_reachable_cycle
@@ -84,7 +93,9 @@ small=(Trace.accepted_unsafe Marker.Valid.safe Marker.transfer Probe.slot_typed 
        Bracket.preserves_application SNDiag.Hop.back SNDiag.call SNDiag.num_ok SNDiag.pair_ok
        SNDiag.tick_ok SNDiag.represent SNDiag.choose_path SNDiag.entry_closed SNDiag.round_move
        SNDiag.worker_sn SNDiag.witness SNDiag.stops SNDiag.search_iff SNDiag.at_two SNDiag.never
-       Suffix.count_up Suffix.move SNDiag.of_test)
+       Suffix.count_up Suffix.move SNDiag.of_test
+       Total.search_at Total.iter_steps Total.calls Total.trial_prim Numerical.grab_prim
+       Numerical.check_prim Numerical.certified Numerical.primitive)
 classical=(Probe.extract Probe.safe_iff_no_program Probe.split_safe SSTS.accepts_iff
            SSTS.reduction SSTS.reverse_correct SSTS.controls
            Counter.accepts_iff Counter.accept_table Counter.safe_iff
@@ -104,7 +115,24 @@ classical=(Probe.extract Probe.safe_iff_no_program Probe.split_safe SSTS.accepts
            Choices.select_code Choices.tick_code Choices.primitive Choices.exact_test
            Choices.controls SNDiag.family_code SNDiag.family_safe SNDiag.exact_family
            SNDiag.simulation SNDiag.reduction SNDiag.conflict SNDiag.no_tree_recognizer
-           SNDiag.no_unsafe_recognizer SNDiag.missed)
+           SNDiag.no_unsafe_recognizer SNDiag.missed
+           Total.pairApply_at Total.binary_test Total.binary Total.encode Cube.Fan.View.down
+           Cube.Fan.holds_iff Cube.Fan.holds_arr Cube.Fan.split_meet Cube.Fan.Shift.arrow
+           Cube.Fan.Leq.dist Cube.Fan.Leq.request Cube.Fan.Leq.top Cube.Fan.restore
+           Cube.Fan.Leq.collect Cube.Fan.read_job Cube.Fan.test_jobs Cube.Fan.give_job
+           Cube.Fan.give_two Cube.Fan.specialize_pair Cube.Fan.plentiful Cube.Fan.leaf_s
+           Cube.Fan.leaf_k Cube.Fan.req_s Cube.Fan.req_k Cube.Fan.Models.equal
+           Cube.Fan.restore_rules Cube.Fan.fundamental Cube.Fan.Models.safe Cube.Fan.Profile.call
+           Cube.Fan.Profile.apply Cube.Fan.assign_tree Total.rich_model Total.instance_at
+           Total.All.start Total.All.shift Total.All.finish Total.All.realized Total.all_safe
+           Total.all_iff Total.instance_iff Total.reduction Total.hard Total.sections
+           Total.trial_iff Total.unbounded Total.examples Numerical.verified Numerical.proof_prefix
+           Numerical.exact_check Numerical.controls Numerical.tm_inj Numerical.print_list
+           Numerical.print_equal Numerical.print_has Numerical.print_subject Numerical.rules_work
+           Numerical.read_back Numerical.list_iff Numerical.subject_iff Numerical.inclusion_iff
+           Numerical.compare_iff Numerical.upper Numerical.examples Total.register_of_primitive
+           Total.primitive_of_acceptance Total.register_iff Total.member Total.pi_two_complete
+           Total.register_complete)
 for name in "${small[@]}" "${classical[@]}" "${pure[@]}" "${prop[@]}"; do
   echo "#check FrontierResearch.$name" >> ReductionAudit.lean
   echo "#print axioms FrontierResearch.$name" >> ReductionAudit.lean
@@ -127,4 +155,4 @@ for name in "${prop[@]}"; do
   check_axioms "$name" 'depends on axioms: [propext]'
 done
 "$bin/leanchecker" --fresh ReductionAudit
-echo "Decision proof PASS (181 exact axiom checks, fresh kernel replay)"
+echo "Decision proof PASS (262 exact axiom checks, fresh kernel replay)"
