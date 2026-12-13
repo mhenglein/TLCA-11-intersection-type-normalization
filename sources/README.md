@@ -121,3 +121,11 @@ Checked on 13 December 2026 for [issue 105](https://github.com/mhenglein/TLCA-11
 The new [bibliography entries](references.bib) are `laurent2026logic`, `cerda2026graded` and `laurentnguyen2026`. [SHA-256 records](checksums.tsv) cover the three additional PDFs. Eight earlier files matched their recorded bytes, including the statement, the 2009 report, Barenbaum et al., Bournez, the FSCD comparison, *Sensible Intersection Type Theories*, *Lambda Galore* and *Principal Typing for Intersection Types, Forty-Five Years Later*. No third-party paper is redistributed.
 
 We did not identify the same arbitrary-list classification in the material checked. This bounded search cannot establish priority. No external review, author endorsement or change to the official problem list is implied.
+
+## One equation · 13 December 2026
+
+[Urzyczyn's sheet, p. 1](https://tlca.di.unito.it/opltlca/problem11.pdf) asks for a safety condition. It does not prescribe an algorithm or ask about recognition with one equation. [Q021](../research/questions/Q021.md) is our separate restriction to one fixed ground pair in D. The earlier result about the example in [David and Nour, §6(1)](https://arxiv.org/pdf/0905.1032#page=13) concerns that example.
+
+The untyped pair and its projections are standard. See [Steffen van Bakel, *Type Systems for Programming Languages*, Definitions 1.24–1.25, PDF p. 13](https://www.doc.ic.ac.uk/~svb/TSfPL/notes.pdf#page=13), spring 2001, revised autumn 2022. The [bibliography](references.bib) and [digest](checksums.tsv) identify the copy checked. We use the two projections with *fixed source types* for both domains. This makes the new equation a congruence consequence. Recovering a typing of an expansion then uses the particular tree and call constructions of [C020](../research/claims/C020.md) and [C024](../research/claims/C024.md). The notes supply the untyped operations only.
+
+Searches for intersection-type equations, single equations, strong normalization and TLCA 11, including 2026 results, supplied no independent priority evidence for this restriction. This is a limit of the search. We make no priority claim.
