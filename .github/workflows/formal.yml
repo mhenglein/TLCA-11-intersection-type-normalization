@@ -8,14 +8,18 @@ on:
       - "formal/**"
       - "standalone/**"
       - "scripts/check_formal.py"
+      - "scripts/Export.lean"
       - "tests/test_formal.py"
+      - "docs/lean.json"
       - ".github/workflows/formal.yml"
   pull_request:
     paths:
       - "formal/**"
       - "standalone/**"
       - "scripts/check_formal.py"
+      - "scripts/Export.lean"
       - "tests/test_formal.py"
+      - "docs/lean.json"
       - ".github/workflows/formal.yml"
 
 permissions:
@@ -46,3 +50,8 @@ jobs:
           "$ELAN_HOME/bin/elan" --version
       - name: Run formal checks
         run: python3 scripts/check_formal.py
+      - name: Check searchable Lean signatures
+        working-directory: formal
+        run: |
+          lake env lean ../scripts/Export.lean > "$RUNNER_TEMP/lean.json"
+          cmp -- ../docs/lean.json "$RUNNER_TEMP/lean.json"
