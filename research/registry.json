@@ -730,8 +730,8 @@
       "title": "Is failure of safety recognizable for all finite equation lists?",
       "path": "research/questions/Q017.md",
       "status": "open",
-      "owner": "",
-      "next_step": "Seek a complete failure certificate or a higher lower bound on arbitrary inputs.",
+      "owner": "Codex p11-recog (#52)",
+      "next_step": "Test growth under contexts and substitution, or prove nonrecognizability by a new reduction.",
       "depends_on": [
         "C008",
         "C012",
@@ -746,14 +746,77 @@
       "id": "Q018",
       "title": "Must some typable term under each unsafe theory reach a finite beta cycle?",
       "path": "research/questions/Q018.md",
-      "status": "open",
+      "status": "resolved",
       "owner": "",
-      "next_step": "Find another cyclic subject for the growing theory or exclude all its typable cycles.",
+      "next_step": "See C015 for the counterexample and Q019 for the stronger test.",
+      "depends_on": [
+        "C014",
+        "C015"
+      ],
+      "evidence": [
+        "research/claims/C015.md"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-cycles.md"
+      ]
+    },
+    {
+      "id": "A007",
+      "title": "Test whether a finite cycle witnesses every failure",
+      "path": "research/approaches/A007.md",
+      "status": "completed",
+      "owner": "",
+      "next_step": "No remaining obligation in this scope.",
       "depends_on": [
         "C014"
       ],
       "evidence": [
-        "research/claims/C014.md"
+        "notes/2026-12-13-altcycle.md",
+        "notes/2026-12-13-head-guard.md",
+        "notes/2026-12-13-one-guard.md",
+        "research/claims/C015.md"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-cycles.md"
+      ]
+    },
+    {
+      "id": "C015",
+      "title": "One unsafe equation can exclude every reachable finite cycle",
+      "path": "research/claims/C015.md",
+      "status": "established",
+      "owner": "",
+      "next_step": "No remaining obligation in this scope.",
+      "depends_on": [
+        "C014"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Guarded/Theory.lean",
+        "formal/FrontierResearch/Guarded/Preservation.lean",
+        "formal/FrontierResearch/Guarded/Head.lean",
+        "formal/FrontierResearch/Guarded/Layers.lean",
+        "formal/FrontierResearch/Guarded/Separation.lean",
+        "formal/FrontierResearch/Guarded/Singleton.lean",
+        "output/pdf/tlca11-safety.pdf",
+        "results/guarded-check.json"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-cycles.md"
+      ]
+    },
+    {
+      "id": "Q019",
+      "title": "Can a substitution instance returning within a context witness every failure?",
+      "path": "research/questions/Q019.md",
+      "status": "open",
+      "owner": "Codex p11-growthtest (#60)",
+      "next_step": "Prove soundness, then prove completeness for theories or give a counterexample.",
+      "depends_on": [
+        "C014",
+        "C015"
+      ],
+      "evidence": [
+        "research/claims/C015.md"
       ],
       "reviews": []
     }

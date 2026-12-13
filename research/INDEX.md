@@ -30,6 +30,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: No remaining obligation in this scope.
 
+- [A007: Test whether a finite cycle witnesses every failure](../research/approaches/A007.md) (completed)
+  - Owner: unassigned
+  - Next: No remaining obligation in this scope.
+
 ## Claims
 
 - [C001: The printed equations preserve strong normalization](../research/claims/C001.md) (established)
@@ -85,6 +89,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Next: No remaining obligation in this scope.
 
 - [C014: Covered failures reach a cycle but some divergent subjects never repeat](../research/claims/C014.md) (established)
+  - Owner: unassigned
+  - Next: No remaining obligation in this scope.
+
+- [C015: One unsafe equation can exclude every reachable finite cycle](../research/claims/C015.md) (established)
   - Owner: unassigned
   - Next: No remaining obligation in this scope.
 
@@ -159,9 +167,13 @@ No records yet.
   - Next: No remaining obligation in this scope.
 
 - [Q017: Is failure of safety recognizable for all finite equation lists?](../research/questions/Q017.md) (open)
-  - Owner: unassigned
-  - Next: Seek a complete failure certificate or a higher lower bound on arbitrary inputs.
+  - Owner: Codex p11-recog (#52)
+  - Next: Test growth under contexts and substitution, or prove nonrecognizability by a new reduction.
 
-- [Q018: Must some typable term under each unsafe theory reach a finite beta cycle?](../research/questions/Q018.md) (open)
+- [Q018: Must some typable term under each unsafe theory reach a finite beta cycle?](../research/questions/Q018.md) (resolved)
   - Owner: unassigned
-  - Next: Find another cyclic subject for the growing theory or exclude all its typable cycles.
+  - Next: See C015 for the counterexample and Q019 for the stronger test.
+
+- [Q019: Can a substitution instance returning within a context witness every failure?](../research/questions/Q019.md) (open)
+  - Owner: Codex p11-growthtest (#60)
+  - Next: Prove soundness, then prove completeness for theories or give a counterexample.
