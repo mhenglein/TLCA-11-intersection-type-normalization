@@ -5,12 +5,15 @@ on:
     branches: [main]
     paths:
       - "site/**"
+      - "paper/**"
+      - "sources/references.bib"
       - "docs/lean.json"
       - "scripts/site.py"
       - "formal/**"
       - "standalone/**"
       - "output/pdf/**"
       - "CITATION.cff"
+      - "LICENSE"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 

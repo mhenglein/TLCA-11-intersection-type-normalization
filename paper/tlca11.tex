@@ -1,0 +1,727 @@
+% Compile with Tectonic 0.17.0. The engine supplies fonts and packages.
+\documentclass[10pt,a4paper]{article}
+\usepackage{tlca11}
+\PaperTitle{TLCA 11 · Which equations on intersection types preserve normalization?}{11}
+\begin{document}
+
+% Page 1
+\begin{PaperPage}{Main results}{Which equations preserve normalization?}
+
+\Lead{Marcus Henglein}
+
+\Lead{Adding a type equation can give a type to a program that runs forever. Can we tell exactly when
+all typable programs still terminate, whatever order we reduce them in?}
+
+\Heading{The question}
+
+The 1993 problem submitted by Paweł Urzyczyn asks for a condition on a finite set E of
+equations between intersection types. We call E safe if every typable term, open or closed, is
+strongly normalizing. Write SN for the terms whose every sequence of β-steps is finite. Steps
+are allowed under λ and in both children of an application.
+
+The problem sheet leaves the base rules implicit. Throughout we use Curry-style system D, fixed
+atoms and conversion by the least congruence containing E. Page 2 gives every rule. The choice
+matters for comparing results.
+
+\Heading{Theorem 1 / An exact condition}
+
+\Result[12.2]{%
+  \MathLine{E\text{ is safe}\quad\Longleftrightarrow\quad\text{every term typable with }E\text{ has an ordinary D typing.}}%
+}
+
+There is a smaller test. We need only closed normal functions F applied to the identity I. Even
+the result type can be fixed. A variable hides the applications of an arbitrary program until
+we supply I. The resulting call can finish in three steps, yet it can still run the entire
+hidden program. Pages 3–4 turn this into an infinite condition using only operations on types.
+
+David and Nour already reported the original pair safe. Page 5 gives a checked proof and a
+counterexample to a simple occurrence-count test.
+
+\Heading{Theorem 2 / The separate decision problem}
+
+\Result[12.7]{%
+  \MathLine{\text{The set of codes of safe finite equation lists is }\Pi^0_2\text{-complete.}}%
+}
+
+One finite list can require a search to succeed on every natural number. Each input comes from
+a different term, while the equations stay fixed. Conversely, every typing certificate must
+admit an ordinary certificate for that same term. Hence neither safety nor failure can be
+recognized in general. A recognizer must halt and accept exactly the members. It may run
+forever on nonmembers.
+
+Pages 6–10 give the reduction. Page 11 locates the detailed lemmas in the technical companion.
+The links below each page point to the Lean proofs or the cited work.
+
+\begin{Notes}
+\Refs{Question}{%
+  \External{https://tlca.di.unito.it/opltlca/problem11.pdf}{Original sheet}%
+  \External{https://github.com/mhenglein/TLCA-11-intersection-type-normalization/blob/286453504f87535be53e68d4a908227d9e839460/research/problem.md}{Fixed rules}%
+  \External{https://mhenglein.github.io/TLCA-11-intersection-type-normalization/tlca11-safety.pdf}{Companion}%
+  \External{https://github.com/mhenglein/TLCA-11-intersection-type-normalization/blob/bc167c5fb374bebf3fe50e00d261c7baae1682e3/sources/README.md}{Sources}%
+}
+\Refs{Lean}{%
+  \Lean{formal/FrontierResearch/Complete.lean}{safe_iff_no_new_terms}{88}{Term inclusion}%
+  \Lean{formal/FrontierResearch/Identity.lean}{tlca11}{53}{Type criterion}%
+  \Lean{formal/FrontierResearch/Total/Completeness.lean}{pi_two_complete}{14}{Completeness}%
+}
+\end{Notes}
+\end{PaperPage}
+
+% Page 2
+\begin{PaperPage}{Theorem 1 / calculus}{Ordinary typing detects termination}
+
+Write Γ ⊢ₑ M : A for a judgment. Write ⊢ without the subscript for the ordinary system, where
+the list of equations is empty.
+
+\Formula[12.7]{%
+  \MathLine{M,N ::= x\mid\lambda x.M\mid M\,N \qquad\qquad A,B ::= a\mid A\to B\mid A\cap B}%
+}
+
+A context assigns a type to each free variable. We may reuse declarations and add unused ones.
+Variables have their assigned type. Abstracting x : A over a body of type B gives A → B. Apply
+a function of type A → B to an argument of type A to obtain B. Two typings of the same term in
+the same context give their intersection. Either component can be projected.
+
+Conversion changes only the result type along equality. Take reflexivity, symmetry,
+transitivity and congruence in both arguments of → and ∩, starting from the listed pairs. Atoms
+in those pairs are fixed. There is no rule for substitution into equations, arrow
+decomposition, subtyping or a universal type. Repetitions and order do not matter.
+
+\Heading{Lemma / Ordinary D types exactly the strongly normalizing terms}
+
+For soundness, a candidate is a set of strongly normalizing terms closed under reduction and
+renaming. It contains each non-abstraction all of whose immediate reducts it contains, in
+particular every variable. Use all strongly normalizing terms for atoms and set intersection
+for ∩. Interpret arrows by
+
+\Formula[12.7]{%
+  \MathLine{X\Rightarrow Y=\{ f\in\mathrm{SN}\mid(\rho f)\,u\in Y\ \text{for every renaming }\rho\text{ and every }u\in X\}.}%
+}
+
+This is a candidate. For closure at a non-abstraction f, inspect steps of (ρ f) u. Steps in f
+use the hypothesis, steps in u use induction on its reductions. There is no root step.
+Induction on typing permits simultaneous substitution of candidate members. For a λ, the body
+with a fresh variable terminates. For each argument, the root reduct belongs by induction.
+Steps in the body or argument are handled by induction on their reductions and closure in the
+result candidate. Substitute variables to conclude.
+
+Conversely induct on reduction height, breaking ties by size. At a variable head, type the
+arguments and assign the head the corresponding arrow chain. At a λ, type the body. At a head
+redex with trailing arguments type its contractum with the arguments, and separately type the
+redex argument. Reverse the step by collecting the types demanded at its substituted
+occurrences. Give the binder their intersection, using the separate typing even if erased.
+Induction through the derivation rebuilds each use by projection. Merge contexts pointwise by ∩
+throughout.
+
+\Heading{Proof of the first equivalence}
+
+Apply the lemma to every subject typable with E. Only the subject must agree. The ordinary
+context and result type may both change.
+
+\begin{Notes}
+\Refs{Rules}{%
+  \Lean{standalone/OneRedex/Rules.lean}{Has}{28}{Assignment}%
+  \Lean{standalone/OneRedex/Rules.lean}{Equal}{20}{Equality}%
+  \Lean{standalone/OneRedex/Rules.lean}{finite_iff}{72}{Finite contexts}%
+  \Lean{formal/FrontierResearch/Candidates.lean}{Candidate}{170}{Candidates}%
+}
+\Refs{Proof}{%
+  \Lean{formal/FrontierResearch/Sound.lean}{Has.fundamental}{32}{Substitution}%
+  \Lean{formal/FrontierResearch/Contexts.lean}{Has.inverse}{65}{Inverse}%
+  \Lean{formal/FrontierResearch/Complete.lean}{ordinary_iff}{81}{Ordinary D}%
+  \External{https://arxiv.org/pdf/2503.09831\#page=18}{Related result, Cor. 4.1}%
+}
+\end{Notes}
+\end{PaperPage}
+
+% Page 3
+\begin{PaperPage}{Theorem 1 / one call}{Hide a computation in one redex}
+
+\Lead{Fix an atom o. Put A = o → o, I = λx.x and W = λu.I. If E is unsafe, there is a closed normal F
+such that F I has type A, can reach I in three steps, and also has an infinite reduction.}
+
+\Heading{Proof / Delay every application}
+
+Start with any typable M. Abstract its free variables to obtain N. Any infinite reduction
+persists under these abstractions. Since W discards N, the application W N has type A. Choose a
+fresh z, renaming bound variables as needed.
+
+\Result[12.7]{%
+  \MathLine{G(x)=x\qquad G(\lambda x.P)=\lambda x.G(P)\qquad G(P\,Q)=z\,G(P)\,G(Q)}
+  \MathLine{B=G(N)\qquad F=\lambda z.z\,W\,B\qquad B'=B[I/z]}%
+}
+
+Every application in G has variable head. Thus F is closed and normal. The sole initial redex
+of F I opens two possibilities.
+
+\Formula[12.7]{%
+  \MathLine{F\,I \to I\,W\,B' \to W\,B' \to I}
+  \MathLine{F\,I \to I\,W\,B' \to^* W\,N \to \cdots\quad\text{inside }N}%
+}
+
+On the second path, contract only the identities inserted by G, working from inside out.
+Structural induction recovers W N. So strong normalization of the call implies that of M.
+
+\Heading{Typing the hidden term}
+
+At every application rule in the derivation for W N, record S → S where S is the arrow type of
+the function premise. Give z the intersection D of this finite list, using A → A for an empty
+list. At each application project the required component to pass the function through z. Both
+premises of ∩ introduction transform the same syntax. Weakening under λ keeps z available, and
+conversion uses the same equality. Hence F has type D → A. Ordinary D gives I every component
+of D and therefore D itself.
+
+\Heading{Example and sharpness}
+
+With o = o → o, the term δ = λx.x x has type o by conversion. Take M = δ δ. It contracts to
+itself. Here H = λx.z x x and B = z H H. The first path returns I while the other recovers the
+loop inside W (δ δ).
+
+Two steps could never suffice for a divergent call. After substituting I into a normal body,
+every redex is I V. Contracting one preserves every competitor, whether disjoint, nested inside
+V or enclosing it. If one more step reaches normal form, there was no competing redex. All
+paths finish.
+
+\begin{Notes}
+\Refs{Lean}{%
+  \Lean{standalone/OneRedex/Guard.lean}{close_term}{154}{Closure}%
+  \Lean{standalone/OneRedex/Guard.lean}{guarded}{92}{Hiding}%
+  \Lean{standalone/OneRedex/Guard.lean}{single_reduces}{67}{Recovery}%
+  \Lean{standalone/OneRedex/Guard.lean}{make_probe}{186}{Construction}%
+}
+\Refs{Checks}{%
+  \Lean{standalone/OneRedex.lean}{finite_three_iff}{19}{Three steps}%
+  \Lean{standalone/OneRedex/Optimal.lean}{two_steps_force_strong}{86}{Lower bound}%
+  \Lean{standalone/OneRedex.lean}{sharp_example}{24}{Sharp example}%
+}
+\end{Notes}
+\end{PaperPage}
+
+% Page 4
+\begin{PaperPage}{Theorem 1 / type tables}{A condition stated entirely on types}
+
+\Lead{We now eliminate the term quantifier from the test. The family of finite constructions below is
+fixed once and for all. Its size is unbounded.}
+
+\Heading{Tables and operations}
+
+A table maps each context g to a set of types. Index variables from zero, newest first. Write a
+:: g for adding a declaration. Write cl for closure under forming intersections, projecting
+either side and converting along the chosen congruence. Define
+
+\Formula[12.7]{%
+  \MathLine{P_i(g)=\operatorname{cl}\{g(i)\}}
+  \MathLine{L(X)(g)=\operatorname{cl}\{a\to b\mid b\in X(a::g)\}}
+  \MathLine{(X\cdot Y)(g)=\operatorname{cl}\{b\mid\exists a,\ a\to b\in X(g)\ \text{and}\ a\in Y(g)\}}%
+}
+
+At arity k a head is Pᵢ for i < k or a head times a full table at k. A full table is a head or
+L applied to a full table at arity k + 1. Build finite trees by these rules. Read a full tree
+of arity zero at the empty context twice. Write X for its value using E and Y for its ordinary
+value. Let J be the ordinary value of L(P₀).
+
+\Heading{The criterion}
+
+\Result[11.6]{%
+  \MathLine{D\to A\in X\quad\Longrightarrow\quad\exists c,d,\quad c\to d\in Y\ \text{and}\ c\in J.}
+  \MathLine{A=o\to o,\qquad D=\bigcap_{i=1}^k((a_i\to b_i)\to(a_i\to b_i)),\qquad k\ge 1.}%
+}
+
+Test every tree and every such D, with any binary grouping of the meet. Even a single
+component is allowed. The ordinary arrow need only type the call, so d can be any type.
+
+For example, the tree L(L(P₀)) gives A → A on the ordinary side and (A → A) → A on the E side.
+The premise holds with D = A → A. The ordinary match takes c = d = A, since A belongs to J.
+
+\Heading{Proof of necessity and sufficiency}
+
+Heads describe precisely variables with normal arguments. Full trees at arity zero describe
+precisely closed β-normal forms. This follows by induction, with product for application and L
+for abstraction. Stripping the final intersections, projections and conversions from a typing
+gives the generating rule. The closure restores exactly those final rules. Thus X and Y list
+the typings of the very same normal F, and J those of I.
+
+If E is safe, a premise gives F I type A because I has type D. The call terminates strongly and
+so has an ordinary typing by page 2. Exposing its application rule gives the match. Conversely,
+for any typable M build F on page 3. Its tree satisfies the premise. A match types F I in
+ordinary D, so M terminates strongly.
+
+The two evaluations must use the same tree. With E empty, pair the example above with λz.z δ δ
+on the right. The latter is normal but its call on I reaches δ δ, so it has no ordinary match.
+
+\begin{Notes}
+\Refs{Lean}{%
+  \Lean{formal/FrontierResearch/Tables.lean}{table_app}{79}{Operations}%
+  \Lean{formal/FrontierResearch/Basis.lean}{Basis}{11}{Grammar}%
+  \Lean{formal/FrontierResearch/Basis.lean}{Basis.realize}{40}{Realization}%
+  \Lean{formal/FrontierResearch/Basis.lean}{accepts_iff}{94}{Match}%
+}
+\Refs{Checks}{%
+  \Lean{formal/FrontierResearch/Identity.lean}{tlca11}{53}{Exact condition}%
+  \Lean{formal/FrontierResearch/Witness.lean}{worked_table}{27}{Worked tree}%
+  \Lean{formal/FrontierResearch/Scope.lean}{individual_test}{20}{Cost of one match}%
+}
+\end{Notes}
+\end{PaperPage}
+
+% Page 5
+\begin{PaperPage}{Application / the printed pair}{The example on the problem sheet}
+
+\Lead{The original sheet singles out two equations. David and Nour already reported strong
+normalization for this example in §6, item 1. Here is a proof in the fixed calculus.}
+
+\Result[12.7]{%
+  \MathLine{a_1=(a_2\to a_1)\cap(a_1\to a_1)\qquad\qquad a_2=a_1\to a_2}%
+}
+
+\Heading{Why the extra arrow is harmless}
+
+Interpret the two atoms as candidates X and Y from page 2. If each equation holds as equality
+of sets, conversion preserves membership by congruence. The substitution argument therefore
+proves safety. Omit the extra conjunct for a moment and consider
+
+\Formula[12.7]{%
+  \MathLine{\Phi(X,Y)=(Y\Rightarrow X,\ X\Rightarrow Y).}%
+}
+
+Order pairs by increasing first component and decreasing second component. An arrow reverses
+inclusion in the argument. Thus Φ is monotone in this order. Candidates form a complete lattice
+under inclusion. Nonempty meets are intersections, the empty meet is SN, and a join is the
+intersection of its upper bounds.
+
+Take m to be the meet of all pairs q satisfying Φ(q) ≤ q. For each such q we have Φ(m) ≤ Φ(q) ≤
+q, so Φ(m) ≤ m. Monotonicity gives Φ(Φ(m)) ≤ Φ(m). That puts Φ(m) among the pairs defining m,
+and gives m ≤ Φ(m). Thus m is the least fixed point.
+
+Write m = (X,Y). Swapping the components gives another fixed point. Leastness now gives X ⊆ Y.
+Since X = Y ⇒ X, each member of X accepts every member of Y, hence also every member of X. This
+restores the omitted conjunct.
+
+\Result[12.7]{%
+  \MathLine{X=(Y\Rightarrow X)\cap(X\Rightarrow X)\qquad\qquad Y=X\Rightarrow Y}%
+}
+
+\Heading{Why occurrence counts are too weak}
+
+An arrow reverses signs in its domain and preserves them in its codomain. Meets preserve signs
+in both components. Even equal counts of each sign for each atom on the two sides can admit a
+loop. Consider this single equation.
+
+\Formula[12.7]{%
+  \MathLine{a\cap(a\to(b\to b))=(a\cap(a\to b))\to b}%
+}
+
+Give x the type a ∩ (a → b). Projection types x x at b. Hence δ = λx.x x has the type on the
+right. Convert to the left and project. One copy of δ can take the other as its argument. The
+application has type b → b and reduces to itself.
+
+\begin{Notes}
+\Refs{Source}{%
+  \External{https://tlca.di.unito.it/opltlca/problem11.pdf}{Problem sheet}%
+  \External{https://arxiv.org/pdf/0905.1032\#page=13}{David and Nour, §6}%
+  \Lean{formal/FrontierResearch/Sound.lean}{Models.safe}{51}{Model soundness}%
+}
+\Refs{Checks}{%
+  \Lean{formal/FrontierResearch/Example.lean}{printed_safe}{21}{Printed example}%
+  \Lean{formal/FrontierResearch/Signed.lean}{signed_safe}{171}{Signed systems}%
+  \Lean{formal/FrontierResearch/Balanced.lean}{balanced_unsafe}{22}{Counterexample}%
+}
+\end{Notes}
+\end{PaperPage}
+
+% Page 6
+\begin{PaperPage}{Theorem 2 / upper bound}{The cost of deciding safety}
+
+\Lead{An infinite criterion leaves a separate question. Could some other algorithm decide safety from
+E? We show exactly how hard that question is.}
+
+\Heading{The language}
+
+Encode finite lists by natural numbers. Let Safe be the set of codes of safe lists. Malformed
+codes lie outside Safe. The pairing L(a,b) = (a+b)² + a + 1 is injective. Integer square root
+after subtracting one recovers the sum, hence both values. The projections are total and
+primitive recursive. We call a set P of numbers Π⁰₂ if some primitive recursive zero test b
+satisfies
+
+\Result[12.7]{%
+  \MathLine{p\in P\qquad\Longleftrightarrow\qquad\forall n\ \exists k,\quad b(L(p,n),k)=0.}%
+}
+
+Theorem 2 states that Safe is in this class and that, for every such P, a primitive recursive
+function f prints genuine lists with p ∈ P exactly when f(p) ∈ Safe. One f works for all p. In
+Lean the test reads k in register 0 and L(p,n) in register 1. The printer reads p in register
+0. All other registers start at zero.
+
+\Heading{Membership by two finite proofs}
+
+Let List(e,s) check a proof that e is a list. Let Type(e,m,d) check a derivation that the term
+coded by m has some type in some context, with equations coded by e. The empty list has code 0.
+Check
+
+\Result[12.7]{%
+  \MathLine{\forall m,d\ \exists s,h,\quad\mathrm{List}(e,s)\ \land\ (\mathrm{Type}(e,m,d)\Rightarrow\mathrm{Type}(0,m,h)).}%
+}
+
+Even m = d = 0 forces a valid list. On a valid input the implication is
+precisely the inclusion on page 1. If d fails, choose any h. If d succeeds, the required h may
+use a different context and result. Pair each block of variables to get the two quantifiers.
+
+The context, result and every conversion proof belong to the certificate. A command gives a conclusion and at most two
+premises. A bounded loop replaces the next pending goal by the checked premises. It accepts
+only after clearing the stack. Induction reads back a derivation, and traversing a derivation
+supplies such a stream and bound. All tests are primitive recursive. The companion gives the
+exact coding on page 45. Its page 4 gives a second check by reduction depth. Each finite term
+has finitely many redex positions. Induction on strong normalization takes one plus the maximum
+of the successor bounds. Conversely, induct on the bound.
+
+\Heading{A family to follow through the reduction}
+
+Ask for k = n and p ≠ n + 1. Parameter 0 passes every n, with unbounded witnesses. Parameter 3
+passes 0 and 1, then fails only at 2. More generally p = d + 2 passes 0 through d and fails at
+d + 1. The reduction must expose a single missing witness while ruling out every other cause of
+divergence in the positive case.
+
+\begin{Notes}
+\Refs{Upper}{%
+  \Lean{formal/FrontierResearch/Numerical/Read.lean}{list_iff}{127}{List syntax}%
+  \Lean{formal/FrontierResearch/Numerical/Horn.lean}{exact_check}{180}{Proof check}%
+  \Lean{formal/FrontierResearch/Numerical/Upper.lean}{upper}{72}{Bound}%
+  \Lean{formal/FrontierResearch/Numerical/Controls.lean}{examples}{16}{Invalid code}%
+}
+\Refs{Examples}{%
+  \Lean{formal/FrontierResearch/Total/Examples.lean}{trial_iff}{15}{Test}%
+  \Lean{formal/FrontierResearch/Total/Examples.lean}{unbounded}{20}{No bound}%
+  \Lean{formal/FrontierResearch/Total/Examples.lean}{examples}{31}{Parameters 0, 1, 3}%
+}
+\end{Notes}
+\end{PaperPage}
+
+% Page 7
+\begin{PaperPage}{Theorem 2 / computation}{From search to strong normalization}
+
+Fix b. Use the Church terms Z = λf x.x, U = λn f x.f (n f x), N(0) = Z and N(i+1) = U N(i). We
+need a closed M with
+
+\Result[12.7]{%
+  \MathLine{M\,N(p)\,N(n)\in\mathrm{SN}\quad\Longleftrightarrow\quad\exists k,\ b(L(p,n),k)=0.}%
+}
+
+\Heading{Delaying the recursive call}
+
+Represent the test on two inputs by a Church program B(x,y). A representative of i iterates its
+step i times in any indexed family stable under reversing head contractions with strongly
+normalizing arguments. Zero and successor have this property by direct application. Composition
+substitutes representatives. For iteration carry the current index and value in a pair.
+Induction on the primitive program gives B and a program Q for pairing. The companion gives
+these inductions on pages 30–31 and 34.
+
+Let Y = λu v.u. Then B(x,y) (λu.Z) Y reaches Y at zero and Z otherwise by such head steps. Take
+the indexed family to require reaching the correct Boolean. For successive indices the constant
+step discards a normalizing argument. Put
+
+\Result[12.7]{%
+  \MathLine{F=\lambda s\,x\,y.B(x,y)\,(\lambda u.Z)\,Y\,(\lambda r.I)\,(\lambda r.r\,r\,x\,(U\,y))\,s}
+  \MathLine{\mathrm{Search}=\lambda x.F\,F\,x\,Z\qquad M=\lambda p\,n.\mathrm{Search}\,(Q\,p\,n)}%
+}
+
+For normalizing s and representatives x,y of the two inputs, a round F s x y reaches I on
+success and s s x (U y) otherwise. The unchosen continuation normalizes even on failure. Its
+recursive body has variable head r and normalizing arguments. The actual s is supplied only
+after selection.
+
+Reversing these steps preserves strong normalization. For a head redex with trailing arguments,
+assume the whole contractum and the redex argument normalize. Reductions inside the body,
+argument or trailing terms cannot continue forever, and any later head contraction leads to a
+reduct of the original contractum. See companion p. 34. First take s to be a variable and both
+inputs Z. Either endpoint normalizes, proving F itself normalizes as a subterm. Now take s = F.
+A witness permits reversal of finitely many rounds from I. With no witness, each failed round
+takes at least one step to the next.
+
+\Heading{Translation to two combinators}
+
+Translate closed terms to trees of S = λf g x.f x (g x) and K = λx y.x by bracket abstraction.
+Translate an application componentwise. Abstract x by S K K at x, by K at each other leaf and
+by S on a pair of abstractions at an application. The translation reduces to the original.
+Conversely it preserves ordinary typings by induction, hence strong normalization by page 2.
+The two directions are proved on companion p. 28.
+
+\begin{Notes}
+\Refs{Search}{%
+  \Lean{formal/FrontierResearch/SNDiag/Primitive.lean}{represent}{55}{Representation}%
+  \Lean{formal/FrontierResearch/SNDiag/Accept.lean}{search_at}{68}{Rounds}%
+  \Lean{formal/FrontierResearch/Total/Simulation.lean}{binary_test}{164}{Two inputs}%
+}
+\Refs{Compiler}{%
+  \Lean{formal/FrontierResearch/Bracket/Language.lean}{compile}{25}{Syntax}%
+  \Lean{formal/FrontierResearch/Bracket/Reduction.lean}{compile_steps}{63}{Reduction}%
+  \Lean{formal/FrontierResearch/Bracket/Typing.lean}{preserves_application}{72}{Exactness}%
+}
+\end{Notes}
+\end{PaperPage}
+
+% Page 8
+\begin{PaperPage}{Theorem 2 / construction}{One finite list for every input}
+
+\Lead{Write Z₀, U₀ and t for the translated trees of Z, U and M N(p). Thus V₀ = Z₀ and Vₙ₊₁ = U₀ Vₙ
+give the translations of all N(n). Only t depends on p.}
+
+\Heading{The printer}
+
+Write A ≤ B as shorthand for the single ground equation A = A ∩ B. A term of type A can then
+receive type B by conversion and projection. Number the nodes of the three trees consecutively
+in preorder from 1. At node j give the subtree its own type atom qⱼ = 16j+15. At an application
+of subtrees f and u print qᶠ ≤ qᵘ → qⱼ, where superscripts indicate their root atoms.
+
+For a leaf print the meet of two copies of the corresponding type below, on the left of ≤, with
+qⱼ on the right. Use atoms 16j+1, 16j+3, 16j+5, 16j+7 for a,b,c,d in one copy and the
+respective next atoms in the other. This is a finite pair of fixed types.
+
+\Formula[12.7]{%
+  \MathLine{S:(a\to b\to c)\to(d\to b)\to(a\cap d)\to c\qquad K:a\to b\to a}%
+}
+
+Let R,Y,T be the root atoms of Z₀,U₀,t. Reserve X = atom 15 and o = atom 0. For C take the meet
+of two copies of (a → b) → (b → c) → a → c, using triples (1,3,5) and (2,4,6). Prepend just
+these three equations.
+
+\Result[12.7]{%
+  \MathLine{T\le X\qquad\qquad C\le Y\to X\to X\qquad\qquad X\le R\to o}%
+}
+
+For the search term M of page 7 write \(M_b=M\). With the header included the reduction is
+
+\Formula[11.8]{%
+  \MathLine{E_b(p)=\operatorname{rules}(\operatorname{translate}(M_b\,N(p))),\qquad f_b(p)=\operatorname{code}(E_b(p)).}%
+}
+
+Every output codes a genuine finite list. The printer is primitive recursive. The subtree for N(p) consists of p applications
+with fixed left tree U₀, ending at Z₀. Each layer advances the index by 1 + size(U₀). Build its
+list backwards in p iterations, then append the fixed parts in their specified order. Pairing
+and bounded list operations suffice. See companion pp. 34 and 36.
+
+\Heading{A missing witness forces unsafety}
+
+The two leaf types follow by lookup and projection. Pair them, convert and project to get the
+node type. Each application equation then types the parent from its children. Put B = λu f x.f
+(u x). It has type C. Put F₀ = t and Fₙ₊₁ = B U₀ Fₙ. The three equations successively put F₀ at
+X, keep each Fₙ at X, and give Fₙ Z₀ type o. For the example p = 3 take n = 2.
+
+\Formula[12.7]{%
+  \MathLine{F_2\,Z_0 \to^* F_1\,(U_0\,Z_0) \to^* t\,(U_0\,(U_0\,Z_0))}%
+}
+
+In general Fₙ Z₀ reduces to t Vₙ. By pages 6–7 this call diverges whenever the nth search
+fails. Hence safety implies success for every n.
+
+\begin{Notes}
+\Refs{Printer}{%
+  \Lean{formal/FrontierResearch/Cube/Tree.lean}{Tree.code}{27}{Node types}%
+  \Lean{formal/FrontierResearch/Total/Syntax.lean}{header}{25}{Header}%
+  \Lean{formal/FrontierResearch/Total/Encode.lean}{encode}{7}{Coding}%
+}
+\Refs{Calls}{%
+  \Lean{formal/FrontierResearch/Total/Calls.lean}{tower_fun}{88}{Typing}%
+  \Lean{formal/FrontierResearch/Total/Calls.lean}{iter_steps}{101}{Reduction}%
+  \Lean{formal/FrontierResearch/Total/Calls.lean}{calls}{124}{Necessity}%
+}
+\end{Notes}
+\end{PaperPage}
+
+% Page 9
+\begin{PaperPage}{Theorem 2 / sufficiency}{How to cover unintended typings}
+
+\Lead{Suppose every t Vₙ strongly normalizes. We must cover every typable term, including ones
+unrelated to the calls on page 8. The key is to keep all ordinary types of each subtree at
+once.}
+
+\Heading{Requests at an atom}
+
+Paint a type by replacing all atoms by o. Assign each node atom the painted ordinary types of
+its subtree, called its requests. Give Dₙ = atom 16n+14 all such requests for Vₙ. Give X
+exactly the requests Dₙ → o. All these sets are inhabited by page 2, since subterms of strongly
+normalizing terms strongly normalize. Only the interpretation uses infinite sets.
+
+Write A ⊑ B for semantic refinement, defined below. It respects arrow variance, meets and
+distribution of a common arrow domain over meets of results. Every type refines o. A request
+atom i refines each of its requests. The essential converse is collection, for a nonempty
+request set and any finite prefix Δ of argument types.
+
+\Result[12.7]{%
+  \MathLine{\text{If } H\sqsubseteq \Delta\to A\ \text{for every request }A\text{ of }i,\quad\text{then } H\sqsubseteq\Delta\to i.}%
+}
+
+\Heading{Collection lemma / companion pp. 39–41}
+
+A row is an infinite bit sequence. A column of types depends on a finite prefix. For a column F
+require strong normalization and, for each exposed arrow G → H, require every renamed copy of
+the term to carry members at G to members at H. Expose one column of choices by projecting
+outer meets, optionally opening one request for an arrow. Within each block, the adjacent odd
+and even atoms used for parameters form marked pairs. A choice may follow a pair of marked
+atoms according to the next bit on an entire prefix region. It then tests the type scheduled
+for that pair at that depth.
+
+Write \(\mathcal P(F)\) for the resulting candidate. Assign levels 0 to o, 2 to X, 3 to marked atoms and
+1 to the rest. Take maxima through constructors. Requests and scheduled
+replacements lower the level of their source atom. Literal arrow children lower arrow height.
+A column has finite range, so each child attains its maximum pair (level, height) at a row.
+There it ranks below the parent in lexicographic order, hence below the parent maximum.
+This justifies the recursion.
+
+Refinement means that replacing A by B throughout any finite-prefix region, with arbitrary
+surroundings, preserves membership. For any column of requests split the region into pieces where that column is constant.
+Apply the hypotheses piece by piece. We must now restore i given membership for all these
+columns. With Δ empty, each target test at i uses only finitely many arrows. Choose one
+supplying request per arrow and reuse that test. Under a prefix, keep the argument and vary
+the result. A mark test from outside cannot cross the region since it would demand a marked
+atom at a literal arrow. Induction on the remaining prefix restores the result.
+
+\begin{Notes}
+\Refs{Model}{%
+  \Lean{formal/FrontierResearch/Fan/Alphabet.lean}{demands}{14}{Requests}%
+  \Lean{formal/FrontierResearch/Fan/Profiles.lean}{View}{69}{Tests}%
+  \Lean{formal/FrontierResearch/Fan/Rank.lean}{View.down}{37}{Descent}%
+  \Lean{formal/FrontierResearch/Fan/Rank.lean}{holds_iff}{71}{Candidates}%
+}
+\Refs{Laws}{%
+  \Lean{formal/FrontierResearch/Fan/Shift.lean}{Shift}{7}{Refinement}%
+  \Lean{formal/FrontierResearch/Fan/Requests.lean}{Leq.request}{17}{Read}%
+  \Lean{formal/FrontierResearch/Fan/Requests.lean}{restore}{81}{Restore}%
+  \Lean{formal/FrontierResearch/Fan/Requests.lean}{Leq.collect}{137}{Collect}%
+}
+\end{Notes}
+\end{PaperPage}
+
+% Page 10
+\begin{PaperPage}{Theorem 2 / all typings}{Closing the argument}
+
+\Heading{Specialization lemma / companion p. 42}
+
+For S, K and composition the two copies refine every instance with parameters of level below
+3. Schedule each such four-tuple at arbitrarily late depths. Beyond the prefix defining the
+region, project the printed meet using the next scheduled bit. A marked parameter and its
+scheduled type are now interchangeable. A competing mark test here must use the same depth.
+Otherwise flipping the later bit preserves both prefixes but contradicts the choice. This
+forces one consistent pair for the meet in S. Reassemble the regions.
+
+\Heading{Application and leaves}
+
+If f,u have request atoms P,Q then P ⊑ Q → A for every painted result A of f u. Induct on its
+ordinary typing. At application read the two premises and use arrow variance. Intersections use
+distribution, projections use covariance and ordinary equality is literal. Collect under Q for
+the result atom. This validates every application equation.
+
+For S and K specialize the two copies at the painted types used by ordinary introductions. For
+S in a body f x (g x), use the declared type of x for both a and d, the type of g x for b and
+the result for c. Last projections and intersections are handled under the common arrow prefix.
+Collect the results at the leaf. See companion pp. 23–24 and 42–43.
+
+\Heading{The header and arbitrary terms}
+
+Type t Vₙ ordinarily. Its painted result refines o, so T ⊑ Dₙ → o. Collect to get T ⊑ X.
+As Z₀ = V₀, we get R ⊑ D₀ and X ⊑ R → o. Specialize at D = Dₙ and E′ = Dₙ₊₁.
+
+\Result[12.7]{%
+  \MathLine{C\sqsubseteq(D\to E')\to(E'\to o)\to D\to o}
+  \MathLine{Y\sqsubseteq D\to E'\qquad\qquad X\sqsubseteq E'\to o}%
+}
+
+The lower line follows from U₀ Vₙ = Vₙ₊₁ and the requests of X. Contravariance and collection
+under Y,X give C ⊑ Y → X → X. Each printed equation now holds in both directions since A ⊑ B
+implies A and A ∩ B refine each other.
+
+\Heading{Substitution lemma / companion pp. 43–44}
+
+For columns Γ,T of contexts and types write Γᵢ for the column of declarations at i. Then
+
+\Formula[11.5]{%
+  \MathLine{(\forall r,\ \Gamma(r)\vdash_E m:T(r))\ \land\ (\forall i,\ \sigma(i)\in\mathcal P(\Gamma_i))\quad\Longrightarrow\quad m\sigma\in\mathcal P(T).}%
+}
+
+Induct on m. Restore final projections and conversions by refinement and meets by all splits
+of each constant region. For application choose one domain per distinct context and result.
+For λ extend the renamed substitution by the argument. Lookup uses the second hypothesis.
+
+Use constant columns and variables to obtain SN for every typing. With page 8 and injective
+coding this gives \(p\in P\iff f_b(p)\in\mathrm{Safe}\) for the set P of page 6.
+
+\begin{Notes}
+\Refs{Model}{%
+  \Lean{formal/FrontierResearch/Fan/Marks.lean}{specialize_pair}{100}{Specialization}%
+  \Lean{formal/FrontierResearch/Fan/Trees.lean}{Profile.apply}{33}{Application}%
+  \Lean{formal/FrontierResearch/Fan/Closure.lean}{All.shift}{50}{Header}%
+  \Lean{formal/FrontierResearch/Cube/Sound.lean}{column_substitution}{31}{Induction}%
+}
+\Refs{Result}{%
+  \Lean{formal/FrontierResearch/Fan/Safety.lean}{all_safe}{37}{Safety}%
+  \Lean{formal/FrontierResearch/Total/Hardness.lean}{all_iff}{10}{All calls}%
+  \Lean{formal/FrontierResearch/Total/Hardness.lean}{reduction}{31}{Reduction}%
+  \Lean{formal/FrontierResearch/Total/Completeness.lean}{pi_two_complete}{14}{Degree}%
+}
+\end{Notes}
+\end{PaperPage}
+
+% Page 11
+\begin{PaperPage}{Reading guide}{Scope, sources and verification}
+
+\Heading{What the complexity result says}
+
+The primitive test formulation agrees with quantifying over a decidable ternary relation. For
+the latter, take complementary register programs for yes and no on all encoded triples, with a
+total convention off range. Pair the existential input with an accepting computation of the yes
+program. Checking that run is primitive recursive. Conversely a primitive test and its
+complement compile to such programs. Lean proves this comparison. The correspondence between
+registers and ordinary tape computation uses the usual simulation, explained in the companion
+on p. 4.
+
+For program p on input 0, ask whether it halts within k steps, ignoring n. For the complement
+ask whether it has yet to halt after n steps, ignoring k. Both tests are primitive recursive.
+Neither safety nor failure can therefore be recognized in general. Even for single equations a
+separate reduction excludes recognition of safety. Whether failure is recognizable for single
+equations remains open here.
+
+\Heading{What to read in the technical companion}
+
+Pages 9–11 give the sharp call, type tables and example. Pages 21–26 develop the underlying
+interpretation for one tree. Pages 28–34 treat compilation, search and coding. Pages 35–38
+organize the degree proof. Pages 39–45 give its remaining details, especially the simultaneous
+substitution argument. The earlier reductions and failed witness tests are independent ways to
+check its boundaries.
+
+\Heading{Sources and scope}
+
+P. Urzyczyn submitted TLCA problem 11 from the 1993 Gentzen meeting. The sheet asks for a
+condition. It does not specify all typing rules. R. David and K. Nour, An arithmetical proof of
+the strong normalization for the λ-calculus with recursive equations on types (2009 preprint),
+§6(1), report the printed example. Their general recursive-type result does not give the
+present classification.
+
+For computation see P. Urzyczyn, A simple proof of the undecidability of strong normalisation
+(2003), O. Bournez, Foundations of Computer Science, Theorem 8.9, and A. Marks, Computability
+theory, Proposition 17.4. The linked bibliography records sources, versions, differences in
+conventions and related formal work.
+
+\Heading{Verification}
+
+The links identify Lean 4.33.1 declarations. For the full checks and fresh kernel replay run
+python3.12 scripts/check\_formal.py at the repository root. AI assisted with research, proof
+development, writing and review. No external peer review or priority is claimed.
+
+\begin{Notes}
+\Refs{Sources}{%
+  \External{https://tlca.di.unito.it/opltlca/problem11.pdf}{Problem}%
+  \External{https://arxiv.org/pdf/0905.1032\#page=13}{David and Nour}%
+  \External{https://doi.org/10.1017/S096012950200381X}{Urzyczyn}%
+  \External{https://www.enseignement.polytechnique.fr/informatique/INF412/uploads/Main/polyinf412english-goodINF412ENGLISH.pdf\#page=125}{Bournez}%
+  \External{https://math.berkeley.edu/~marks/notes/computability_notes_v1.pdf\#page=72}{Marks}%
+  \External{https://github.com/mhenglein/TLCA-11-intersection-type-normalization/blob/bc167c5fb374bebf3fe50e00d261c7baae1682e3/sources/README.md}{Bibliography}%
+}
+\Refs{Lean}{%
+  \Lean{formal/FrontierResearch/Total/Matrix.lean}{register_iff}{100}{Register equivalence}%
+  \Lean{formal/FrontierResearch/Total/Completeness.lean}{register_complete}{20}{Register theorem}%
+  \External{https://github.com/mhenglein/TLCA-11-intersection-type-normalization/blob/286453504f87535be53e68d4a908227d9e839460/formal/audit.json}{Audit}%
+  \External{https://mhenglein.github.io/TLCA-11-intersection-type-normalization/tlca11-safety.pdf\#page=35}{Full proof}%
+}
+\end{Notes}
+\end{PaperPage}
+
+\end{document}

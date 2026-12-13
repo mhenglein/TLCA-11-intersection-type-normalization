@@ -8,6 +8,8 @@ The [original problem](https://tlca.di.unito.it/opltlca/problem11.pdf) asks for 
 
 We use [Curry-style system D](research/problem.md) with fixed atoms and conversion by congruence. The sheet leaves the base typing rules implicit. Safety requires **every** β-reduction to terminate, including steps under a lambda or inside a discarded argument.
 
+[Main LaTeX](paper/tlca11.tex) · [Companion LaTeX](paper/tlca11-safety.tex) · [Download the sources](https://mhenglein.github.io/TLCA-11-intersection-type-normalization/tlca11-latex.zip) · [Build both PDFs](paper/README.md#rebuild)
+
 ## One term, two outcomes
 
 Take `o = o → o`. Put `I = λx.x`, `W = λu.I` and `δ = λx.x x`. The identity can unlock a hidden loop inside an argument that W can discard.

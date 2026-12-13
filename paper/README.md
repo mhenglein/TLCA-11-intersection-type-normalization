@@ -2,6 +2,8 @@
 
 Read the [11-page paper](../output/pdf/tlca11.pdf) first. The [technical companion](../output/pdf/tlca11-safety.pdf) keeps all 45 page numbers used in earlier records. Both PDFs have bookmarks. Links in the footers open specific Lean declarations or the cited sources.
 
+Edit the [main paper](tlca11.tex) and [companion](tlca11-safety.tex) directly in LaTeX. Both use [one local style](tlca11.sty). All displays, examples and citations are in the manuscripts. Neither needs external figures or a bibliography processor. The [BibTeX file](../sources/references.bib) gives the full reference data.
+
 | Question | Paper | Companion |
 | --- | --- | --- |
 | What exactly is the condition? | [pp. 1–4](../output/pdf/tlca11.pdf) | [pp. 9–10](../output/pdf/tlca11-safety.pdf#page=9) |
@@ -13,14 +15,20 @@ For the earlier single-equation reduction see companion pp. 1–8 and 12. Pages 
 
 ## Rebuild
 
-Use Python 3.12 at the repository root.
+Use [Tectonic 0.17.0](https://github.com/tectonic-typesetting/tectonic/releases/tag/tectonic%400.17.0) and Python 3.12 at the root of the repository or the [source download](https://mhenglein.github.io/TLCA-11-intersection-type-normalization/tlca11-latex.zip). The first run fetches TeX packages and DejaVu fonts through Tectonic. The archive contains only project files.
 
 ```sh
 python3.12 -m venv .venv
 .venv/bin/python -m pip install -r paper/requirements.txt
+.venv/bin/python paper/build.py
+```
+
+The command builds both manuscripts in sequence, then writes the results in `output/pdf/`. To edit just one paper, run `tectonic tlca11.tex` or `tectonic tlca11-safety.tex` inside `paper/`. Use the Python command for release builds. It fixes the build date and rejects layout warnings, missing glyphs, incorrect bookmarks, incomplete pages and link mismatches.
+
+In a full checkout, verify both tracked PDFs without modifying them.
+
+```sh
 .venv/bin/python paper/build.py --check
 ```
 
-Omit `--check` to regenerate both PDFs. For offline use pass `--fonts /path/to/fonts.zip` with the [DejaVu 2.37 archive](https://github.com/dejavu-fonts/dejavu-fonts/releases/download/version_2_37/dejavu-fonts-ttf-2.37.zip). Its required SHA-256 is `7576310b219e04159d35ff61dd4a4ec4cdba4f35c00e002a136f00e96a908b0a`.
-
-The builder checks glyphs, margins, page count, extracted text, bookmarks and targets, author, link annotations and deterministic bytes. [Shared layout](layout.py) finds declaration lines in the checkout. The PDFs link to [the proof revision](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/tree/286453504f87535be53e68d4a908227d9e839460). Keep that pin aligned with all linked declaration lines if proof files change. See [verification](../formal/README.md) to check the formal statements separately.
+This also checks every named Lean link against the local declaration and line. Keep the [proof revision](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/tree/286453504f87535be53e68d4a908227d9e839460) in the style and companion p. 12 in sync when linked declarations move. Use `--offline` once Tectonic has cached all resources. The source download can build both papers without the Lean files. Use the [repository](https://github.com/mhenglein/TLCA-11-intersection-type-normalization) for proof checks, the checked PDFs and the linked research records.
