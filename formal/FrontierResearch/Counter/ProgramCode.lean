@@ -1,4 +1,5 @@
 import FrontierResearch.Counter.Folds
+import FrontierResearch.Counter.TypeCode
 import FrontierResearch.Counter.Equivalence
 
 namespace FrontierResearch.Counter.Coding
@@ -12,6 +13,11 @@ def edge (e : Edge) := link e.1 (link (tag e.2.1) (link e.2.2.1 e.2.2.2))
 def program := seq edge
 
 variable {S : Type} {v : S → Regs} {n : S → Nat} {P : S → Program}
+
+theorem program_inj (P Q : Program) : program P = program Q → P = Q := by
+  refine seq_inj ?_ P Q
+  rintro ⟨p,o,r,q⟩ ⟨i,a,j,k⟩
+  cases o <;> cases a <;> simp [edge,link_eq,tag]
 
 theorem primEntry {f} (h : Prim f) : Prim (fun s => entry (f s)) := by
   refine (h.branch (.lit 2) (((Prim.lit 2).mul h.pred).succ)).ext ?_
