@@ -15,3 +15,4 @@ import FrontierResearch.Guarded.Singleton
 import FrontierResearch.Loops.Controls
 import FrontierResearch.Drift.Example
 import FrontierResearch.Copy.Identity
+import FrontierResearch.Uniform.Controls

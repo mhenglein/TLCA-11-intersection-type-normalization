@@ -272,3 +272,23 @@ import FrontierResearch
 #print axioms FrontierResearch.Copy.safe
 #check FrontierResearch.Copy.separation
 #print axioms FrontierResearch.Copy.separation
+#check FrontierResearch.Uniform.function_type
+#print axioms FrontierResearch.Uniform.function_type
+#check FrontierResearch.Uniform.alias_type
+#print axioms FrontierResearch.Uniform.alias_type
+#check FrontierResearch.Uniform.alias_cycle
+#print axioms FrontierResearch.Uniform.alias_cycle
+#check FrontierResearch.Uniform.joint
+#print axioms FrontierResearch.Uniform.joint
+#check FrontierResearch.Uniform.two
+#print axioms FrontierResearch.Uniform.two
+#check FrontierResearch.Uniform.fundamental
+#print axioms FrontierResearch.Uniform.fundamental
+#check FrontierResearch.Uniform.valid_safe
+#print axioms FrontierResearch.Uniform.valid_safe
+#check FrontierResearch.Uniform.safe
+#print axioms FrontierResearch.Uniform.safe
+#check FrontierResearch.Uniform.self_control
+#print axioms FrontierResearch.Uniform.self_control
+#check FrontierResearch.Uniform.exact_pair
+#print axioms FrontierResearch.Uniform.exact_pair
