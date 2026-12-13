@@ -1,4 +1,4 @@
-import FrontierResearch.Cube.Controls
+import FrontierResearch.Cube.Tree
 
 namespace FrontierResearch.Bracket
 open Cube

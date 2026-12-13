@@ -1,15 +1,11 @@
 import FrontierResearch.Total.Syntax
+import OneRedex.Guard
 
 namespace FrontierResearch.Total
-open FrontierResearch Counter Counter.Coding Cube Bracket SNDiag Suffix
+open FrontierResearch Cube Bracket SNDiag
 
 def composeTerm : Term := .lam (.lam (.lam (.app (.var 1) (.app (.var 2) (.var 0)))))
 def precompose (u f : Term) : Term := .app (.app composeTerm u) f
-
-def compCase (b : Bool) : Ty :=
-  Ty.arr (.arr (mark 0 b) (mark 1 b))
-    (.arr (.arr (mark 1 b) (mark 2 b))
-      (.arr (mark 0 b) (mark 2 b)))
 
 theorem comp_case (b : Bool) : Has E g composeTerm (compCase b) := by
   let k := push (mark 0 b) (push (.arr (mark 1 b) (mark 2 b))
@@ -44,7 +40,7 @@ theorem u_typed (g : Ctx) : Has (rules t) g u.term (node iu) := by
       (Or.inr (List.mem_append.mpr (Or.inl he)))))
 
 theorem conv_include (h : Has E g m a) (e : includeTy a b ∈ E) :
-    Has E g m b := .right (.conv h (.given e))
+    Has E g m b := Cube.use e h
 
 theorem root_mem (t : Tree) : includeTy (node im) (node 0) ∈ rules t :=
   List.mem_append.mpr (Or.inl List.mem_cons_self)

@@ -1,6 +1,5 @@
-import FrontierResearch.Total.Examples
 import FrontierResearch.Total.Matrix
-import FrontierResearch.Numerical.Controls
+import FrontierResearch.Numerical.Upper
 
 namespace FrontierResearch.Total
 open Counter Numerical

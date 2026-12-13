@@ -1,4 +1,4 @@
-import FrontierResearch.Cube.Safety
+import FrontierResearch.Cube.Tree
 
 /-! Countably many requests at a single node. The object language stays Ty.
 Only the interpretation may open the node at an arrow of a requested type. -/

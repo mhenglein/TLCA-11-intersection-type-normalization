@@ -83,4 +83,14 @@ theorem ordinary_iff (m : Term) : Typed [] m ↔ Strong m := by
   · rintro ⟨_,_,t⟩; exact empty_safe t
   · exact ordinary_complete
 
+/-- Safety says precisely that conversion adds no new typable terms.
+The ordinary typing may have a different context and result type. -/
+theorem safe_iff_no_new_terms (E : Theory) :
+    FiniteSafe E ↔ ∀ m, Typed E m → Typed [] m := by
+  rw [finite_iff]
+  constructor
+  · rintro h _ ⟨_, _, t⟩
+    exact ordinary_complete (h t)
+  · exact fun h {_ m _} t => (ordinary_iff m).mp (h m ⟨_, _, t⟩)
+
 end FrontierResearch

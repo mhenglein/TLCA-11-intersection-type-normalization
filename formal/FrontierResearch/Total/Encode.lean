@@ -1,12 +1,8 @@
-import FrontierResearch.Total.Calls
+import FrontierResearch.Total.Syntax
+import FrontierResearch.Suffix.Code
 
 namespace FrontierResearch.Total
 open FrontierResearch Counter Counter.Coding Cube Bracket SNDiag Suffix
-
-def header : Theory :=
-  [ includeTy (node im) (node 0)
-  , includeTy comp (.arr (node iu) (.arr (node 0) (node 0)))
-  , includeTy (node 0) (.arr (node 1) (.atom 0)) ]
 
 theorem encode (m : Term) : ∃ f, Prim f ∧ ∀ p,
     f (input p) = Coding.theory (rules (translate (.app m (num p)))) := by
@@ -27,15 +23,7 @@ theorem encode (m : Term) : ∃ f, Prim f ∧ ∀ p,
     Suffix.fixed z (Can.lit 1)
   have hu : Can input (fun _ : Nat => theory (u.code iu)) :=
     Suffix.fixed u (Can.lit iu)
-  have all := Counter.Coding.appended hp
+  exact Counter.Coding.appended hp
     (Counter.Coding.appended hz (Counter.Coding.appended hu hc))
-  obtain ⟨f,hf,e⟩ := all
-  refine ⟨f,hf,?_⟩
-  intro p
-  specialize e p
-  have app_translate :
-      translate (.app m (num p)) = Tree.app (translate m) (translate (num p)) := rfl
-  rw [app_translate]
-  simpa [header, rules, t, Counter.Coding.theory] using e
 
 end FrontierResearch.Total

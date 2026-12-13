@@ -73,54 +73,17 @@ theorem lift_final {P : Field (Ty → Prop)} {t : Col} (ok : Models E L)
   exact g t (fun _ _ => rfl) (fun f _ p => k f (fun r => p r trivial))
 
 def Matches (L : World) (s : Nat → Term) (G : Field Ctx) :=
-  ∀ i, AtColumn L (s i) (G.map (fun g => g i))
+  RealizesColumn (denote L) s G
 
 theorem Matches.extend_env (env : Matches L s G) (a : Col)
     (hu : AtColumn L u a) (ρ : Nat → Nat) :
-    Matches L (extend s ρ u) (zip push a G) := by
-  intro i
-  cases i with
-  | zero => exact hu
-  | succ i => exact (denote L _).renamed (env i) ρ
+    Matches L (extend s ρ u) (zip push a G) :=
+  extendColumn _ env a hu ρ
 
-/-- Induct on common syntax. The domain of an application, the last
-rule, and even the entire context may vary with the row. -/
 theorem fundamental (ok : Models E L) {G : Field Ctx} {T : Col}
     (h : ∀ r, Has E (G r) m (T r)) (env : Matches L s G) :
-    AtColumn L (subst s m) T := by
-  induction m generalizing G T s with
-  | var i =>
-    let P := G.map (fun g t => t = g i)
-    apply lift_final (P := P) ok (fun r => (h r).view)
-    intro f a
-    have e : f = G.map (fun g => g i) := Field.ext a
-    rw [e]; exact env i
-  | app m u im iu =>
-    let P := G.map (fun g b => ∃ a, Has E g m (.arr a b) ∧ Has E g u a)
-    apply lift_final (P := P) ok (fun r => (h r).view)
-    intro f a
-    obtain ⟨x,k⟩ := (zip Prod.mk G f).choose
-      (fun p t => Has E p.1 m (.arr t p.2) ∧ Has E p.1 u t) a
-    have hf := im (T := arr x f) (fun r => (k r).1) env
-    have hu := iu (T := x) (fun r => (k r).2) env
-    exact application ((holds_arr (a := x) (b := f)).mp hf) hu
-  | lam b ih =>
-    let P := G.map (fun g (t : Ty) => ∃ a c, t = .arr a c ∧ Has E (push a g) b c)
-    apply lift_final (P := P) ok (fun r => (h r).view)
-    intro f a
-    obtain ⟨ac,k⟩ := (zip Prod.mk G f).choose
-      (fun p (d : Ty × Ty) => p.2 = .arr d.1 d.2 ∧ Has E (push d.1 p.1) b d.2) (by
-        intro r
-        obtain ⟨x,y,e,z⟩ := a r
-        exact ⟨(x,y),e,z⟩)
-    let x := ac.map Prod.fst
-    let y := ac.map Prod.snd
-    have eq : f = arr x y := Field.ext fun r => (k r).1
-    rw [eq]
-    apply (holds_arr (a := x) (b := y)).mpr
-    apply abstraction
-    intro ρ u hu
-    exact ih (G := zip push x G) (T := y) (fun r => (k r).2) (env.extend_env x hu ρ)
+    AtColumn L (subst s m) T :=
+  column_substitution (denote L) holds_arr (fun z k => lift_final ok z k) h env
 
 theorem Models.safe (ok : Models E L) : FiniteSafe E := by
   apply (finite_iff E).mpr

@@ -14,16 +14,15 @@ theorem inclusion_iff (e : Nat) :
   constructor
   · rintro ⟨valid,h⟩
     obtain ⟨E,rfl⟩ := (list_iff _).mp valid
-    refine ⟨E,rfl,(finite_iff E).mpr ?_⟩
-    intro g x a p
-    have q := h (tm x) (print_subject (m := x) ⟨g,a,p⟩)
-    obtain ⟨y,k,_,_,t⟩ := (subject_iff [] _).mp q
-    rw [tm_inj x y k]
-    exact empty_safe t
+    refine ⟨E,rfl,(safe_iff_no_new_terms E).mpr ?_⟩
+    intro x p
+    have q := h (tm x) (print_subject p)
+    obtain ⟨y,k,t⟩ := (subject_iff [] _).mp q
+    exact tm_inj x y k ▸ t
   · rintro ⟨E,rfl,h⟩
     refine ⟨print_list E,fun m p => ?_⟩
-    obtain ⟨x,rfl,_,_,t⟩ := (subject_iff E _).mp p
-    exact print_subject (ordinary_complete ((finite_iff E).mp h t))
+    obtain ⟨x,rfl,t⟩ := (subject_iff E _).mp p
+    exact print_subject ((safe_iff_no_new_terms E).mp h x t)
 
 /-- n carries a subject and a proposed E-proof. k carries a syntax proof for
 the input list and, if required, an ordinary proof for that same subject. -/

@@ -1,67 +1,12 @@
-import FrontierResearch.SNDiag.Family
+import FrontierResearch.SNDiag.Accept
 import FrontierResearch.Counter.Arithmetic
 import FrontierResearch.Choices.Test
 
 namespace FrontierResearch.Total
 open FrontierResearch Counter Counter.Coding Marker SNDiag
 
-/-! A small binary-input extension of the search lemma.  This file is a
-    scoped subproof for Q022.  It does not yet package the universal input
-    quantifier into a finite theory. -/
-
-theorem rounds_at {f : Regs → Nat} {b : Term} (hb : Represents f b)
-    (n k : Nat) {x : Term} (nx : NatAt n x) :
-    Move (self (worker b) x (num k))
-      (if f (args (input 0) n k) = 0 then ident
-        else self (worker b) x (num (k+1))) := by
-  have e := round_move hb (worker_sn hb) nx (num_ok k)
-  exact e
-
-theorem witness_at {f : Regs → Nat} {b : Term} (hb : Represents f b)
-    (n : Nat) {x : Term} (nx : NatAt n x) (k : Nat)
-    (sn : Strong (self (worker b) x (num k))) :
-    ∃ i, succeeds f n i := by
-  generalize e : self (worker b) x (num k) = m at sn
-  have acc := descent sn
-  clear sn
-  induction acc generalizing k with
-  | intro m _ ih =>
-    have h := rounds_at hb n k nx
-    rw [e] at h
-    split at h
-    · exact ⟨k,by assumption⟩
-    · exact ih _ h (k := k+1) (by rfl)
-
-theorem stops_at {f : Regs → Nat} {b : Term} (hb : Represents f b)
-    (n : Nat) {x : Term} (nx : NatAt n x) (i k : Nat)
-    (h : succeeds f n i) (le : k ≤ i) :
-    Strong (self (worker b) x (num k)) := by
-  obtain ⟨d,hd⟩ := Nat.exists_eq_add_of_le le
-  clear le
-  induction d generalizing k with
-  | zero =>
-    have ke : k = i := by omega
-    subst k
-    have e := rounds_at hb n i nx
-    unfold succeeds at h
-    rw [if_pos h] at e
-    exact e.back id_sn
-  | succ d ih =>
-    apply (rounds_at hb _ _ nx).back
-    split
-    · exact id_sn
-    · exact ih (k := k+1) (by omega)
-
-theorem search_at {f : Regs → Nat} {b : Term} (hb : Represents f b)
-    (n : Nat) {x : Term} (nx : NatAt n x) :
-    Strong (.app (entry b) x) ↔ ∃ k, succeeds f n k := by
-  have first : Hop (.app (entry b) x) (self (worker b) x (num 0)) :=
-    call (fun _ => worker b) (self (.var 1) (.var 0) zero) nx.sn
-  constructor
-  · intro sn
-    exact witness_at hb n nx 0 (sn.inv first.step)
-  · rintro ⟨i,h⟩
-    exact first.back (stops_at hb n nx i 0 h (Nat.zero_le _))
+/- Pair the two arguments before starting the unbounded search.
+The search lemma in SNDiag.Accept applies directly to this representative. -/
 
 def swap : Nat → Term
   | 0 => .var 1

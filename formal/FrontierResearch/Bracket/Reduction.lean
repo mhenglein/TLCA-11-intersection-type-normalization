@@ -1,4 +1,5 @@
 import FrontierResearch.Bracket.Language
+import FrontierResearch.Cube.Identity
 
 namespace FrontierResearch.Bracket
 open Cube

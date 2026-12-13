@@ -1,28 +1,12 @@
+import FrontierResearch.Cube.Controls
 import FrontierResearch.Bracket.Typing
 
 namespace FrontierResearch.Bracket
 open Cube
 
-theorem preserves (h : Strong m) : Strong (compile m).term := by
-  obtain ⟨_,_,p⟩ := ordinary_complete h
-  exact empty_safe (compiled p)
-
-theorem exact_sn (m : Term) : Strong (compile m).term ↔ Strong m :=
-  ⟨strong_of_steps (compile_steps _),preserves⟩
-
-theorem closed_iff (h : width m = 0) :
-    Strong (translate m).term ↔ Strong m := by
-  rw [closed h]
-  exact exact_sn m
-
 theorem reduction (h : width m = 0) (i : Nat) :
     FiniteSafe ((translate m).code i) ↔ Strong m :=
   ((translate m).safe_iff i).trans (closed_iff h)
-
-theorem preserves_application (x : width m = 0) (y : width u = 0) :
-    Strong (.app (translate m).term (translate u).term) ↔ Strong (.app m u) := by
-  rw [closed x,closed y]
-  exact exact_sn (.app m u)
 
 theorem controls :
     Has [] defaultCtx (translate d).term (.arr (.meet (.atom 0) (.arr (.atom 0) (.atom 1))) (.atom 1)) ∧
