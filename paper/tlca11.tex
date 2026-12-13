@@ -107,8 +107,9 @@ Use SN at atoms, set intersection for ∩ and
   \MathLine{X\Rightarrow Y=\{ f\in\mathrm{SN}\mid(\rho f)\,u\in Y\ \text{for every renaming }\rho\text{ and every }u\in X\}.}%
 }
 
-This is a candidate. For non-abstraction f, steps of (ρ f) u in f use the hypothesis,
-those in u use induction on its reductions. No root step exists. Induction on typing allows
+This is a candidate. Renaming preserves and reflects redex positions and commutes with
+contraction. For non-abstraction f, steps of (ρ f) u in f use the hypothesis, those in u
+use induction on its reductions. No root step exists. Induction on typing allows
 substitution of members. For a λ the body normalizes by testing on a fresh variable.
 For each input the root reduct belongs by induction. Induct on reductions of body and input
 to cover the other steps. The new contractum is a reduct of the old, reducing all copies
@@ -436,8 +437,9 @@ whole contractum are in SN. Give both ordinary typings by p. 2, merge their cont
 apply inverse substitution, keeping the trailing applications. Soundness gives SN for the
 source, including every reduction in erased arguments and under λ.
 
-First use a variable s and both inputs Z. Either endpoint is in SN, so reversal gives SN
-for F as a subterm. Now use \(s=F\). With a witness, reverse the rounds from I at the first
+First use a variable s and both inputs Z. Success gives I. Failure has variable head s
+and normalizing arguments s, Z and U Z. Both endpoints are in SN, so reversal gives SN for
+F as a subterm. Now use \(s=F\). With a witness, reverse the rounds from I at the first
 success. Without one, concatenate the nonempty failing rounds. The initial steps from
 \(M\,N(p)\,N(n)\) are reversible too. They contract on representatives, including
 \(Q\,N(p)\,N(n)\), which represents L(p,n).
@@ -761,7 +763,8 @@ list \(C(t,i)\) of rows of a single S,K tree t starting at i, companion pp. 21�
   \MathLine{[P(C(t,i))]\text{ safe}\quad\Longleftrightarrow\quad t\in\mathrm{SN}.}%
 }
 
-We prove the needed extension directly. No reflection claim for arbitrary lists is used.
+We need recovery only for these closed trees and their calls, using variables as fillers.
+The following extension makes no reflection claim for arbitrary lists.
 
 \Heading{Recover all calls}
 
@@ -1045,18 +1048,19 @@ Write F[U,A] for F overwritten by column A on region U. Define
     \qquad A\sqsubseteq B\iff\forall U,\ A\sqsubseteq_U B.}%
 }
 
-Changes compose and join on disjoint pieces by successive overwrites. When regions overlap,
-partition by their truth values first. Projection preserves every target Pick. Membership
+Changes compose and join on disjoint pieces by successive overwrites. A local change need
+only hold on its stated region. Projection preserves every target Pick. Membership
 with a meet on U follows from membership with every split of U between its two components.
 A view picks an arrow or a mark, hence passes through one component. Choose the left side
 where it supplies that pick, the right elsewhere. This is a region by the common prefix
 bound of both components and Z. The identical view now applies. Any split supplies SN.
 
-For a change of arrows, a target view uses the literal arrow on U. Replace it by the source
-arrow, keeping all outside choices. No outside mark test crosses U. Transfer the input
-contravariantly, apply, then transfer the result covariantly. For distribution over a meet
-of results use the same input with every split between the two source arrows, then restore
-the result meet. Finally o has no view on a nonempty region, and any view at a requested
+If \(A'\sqsubseteq_U A\) and \(B\sqsubseteq_U B'\), then
+\((A\to B)\sqsubseteq_U(A'\to B')\). A target view uses the literal arrow on U. Replace it
+by the source arrow, keeping outside choices. No outside mark test crosses U. Transfer the
+input by the first change, apply, then transfer the result by the second. For distribution
+use the same input for every split between the two source arrows, then restore the result
+meet. Finally o has no view on a nonempty region, and any view at a requested
 type is available at its atom since each request is painted or a literal arrow.
 
 \begin{Notes}
@@ -1102,7 +1106,7 @@ on p. 9 supplies the premise.
 
 \Heading{Specialization lemma}
 
-On a region U fixing exactly the first d bits, write \(a^*(r)=j_{r(d)}\) and
+On the whole region U fixing exactly the first d bits, write \(a^*(r)=j_{r(d)}\) and
 \(A=J(d,j)\), similarly for another pair \(b^*,B\). Then
 
 \Result[11.9]{%
@@ -1113,7 +1117,7 @@ On a region U fixing exactly the first d bits, write \(a^*(r)=j_{r(d)}\) and
 For the first change a target view on A must select arrows by level. Replace them by the
 marks on U to realize the same test. Outside matches avoid U. In reverse, even in the
 two-pair case, a selection on U must take marks with bit r(d). A matching prefix meeting U
-has depth d. Otherwise flip the later bit in a common row. Both shorter prefixes persist,
+has depth d. Otherwise flip the later bit in a common row. The two prefixes persist,
 but the required bits now disagree. At equal depth the matching region is U itself and
 the pair is fixed. Replace the marks there by the same tested arrows, supplied by the
 scheduled entry via projection. No outside match crosses U.
@@ -1186,7 +1190,7 @@ Induct on m. Take S(r) to consist of all results of a last syntax rule for m in 
 allowing full typing premises. It depends only on Γ(r). The final rules derive T(r)
 from S(r). By restoration with \(v=m\sigma\), it suffices to treat every seed column W.
 
-Lookup is immediate. At application choose a witnessing domain per distinct pair (Γ,W).
+Lookup gives W = Γᵢ. At application choose one domain per distinct value of (Γ,W).
 These form one column. Use both inductions and literal arrow application. For λ write
 \(W=A\to B\). Given any renaming ρ and \(u\in\mathcal P(A)\), extend \(\rho\sigma\) by u.
 Renaming closure and body induction put the substituted body in \(\mathcal P(B)\).
