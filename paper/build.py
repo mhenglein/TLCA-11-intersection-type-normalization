@@ -21,7 +21,7 @@ from reportlab.pdfgen import canvas
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "output/pdf/tlca11-safety.pdf"
-REV = "207e0a26659b15c7abb387a78cb984533cf9a67c"
+REV = "3495d0e03347820ed5a5cfb88d3f7d57ba785cbd"
 LOCAL = f"https://github.com/mhenglein/TLCA-11-intersection-type-normalization/blob/{REV}/"
 TLCA = "https://tlca.di.unito.it/opltlca/problem11.pdf"
 DAVID = "https://arxiv.org/pdf/0905.1032#page=13"
@@ -35,7 +35,7 @@ W, H = A4
 L, R = 49, W - 49
 INK, SEA, GREY, FAINT, TINT = map(HexColor, ["#172943", "#006960", "#40576A", "#BFCFD3", "#EEF6F4"])
 TITLE = "Safety of equations on intersection types"
-PAGES = 17
+PAGES = 18
 DATE = "13 December 2026"
 
 
@@ -174,7 +174,7 @@ def compose():
     p.heading("Why this scales")
     p.para("For a register program P on input x we build a finite table. All its tests must accept the same instruction sequence. T checks the sequence and U runs it as above. The crucial converse rules out every unintended divergent typing, including those using free variables. Pages 5 to 8 prove this for any covered table.")
     p.math("P accepts x    ⇔    the table succeeds    ⇔    { T = T ∩ U } is unsafe.", highlight=True, size=12.1)
-    p.para("Feed this compiler to a proposed recognizer and run the resulting program on its own code. Pages 2 and 3 give the contradiction. Page 4 gives the exact complexity for the covered inputs. Pages 9 to 12 give the characterization, examples and a second reduction. Pages 13 to 17 treat cycles and a stronger test.")
+    p.para("Feed this compiler to a proposed recognizer and run the resulting program on its own code. Pages 2 and 3 give the contradiction. Page 4 gives the exact complexity for the covered inputs. Pages 9 to 12 give the characterization, examples and a second reduction. Pages 13 to 18 test cycles, growth and an encoding.")
     finish(p, [("Source", [("Original question", TLCA), ("Assignment", core("Rules","Has")), ("Equality", core("Rules","Equal")), ("Finite contexts", core("Rules","finite_iff"))]),
                ("Lean", [("Table lemma", lean("Extract/Equivalence","safe_iff_no_program")), ("Register reduction", lean("Counter/Equivalence","safe_iff")), ("No recognizer", lean("Counter/Diagonal","no_singleton_recognizer"))])])
 
@@ -438,7 +438,7 @@ def compose():
            "always belong to the stated alphabet by induction.")
     p.para("This singleton is unsafe exactly when the word problem has a positive answer. A safety test would decide it by negation. The choice of word length belongs to the trace. The finite compilation uses the rule list alone.")
     p.heading("Verification")
-    p.para("Run ./standalone/check-reduction.sh with Lean 4.33.1. The source links point to proof revision 207e0a26659b. The repository includes the independent sharp-witness checker and a complete audit. These are AI-assisted results. We make no priority claim.")
+    p.para("Run ./standalone/check-reduction.sh with Lean 4.33.1. The source links point to proof revision 3495d0e03347. The repository includes the independent sharp-witness checker and a complete audit. These are AI-assisted results. We make no priority claim.")
     finish(p, [("Sources", [("Dudenhefner and Rehof", DR), ("SSTS01", SSTS+"SSTS.v#L23-L38"),
                             ("Undecidability", SSTS+"SSTS_undec.v#L19-L25")]),
                ("Lean", [("Row rules", lean("Trace/Tables","Checks")), ("Tables", lean("SSTS/Source","ops")),
@@ -525,6 +525,27 @@ def compose():
     finish(p, [("Path", [("First step", lean("Drift/Example","first_next")), ("Second step", lean("Drift/Example","second_next")), ("Rank", lean("Drift/Example","Orbit.index")), ("No return", lean("Drift/Example","escaping"))]),
                ("Typing", [("Inversion", lean("Contexts","Has.inverse")), ("Return", lean("Drift/Example","parameter")), ("Any seed", lean("Drift/Example","generalize_call")), ("Example", lean("Drift/Example","inhabited"))])])
 
+    p = Page(pdf, 18, "Proof G   /   testing an encoding", "A loop in a discarded argument", links)
+    p.para("To encode divergence one must also prove safety when the intended computation terminates. Here one identity type lets a different input start a loop. A second demand makes this example safe.", lead=True)
+    p.math("F = λi h.h (i δ) (i I δ)           δ = λx.x x           I = λx.x", highlight=True)
+    p.heading("Two singleton theories for the same call")
+    p.para("Take eleven distinct atoms x₁, y₁, x₂, y₂, V, A, B, C, a, b, r. Write D(x,y) = (x ∩ (x → y)) → y. Put P = D(x₁,y₁) and Q = D(x₂,y₂). The notation X ≤ Y stands for the fixed equation X = X ∩ Y. We use only conversion and projection.")
+    p.math("L = (P → A) ∩ ((V → V) → Q → B)       R = (A → B → C) → C",
+           "T = L → R             U₁ = a → a             U₂ = U₁ ∩ (b → b)",
+           "E₁ = { T ≤ U₁ → r }                    E₂ = { T ≤ U₂ → r }", size=11.9)
+    p.para("With i of type L, use P for the first δ and Q for the second. Project both arrows of L and give I the type V → V. This gives i δ type A and i I δ type B. Abstract h and i to give F type T without equations. Under either theory convert and project to obtain the corresponding arrow to r. Since I has both required identity types, F I has r under either theory.")
+    p.heading("One demand admits a different input")
+    p.math("J = λx.(λw.x)(F (λy.x))")
+    p.para("At x of type a, the constant function λy.x has U₁. Under E₁ the inner call has r. Take w of type r, so J has U₁ and F J has r. Its first step exposes J δ inside the body under h. There, writing K = λy.δ, we may take the following steps.")
+    p.math("J δ → (λw.δ)(F K) → (λw.δ)(λh.h (K δ) (K I δ))",
+           "→ (λw.δ)(λh.h (K δ) (δ δ))", highlight=True, size=11.8)
+    p.para("The inner δ δ contracts to itself. Discarding the argument would hide this cycle. Full reduction may stay inside it forever.")
+    p.heading("Two demands protect every typing in this example")
+    p.para("Use the candidates of page 11. Assign the strong normalization candidate to x₁, y₁, x₂, y₂ and C. Then P and Q have a common interpretation p. Give V, A, B and a the value p, give b the candidate arrow p → p, and give r the value of R.")
+    p.para("Now L and U₂ both denote (p → p) ∩ ((p → p) → (p → p)). Thus T and U₂ → r agree. Intersecting a candidate with itself changes nothing, so the model validates E₂. Soundness gives strong normalization for all E₂ typings, including F I. The proof uses the particular two demands of this F.")
+    finish(p, [("Typing", [("Types", lean("Copy/Identity","demands")), ("F", lean("Copy/Identity","source")), ("J", lean("Copy/Identity","fake_type")), ("Cycle", lean("Copy/Identity","cycle"))]),
+               ("Safety", [("Interpretation", lean("Copy/Identity","val")), ("Matching", lean("Copy/Identity","matched")), ("Safety", lean("Copy/Identity","safe")), ("Both claims", lean("Copy/Identity","separation"))])])
+
     pdf.save()
     return stream.getvalue(), links
 
@@ -535,7 +556,7 @@ def check_pdf(data, links):
         raise ValueError(f"Expected {PAGES} pages")
     actual = []
     keys = [TITLE, "each increment", "its own code", "failures can we",
-            "readings of one trace", "substitution can reveal", "symbolic terms count", "shared trace", "One call", "type tables", "extra arrow", "each letter", "An unsafe theory", "Typing and the head", "another term cannot", "finite test for growing", "path can hide"]
+            "readings of one trace", "substitution can reveal", "symbolic terms count", "shared trace", "One call", "type tables", "extra arrow", "each letter", "An unsafe theory", "Typing and the head", "another term cannot", "finite test for growing", "path can hide", "loop in a discarded"]
     for page, key in zip(reader.pages, keys, strict=True):
         text = page.extract_text()
         if key not in text or "\ufffd" in text or len(text) < 900:
