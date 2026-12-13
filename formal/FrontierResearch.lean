@@ -10,3 +10,4 @@ import FrontierResearch.Counter.Diagonal
 import FrontierResearch.Degree.Boundary
 import FrontierResearch.Period.TraceCycle
 import FrontierResearch.Period.Growing
+import FrontierResearch.Guarded.Separation

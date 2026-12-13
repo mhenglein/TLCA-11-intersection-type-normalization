@@ -204,3 +204,25 @@ import FrontierResearch
 #print axioms FrontierResearch.growM_unsafe
 #check FrontierResearch.growM_no_reachable_cycle
 #print axioms FrontierResearch.growM_no_reachable_cycle
+#check FrontierResearch.Guarded.start_diverges
+#print axioms FrontierResearch.Guarded.start_diverges
+#check FrontierResearch.Guarded.start_type
+#print axioms FrontierResearch.Guarded.start_type
+#check FrontierResearch.Guarded.reverse_control
+#print axioms FrontierResearch.Guarded.reverse_control
+#check FrontierResearch.Guarded.unsafe_rules
+#print axioms FrontierResearch.Guarded.unsafe_rules
+#check FrontierResearch.Guarded.preserve_all
+#print axioms FrontierResearch.Guarded.preserve_all
+#check FrontierResearch.Guarded.Budget.path
+#print axioms FrontierResearch.Guarded.Budget.path
+#check FrontierResearch.Guarded.no_root_return
+#print axioms FrontierResearch.Guarded.no_root_return
+#check FrontierResearch.Guarded.weak_head
+#print axioms FrontierResearch.Guarded.weak_head
+#check FrontierResearch.Guarded.separation
+#print axioms FrontierResearch.Guarded.separation
+#check FrontierResearch.Guarded.no_complete_cycle_test
+#print axioms FrontierResearch.Guarded.no_complete_cycle_test
+#check FrontierResearch.Guarded.no_omega
+#print axioms FrontierResearch.Guarded.no_omega

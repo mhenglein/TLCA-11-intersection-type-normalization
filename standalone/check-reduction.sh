@@ -9,10 +9,10 @@ version="$("$bin/lean" --version)"
 echo "$version"
 work="$(mktemp -d "${TMPDIR:-/tmp}/one-equation.XXXXXXXX")"
 trap 'rm -rf "$work"' EXIT
-mkdir -p "$work/OneRedex" "$work/FrontierResearch"/{Trace,Marker,Probe,Extract,SSTS,Counter,Degree,Period}
+mkdir -p "$work/OneRedex" "$work/FrontierResearch"/{Trace,Marker,Probe,Extract,SSTS,Counter,Degree,Period,Guarded}
 cp OneRedex/{Terms,Rules,Guard,Controls}.lean "$work/OneRedex/"
 cp ../formal/FrontierResearch/{Candidates,Contexts,Tables,Sound,Complete}.lean "$work/FrontierResearch/"
-for folder in Trace Marker Probe Extract SSTS Counter Degree Period; do
+for folder in Trace Marker Probe Extract SSTS Counter Degree Period Guarded; do
   cp "../formal/FrontierResearch/$folder/"*.lean "$work/FrontierResearch/$folder/"
 done
 cd "$work"
@@ -28,7 +28,8 @@ for mod in OneRedex/{Terms,Rules,Guard,Controls} \
     FrontierResearch/Counter/{Machine,Table,Columns,Reads,Sim,Spend,Equivalence,Controls} \
     FrontierResearch/Counter/{Arithmetic,ListCode,Folds,ProgramCode,TypeCode,SlotCode,Compile} \
     FrontierResearch/Counter/{Blocks,BlocksLoop,BlocksExpr,BlocksExit,Diagonal} \
-    FrontierResearch/Degree/{Inverse,Check,Boundary} FrontierResearch/Period/{TraceCycle,Growing}; do
+    FrontierResearch/Degree/{Inverse,Check,Boundary} FrontierResearch/Period/{TraceCycle,Growing} \
+    FrontierResearch/Guarded/{Theory,Head,Preservation,Layers,Separation}; do
   "$bin/lean" -DwarningAsError=true -o "$mod.olean" "$mod.lean"
 done
 cat > ReductionAudit.lean <<'LEAN'
@@ -37,12 +38,15 @@ import FrontierResearch.Counter.Diagonal
 import FrontierResearch.Degree.Boundary
 import FrontierResearch.Period.TraceCycle
 import FrontierResearch.Period.Growing
+import FrontierResearch.Guarded.Separation
 LEAN
-pure=(SSTS.single Counter.singleton growM_not_strong)
-prop=(growM_typed growM_unsafe)
+pure=(SSTS.single Counter.singleton growM_not_strong Guarded.start_diverges)
+prop=(growM_typed growM_unsafe Guarded.start_type Guarded.reverse_control)
 small=(Trace.accepted_unsafe Marker.Valid.safe Marker.transfer Probe.slot_typed SSTS.covered
        Degree.roundtrip Degree.image Degree.checked accepted_reaches_omega
-       growTree_step growM_no_reachable_cycle)
+       growTree_step growM_no_reachable_cycle
+       Guarded.unsafe_rules Guarded.preserve_all Guarded.Budget.path Guarded.no_root_return
+       Guarded.weak_head Guarded.separation Guarded.no_complete_cycle_test Guarded.no_omega)
 classical=(Probe.extract Probe.safe_iff_no_program Probe.split_safe SSTS.accepts_iff
            SSTS.reduction SSTS.reverse_correct SSTS.controls
            Counter.accepts_iff Counter.accept_table Counter.safe_iff
@@ -74,4 +78,4 @@ for name in "${prop[@]}"; do
   check_axioms "$name" 'depends on axioms: [propext]'
 done
 "$bin/leanchecker" --fresh ReductionAudit
-echo "Decision proof PASS (43 exact axiom checks, fresh kernel replay)"
+echo "Decision proof PASS (54 exact axiom checks, fresh kernel replay)"
