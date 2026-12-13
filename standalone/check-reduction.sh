@@ -29,7 +29,7 @@ for mod in OneRedex/{Terms,Rules,Guard,Controls} \
     FrontierResearch/Counter/{Arithmetic,ListCode,Folds,ProgramCode,TypeCode,SlotCode,Compile} \
     FrontierResearch/Counter/{Blocks,BlocksLoop,BlocksExpr,BlocksExit,Diagonal} \
     FrontierResearch/Degree/{Inverse,Check,Boundary} FrontierResearch/Period/{TraceCycle,Growing} \
-    FrontierResearch/Guarded/{Theory,Head,Preservation,Layers,Separation}; do
+    FrontierResearch/Guarded/{Theory,Head,Preservation,Layers,Separation,Singleton}; do
   "$bin/lean" -DwarningAsError=true -o "$mod.olean" "$mod.lean"
 done
 cat > ReductionAudit.lean <<'LEAN'
@@ -38,15 +38,17 @@ import FrontierResearch.Counter.Diagonal
 import FrontierResearch.Degree.Boundary
 import FrontierResearch.Period.TraceCycle
 import FrontierResearch.Period.Growing
-import FrontierResearch.Guarded.Separation
+import FrontierResearch.Guarded.Singleton
 LEAN
-pure=(SSTS.single Counter.singleton growM_not_strong Guarded.start_diverges)
-prop=(growM_typed growM_unsafe Guarded.start_type Guarded.reverse_control)
+pure=(SSTS.single Counter.singleton growM_not_strong Guarded.start_diverges Guarded.single_start)
+prop=(growM_typed growM_unsafe Guarded.start_type Guarded.reverse_control
+      Guarded.single_equation Guarded.transfer_typing)
 small=(Trace.accepted_unsafe Marker.Valid.safe Marker.transfer Probe.slot_typed SSTS.covered
        Degree.roundtrip Degree.image Degree.checked accepted_reaches_omega
        growTree_step growM_no_reachable_cycle
        Guarded.unsafe_rules Guarded.preserve_all Guarded.Budget.path Guarded.no_root_return
-       Guarded.weak_head Guarded.separation Guarded.no_complete_cycle_test Guarded.no_omega)
+       Guarded.weak_head Guarded.separation Guarded.no_complete_cycle_test Guarded.no_omega
+       Guarded.singleton_separation)
 classical=(Probe.extract Probe.safe_iff_no_program Probe.split_safe SSTS.accepts_iff
            SSTS.reduction SSTS.reverse_correct SSTS.controls
            Counter.accepts_iff Counter.accept_table Counter.safe_iff
@@ -78,4 +80,4 @@ for name in "${prop[@]}"; do
   check_axioms "$name" 'depends on axioms: [propext]'
 done
 "$bin/leanchecker" --fresh ReductionAudit
-echo "Decision proof PASS (54 exact axiom checks, fresh kernel replay)"
+echo "Decision proof PASS (58 exact axiom checks, fresh kernel replay)"

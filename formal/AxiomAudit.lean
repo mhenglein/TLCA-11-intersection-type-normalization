@@ -226,3 +226,11 @@ import FrontierResearch
 #print axioms FrontierResearch.Guarded.no_complete_cycle_test
 #check FrontierResearch.Guarded.no_omega
 #print axioms FrontierResearch.Guarded.no_omega
+#check FrontierResearch.Guarded.single_start
+#print axioms FrontierResearch.Guarded.single_start
+#check FrontierResearch.Guarded.single_equation
+#print axioms FrontierResearch.Guarded.single_equation
+#check FrontierResearch.Guarded.transfer_typing
+#print axioms FrontierResearch.Guarded.transfer_typing
+#check FrontierResearch.Guarded.singleton_separation
+#print axioms FrontierResearch.Guarded.singleton_separation
