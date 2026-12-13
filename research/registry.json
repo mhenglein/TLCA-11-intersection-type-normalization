@@ -731,7 +731,7 @@
       "path": "research/questions/Q017.md",
       "status": "open",
       "owner": "Codex p11-recog (#52)",
-      "next_step": "Prove completeness for Q019 or settle the mixed applications in Q020.",
+      "next_step": "Check the effective source diagonal for C020 and its bracket abstraction step.",
       "depends_on": [
         "C008",
         "C012",
@@ -930,21 +930,23 @@
     {
       "id": "Q020",
       "title": "Do two independent copies of each combinator type preserve safety of a terminating tree?",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q020.md",
       "owner": "",
-      "next_step": "Use realizations constrained by ordinary types or find an actual divergent typing for a terminating tree.",
+      "next_step": "No remaining obligation for the tree equivalence. The source step is part of Q017.",
       "depends_on": [
         "C017",
         "C018"
       ],
       "evidence": [
         "notes/2026-12-13-colours.md",
-        "research/claims/C019.md"
+        "research/claims/C019.md",
+        "research/claims/C020.md"
       ],
       "reviews": [
         "reviews/2026-12-13-identity.md",
-        "reviews/2026-12-13-sprobe.md"
+        "reviews/2026-12-13-sprobe.md",
+        "reviews/2026-12-13-columns.md"
       ]
     },
     {
@@ -971,7 +973,7 @@
       "status": "established",
       "path": "research/claims/C019.md",
       "owner": "",
-      "next_step": "Control mixed applications in Q020. The counterexample concerns the model alone.",
+      "next_step": "See C020 for a different interpretation.",
       "depends_on": [
         "C018"
       ],
@@ -985,6 +987,58 @@
       ],
       "reviews": [
         "reviews/2026-12-13-sprobe.md"
+      ]
+    },
+    {
+      "id": "A011",
+      "title": "Let each use of a leaf choose a fresh bit",
+      "status": "completed",
+      "path": "research/approaches/A011.md",
+      "owner": "",
+      "next_step": "Transfer the equivalence to a nonrecognizability proof for Q017.",
+      "depends_on": [
+        "C019"
+      ],
+      "evidence": [
+        "notes/2026-12-13-column-proof.md",
+        "notes/2026-12-13-cube.md",
+        "research/claims/C020.md"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-columns.md"
+      ]
+    },
+    {
+      "id": "C020",
+      "title": "The paired equations are safe exactly for strongly normalizing S,K trees",
+      "status": "established",
+      "path": "research/claims/C020.md",
+      "owner": "",
+      "next_step": "Establish the effective source obstruction for Q017.",
+      "depends_on": [
+        "C004"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Cube/Rows.lean",
+        "formal/FrontierResearch/Cube/Tests.lean",
+        "formal/FrontierResearch/Cube/Meaning.lean",
+        "formal/FrontierResearch/Cube/Change.lean",
+        "formal/FrontierResearch/Cube/Order.lean",
+        "formal/FrontierResearch/Cube/Letters.lean",
+        "formal/FrontierResearch/Cube/Copies.lean",
+        "formal/FrontierResearch/Cube/Lift.lean",
+        "formal/FrontierResearch/Cube/Sound.lean",
+        "formal/FrontierResearch/Cube/Jobs.lean",
+        "formal/FrontierResearch/Cube/Ordinary.lean",
+        "formal/FrontierResearch/Cube/Tree.lean",
+        "formal/FrontierResearch/Cube/Safety.lean",
+        "formal/FrontierResearch/Cube/Controls.lean",
+        "notes/2026-12-13-column-proof.md",
+        "output/pdf/tlca11-safety.pdf",
+        "results/columns-check.json"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-columns.md"
       ]
     }
   ]

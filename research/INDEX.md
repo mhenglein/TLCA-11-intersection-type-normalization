@@ -46,6 +46,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: A different interpretation is needed for Q020.
 
+- [A011: Let each use of a leaf choose a fresh bit](../research/approaches/A011.md) (completed)
+  - Owner: unassigned
+  - Next: Transfer the equivalence to a nonrecognizability proof for Q017.
+
 ## Claims
 
 - [C001: The printed equations preserve strong normalization](../research/claims/C001.md) (established)
@@ -122,7 +126,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C019: Unrestricted marks fail on a safe two-leaf tree](../research/claims/C019.md) (established)
   - Owner: unassigned
-  - Next: Control mixed applications in Q020. The counterexample concerns the model alone.
+  - Next: See C020 for a different interpretation.
+
+- [C020: The paired equations are safe exactly for strongly normalizing S,K trees](../research/claims/C020.md) (established)
+  - Owner: unassigned
+  - Next: Establish the effective source obstruction for Q017.
 
 ## Experiments
 
@@ -196,7 +204,7 @@ No records yet.
 
 - [Q017: Is failure of safety recognizable for all finite equation lists?](../research/questions/Q017.md) (open)
   - Owner: Codex p11-recog (#52)
-  - Next: Prove completeness for Q019 or settle the mixed applications in Q020.
+  - Next: Check the effective source diagonal for C020 and its bracket abstraction step.
 
 - [Q018: Must some typable term under each unsafe theory reach a finite beta cycle?](../research/questions/Q018.md) (resolved)
   - Owner: unassigned
@@ -206,6 +214,6 @@ No records yet.
   - Owner: unassigned
   - Next: Handle uses that inspect a changing argument, or rule out every witness for some unsafe theory.
 
-- [Q020: Do two independent copies of each combinator type preserve safety of a terminating tree?](../research/questions/Q020.md) (open)
+- [Q020: Do two independent copies of each combinator type preserve safety of a terminating tree?](../research/questions/Q020.md) (resolved)
   - Owner: unassigned
-  - Next: Use realizations constrained by ordinary types or find an actual divergent typing for a terminating tree.
+  - Next: No remaining obligation for the tree equivalence. The source step is part of Q017.
