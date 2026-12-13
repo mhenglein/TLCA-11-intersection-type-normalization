@@ -104,25 +104,12 @@ def verify(pdf, folder, checkout):
 
 
 def report_difference(saved, built):
-    """Locate a cross-platform discrepancy without relaxing byte equality."""
+    """Identify changed page content before rejecting a non-identical build."""
     a, b = PdfReader(saved), PdfReader(built)
-    print(f"Sizes: {saved.stat().st_size} committed, {built.stat().st_size} rebuilt")
-    for i, (left, right) in enumerate(zip(a.pages, b.pages), 1):
-        old = left.get_contents().get_data()
-        new = right.get_contents().get_data()
-        if old != new:
-            k = next((j for j, (x, y) in enumerate(zip(old, new)) if x != y), min(len(old), len(new)))
-            window = slice(max(0, k - 64), k + 80)
-            print(f"Page {i}, content byte {k}: {old[window]!r} vs {new[window]!r}")
-    for n in sorted(a.xref[0].keys() & b.xref[0].keys()):
-        x, y = a.get_object(n), b.get_object(n)
-        if not hasattr(x, "get_data") or not hasattr(y, "get_data") or x.get("/Type") == "/XRef":
-            continue
-        old, new = x.get_data(), y.get_data()
-        if old != new:
-            k = next((j for j, (l, r) in enumerate(zip(old, new)) if l != r), min(len(old), len(new)))
-            window = slice(max(0, k - 40), k + 60)
-            print(f"Stream {n} ({x.get('/Type')}), byte {k}: {old[window]!r} vs {new[window]!r}")
+    changed = [i for i, (left, right) in enumerate(zip(a.pages, b.pages), 1)
+               if left.get_contents().get_data() != right.get_contents().get_data()]
+    print(f"Pages: {len(a.pages)} committed, {len(b.pages)} rebuilt. "
+          f"Changed content on shared pages: {changed}")
 
 
 def main():

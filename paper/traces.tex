@@ -83,8 +83,8 @@ the program accepts.
   asks for label $A$. All demands share a trace. At a given instruction
   different demands may use different rows of the same slot.
 
-  A trace is a finite list of \emph{Grow} and \emph{Move} instructions followed by
-  \emph{Stop}.  Each instruction names a slot index.  At label $A$, Stop succeeds when
+  A trace is a finite list of Grow and Move instructions followed by
+  one Stop. Each instruction names a slot index.  At label $A$, Stop succeeds when
   the current slot has a row listing $A$.  Grow chooses a row $(d,A)$ and checks the
   suffix on each demand of the nonempty bundle $d$, pushing the marker
   of that demand in its own branch.  Move additionally
