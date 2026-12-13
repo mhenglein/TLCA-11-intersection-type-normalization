@@ -76,7 +76,7 @@ def tower : Nat → Term → Term
   | n+1, f => tower n (precompose u.term f)
 
 def iter : Nat → Term → Term → Term
-  | 0, u, z => z
+  | 0, _, z => z
   | n+1, u, z => .app u (iter n u z)
 
 theorem tower_typed (t : Tree) (g : Ctx) (f : Term)
