@@ -36,19 +36,23 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A008: Check finite returns under substitutions and test the same-subject shortcut](../research/approaches/A008.md) (completed)
   - Owner: unassigned
-  - Next: See Q019 for completeness on arbitrary theories.
+  - Next: C023 excludes completeness of this test on general lists.
 
 - [A009: Test whether typing an intended computation can exclude other divergent calls](../research/approaches/A009.md) (completed)
   - Owner: unassigned
-  - Next: The general program tree remains Q020.
+  - Next: C020 proves the paired tree equivalence by simultaneous typings.
 
 - [A010: Test the application combinator in the identity model](../research/approaches/A010.md) (completed)
   - Owner: unassigned
-  - Next: A different interpretation is needed for Q020.
+  - Next: C020 proves the paired tree equivalence by simultaneous typings.
 
 - [A011: Let each use of a leaf choose a fresh bit](../research/approaches/A011.md) (completed)
   - Owner: unassigned
-  - Next: Transfer the equivalence to a nonrecognizability proof for Q017.
+  - Next: C021 and C022 apply the equivalence to the general recognition question.
+
+- [A012: Search for an accepting path and delay the recursive call](../research/approaches/A012.md) (completed)
+  - Owner: unassigned
+  - Next: The diagonal resolves Q017. Separate the two remaining questions Q021 and Q022.
 
 ## Claims
 
@@ -114,7 +118,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C016: Finite returns to substitution instances certify more failures than cycles](../research/claims/C016.md) (established)
   - Owner: unassigned
-  - Next: See Q019 for completeness on arbitrary theories.
+  - Next: C023 excludes completeness of this test on general lists.
 
 - [C017: An extra identity demand separates two singleton theories](../research/claims/C017.md) (established)
   - Owner: unassigned
@@ -130,7 +134,19 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C020: The paired equations are safe exactly for strongly normalizing S,K trees](../research/claims/C020.md) (established)
   - Owner: unassigned
-  - Next: Establish the effective source obstruction for Q017.
+  - Next: C021 and C022 apply the equivalence to the general recognition question.
+
+- [C021: Bracket abstraction reduces strong normalization of closed terms to safety](../research/claims/C021.md) (established)
+  - Owner: unassigned
+  - Next: Applied in C022.
+
+- [C022: No program recognizes precisely the unsafe finite equation lists](../research/claims/C022.md) (established)
+  - Owner: unassigned
+  - Next: Q021 concerns singleton inputs. Q022 concerns the exact degree.
+
+- [C023: Some unsafe lists have no returning substitution instance](../research/claims/C023.md) (established)
+  - Owner: unassigned
+  - Next: Existence is settled. This argument gives no particular missed list.
 
 ## Experiments
 
@@ -202,18 +218,26 @@ No records yet.
   - Owner: unassigned
   - Next: No remaining obligation in this scope.
 
-- [Q017: Is failure of safety recognizable for all finite equation lists?](../research/questions/Q017.md) (open)
-  - Owner: Codex p11-recog (#52)
-  - Next: Check the effective source diagonal for C020 and its bracket abstraction step.
+- [Q017: Is failure of safety recognizable for all finite equation lists?](../research/questions/Q017.md) (resolved)
+  - Owner: unassigned
+  - Next: No such program exists. See Q021 for singletons and Q022 for the exact degree.
 
 - [Q018: Must some typable term under each unsafe theory reach a finite beta cycle?](../research/questions/Q018.md) (resolved)
   - Owner: unassigned
   - Next: See C015 for the counterexample and Q019 for the stronger test.
 
-- [Q019: Can a substitution instance returning within a context witness every failure?](../research/questions/Q019.md) (open)
+- [Q019: Can a substitution instance returning within a context witness every failure?](../research/questions/Q019.md) (resolved)
   - Owner: unassigned
-  - Next: Handle uses that inspect a changing argument, or rule out every witness for some unsafe theory.
+  - Next: Incomplete by enumeration. No concrete list is extracted.
 
 - [Q020: Do two independent copies of each combinator type preserve safety of a terminating tree?](../research/questions/Q020.md) (resolved)
   - Owner: unassigned
-  - Next: No remaining obligation for the tree equivalence. The source step is part of Q017.
+  - Next: C020 proves the paired tree equivalence by simultaneous typings.
+
+- [Q021: Can a program recognize unsafe singleton equations?](../research/questions/Q021.md) (open)
+  - Owner: unassigned
+  - Next: Test whether a singleton can express the paired construction without spurious typings.
+
+- [Q022: Is the Π⁰₂ upper bound for safety sharp?](../research/questions/Q022.md) (open)
+  - Owner: unassigned
+  - Next: Seek one list encoding every input of a totality test, with a universal safety proof.

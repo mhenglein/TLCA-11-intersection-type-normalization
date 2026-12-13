@@ -1,4 +1,4 @@
-# Safety is undecidable for one equation
+# Checking both recognition results
 
 With Lean 4.33.1 installed, run this command from the repository root.
 
@@ -6,7 +6,7 @@ With Lean 4.33.1 installed, run this command from the repository root.
 ./standalone/check-reduction.sh
 ```
 
-The [script](check-reduction.sh) needs Bash, standard shell utilities and the pinned Lean toolchain. It builds 87 source modules in a temporary directory without Lake or mathlib. It checks 126 exact axiom reports and runs `leanchecker --fresh ReductionAudit`. The [direct diagonal](../formal/FrontierResearch/Counter/Diagonal.lean) proves nonrecognizability for the explicit register model. The [earlier SSTS01 route](../formal/FrontierResearch/SSTS/Reduction.lean) is independent of that contradiction. See the [decision review](../reviews/2026-12-13-register.md) and the [singleton cycle separation](../reviews/2026-12-13-cycles.md). The same command checks [returns to instances](../reviews/2026-12-13-loops.md), [identity demands](../reviews/2026-12-13-identity.md), [a safe application](../reviews/2026-12-13-sprobe.md) and [the general tree theorem](../reviews/2026-12-13-columns.md).
+The [script](check-reduction.sh) needs Bash, standard shell utilities and the pinned Lean toolchain. It builds 106 source modules in a temporary directory without Lake or mathlib. It checks 181 exact axiom reports and runs `leanchecker --fresh ReductionAudit`. The [singleton proof](../formal/FrontierResearch/Counter/Diagonal.lean) rules out recognition of safety. The [list proof](../formal/FrontierResearch/SNDiag/Conflict.lean) rules out recognition of unsafety. Both use the explicit register model. See the [review](../reviews/2026-12-13-recognition.md) for the scope. The [earlier SSTS01 route](../formal/FrontierResearch/SSTS/Reduction.lean) is independent of both proofs. See the [decision review](../reviews/2026-12-13-register.md) and the [singleton cycle separation](../reviews/2026-12-13-cycles.md). The same command checks [returns to instances](../reviews/2026-12-13-loops.md), [identity demands](../reviews/2026-12-13-identity.md), [a safe application](../reviews/2026-12-13-sprobe.md) and [the general tree theorem](../reviews/2026-12-13-columns.md).
 
 For a smaller source checkout, these two paths suffice.
 

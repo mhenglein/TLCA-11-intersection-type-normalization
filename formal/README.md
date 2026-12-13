@@ -1,9 +1,11 @@
 # Lean verification
 
-For the decision reduction use `./standalone/check-reduction.sh` at the root. For the sharp-witness theorem alone, [run the standalone proof](../standalone/README.md). For the full development, from the root use `python3.12 scripts/check_formal.py`. The script builds the library, checks the exact axioms of the [listed declarations](audit.json) against [Lean's reports](AxiomAudit.lean), then replays their import closure with `lake env leanchecker --fresh AxiomAudit`. The pin is [Lean 4.33.1](lean-toolchain). There are no third-party Lean dependencies. To inspect the theorem types directly, run `lake build && lake env lean AxiomAudit.lean` here.
+For both recognition results use `./standalone/check-reduction.sh` at the root. For the sharp-witness theorem alone, [run the standalone proof](../standalone/README.md). For the full development, from the root use `python3.12 scripts/check_formal.py`. The script builds the library, checks the exact axioms of the [listed declarations](audit.json) against [Lean's reports](AxiomAudit.lean), then replays their import closure with `lake env leanchecker --fresh AxiomAudit`. The pin is [Lean 4.33.1](lean-toolchain). There are no third-party Lean dependencies. To inspect the theorem types directly, run `lake build && lake env lean AxiomAudit.lean` here.
 
 | Read in this order | What to check |
 | --- | --- |
+| [Failure recognition](FrontierResearch/SNDiag/Conflict.lean), [exact inputs](FrontierResearch/Suffix/Code.lean) and [precomposition](FrontierResearch/Counter/BlocksExit.lean) | [C022](../research/claims/C022.md) proves no register program accepts exactly the unsafe inputs. |
+| [Choice codes](FrontierResearch/Choices/Test.lean), [iteration](FrontierResearch/SNDiag/Primitive.lean), [search](FrontierResearch/SNDiag/Accept.lean) and [translation](FrontierResearch/Bracket/Transfer.lean) | A closed term strongly normalizes exactly on acceptance. [C021](../research/claims/C021.md) transfers this to the actual paired equations. |
 | [Diagonal](FrontierResearch/Counter/Diagonal.lean) and [Machine](FrontierResearch/Counter/Machine.lean) | [C012](../research/claims/C012.md) rules out a finite register program accepting exactly safe singleton inputs. |
 | [Table](FrontierResearch/Counter/Table.lean), [Equivalence](FrontierResearch/Counter/Equivalence.lean) and [Controls](FrontierResearch/Counter/Controls.lean) | [C011](../research/claims/C011.md) compiles runs into shared traces and recovers a run from any successful trace. |
 | [Compile](FrontierResearch/Counter/Compile.lean) and [TypeCode](FrontierResearch/Counter/TypeCode.lean) | Numerical effectivity and injectivity of the actual ordered input syntax. |
@@ -44,6 +46,6 @@ For the decision reduction use `./standalone/check-reduction.sh` at the root. Fo
 | [Depth](../standalone/OneRedex/Depth.lean) | All beta successors and finite bounds. |
 | [Effective](../standalone/OneRedex/Effective.lean) | Packet theorem and executable controls. |
 
-The [clean receipt](../results/columns-check.json) records the infrastructure and formal checks at the proof revision. The [inventory](audit.json) lists 185 declarations. Their only reported axioms are `propext`, `Classical.choice` and `Quot.sound`, with smaller sets for some. The template's top-level `INFRASTRUCTURE_ONLY` label reflects the absence of registered numerical experiments. Read the separate `formal` field for the kernel replay.
+The [clean receipt](../results/recognition-check.json) records the infrastructure and formal checks at the proof revision. The [inventory](audit.json) lists 240 declarations. Their only reported axioms are `propext`, `Classical.choice` and `Quot.sound`, with smaller sets for some. The template's top-level `INFRASTRUCTURE_ONLY` label reflects the absence of registered numerical experiments. Read the separate `formal` field for the kernel replay.
 
 The [dependency comparison](../reviews/2026-12-12-sharpness-and-scope.md) counts lines in each import closure, including the source defining the theorem. The proof checker validates formal declarations. Compare them separately with [the source question](../research/problem.md).

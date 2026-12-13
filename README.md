@@ -2,15 +2,22 @@
 
 [Read the paper](output/pdf/tlca11-safety.pdf) · [Run the standalone proof](standalone/README.md) · [Full Lean proof](formal/README.md) · [Original question](https://tlca.di.unito.it/opltlca/problem11.pdf)
 
-**No algorithm recognizes exactly the safe equations, even for one equation T = T ∩ U.** Safety means that every reduction of every typable term ends. A program cannot say yes eventually on every safe input while avoiding yes on every unsafe one.
+**No program recognizes exactly the safe finite lists. No program recognizes exactly the unsafe ones either.** A recognizer may run forever on negative inputs. Safety means that every reduction of every typable term ends. We use the [fixed Curry-style system D](research/problem.md) for [TLCA problem 11](https://tlca.di.unito.it/opltlca/problem11.pdf).
 
-For example, take a program that must decrement a counter twice to succeed. Starting at one, it gets stuck. Starting at two, it accepts. The [compiler](research/claims/C011.md) produces a safe equation in the first case and an unsafe one in the second. [Lean checks both](formal/FrontierResearch/Counter/Controls.lean), as well as the general result for all programs and inputs.
+For example, take a program that needs two decrements to reach its accepting state. With one unit it gets stuck. With two it accepts. We can turn these same two runs into equations in two ways.
 
-Now suppose a program could recognize safe equations. Feed it the equation for a program running on its own code. Running the resulting program on its own code gives a contradiction. [The proof](research/claims/C012.md) checks the number encoding, the finite implementation of preprocessing and the contradiction in Lean. It uses no external undecidability theorem.
+| Construction | Input 1 | Input 2 | What follows |
+| --- | --- | --- | --- |
+| [One equation checking an accepting run](research/claims/C011.md) | Safe | Unsafe | [No recognizer of safety, even on singletons](research/claims/C012.md) |
+| [A list checking a search for a run](research/claims/C022.md) | Unsafe | Safe | [No recognizer of unsafety on arbitrary lists](formal/FrontierResearch/SNDiag/Conflict.lean) |
 
-**What remains open here?** [One decidable family](research/claims/C013.md) has a complete Π⁰₁ safety problem. On that family a program can recognize every failure. Whether this works [for all finite inputs](research/questions/Q017.md) is still open. [One unsafe equation](research/claims/C015.md) rules out the cycle test. Its terms can grow forever, yet no typable term can ever reach a finite cycle. [A stronger test](research/claims/C016.md) finds a copy of the term inside a later expression, allowing substitutions. It catches this example. Its completeness is open. In the other direction, [a finite list computed from an S,K tree](research/claims/C020.md) is safe exactly when that tree strongly normalizes. The remaining step is an effective source lower bound.
+In the second construction a lambda term searches for a finite accepting run. If it finds one, every reduction terminates. The [tree theorem](research/claims/C020.md) ensures every other term typable under the same list also terminates. Without a run, the search itself diverges. A proposed recognizer could then be made to accept an input exactly when it does not accept that input. Start at [page 27 of the paper](output/pdf/tlca11-safety.pdf#page=27) for this argument.
 
-[Decision review](reviews/2026-12-13-register.md) · [Cycle review](reviews/2026-12-13-cycles.md) · [Instance test review](reviews/2026-12-13-loops.md) · [Identity review](reviews/2026-12-13-identity.md) · [S review](reviews/2026-12-13-sprobe.md) · [Tree review](reviews/2026-12-13-columns.md) · [Clean receipt](results/columns-check.json) · [Issue 7](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/7)
+[A single equation](research/claims/C015.md) already defeats every test based on reaching a finite cycle. [A stronger test](research/claims/C016.md) catches this example by allowing a substitution instance inside a larger term. [It too must miss some unsafe lists](research/claims/C023.md).
+
+**Open questions.** Can a program [recognize unsafe singletons](research/questions/Q021.md)? Is the [Π⁰₂ upper bound sharp](research/questions/Q022.md)? One [restricted family](research/claims/C013.md) has a complete Π⁰₁ safety problem.
+
+[Issue 7](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/7) · [Issue 52](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/52) · [Decision review](reviews/2026-12-13-register.md) · [Tree review](reviews/2026-12-13-columns.md) · [Recognition review](reviews/2026-12-13-recognition.md) · [Clean receipt](results/recognition-check.json)
 
 ## The semantic characterization
 
@@ -38,7 +45,9 @@ The tables still encode normal forms. [Even one match](research/claims/C007.md) 
 
 | Result | Argument | Lean |
 | --- | --- | --- |
-| Nonrecognizability on singletons | [Direct diagonal](research/claims/C012.md) | [no_singleton_recognizer](formal/FrontierResearch/Counter/Diagonal.lean) |
+| Unsafety cannot be recognized in general | [Search and diagonal](research/claims/C022.md) | [no_unsafe_recognizer](formal/FrontierResearch/SNDiag/Conflict.lean) |
+| Closed terms to paired equations | [Bracket abstraction](research/claims/C021.md) | [reduction](formal/FrontierResearch/Bracket/Transfer.lean) |
+| Safety cannot be recognized on singletons | [Direct diagonal](research/claims/C012.md) | [no_singleton_recognizer](formal/FrontierResearch/Counter/Diagonal.lean) |
 | Register simulation | [Control, guard and units](research/claims/C011.md) | [safe_iff](formal/FrontierResearch/Counter/Equivalence.lean) |
 | Exact degree of the covered family | [Recover a table](research/claims/C013.md) | [universal and hard](formal/FrontierResearch/Degree/Boundary.lean) |
 | A loop in a discarded call | [One and two demands](research/claims/C017.md) | [separation](formal/FrontierResearch/Copy/Identity.lean) |
@@ -63,7 +72,7 @@ David and Nour already reported the printed example as strongly normalizing in [
 
 ## Verify and contribute
 
-With [Lean 4.33.1](standalone/lean-toolchain) installed, check the standalone decision proof from the root.
+With [Lean 4.33.1](standalone/lean-toolchain) installed, check both recognition proofs from the root.
 
 ```sh
 ./standalone/check-reduction.sh
@@ -81,6 +90,6 @@ For all results, use Python 3.12 and Lean via elan in a clean checkout. Choose a
 python3.12 scripts/reproduce.py --formal --output ../tlca11-reproduction
 ```
 
-[Clean proof receipt](results/sharp-check.json) · [Independent checks](reviews/2026-12-12-sharpness-and-scope.md) · [Rebuild the paper](paper/README.md) · [Research state](STATE.md) · [Index](research/INDEX.md) · [Issues](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues) · [Contributing](CONTRIBUTING.md)
+[One-redex proof receipt](results/sharp-check.json) · [Independent checks](reviews/2026-12-12-sharpness-and-scope.md) · [Rebuild the paper](paper/README.md) · [Research state](STATE.md) · [Index](research/INDEX.md) · [Issues](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues) · [Contributing](CONTRIBUTING.md)
 
 AI-assisted research and formalization using the [frontier research template](https://github.com/mhenglein/frontier-research-template). Cite the exact revision and original sources.

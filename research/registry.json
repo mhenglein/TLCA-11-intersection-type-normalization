@@ -729,18 +729,22 @@
       "id": "Q017",
       "title": "Is failure of safety recognizable for all finite equation lists?",
       "path": "research/questions/Q017.md",
-      "status": "open",
-      "owner": "Codex p11-recog (#52)",
-      "next_step": "Check the effective source diagonal for C020 and its bracket abstraction step.",
+      "status": "resolved",
+      "owner": "",
+      "next_step": "No such program exists. See Q021 for singletons and Q022 for the exact degree.",
       "depends_on": [
         "C008",
         "C012",
-        "C013"
+        "C013",
+        "C022"
       ],
       "evidence": [
-        "research/claims/C013.md"
+        "research/claims/C013.md",
+        "research/claims/C022.md"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/2026-12-13-recognition.md"
+      ]
     },
     {
       "id": "Q018",
@@ -808,17 +812,20 @@
       "id": "Q019",
       "title": "Can a substitution instance returning within a context witness every failure?",
       "path": "research/questions/Q019.md",
-      "status": "open",
+      "status": "resolved",
       "owner": "",
-      "next_step": "Handle uses that inspect a changing argument, or rule out every witness for some unsafe theory.",
+      "next_step": "Incomplete by enumeration. No concrete list is extracted.",
       "depends_on": [
-        "C016"
+        "C016",
+        "C023"
       ],
       "evidence": [
-        "research/claims/C016.md"
+        "research/claims/C016.md",
+        "research/claims/C023.md"
       ],
       "reviews": [
-        "reviews/2026-12-13-loops.md"
+        "reviews/2026-12-13-loops.md",
+        "reviews/2026-12-13-recognition.md"
       ]
     },
     {
@@ -827,7 +834,7 @@
       "status": "completed",
       "path": "research/approaches/A008.md",
       "owner": "",
-      "next_step": "See Q019 for completeness on arbitrary theories.",
+      "next_step": "C023 excludes completeness of this test on general lists.",
       "depends_on": [
         "C014",
         "C015"
@@ -847,7 +854,7 @@
       "status": "established",
       "path": "research/claims/C016.md",
       "owner": "",
-      "next_step": "See Q019 for completeness on arbitrary theories.",
+      "next_step": "C023 excludes completeness of this test on general lists.",
       "depends_on": [
         "C008",
         "C013",
@@ -872,7 +879,7 @@
       "status": "completed",
       "path": "research/approaches/A009.md",
       "owner": "",
-      "next_step": "The general program tree remains Q020.",
+      "next_step": "C020 proves the paired tree equivalence by simultaneous typings.",
       "depends_on": [
         "C009",
         "C016"
@@ -933,7 +940,7 @@
       "status": "resolved",
       "path": "research/questions/Q020.md",
       "owner": "",
-      "next_step": "No remaining obligation for the tree equivalence. The source step is part of Q017.",
+      "next_step": "C020 proves the paired tree equivalence by simultaneous typings.",
       "depends_on": [
         "C017",
         "C018"
@@ -955,7 +962,7 @@
       "status": "completed",
       "path": "research/approaches/A010.md",
       "owner": "",
-      "next_step": "A different interpretation is needed for Q020.",
+      "next_step": "C020 proves the paired tree equivalence by simultaneous typings.",
       "depends_on": [
         "C018"
       ],
@@ -995,7 +1002,7 @@
       "status": "completed",
       "path": "research/approaches/A011.md",
       "owner": "",
-      "next_step": "Transfer the equivalence to a nonrecognizability proof for Q017.",
+      "next_step": "C021 and C022 apply the equivalence to the general recognition question.",
       "depends_on": [
         "C019"
       ],
@@ -1014,7 +1021,7 @@
       "status": "established",
       "path": "research/claims/C020.md",
       "owner": "",
-      "next_step": "Establish the effective source obstruction for Q017.",
+      "next_step": "C021 and C022 apply the equivalence to the general recognition question.",
       "depends_on": [
         "C004"
       ],
@@ -1040,6 +1047,143 @@
       "reviews": [
         "reviews/2026-12-13-columns.md"
       ]
+    },
+    {
+      "id": "A012",
+      "title": "Search for an accepting path and delay the recursive call",
+      "status": "completed",
+      "path": "research/approaches/A012.md",
+      "owner": "",
+      "next_step": "The diagonal resolves Q017. Separate the two remaining questions Q021 and Q022.",
+      "depends_on": [
+        "C020"
+      ],
+      "evidence": [
+        "notes/2026-12-13-bracket.md",
+        "notes/2026-12-13-sndiag.md",
+        "notes/2026-12-13-choices.md",
+        "notes/2026-12-13-suffix.md",
+        "research/claims/C022.md"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-recognition.md"
+      ]
+    },
+    {
+      "id": "C021",
+      "title": "Bracket abstraction reduces strong normalization of closed terms to safety",
+      "status": "established",
+      "path": "research/claims/C021.md",
+      "owner": "",
+      "next_step": "Applied in C022.",
+      "depends_on": [
+        "C020"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Bracket/Language.lean",
+        "formal/FrontierResearch/Bracket/Reduction.lean",
+        "formal/FrontierResearch/Bracket/Transfer.lean",
+        "formal/FrontierResearch/Bracket/Typing.lean",
+        "notes/2026-12-13-bracket.md",
+        "output/pdf/tlca11-safety.pdf",
+        "results/recognition-check.json"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-recognition.md"
+      ]
+    },
+    {
+      "id": "C022",
+      "title": "No program recognizes precisely the unsafe finite equation lists",
+      "status": "established",
+      "path": "research/claims/C022.md",
+      "owner": "",
+      "next_step": "Q021 concerns singleton inputs. Q022 concerns the exact degree.",
+      "depends_on": [
+        "C021",
+        "C012"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/SNDiag/Accept.lean",
+        "formal/FrontierResearch/SNDiag/Choice.lean",
+        "formal/FrontierResearch/SNDiag/Conflict.lean",
+        "formal/FrontierResearch/SNDiag/Family.lean",
+        "formal/FrontierResearch/SNDiag/Head.lean",
+        "formal/FrontierResearch/SNDiag/Numeral.lean",
+        "formal/FrontierResearch/SNDiag/Pair.lean",
+        "formal/FrontierResearch/SNDiag/Primitive.lean",
+        "formal/FrontierResearch/SNDiag/Search.lean",
+        "formal/FrontierResearch/Choices/Run.lean",
+        "formal/FrontierResearch/Choices/Storage.lean",
+        "formal/FrontierResearch/Choices/Test.lean",
+        "formal/FrontierResearch/Suffix/Code.lean",
+        "formal/FrontierResearch/Suffix/Fixed.lean",
+        "formal/FrontierResearch/Suffix/Iteration.lean",
+        "formal/FrontierResearch/Counter/BlocksExit.lean",
+        "sources/README.md",
+        "output/pdf/tlca11-safety.pdf",
+        "results/recognition-check.json"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-recognition.md"
+      ]
+    },
+    {
+      "id": "C023",
+      "title": "Some unsafe lists have no returning substitution instance",
+      "status": "established",
+      "path": "research/claims/C023.md",
+      "owner": "",
+      "next_step": "Existence is settled. This argument gives no particular missed list.",
+      "depends_on": [
+        "C016",
+        "C022"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Loops/Check.lean",
+        "formal/FrontierResearch/SNDiag/Conflict.lean",
+        "sources/README.md",
+        "output/pdf/tlca11-safety.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-recognition.md"
+      ]
+    },
+    {
+      "id": "Q021",
+      "title": "Can a program recognize unsafe singleton equations?",
+      "status": "open",
+      "path": "research/questions/Q021.md",
+      "owner": "",
+      "next_step": "Test whether a singleton can express the paired construction without spurious typings.",
+      "depends_on": [
+        "C012",
+        "C013",
+        "C015",
+        "C022"
+      ],
+      "evidence": [
+        "research/claims/C022.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "Q022",
+      "title": "Is the Π⁰₂ upper bound for safety sharp?",
+      "status": "open",
+      "path": "research/questions/Q022.md",
+      "owner": "",
+      "next_step": "Seek one list encoding every input of a totality test, with a universal safety proof.",
+      "depends_on": [
+        "C008",
+        "C012",
+        "C022"
+      ],
+      "evidence": [
+        "research/claims/C008.md",
+        "research/claims/C022.md"
+      ],
+      "reviews": []
     }
   ]
 }
