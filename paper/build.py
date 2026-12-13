@@ -21,7 +21,7 @@ from reportlab.pdfgen import canvas
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "output/pdf/tlca11-safety.pdf"
-REV = "1d97148e1e5aaf58f066885dfd00f80cbbd81818"
+REV = "207e0a26659b15c7abb387a78cb984533cf9a67c"
 LOCAL = f"https://github.com/mhenglein/TLCA-11-intersection-type-normalization/blob/{REV}/"
 TLCA = "https://tlca.di.unito.it/opltlca/problem11.pdf"
 DAVID = "https://arxiv.org/pdf/0905.1032#page=13"
@@ -35,7 +35,7 @@ W, H = A4
 L, R = 49, W - 49
 INK, SEA, GREY, FAINT, TINT = map(HexColor, ["#172943", "#006960", "#40576A", "#BFCFD3", "#EEF6F4"])
 TITLE = "Safety of equations on intersection types"
-PAGES = 15
+PAGES = 17
 DATE = "13 December 2026"
 
 
@@ -174,7 +174,7 @@ def compose():
     p.heading("Why this scales")
     p.para("For a register program P on input x we build a finite table. All its tests must accept the same instruction sequence. T checks the sequence and U runs it as above. The crucial converse rules out every unintended divergent typing, including those using free variables. Pages 5 to 8 prove this for any covered table.")
     p.math("P accepts x    ⇔    the table succeeds    ⇔    { T = T ∩ U } is unsafe.", highlight=True, size=12.1)
-    p.para("Feed this compiler to a proposed recognizer and run the resulting program on its own code. Pages 2 and 3 give the contradiction. Page 4 gives the exact complexity for the covered inputs. Pages 9 to 12 give the characterization, examples and a second reduction. Pages 13 to 15 show why no search for cycles suffices.")
+    p.para("Feed this compiler to a proposed recognizer and run the resulting program on its own code. Pages 2 and 3 give the contradiction. Page 4 gives the exact complexity for the covered inputs. Pages 9 to 12 give the characterization, examples and a second reduction. Pages 13 to 17 treat cycles and a stronger test.")
     finish(p, [("Source", [("Original question", TLCA), ("Assignment", core("Rules","Has")), ("Equality", core("Rules","Equal")), ("Finite contexts", core("Rules","finite_iff"))]),
                ("Lean", [("Table lemma", lean("Extract/Equivalence","safe_iff_no_program")), ("Register reduction", lean("Counter/Equivalence","safe_iff")), ("No recognizer", lean("Counter/Diagonal","no_singleton_recognizer"))])])
 
@@ -438,7 +438,7 @@ def compose():
            "always belong to the stated alphabet by induction.")
     p.para("This singleton is unsafe exactly when the word problem has a positive answer. A safety test would decide it by negation. The choice of word length belongs to the trace. The finite compilation uses the rule list alone.")
     p.heading("Verification")
-    p.para("Run ./standalone/check-reduction.sh with Lean 4.33.1. The source links point to proof revision 1d97148e1e5a. The repository includes the independent sharp-witness checker and a complete audit. These are AI-assisted results. We make no priority claim.")
+    p.para("Run ./standalone/check-reduction.sh with Lean 4.33.1. The source links point to proof revision 207e0a26659b. The repository includes the independent sharp-witness checker and a complete audit. These are AI-assisted results. We make no priority claim.")
     finish(p, [("Sources", [("Dudenhefner and Rehof", DR), ("SSTS01", SSTS+"SSTS.v#L23-L38"),
                             ("Undecidability", SSTS+"SSTS_undec.v#L19-L25")]),
                ("Lean", [("Row rules", lean("Trace/Tables","Checks")), ("Tables", lean("SSTS/Source","ops")),
@@ -486,9 +486,41 @@ def compose():
     p.para("Declare h at q → r as on page 13. For D = λx.h(x x), give x the type A. Projection gives both X → q and X, so x x has q and D has T. Convert D to T ∩ A and project A. Apply the same projections to the two copies of D to give D D the type q. Its infinite path is unchanged.")
     p.para("The second auxiliary equation says X = A. By congruence T equals X → r. The first auxiliary equation therefore entails T = T ∩ A. Induction on congruence and then on typing transfers every E-typing to the three-equation system without changing its subject. Any reachable cycle for E would contradict the result above. We did not assume preservation for E.")
     p.heading("What this settles")
-    p.para("Thus no search for an exact return, even after any finite path from any typable term, detects every failure. The singleton is outside the covered class of page 4. A procedure could still recognize this example by detecting a copy of D D within its own reduct. Whether any procedure recognizes all unsafe theories remains open.")
+    p.para("Thus no search for an exact return, even after any finite path from any typable term, detects every failure. The singleton is outside the covered class of page 4. Pages 16 and 17 give a stronger test that detects the surviving copy of D D. Whether any procedure recognizes all unsafe theories remains open.")
     finish(p, [("Cycle", [("Projection", lean("Guarded/Separation","no_loop")), ("Arbitrary stem", lean("Guarded/Separation","no_cycle")), ("Three equations", lean("Guarded/Separation","separation"))]),
                ("Singleton", [("Typing", lean("Guarded/Singleton","single_start")), ("Equation", lean("Guarded/Singleton","single_equation")), ("Transfer", lean("Guarded/Singleton","transfer_typing")), ("Theorem", lean("Guarded/Singleton","singleton_separation"))])])
+
+    p = Page(pdf, 16, "Proof F   /   recognition", "A finite test for growing terms", links)
+    p.para("In D D → h(D D), the original term survives as a proper part. We can also allow a substitution on free variables. This gives a sound test for failure, strictly stronger than searching for cycles.", lead=True)
+    p.heading("What the checker accepts")
+    p.math("Γ ⊢ M : A          M →* t          t → u →* v          tσ occurs in v", highlight=True)
+    p.para("Only M needs a typing under E. The paths use full β-reduction. The first arrow out of t is compulsory. An occurrence may be the whole term or any subtree, including a body under a binder. Compare the raw de Bruijn indices at the occurrence. A free index there can refer to a surrounding binder. This adapts the loop condition of Zantema and Geser to our calculus.")
+    p.heading("Why an accepted term diverges")
+    p.para("Suppose some instance tρ admits no path of length k. We derive a contradiction by induction on k, uniformly in ρ. At zero there is always the empty path. At k+1 substitute ρ through the displayed path from t. Its first step leaves no path of length k, and that bound persists at vρ. Any k steps taken there could be prefixed by the intervening path and truncated.")
+    p.para("The same bound holds for every subterm, since each of its steps lifts to a step in the surrounding syntax. At the chosen occurrence we find (tσ)ρ′. Obtain ρ′ by lifting ρ once per enclosing binder, fixing the new variable and shifting the older images. Composition makes this another instance of t. Apply the induction hypothesis with the new substitution.")
+    p.para("Take ρ to be the identity. Finite branching gives a depth bound for every strongly normalizing term, as on page 4. Thus t and its predecessor M fail strong normalization. We used no preservation of typing along the path.")
+    p.heading("Exactly which certificates can be found?")
+    p.para("Check a finite typing derivation, each step by enumerating redex positions, and the occurrence by listing subtrees. Only indices below the free width of t need images. Fill the rest by identity. Conversely any witness supplies those finite lists and a typing packet. Enumerate by total size and largest index together. Each stage is finite.")
+    p.para("This language is Σ⁰₁-complete. It includes all cycles, so page 4 gives hardness on the covered family. The singleton on page 15 proves strict inclusion. Whether the test detects every unsafe E remains open.")
+    finish(p, [("Test", [("Witness", lean("Loops/Sound","Witness")), ("Depth", lean("Loops/Sound","Repeats.unbounded")), ("Soundness", lean("Loops/Sound","sound")), ("Checker", lean("Loops/Check","check")), ("Equivalence", lean("Loops/Check","certificate_iff"))]),
+               ("Scope", [("Strictness", lean("Loops/Sound","strict")), ("Covered", lean("Loops/Sound","covered")), ("Tests", lean("Loops/Controls","controls")), ("Zantema and Geser, §1", "https://ics-archive.science.uu.nl/research/techreps/repo/CS-1996/1996-03.pdf#page=1")])])
+
+    p = Page(pdf, 17, "Proof F   /   limits", "One path can hide a witness", links)
+    p.para("A closed term can run forever without passing the test on page 16, even if we inspect every reachable subterm. In this example, changing the subject recovers a witness under the very same equations.", lead=True)
+    p.heading("The growing argument")
+    p.math("F = λd x.x (λy.d) x          N₀ = λx.x          Nₙ₊₁ = λy.Nₙ", highlight=True)
+    p.para("Start at F N₀ F, associating applications to the left. All possible reductions alternate between the two forms shown below.")
+    p.math("F Nₙ F    →    (λx.x Nₙ₊₁ x) F    →    F Nₙ₊₁ F")
+    p.para("F and every Nₙ are closed normal forms. In the first state only F Nₙ can contract. In the second state the function body is normal, so only the whole application can contract. Both assertions include steps under lambdas. Thus the path is unique and infinite.")
+    p.para("Each proper subterm takes at most one step. By page 16 any term with a return must diverge. So the focus of a return would be a whole state. Every state is closed, hence its instance could only be that same state, and could only occur at the root of a later one.")
+    p.para("But the phases have different left children, an application and an abstraction. Within each phase we can read n from the number of leading lambdas in the seed, n+1 or n+2 respectively. The ranks 2n and 2n+1 strictly increase. No state ever recurs.")
+    p.heading("Change the subject, keep the theory")
+    p.para("For a concrete typing take o = o → o. Assign o to every variable, convert each function to o → o at application and each abstraction back to o. This types F N₀ F at o.")
+    p.para("Now suppose any E types F u F. Invert two applications to find a type for u. Write F u F as the result of substituting u for a fresh z in F z F. Inverse substitution gives a typing of F z F in some context under E. It combines multiple demands on z by intersection and lifts the substitution under binders. Now we have")
+    p.math("F z F    →    (λx.x (λy.z) x) F    →    F (λy.z) F", highlight=True)
+    p.para("The last term is an instance of the first. This repairs the test for this family. For arbitrary E the hard step is to justify a suitable abstraction when later steps also inspect the changing data.")
+    finish(p, [("Path", [("First step", lean("Drift/Example","first_next")), ("Second step", lean("Drift/Example","second_next")), ("Rank", lean("Drift/Example","Orbit.index")), ("No return", lean("Drift/Example","escaping"))]),
+               ("Typing", [("Inversion", lean("Contexts","Has.inverse")), ("Return", lean("Drift/Example","parameter")), ("Any seed", lean("Drift/Example","generalize_call")), ("Example", lean("Drift/Example","inhabited"))])])
 
     pdf.save()
     return stream.getvalue(), links
@@ -500,7 +532,7 @@ def check_pdf(data, links):
         raise ValueError(f"Expected {PAGES} pages")
     actual = []
     keys = [TITLE, "each increment", "its own code", "failures can we",
-            "readings of one trace", "substitution can reveal", "symbolic terms count", "shared trace", "One call", "type tables", "extra arrow", "each letter", "An unsafe theory", "Typing and the head", "another term cannot"]
+            "readings of one trace", "substitution can reveal", "symbolic terms count", "shared trace", "One call", "type tables", "extra arrow", "each letter", "An unsafe theory", "Typing and the head", "another term cannot", "finite test for growing", "path can hide"]
     for page, key in zip(reader.pages, keys, strict=True):
         text = page.extract_text()
         if key not in text or "\ufffd" in text or len(text) < 900:
