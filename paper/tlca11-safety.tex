@@ -1,15 +1,15 @@
 % Compile with Tectonic 0.17.0. The engine supplies fonts and packages.
 \documentclass[10pt,a4paper]{article}
 \usepackage{tlca11}
-\PaperTitle{Safety of equations on intersection types | Technical companion}{49}
+\PaperTitle{Safety of equations on intersection types | Technical companion}{51}
 \begin{document}
 
 % Page 1
 \begin{PaperPage}{Technical companion}{Safety of equations on intersection types}
 
-\Lead{Safety is Π⁰₂-complete. One equation can express that a program halts on every input.
-Neither the safe nor the unsafe lists can be recognized by an algorithm, even one allowed to
-run forever on negative inputs. This is also called semidecision.}
+\Lead{Safety is Π⁰₂-complete even for one equation. No program can accept exactly the
+unsafe singletons, even with correct behavior required only on genuine codes of lists
+of length one. It may run forever on negative cases and do anything off this promise.}
 
 \Heading{What TLCA problem 11 asks}
 
@@ -50,9 +50,9 @@ this for any covered table.
   \Line{P accepts x\qquad ⇔\qquad the table succeeds\qquad ⇔\qquad \{ T = T ∩ U \} is unsafe.}%
 }
 
-Start on page 35 for the exact bound and an example. Pages 46–49 prove the same bound for
-one equation. Pages 2–4 give an earlier reduction, pages 13–20 test cycles and growth, and
-pages 21–34 develop the tree construction, recognition argument and computation lemmas.
+Read pp. 35–49 for the classification, pp. 21–34 for the tree and computation lemmas and
+pp. 50–51 for a safe equation without a candidate solution. Pages 2–8 give an earlier reduction.
+Pages 13–20 test cycles and growth.
 
 \begin{Notes}
 \Refs{Source}{%
@@ -788,7 +788,7 @@ compilation uses the rule list alone.
 \Heading{Verification}
 
 Run ./standalone/check-reduction.sh with Lean 4.33.1. The source links point to proof revision
-f856bce74947. The repository includes the independent sharp-witness checker and a complete
+47b350d482f4. The repository includes the independent sharp-witness checker and a complete
 audit. These are AI-assisted results. We make no priority claim.
 
 \begin{Notes}
@@ -3256,6 +3256,135 @@ syntax check rejects every malformed code, including 1, even though \(s(1)=0\). 
   \Lean{formal/FrontierResearch/Total/Examples.lean}{unbounded}{20}{No bound}%
   \Lean{formal/FrontierResearch/OneEquation/Examples.lean}{trial_controls}{26}{Example}%
   \Lean{formal/FrontierResearch/OneEquation/Examples.lean}{syntax_controls}{11}{Invalid codes}%
+}
+\end{Notes}
+\end{PaperPage}
+
+% Page 50
+\begin{PaperPage}{Theorem 3 / candidate models}{A safe equation with no solution}
+
+\Lead{Must every safe theory have an exact candidate model? No. Even one safe equation
+can become unsafe when we add a law that every such model satisfies.}
+
+\Heading{Theorem 3 / A counterexample}
+
+Use the candidates on page 11, with literal intersection and the arrow testing all renamings.
+An exact model assigns candidates to atoms and makes the sides of every equation equal
+as sets. Take distinct atoms p,b,c. Put
+
+\Result[12.4]{%
+  \MathLine{F=b\to c,\qquad G=(b\cap b)\to c,\qquad H=(p\to p)\cap(F\to G)}
+  \MathLine{D=(b\cap(b\to b))\to b,\quad V=D\to D\to b,\quad E=[H=H\cap V].}%
+}
+
+Then E is safe and has no exact model. Indeed all candidate assignments validate
+\(b=b\cap b\). With this extra equation congruence gives \(F=G\). Now \(I=\lambda x.x\)
+has both \(p\to p\) and \(F\to G\), hence H and by conversion and projection V.
+Since \(\delta=\lambda x.x\,x\) has type D, the following typed call diverges.
+
+\Formula[12.4]{%
+  \MathLine{I\,\delta\,\delta:b\qquad\longrightarrow\qquad\delta\,\delta
+  \qquad\longrightarrow\qquad\delta\,\delta}%
+}
+
+Any model of E would model the union, contrary to soundness. The extra equation alone is
+safe. In E alone one may duplicate a result of type b by pairing, but changing a domain
+inside an arrow requires equality. We prove safety using an interpretation that remembers
+this difference.
+
+\Heading{A fresh variable as a test}
+
+Call a term inert if at every type it has some ordinary D typing, with context allowed to
+vary. Inert terms are strongly normalizing. Write N for SN and J for the inert terms.
+Variables belong to J. We have \(J\,N\subseteq J\) by typing the argument, choosing the
+needed arrow for the function and merging contexts. Also \(N\,J\subseteq N\).
+Indeed every strongly normalizing term admits an ordinary arrow type. At a variable head
+choose an arrow as the result, at a λ type the body, and at a head redex use induction on
+the reduct and ordinary head expansion as on pp. 5–6. Now give the inert argument the required
+domain and merge contexts.
+
+A world labels each free index plain or marked, with names preserved by maps between
+worlds. A realization independently substitutes any member of J at a plain index and any
+member of N at a marked index. Call a term quiet if every realization lies in J, and clean
+if every realization lies in N. Renaming along a world map preserves both, since a
+realization pulls back along the map.
+
+\begin{Notes}
+\Refs{Obstruction}{%
+  \Lean{formal/FrontierResearch/ShapeTest/Equation.lean}{exampleE}{15}{Equation}%
+  \Lean{formal/FrontierResearch/ShapeTest/Equation.lean}{typed_call}{25}{Typing}%
+  \Lean{formal/FrontierResearch/ShapeTest/Equation.lean}{idem_model}{37}{Idempotence}%
+  \Lean{formal/FrontierResearch/ShapeTest/Equation.lean}{no_model}{47}{No model}%
+}
+\Refs{Tests}{%
+  \Lean{formal/FrontierResearch/Marker/Real.lean}{Inert}{8}{Inertness}%
+  \Lean{formal/FrontierResearch/ShapeTest/Probe.lean}{arrow_typing}{10}{Arrow type}%
+  \Lean{formal/FrontierResearch/ShapeTest/Probe.lean}{apply_inert}{27}{Application}%
+  \Lean{formal/FrontierResearch/Uniform/Tests.lean}{Allows}{8}{Realizations}%
+}
+\end{Notes}
+\end{PaperPage}
+
+% Page 51
+\begin{PaperPage}{Theorem 3 / proof of safety}{What the two tests force}
+
+Use deterministic head contraction, at the root or down the function spine only. Allow a
+step when in every realization ordinary typings of the reduct expand at the same type in
+any context refined by the extra declarations needed for expansion. A root step with clean
+argument qualifies by ordinary inverse substitution, taking those declarations from a typing
+of the argument. Allowed steps persist under trailing applications by induction on typing,
+and under world maps by pullback. Reversing one preserves quietness and cleanness by merging
+contexts and using the ordinary characterization.
+
+\Heading{Keep one bit of syntax}
+
+Let P be the backwards closure under these steps of quiet terms and bare variables marked 0.
+Let Gd be the corresponding closure of quiet terms and λ-abstractions. A term passing both
+tests is quiet. Follow the two finite paths together by determinism. At the first quiet
+endpoint expand backwards. Otherwise a bare variable and a λ would have to coincide, since
+neither takes a head step. Gd alone need not imply cleanness.
+
+Interpret p by P, b by quietness, all other atoms by cleanness and meets by conjunction.
+Retain a bit for each type recording whether its outer constructor is ∩. Interpret \(A\to B\)
+by the following two requirements on f.
+
+\Result[11.7]{%
+  \MathLine{\forall\text{ world maps }\rho,\quad u\in [A]\ \Longrightarrow\ (\rho f)\,u\in[B]
+    \quad\text{in the target world},}
+  \MathLine{\text{if the bit of }A\text{ is set, then }f\text{ passes Gd.}}%
+}
+
+Every type predicate contains all quiet terms, implies cleanness and is closed under world
+maps and backwards steps. Induct on types. For arrows use \(J\,N\subseteq J\), test on a fresh
+plain variable realized by a variable to deduce cleanness of f as a subterm, compose maps
+and append the input to a head step. Gd has the required closure. For P use the definition
+of a realization at a mark.
+
+\Heading{The same argument in both applications}
+
+For \(f\in[H]\) extend the world by a fresh variable z marked 0, shifting f. Then z passes P
+and belongs to [F] by \(N\,J\subseteq N\). Hence f z passes P and belongs to [G], so passes
+Gd. It is quiet. Realize z by the realization of any clean u. Thus f u is quiet. This works
+after any world map. Since D is an arrow, its bit is clear, so \(f\in[V]\).
+
+Both sides of E agree in bit and predicate. Agreement is a congruence by definition. Induct
+on typing with substitutions satisfying the context. Conversion uses agreement. For λ the
+guard holds outright. Extend the renamed substitution by u, use body induction and reverse
+the clean root step. All other rules follow directly. Use variables in an all-plain world
+and the identity realization to conclude safety, including for open terms.
+
+\begin{Notes}
+\Refs{Proof}{%
+  \Lean{formal/FrontierResearch/ShapeTest/Probe.lean}{joint_quiet}{64}{Joint test}%
+  \Lean{formal/FrontierResearch/ShapeTest/Semantics.lean}{respects}{47}{Congruence}%
+  \Lean{formal/FrontierResearch/ShapeTest/Semantics.lean}{interpret}{57}{Typing}%
+  \Lean{formal/FrontierResearch/ShapeTest/Separation.lean}{quiet_result}{18}{Fresh test}%
+}
+\Refs{Checks}{%
+  \Lean{formal/FrontierResearch/ShapeTest/Separation.lean}{separation}{41}{Theorem}%
+  \Lean{formal/FrontierResearch/ShapeTest/Separation.lean}{open_call}{50}{Open call}%
+  \Lean{formal/FrontierResearch/ShapeTest/Separation.lean}{identity_excluded}{60}{Identity excluded}%
+  \Lean{formal/FrontierResearch/ShapeTest/Separation.lean}{union_unsafe}{66}{Union}%
 }
 \end{Notes}
 \end{PaperPage}

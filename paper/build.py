@@ -17,7 +17,7 @@ OUT = ROOT / "output/pdf"
 REPO = "https://github.com/mhenglein/TLCA-11-intersection-type-normalization"
 STYLE = HERE / "tlca11.sty"
 REV = re.search(r"\\newcommand\{\\ProofRevision\}\{([a-f0-9]{40})\}", STYLE.read_text())[1]
-PAPERS = {"tlca11": 11, "tlca11-safety": 49}
+PAPERS = {"tlca11": 18, "tlca11-safety": 51}
 LINK = re.compile(r"\\Lean\{([^}]+)\}\{([^}]+)\}\{(\d+)\}|\\External\{([^}]+)\}")
 
 
@@ -54,8 +54,8 @@ def verify(pdf, source, count, checkout):
         text = "".join(page.extract_text().split())
         if "".join(heading.split()) not in text or not text.endswith(f"{i+1}/{count}") or len(text) < 500:
             raise ValueError(f"Incomplete text on {label}")
-        if i == 11 and REV[:12] not in text:
-            raise ValueError("Update the visible proof revision on companion p. 12")
+        if ((pdf.name == "tlca11-safety.pdf" and i == 11) or (pdf.name == "tlca11.pdf" and i == 17)) and REV[:12] not in text:
+            raise ValueError(f"Update the visible proof revision on {label}")
         annotations = [a.get_object() for a in page["/Annots"]]
         if [a["/A"]["/URI"] for a in annotations] != list(targets(body, checkout)):
             raise ValueError(f"Links differ from the manuscript on {label}")
