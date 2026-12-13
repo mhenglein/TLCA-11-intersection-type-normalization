@@ -275,7 +275,7 @@ slot has its role type.  For an operator slot take the intersection of all row t
 Stop contributes $A$, Grow contributes the child bundle $\to A$, and Move
 contributes $r\to B\to A$ for a row $(r,B,A)$.
 
-For $U$, begin at $Y\to N$ and use the respective marker, Stop, Grow and Move types
+For $U$, begin at $Y\to N$ and use the marker, Stop, Grow and Move types
 $Y,H,K,W$, respectively.  With $N,H,Y$ as in \cref{c1}, put
 \[
   \begin{aligned}
@@ -286,8 +286,8 @@ $Y,H,K,W$, respectively.  With $N,H,Y$ as in \cref{c1}, put
   \end{aligned}
 \]
 
-Abstract the slots in outermost-first order and then the initial marker.  Index $0$ is
-the nearest binder.  A Stop row uses its indicated variable.  A Grow row uses
+Write the slot binders from last to first, then bind the initial marker.
+The marker now has index $0$.  A Stop row uses its indicated variable.  A Grow row uses
 $g\,(\lambda y.\,\mathit{child})$ with $g$ the selected variable.  A Move row uses
 $t\,y\,\mathit{child}$, with $y$ the named marker.  Induction on a successful check
 projects the selected row from the operator type.  At Grow, abstract over each requested
