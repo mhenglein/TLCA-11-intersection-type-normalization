@@ -1,10 +1,12 @@
 # Research state
 
-13 December 2026 · [Paper](output/pdf/tlca11-safety.pdf) · [Original problem](research/problem.md) · [Proof revision](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/tree/db4b1f16cdc3ac84caa68fb96f97f51f14ac7b27) · [Review](reviews/2026-12-13-complexity.md)
+13 December 2026 · [Main paper](output/pdf/tlca11.pdf) · [Companion](output/pdf/tlca11-safety.pdf) · [LaTeX and build](paper/README.md) · [Original problem](research/problem.md) · [Proof revision](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/tree/286453504f87535be53e68d4a908227d9e839460) · [Review](reviews/2026-12-13-release.md)
 
-**Safety is Π⁰₂-complete.** [Q022](research/questions/Q022.md) is resolved. See [pages 35–45](output/pdf/tlca11-safety.pdf#page=35), the [Lean theorem](formal/FrontierResearch/Total/Completeness.lean) and [issue 87](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/87). The classification covers all finite lists and both primitive and register-decidable tests. The tape and register comparison is an [ordinary argument](sources/README.md#exact-degree-for-finite-lists).
+**Which equations are safe?** In the chosen Curry-style system D, exactly those that type [no new terms](research/claims/C027.md). The [test on type tables](research/claims/C004.md) checks one shape of call. It is exact and infinite. The [original sheet](https://tlca.di.unito.it/opltlca/problem11.pdf) asks for a condition and leaves the base typing rules implicit.
 
-Neither safety nor unsafety is recognizable for arbitrary finite equation lists. [Q007](research/questions/Q007.md) and [Q017](research/questions/Q017.md) are resolved. Even safe singletons cannot be recognized. Recognition of unsafe singletons remains open. The [original question](https://tlca.di.unito.it/opltlca/problem11.pdf) asks for a condition. We use fixed Curry-style system D and full β-reduction.
+**Can an algorithm decide safety?** Safety is Π⁰₂-complete. [Q022](research/questions/Q022.md) is resolved. See [pages 35–45](output/pdf/tlca11-safety.pdf#page=35), the [Lean theorem](formal/FrontierResearch/Total/Completeness.lean) and [issue 87](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/87). The classification covers all finite lists and both primitive and register-decidable tests. The tape and register comparison is an [ordinary argument](sources/README.md#exact-degree-for-finite-lists).
+
+Neither safety nor unsafety is recognizable for arbitrary finite equation lists. [Q007](research/questions/Q007.md) and [Q017](research/questions/Q017.md) are resolved. Even safe singletons cannot be recognized. Recognition of unsafe singletons remains open.
 
 ## What is proved
 
@@ -31,8 +33,8 @@ Neither safety nor unsafety is recognizable for arbitrary finite equation lists.
 
 ## Evidence and ownership
 
-[A014](research/approaches/A014.md) is active under [issue 96](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/96). Codex p11-release owns integration. See [review and checks](reviews/2026-12-13-release.md).
+[A014](research/approaches/A014.md) records the reader edition. The [full audit](formal/audit.json) checks 324 declarations with Lean 4.33.1. The two [standalone checks](standalone/README.md) cover 265 decision results and 15 witness results. All three include fresh kernel replay. See the [review](reviews/2026-12-13-release.md), [searchable proof guide](https://mhenglein.github.io/TLCA-11-intersection-type-normalization/proofs.html) and [issue 96](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/96) for verification, release and ownership.
 
-At the earlier proof revision the [source receipt](results/complexity-check.json) records formal PASS with Lean 4.33.1. The [full audit](formal/audit.json) checks 321 declaration reports. The [standalone check](standalone/README.md) checks 262. Both include fresh kernel replay. The [review](reviews/2026-12-13-complexity.md) distinguishes the formal register result from the ordinary computability arguments. No numerical experiment is registered.
+The [earlier receipt](results/complexity-check.json) and [its review](reviews/2026-12-13-complexity.md) concern the previous version with 321 full reports and 262 decision reports. No numerical experiment is registered.
 
 See [the complexity integration](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/87), [recognition progress](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/52), [cycle separation](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/53) and [the earlier integration issue](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/41) for the final main revision and releases, [earlier decision issue](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/7), [sharp-bound work](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/16), [initial work](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/1) and [the index](research/INDEX.md). Review was AI-assisted. No external peer review, priority or TLCA acceptance is claimed. Check current issue comments before taking ownership.

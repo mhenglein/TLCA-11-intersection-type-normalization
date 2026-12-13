@@ -283,11 +283,14 @@
         "output/pdf/tlca11-safety.pdf",
         "standalone/OneRedex/Guard.lean",
         "standalone/OneRedex.lean",
-        "results/sharp-check.json"
+        "results/sharp-check.json",
+        "paper/tlca11.tex",
+        "output/pdf/tlca11.pdf"
       ],
       "reviews": [
         "reviews/2026-12-12-source-and-proof.md",
-        "reviews/2026-12-12-sharpness-and-scope.md"
+        "reviews/2026-12-12-sharpness-and-scope.md",
+        "reviews/2026-12-13-release.md"
       ]
     },
     {
@@ -1261,10 +1264,13 @@
         "formal/FrontierResearch/Numerical/Upper.lean",
         "formal/FrontierResearch/Numerical/Controls.lean",
         "formal/FrontierResearch/Total/Completeness.lean",
-        "output/pdf/tlca11-safety.pdf"
+        "output/pdf/tlca11-safety.pdf",
+        "paper/tlca11.tex",
+        "output/pdf/tlca11.pdf"
       ],
       "reviews": [
-        "reviews/2026-12-13-complexity.md"
+        "reviews/2026-12-13-complexity.md",
+        "reviews/2026-12-13-release.md"
       ]
     },
     {
@@ -1288,30 +1294,43 @@
         "formal/FrontierResearch/Total/Completeness.lean",
         "sources/README.md",
         "output/pdf/tlca11-safety.pdf",
-        "results/complexity-check.json"
+        "results/complexity-check.json",
+        "paper/tlca11.tex",
+        "output/pdf/tlca11.pdf"
       ],
       "reviews": [
-        "reviews/2026-12-13-complexity.md"
+        "reviews/2026-12-13-complexity.md",
+        "reviews/2026-12-13-release.md"
       ]
     },
     {
       "id": "A014",
       "title": "Separate the two questions and simplify verification",
-      "status": "active",
+      "status": "completed",
       "path": "research/approaches/A014.md",
-      "owner": "Codex p11-release (#96)",
-      "next_step": "Publish the two editable LaTeX papers and matching PDFs on main, verify the release and read back all public links.",
+      "owner": "",
+      "next_step": "Keep both LaTeX manuscripts and their checked PDFs together. Verify each release on GitHub as in issue 96.",
       "depends_on": [
         "C004",
         "C006",
         "C020",
         "C024",
         "C025",
-        "C026"
+        "C026",
+        "C027"
       ],
       "evidence": [
         "notes/2026-12-13-proof-outline.md",
-        "formal/audit.json"
+        "formal/audit.json",
+        "paper/tlca11.tex",
+        "paper/tlca11-safety.tex",
+        "paper/tlca11.sty",
+        "paper/build.py",
+        "output/pdf/tlca11.pdf",
+        "output/pdf/tlca11-safety.pdf",
+        "docs/results.md",
+        "docs/lean.json",
+        "scripts/site.py"
       ],
       "reviews": [
         "reviews/2026-12-13-release.md"
@@ -1329,7 +1348,9 @@
       ],
       "evidence": [
         "formal/FrontierResearch/Complete.lean",
-        "formal/FrontierResearch/Numerical/Upper.lean"
+        "formal/FrontierResearch/Numerical/Upper.lean",
+        "paper/tlca11.tex",
+        "output/pdf/tlca11.pdf"
       ],
       "reviews": [
         "reviews/2026-12-13-release.md"

@@ -1,6 +1,6 @@
 # Proof routes and next work
 
-Start with the [original target and conventions](problem.md). The [claims](INDEX.md) and [reviews](../reviews/2026-12-12-sharpness-and-scope.md) record the completed steps.
+Start with the [original target and conventions](problem.md). The [claims](INDEX.md) and [review](../reviews/2026-12-13-release.md) record the completed steps.
 
 - [A001](approaches/A001.md) interprets equations by candidates. It gives the example and a family of finite sufficient certificates.
 - [A002](approaches/A002.md) compares type tables. Its restricted form gives [the exact semantic test](claims/C004.md).

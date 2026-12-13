@@ -58,9 +58,9 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Q022 is resolved. Q021 asks about unsafe singletons.
 
-- [A014: Separate the two questions and simplify verification](../research/approaches/A014.md) (active)
-  - Owner: Codex p11-release (#96)
-  - Next: Publish the two editable LaTeX papers and matching PDFs on main, verify the release and read back all public links.
+- [A014: Separate the two questions and simplify verification](../research/approaches/A014.md) (completed)
+  - Owner: unassigned
+  - Next: Keep both LaTeX manuscripts and their checked PDFs together. Verify each release on GitHub as in issue 96.
 
 ## Claims
 
