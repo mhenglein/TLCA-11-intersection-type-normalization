@@ -234,3 +234,29 @@ import FrontierResearch
 #print axioms FrontierResearch.Guarded.transfer_typing
 #check FrontierResearch.Guarded.singleton_separation
 #print axioms FrontierResearch.Guarded.singleton_separation
+#check FrontierResearch.Drift.parameter
+#print axioms FrontierResearch.Drift.parameter
+#check FrontierResearch.Loops.controls
+#print axioms FrontierResearch.Loops.controls
+#check FrontierResearch.Loops.Repeats.unbounded
+#print axioms FrontierResearch.Loops.Repeats.unbounded
+#check FrontierResearch.Loops.Repeats.diverges
+#print axioms FrontierResearch.Loops.Repeats.diverges
+#check FrontierResearch.Loops.sound
+#print axioms FrontierResearch.Loops.sound
+#check FrontierResearch.Loops.of_cycle
+#print axioms FrontierResearch.Loops.of_cycle
+#check FrontierResearch.Loops.strict
+#print axioms FrontierResearch.Loops.strict
+#check FrontierResearch.Loops.certificate_iff
+#print axioms FrontierResearch.Loops.certificate_iff
+#check FrontierResearch.Loops.check_unsafe
+#print axioms FrontierResearch.Loops.check_unsafe
+#check FrontierResearch.Drift.escaping
+#print axioms FrontierResearch.Drift.escaping
+#check FrontierResearch.Drift.generalize_call
+#print axioms FrontierResearch.Drift.generalize_call
+#check FrontierResearch.Drift.inhabited
+#print axioms FrontierResearch.Drift.inhabited
+#check FrontierResearch.Loops.covered
+#print axioms FrontierResearch.Loops.covered
