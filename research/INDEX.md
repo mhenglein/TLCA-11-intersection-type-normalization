@@ -52,7 +52,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A012: Search for an accepting path and delay the recursive call](../research/approaches/A012.md) (completed)
   - Owner: unassigned
-  - Next: The diagonal resolves Q017. Separate the two remaining questions Q021 and Q022.
+  - Next: The diagonal resolves Q017. A013 addresses the exact degree.
+
+- [A013: Supply the input by repeated composition](../research/approaches/A013.md) (completed)
+  - Owner: unassigned
+  - Next: Q022 is resolved. Q021 asks about unsafe singletons.
 
 ## Claims
 
@@ -86,7 +90,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C008: Safety has a computable universal-existential test](../research/claims/C008.md) (established)
   - Owner: unassigned
-  - Next: See C010 and C012 for the decision results.
+  - Next: The path bound stands. C025 gives numerical membership and C026 proves sharpness.
 
 - [C009: A single equation recognizes one shared program](../research/claims/C009.md) (established)
   - Owner: unassigned
@@ -106,7 +110,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C013: Safe members of the covered image are Π⁰₁-complete](../research/claims/C013.md) (established)
   - Owner: unassigned
-  - Next: No remaining obligation in this scope.
+  - Next: See C026 for the separate result on arbitrary lists.
 
 - [C014: Covered failures reach a cycle but some divergent subjects never repeat](../research/claims/C014.md) (established)
   - Owner: unassigned
@@ -142,11 +146,23 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C022: No program recognizes precisely the unsafe finite equation lists](../research/claims/C022.md) (established)
   - Owner: unassigned
-  - Next: Q021 concerns singleton inputs. Q022 concerns the exact degree.
+  - Next: C026 proves completeness for general lists. Q021 concerns singleton inputs.
 
 - [C023: Some unsafe lists have no returning substitution instance](../research/claims/C023.md) (established)
   - Owner: unassigned
   - Next: Existence is settled. This argument gives no particular missed list.
+
+- [C024: One finite list tests all numeral calls](../research/claims/C024.md) (established)
+  - Owner: unassigned
+  - Next: C026 applies the one-list equivalence to all primitive tests.
+
+- [C025: The safe list codes have a primitive recursive upper test](../research/claims/C025.md) (established)
+  - Owner: unassigned
+  - Next: The upper test uses the same code and argument order as C026.
+
+- [C026: Safety of arbitrary finite lists is Π⁰₂-complete](../research/claims/C026.md) (established)
+  - Owner: unassigned
+  - Next: Resolves Q022. The reduction makes no singleton guarantee.
 
 ## Experiments
 
@@ -220,7 +236,7 @@ No records yet.
 
 - [Q017: Is failure of safety recognizable for all finite equation lists?](../research/questions/Q017.md) (resolved)
   - Owner: unassigned
-  - Next: No such program exists. See Q021 for singletons and Q022 for the exact degree.
+  - Next: No such program exists. See Q021 for singletons and C026 for the exact degree.
 
 - [Q018: Must some typable term under each unsafe theory reach a finite beta cycle?](../research/questions/Q018.md) (resolved)
   - Owner: unassigned
@@ -238,6 +254,6 @@ No records yet.
   - Owner: unassigned
   - Next: Test whether a singleton can express the paired construction without spurious typings.
 
-- [Q022: Is the Π⁰₂ upper bound for safety sharp?](../research/questions/Q022.md) (open)
+- [Q022: Is the Π⁰₂ upper bound for safety sharp?](../research/questions/Q022.md) (resolved)
   - Owner: unassigned
-  - Next: Seek one list encoding every input of a totality test, with a universal safety proof.
+  - Next: C026 proves Π⁰₂-completeness. Q021 remains separate.

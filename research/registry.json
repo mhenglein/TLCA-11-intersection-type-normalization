@@ -501,7 +501,7 @@
       "path": "research/claims/C008.md",
       "status": "established",
       "owner": "",
-      "next_step": "See C010 and C012 for the decision results.",
+      "next_step": "The path bound stands. C025 gives numerical membership and C026 proves sharpness.",
       "depends_on": [
         "A004"
       ],
@@ -685,7 +685,7 @@
       "path": "research/claims/C013.md",
       "status": "established",
       "owner": "",
-      "next_step": "No remaining obligation in this scope.",
+      "next_step": "See C026 for the separate result on arbitrary lists.",
       "depends_on": [
         "C009",
         "C011",
@@ -731,7 +731,7 @@
       "path": "research/questions/Q017.md",
       "status": "resolved",
       "owner": "",
-      "next_step": "No such program exists. See Q021 for singletons and Q022 for the exact degree.",
+      "next_step": "No such program exists. See Q021 for singletons and C026 for the exact degree.",
       "depends_on": [
         "C008",
         "C012",
@@ -1054,7 +1054,7 @@
       "status": "completed",
       "path": "research/approaches/A012.md",
       "owner": "",
-      "next_step": "The diagonal resolves Q017. Separate the two remaining questions Q021 and Q022.",
+      "next_step": "The diagonal resolves Q017. A013 addresses the exact degree.",
       "depends_on": [
         "C020"
       ],
@@ -1098,7 +1098,7 @@
       "status": "established",
       "path": "research/claims/C022.md",
       "owner": "",
-      "next_step": "Q021 concerns singleton inputs. Q022 concerns the exact degree.",
+      "next_step": "C026 proves completeness for general lists. Q021 concerns singleton inputs.",
       "depends_on": [
         "C021",
         "C012"
@@ -1170,20 +1170,129 @@
     {
       "id": "Q022",
       "title": "Is the Π⁰₂ upper bound for safety sharp?",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q022.md",
       "owner": "",
-      "next_step": "Seek one list encoding every input of a totality test, with a universal safety proof.",
+      "next_step": "C026 proves Π⁰₂-completeness. Q021 remains separate.",
       "depends_on": [
         "C008",
         "C012",
+        "C022",
+        "C024",
+        "C025",
+        "C026"
+      ],
+      "evidence": [
+        "research/claims/C026.md",
+        "formal/FrontierResearch/Total/Completeness.lean",
+        "output/pdf/tlca11-safety.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-complexity.md"
+      ]
+    },
+    {
+      "id": "A013",
+      "title": "Supply the input by repeated composition",
+      "status": "completed",
+      "path": "research/approaches/A013.md",
+      "owner": "",
+      "next_step": "Q022 is resolved. Q021 asks about unsafe singletons.",
+      "depends_on": [
+        "C008",
+        "C020",
+        "C021",
         "C022"
       ],
       "evidence": [
-        "research/claims/C008.md",
-        "research/claims/C022.md"
+        "notes/2026-12-13-totality.md",
+        "research/claims/C024.md",
+        "research/claims/C025.md",
+        "research/claims/C026.md"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/2026-12-13-complexity.md"
+      ]
+    },
+    {
+      "id": "C024",
+      "title": "One finite list tests all numeral calls",
+      "status": "established",
+      "path": "research/claims/C024.md",
+      "owner": "",
+      "next_step": "C026 applies the one-list equivalence to all primitive tests.",
+      "depends_on": [
+        "C002",
+        "C020",
+        "C021"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Total/Syntax.lean",
+        "formal/FrontierResearch/Total/Calls.lean",
+        "formal/FrontierResearch/Total/Encode.lean",
+        "formal/FrontierResearch/Fan/Rank.lean",
+        "formal/FrontierResearch/Fan/Requests.lean",
+        "formal/FrontierResearch/Fan/Sound.lean",
+        "formal/FrontierResearch/Fan/Closure.lean",
+        "formal/FrontierResearch/Fan/Safety.lean",
+        "formal/FrontierResearch/Total/Hardness.lean",
+        "output/pdf/tlca11-safety.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-complexity.md"
+      ]
+    },
+    {
+      "id": "C025",
+      "title": "The safe list codes have a primitive recursive upper test",
+      "status": "established",
+      "path": "research/claims/C025.md",
+      "owner": "",
+      "next_step": "The upper test uses the same code and argument order as C026.",
+      "depends_on": [
+        "C002"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Complete.lean",
+        "formal/FrontierResearch/Numerical/Horn.lean",
+        "formal/FrontierResearch/Numerical/Rules.lean",
+        "formal/FrontierResearch/Numerical/Print.lean",
+        "formal/FrontierResearch/Numerical/Read.lean",
+        "formal/FrontierResearch/Numerical/Upper.lean",
+        "formal/FrontierResearch/Numerical/Controls.lean",
+        "formal/FrontierResearch/Total/Completeness.lean",
+        "output/pdf/tlca11-safety.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-complexity.md"
+      ]
+    },
+    {
+      "id": "C026",
+      "title": "Safety of arbitrary finite lists is Π⁰₂-complete",
+      "status": "established",
+      "path": "research/claims/C026.md",
+      "owner": "",
+      "next_step": "Resolves Q022. The reduction makes no singleton guarantee.",
+      "depends_on": [
+        "C021",
+        "C022",
+        "C024",
+        "C025"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Total/Simulation.lean",
+        "formal/FrontierResearch/Total/Hardness.lean",
+        "formal/FrontierResearch/Total/Examples.lean",
+        "formal/FrontierResearch/Total/Matrix.lean",
+        "formal/FrontierResearch/Total/Completeness.lean",
+        "sources/README.md",
+        "output/pdf/tlca11-safety.pdf",
+        "results/complexity-check.json"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-complexity.md"
+      ]
     }
   ]
 }

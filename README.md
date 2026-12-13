@@ -2,7 +2,17 @@
 
 [Read the paper](output/pdf/tlca11-safety.pdf) · [Run the standalone proof](standalone/README.md) · [Full Lean proof](formal/README.md) · [Original question](https://tlca.di.unito.it/opltlca/problem11.pdf)
 
-**No program recognizes exactly the safe finite lists. No program recognizes exactly the unsafe ones either.** A recognizer may run forever on negative inputs. Safety means that every reduction of every typable term ends. We use the [fixed Curry-style system D](research/problem.md) for [TLCA problem 11](https://tlca.di.unito.it/opltlca/problem11.pdf).
+**Safety is Π⁰₂-complete.** Deciding whether a finite list of type equations is safe is as hard as deciding whether a program halts on every input. Safety means every reduction of every typable term ends. We use [Curry-style system D](research/problem.md) for [TLCA problem 11](https://tlca.di.unito.it/opltlca/problem11.pdf).
+
+[Read the four-page argument](output/pdf/tlca11-safety.pdf#page=35) · [Lean theorem](formal/FrontierResearch/Total/Completeness.lean) · [Issue 87](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/87) · [Review](reviews/2026-12-13-complexity.md) · [Clean receipt](results/complexity-check.json)
+
+The [original question](research/problem.md) asks which equations preserve termination. [An exact condition](research/claims/C004.md) answers that question through infinitely many tests. To see the upper bound, take each valid typing under the equations and ask for an ordinary typing of the same term.
+
+For the matching lower bound, [one fixed list](research/claims/C024.md) tests every input of a program. To test input 2, compose the program twice with the successor operation and apply it to zero. The [worked example](formal/FrontierResearch/Total/Examples.lean) succeeds on 0 and 1 and fails only on 2. This single failure makes the list unsafe. When every input succeeds, the proof covers **all** typable terms.
+
+## What an algorithm can recognize
+
+No program recognizes exactly the safe finite lists. No program recognizes exactly the unsafe ones either. A recognizer may run forever on negative inputs.
 
 For example, take a program that needs two decrements to reach its accepting state. With one unit it gets stuck. With two it accepts. We can turn these same two runs into equations in two ways.
 
@@ -15,9 +25,9 @@ In the second construction a lambda term searches for a finite accepting run. If
 
 [A single equation](research/claims/C015.md) already defeats every test based on reaching a finite cycle. [A stronger test](research/claims/C016.md) catches this example by allowing a substitution instance inside a larger term. [It too must miss some unsafe lists](research/claims/C023.md).
 
-**Open questions.** Can a program [recognize unsafe singletons](research/questions/Q021.md)? Is the [Π⁰₂ upper bound sharp](research/questions/Q022.md)? One [restricted family](research/claims/C013.md) has a complete Π⁰₁ safety problem.
+**Open question.** Can a program [recognize unsafe singletons](research/questions/Q021.md)? One [restricted family](research/claims/C013.md) has a complete Π⁰₁ safety problem.
 
-[Issue 7](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/7) · [Issue 52](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/52) · [Decision review](reviews/2026-12-13-register.md) · [Tree review](reviews/2026-12-13-columns.md) · [Recognition review](reviews/2026-12-13-recognition.md) · [Clean receipt](results/recognition-check.json)
+[Issue 7](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/7) · [Issue 52](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/52) · [Decision review](reviews/2026-12-13-register.md) · [Tree review](reviews/2026-12-13-columns.md) · [Recognition review](reviews/2026-12-13-recognition.md) · [Recognition receipt](results/recognition-check.json)
 
 ## The semantic characterization
 
@@ -45,6 +55,9 @@ The tables still encode normal forms. [Even one match](research/claims/C007.md) 
 
 | Result | Argument | Lean |
 | --- | --- | --- |
+| Safety is Π⁰₂-complete | [Exact degree](research/claims/C026.md) | [pi_two_complete and register_complete](formal/FrontierResearch/Total/Completeness.lean) |
+| Safe list codes have a primitive recursive test under ∀∃ | [Two proofs](research/claims/C025.md) | [upper](formal/FrontierResearch/Numerical/Upper.lean) |
+| One fixed list tests all numerical inputs | [Repeated composition](research/claims/C024.md) | [all_iff](formal/FrontierResearch/Total/Hardness.lean) |
 | Unsafety cannot be recognized in general | [Search and diagonal](research/claims/C022.md) | [no_unsafe_recognizer](formal/FrontierResearch/SNDiag/Conflict.lean) |
 | Closed terms to paired equations | [Bracket abstraction](research/claims/C021.md) | [reduction](formal/FrontierResearch/Bracket/Transfer.lean) |
 | Safety cannot be recognized on singletons | [Direct diagonal](research/claims/C012.md) | [no_singleton_recognizer](formal/FrontierResearch/Counter/Diagonal.lean) |
@@ -72,7 +85,7 @@ David and Nour already reported the printed example as strongly normalizing in [
 
 ## Verify and contribute
 
-With [Lean 4.33.1](standalone/lean-toolchain) installed, check both recognition proofs from the root.
+With [Lean 4.33.1](standalone/lean-toolchain) installed, check the complexity and recognition proofs from the root.
 
 ```sh
 ./standalone/check-reduction.sh

@@ -1,8 +1,10 @@
 # Research state
 
-13 December 2026 · [Paper](output/pdf/tlca11-safety.pdf) · [Original problem](research/problem.md) · [Proof revision](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/tree/28ff1287172efbc7d6cd7adef311103757fa8deb) · [Review](reviews/2026-12-13-recognition.md)
+13 December 2026 · [Paper](output/pdf/tlca11-safety.pdf) · [Original problem](research/problem.md) · [Proof revision](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/tree/db4b1f16cdc3ac84caa68fb96f97f51f14ac7b27) · [Review](reviews/2026-12-13-complexity.md)
 
-**Neither safety nor unsafety is recognizable for arbitrary finite equation lists.** [Q007](research/questions/Q007.md) and [Q017](research/questions/Q017.md) are resolved. Even safe singletons cannot be recognized. Recognition of unsafe singletons remains open. The [original question](https://tlca.di.unito.it/opltlca/problem11.pdf) asks for a condition. We use fixed Curry-style system D and full β-reduction.
+**Safety is Π⁰₂-complete.** [Q022](research/questions/Q022.md) is resolved. See [pages 35–45](output/pdf/tlca11-safety.pdf#page=35), the [Lean theorem](formal/FrontierResearch/Total/Completeness.lean) and [issue 87](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/87). The classification covers all finite lists and both primitive and register-decidable tests. The tape and register comparison is an [ordinary argument](sources/README.md#exact-degree-for-finite-lists).
+
+Neither safety nor unsafety is recognizable for arbitrary finite equation lists. [Q007](research/questions/Q007.md) and [Q017](research/questions/Q017.md) are resolved. Even safe singletons cannot be recognized. Recognition of unsafe singletons remains open. The [original question](https://tlca.di.unito.it/opltlca/problem11.pdf) asks for a condition. We use fixed Curry-style system D and full β-reduction.
 
 ## What is proved
 
@@ -17,15 +19,17 @@
 - [C020](research/claims/C020.md) answers [Q020](research/questions/Q020.md). For each S,K tree the paired list is safe exactly when the tree strongly normalizes.
 - [C021](research/claims/C021.md) gives a translation from closed lambda terms preserving and reflecting strong normalization. [C022](research/claims/C022.md) reduces nonacceptance to unsafety and rules out a register recognizer even on paired lists.
 - [C023](research/claims/C023.md) resolves [Q019](research/questions/Q019.md). Some unsafe lists have no witness even when a return to a substitution instance inside a context is allowed. This is an ordinary enumeration corollary.
+- [C024](research/claims/C024.md) proves that one fixed list tests all numeral calls and still excludes every unintended divergence on the positive side.
+- [C025](research/claims/C025.md) checks membership on numbers, including malformed codes, by comparing typings of the same term.
+- [C026](research/claims/C026.md) proves Π⁰₂-completeness. The reduction is primitive recursive and outputs only valid finite lists.
 
 ## Open
 
 - [Q021](research/questions/Q021.md) asks whether unsafe singletons can be recognized. [Issue 86](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/86) is unclaimed.
-- [Q022](research/questions/Q022.md) asks whether safety is Π⁰₂-complete. [Issue 87](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/87) is unclaimed.
 - [Q004](research/questions/Q004.md) asks whether every safe theory admits an exact candidate interpretation. The [fixed-context attempt](notes/2026-12-12-candidates.md) fails.
 
 ## Evidence and ownership
 
-The [source receipt](results/recognition-check.json) records formal PASS with Lean 4.33.1. The [full audit](formal/audit.json) checks 240 declaration reports. The [standalone check](standalone/README.md) checks 181. Both include fresh kernel replay. The [review](reviews/2026-12-13-recognition.md) distinguishes the formal register result from the ordinary computability arguments. No numerical experiment is registered.
+The [source receipt](results/complexity-check.json) records formal PASS with Lean 4.33.1. The [full audit](formal/audit.json) checks 321 declaration reports. The [standalone check](standalone/README.md) checks 262. Both include fresh kernel replay. The [review](reviews/2026-12-13-complexity.md) distinguishes the formal register result from the ordinary computability arguments. No numerical experiment is registered.
 
-See [recognition progress](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/52), [cycle separation](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/53) and [the earlier integration issue](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/41) for the final main revision and releases, [earlier decision issue](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/7), [sharp-bound work](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/16), [initial work](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/1) and [the index](research/INDEX.md). Review was AI-assisted. No external peer review, priority or TLCA acceptance is claimed. Check current issue comments before taking ownership.
+See [the complexity integration](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/87), [recognition progress](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/52), [cycle separation](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/53) and [the earlier integration issue](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/41) for the final main revision and releases, [earlier decision issue](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/7), [sharp-bound work](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/16), [initial work](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/1) and [the index](research/INDEX.md). Review was AI-assisted. No external peer review, priority or TLCA acceptance is claimed. Check current issue comments before taking ownership.

@@ -14,7 +14,8 @@ Start with the [original target and conventions](problem.md). The [claims](INDEX
 - [A010](approaches/A010.md) proves that [unrestricted marks](claims/C019.md) fail for S, even on one safe application. An interpretation for Q020 must control what arguments the marks can denote or change how application is tested.
 - [A011](approaches/A011.md) proves [the full S,K equivalence](claims/C020.md) for [Q020](questions/Q020.md) by interpreting families of typings of one term.
 - [A012](approaches/A012.md) combines [bracket abstraction](claims/C021.md), an exact register search and a [numerical diagonal](claims/C022.md). No program recognizes every failure without false positives. This answers [Q017](questions/Q017.md) and implies [incompleteness of the substitution test](claims/C023.md) in [Q019](questions/Q019.md).
+- [A013](approaches/A013.md) resolves [Q022](questions/Q022.md). [One finite list](claims/C024.md) tests every input. A [proof comparison](claims/C025.md) supplies numerical membership. [C026](claims/C026.md) gives the exact degree and connects the two conventions.
 
-[Q021](questions/Q021.md) asks about unsafe singletons. [Q022](questions/Q022.md) asks for a matching lower bound at level two. The known tree proof uses many equations and one computation per list. These are the respective obstacles.
+[Q021](questions/Q021.md) asks about unsafe singletons. Both general hardness constructions use many equations. A proposed compression must preserve every successful call and exclude spurious divergent typings. Test repeated demands, projections that mix different positions and discarded arguments before generalizing.
 
 [Q004](questions/Q004.md) remains separate. Does every safe theory have a candidate interpretation of the specified kind? The symbolic model for A005 only handles the generated theories. Before claiming work check [the state](../STATE.md), the relevant record and issue comments.
