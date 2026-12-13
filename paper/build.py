@@ -21,7 +21,7 @@ from reportlab.pdfgen import canvas
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "output/pdf/tlca11-safety.pdf"
-REV = "3495d0e03347820ed5a5cfb88d3f7d57ba785cbd"
+REV = "822cc413a16565ca573a8402dea78aa68ca74b8c"
 LOCAL = f"https://github.com/mhenglein/TLCA-11-intersection-type-normalization/blob/{REV}/"
 TLCA = "https://tlca.di.unito.it/opltlca/problem11.pdf"
 DAVID = "https://arxiv.org/pdf/0905.1032#page=13"
@@ -35,7 +35,7 @@ W, H = A4
 L, R = 49, W - 49
 INK, SEA, GREY, FAINT, TINT = map(HexColor, ["#172943", "#006960", "#40576A", "#BFCFD3", "#EEF6F4"])
 TITLE = "Safety of equations on intersection types"
-PAGES = 18
+PAGES = 19
 DATE = "13 December 2026"
 
 
@@ -174,7 +174,7 @@ def compose():
     p.heading("Why this scales")
     p.para("For a register program P on input x we build a finite table. All its tests must accept the same instruction sequence. T checks the sequence and U runs it as above. The crucial converse rules out every unintended divergent typing, including those using free variables. Pages 5 to 8 prove this for any covered table.")
     p.math("P accepts x    ⇔    the table succeeds    ⇔    { T = T ∩ U } is unsafe.", highlight=True, size=12.1)
-    p.para("Feed this compiler to a proposed recognizer and run the resulting program on its own code. Pages 2 and 3 give the contradiction. Page 4 gives the exact complexity for the covered inputs. Pages 9 to 12 give the characterization, examples and a second reduction. Pages 13 to 18 test cycles, growth and an encoding.")
+    p.para("Feed this compiler to a proposed recognizer and run the resulting program on its own code. Pages 2 and 3 give the contradiction. Page 4 gives the exact complexity for the covered inputs. Pages 9 to 12 give the characterization, examples and a second reduction. Pages 13 to 19 cover cycles, growth and identity types.")
     finish(p, [("Source", [("Original question", TLCA), ("Assignment", core("Rules","Has")), ("Equality", core("Rules","Equal")), ("Finite contexts", core("Rules","finite_iff"))]),
                ("Lean", [("Table lemma", lean("Extract/Equivalence","safe_iff_no_program")), ("Register reduction", lean("Counter/Equivalence","safe_iff")), ("No recognizer", lean("Counter/Diagonal","no_singleton_recognizer"))])])
 
@@ -438,7 +438,7 @@ def compose():
            "always belong to the stated alphabet by induction.")
     p.para("This singleton is unsafe exactly when the word problem has a positive answer. A safety test would decide it by negation. The choice of word length belongs to the trace. The finite compilation uses the rule list alone.")
     p.heading("Verification")
-    p.para("Run ./standalone/check-reduction.sh with Lean 4.33.1. The source links point to proof revision 3495d0e03347. The repository includes the independent sharp-witness checker and a complete audit. These are AI-assisted results. We make no priority claim.")
+    p.para("Run ./standalone/check-reduction.sh with Lean 4.33.1. The source links point to proof revision 822cc413a165. The repository includes the independent sharp-witness checker and a complete audit. These are AI-assisted results. We make no priority claim.")
     finish(p, [("Sources", [("Dudenhefner and Rehof", DR), ("SSTS01", SSTS+"SSTS.v#L23-L38"),
                             ("Undecidability", SSTS+"SSTS_undec.v#L19-L25")]),
                ("Lean", [("Row rules", lean("Trace/Tables","Checks")), ("Tables", lean("SSTS/Source","ops")),
@@ -541,10 +541,27 @@ def compose():
            "→ (λw.δ)(λh.h (K δ) (δ δ))", highlight=True, size=11.8)
     p.para("The inner δ δ contracts to itself. Discarding the argument would hide this cycle. Full reduction may stay inside it forever.")
     p.heading("Two demands protect every typing in this example")
-    p.para("Use the candidates of page 11. Assign the strong normalization candidate to x₁, y₁, x₂, y₂ and C. Then P and Q have a common interpretation p. Give V, A, B and a the value p, give b the candidate arrow p → p, and give r the value of R.")
-    p.para("Now L and U₂ both denote (p → p) ∩ ((p → p) → (p → p)). Thus T and U₂ → r agree. Intersecting a candidate with itself changes nothing, so the model validates E₂. Soundness gives strong normalization for all E₂ typings, including F I. The proof uses the particular two demands of this F.")
+    p.para("Use the candidates of page 11. Assign the strong normalization candidate s to x₁, y₁, x₂, y₂ and C. Both P and Q denote p = D(s,s). Give V, A, B and a the value p, give b the candidate arrow p → p, and give r the value of R.")
+    p.para("Now L and U₂ both denote (p → p) ∩ ((p → p) → (p → p)). Thus T and U₂ → r agree. Intersecting a candidate with itself changes nothing, so the model validates E₂. Every variable belongs to every candidate. Apply the substitution lemma with the identity substitution to obtain strong normalization for all E₂ typings, including F I.")
     finish(p, [("Typing", [("Types", lean("Copy/Identity","demands")), ("F", lean("Copy/Identity","source")), ("J", lean("Copy/Identity","fake_type")), ("Cycle", lean("Copy/Identity","cycle"))]),
                ("Safety", [("Interpretation", lean("Copy/Identity","val")), ("Matching", lean("Copy/Identity","matched")), ("Safety", lean("Copy/Identity","safe")), ("Both claims", lean("Copy/Identity","separation"))])])
+
+    p = Page(pdf, 19, "Proof G   /   identity demands", "Two tests cover every identity type", links)
+    p.para("Here is a general safe family. In each equation choose any two distinct atoms a, b and any type A. The choices may vary between equations. A may itself contain a and b.", lead=True)
+    p.math("U = (a → a) ∩ (b → b)                U = U ∩ (A → A)", highlight=True)
+    p.para("For example A = U allows i i at U under i of type U. Thus even (λi.i i) I is typable.")
+    p.heading("A model with two tests")
+    p.para("Use the world maps and arrow test of pages 6 and 7, changing the realizations. A plain index can denote any inert term. A marked index has one label and can denote any strongly normalizing term, independently of the others. Call a term clean if all realizations strongly normalize and quiet if all are inert.")
+    p.para("Allow a backwards head step when every realization gives ordinary typing expansion as on page 6. This holds at a root contraction with a clean argument, even when erased, and passes through left application. Interpret atom a by the least predicate containing quiet terms and bare indices marked a and closed under these backwards steps.")
+    p.para("This predicate implies cleanliness. At a backwards step take an ordinary typing of the realized successor by completeness and expand it. Membership respects world maps by pulling realizations back. Meets and arrows inherit cleanliness, quiet inclusion, renaming and expansion as on page 7. For arrow cleanliness test with a fresh plain variable. For quiet inclusion apply an inert function to a strongly normalizing argument.")
+    p.heading("Why the same function passes any demand")
+    p.para("Take f in U, after any world map. Apply it to a fresh index 0, shifting old indices up. The identical application passes test a with 0 marked a and test b with 0 marked b. Insert any u in the interpretation of A at 0. We prove membership in A by induction on the first test.")
+    p.para("If either test ends in quiet syntax, insertion preserves quietness since u is clean. If both end in a bare mark, it must be 0. Older indices have unchanged labels and a differs from b. This gives u itself. A bare variable admits no head step.")
+    p.para("Otherwise both tests undo the same unique head step. Insertion preserves that step by substitution. It preserves expansion because each realization extends by the image of u at 0. Induct on the successor, then expand in A. This proves f u belongs to A. Hence the equations hold. Typing induction as on page 7 and a plain world give strong normalization.")
+    p.heading("Distinctness matters")
+    p.para("Using P from page 18, take two equations with the same pair a, b and requests A = P and A = P → P. If a = b, the variable i of type U gains both arrows needed in F, with both copies of δ using P. Thus F takes U. Under x of type a, λy.x has U, so J has U. F J reaches the same inner cycle. For this pair safety is exactly a ≠ b. The general recognition question remains open.")
+    finish(p, [("Tests", [("Realizations", lean("Uniform/Tests","Allows")), ("Atoms", lean("Uniform/Tests","Test")), ("Joint test", lean("Uniform/Tests","joint")), ("Arrows", lean("Uniform/Tests","two")), ("Typing", lean("Uniform/Tests","fundamental"))]),
+               ("Scope", [("Theorem", lean("Uniform/Tests","safe")), ("Self-application", lean("Uniform/Controls","self_control")), ("Repeated atom", lean("Uniform/Controls","alias_cycle")), ("Exact pair", lean("Uniform/Controls","exact_pair"))])])
 
     pdf.save()
     return stream.getvalue(), links
@@ -556,7 +573,7 @@ def check_pdf(data, links):
         raise ValueError(f"Expected {PAGES} pages")
     actual = []
     keys = [TITLE, "each increment", "its own code", "failures can we",
-            "readings of one trace", "substitution can reveal", "symbolic terms count", "shared trace", "One call", "type tables", "extra arrow", "each letter", "An unsafe theory", "Typing and the head", "another term cannot", "finite test for growing", "path can hide", "loop in a discarded"]
+            "readings of one trace", "substitution can reveal", "symbolic terms count", "shared trace", "One call", "type tables", "extra arrow", "each letter", "An unsafe theory", "Typing and the head", "another term cannot", "finite test for growing", "path can hide", "loop in a discarded", "tests cover every"]
     for page, key in zip(reader.pages, keys, strict=True):
         text = page.extract_text()
         if key not in text or "\ufffd" in text or len(text) < 900:
