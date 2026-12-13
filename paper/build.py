@@ -21,7 +21,7 @@ from reportlab.pdfgen import canvas
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "output/pdf/tlca11-safety.pdf"
-REV = "8817d69fb335519ccbfd3f2d041a6c16b765f137"
+REV = "1d97148e1e5aaf58f066885dfd00f80cbbd81818"
 LOCAL = f"https://github.com/mhenglein/TLCA-11-intersection-type-normalization/blob/{REV}/"
 TLCA = "https://tlca.di.unito.it/opltlca/problem11.pdf"
 DAVID = "https://arxiv.org/pdf/0905.1032#page=13"
@@ -35,7 +35,7 @@ W, H = A4
 L, R = 49, W - 49
 INK, SEA, GREY, FAINT, TINT = map(HexColor, ["#172943", "#006960", "#40576A", "#BFCFD3", "#EEF6F4"])
 TITLE = "Safety of equations on intersection types"
-PAGES = 14
+PAGES = 15
 DATE = "13 December 2026"
 
 
@@ -174,7 +174,7 @@ def compose():
     p.heading("Why this scales")
     p.para("For a register program P on input x we build a finite table. All its tests must accept the same instruction sequence. T checks the sequence and U runs it as above. The crucial converse rules out every unintended divergent typing, including those using free variables. Pages 5 to 8 prove this for any covered table.")
     p.math("P accepts x    ⇔    the table succeeds    ⇔    { T = T ∩ U } is unsafe.", highlight=True, size=12.1)
-    p.para("Feed this compiler to a proposed recognizer and run the resulting program on its own code. Pages 2 and 3 give the contradiction. Page 4 gives the exact complexity for the covered inputs. Pages 9 to 12 give the characterization, examples and a second reduction. Pages 13 and 14 show why no search for cycles suffices.")
+    p.para("Feed this compiler to a proposed recognizer and run the resulting program on its own code. Pages 2 and 3 give the contradiction. Page 4 gives the exact complexity for the covered inputs. Pages 9 to 12 give the characterization, examples and a second reduction. Pages 13 to 15 show why no search for cycles suffices.")
     finish(p, [("Source", [("Original question", TLCA), ("Assignment", core("Rules","Has")), ("Equality", core("Rules","Equal")), ("Finite contexts", core("Rules","finite_iff"))]),
                ("Lean", [("Table lemma", lean("Extract/Equivalence","safe_iff_no_program")), ("Register reduction", lean("Counter/Equivalence","safe_iff")), ("No recognizer", lean("Counter/Diagonal","no_singleton_recognizer"))])])
 
@@ -219,7 +219,7 @@ def compose():
     p.para("Take a packet containing a finite context, term, proposed type and proof tree. Check context width and each typing rule against E, including a finite congruence tree for each conversion. Induction gives soundness and a packet for every typing. Define R(E,p,k) to accept an invalid packet or the absence of a reduction path of length k from its term.")
     p.para("List root and child steps, including under λ. The list is finite by structural recursion. Absence fails at zero. At k+1 require absence at k on every successor. A bound implies strong normalization by induction. Conversely induction on strong normalization gives a bound one above the maximum for the finite successor list, taking zero for the empty maximum.")
     p.para("Thus safety is ∀p ∃k R(E,p,k), a Π⁰₂ upper bound. Finite trees have effective constructor codes. No shared depth cutoff is assumed.")
-    p.para("Two failure tests are Σ⁰₁-complete. Seek a typed term reaching δ δ or, separately, a nonempty cycle. Enumerate valid packets with finite paths, checking the endpoint or a strict return. Either implies unsafety and both hold for every unsafe output on page 2. So the same register map proves hardness. Both miss the unsafe theory on pages 13 and 14.")
+    p.para("Two failure tests are Σ⁰₁-complete. Seek a typed term reaching δ δ or, separately, a nonempty cycle. Enumerate valid packets with finite paths, checking the endpoint or a strict return. Either implies unsafety and both hold for every unsafe output on page 2. So the same register map proves hardness. Both miss the unsafe theory on pages 13 to 15.")
     finish(p, [("Syntax", [("Inverse", lean("Degree/Inverse","roundtrip")), ("Class", lean("Degree/Check","image")), ("Test", lean("Degree/Boundary","universal")), ("Hardness", lean("Degree/Boundary","hard")), ("Cycle", lean("Period/TraceCycle","covered_unsafe_cycle_iff"))]),
                ("Scope", [("Packets", core("Effective","finite_test_iff")), ("Paths", core("Depth","strong_iff")), ("Bournez, Thm 8.9", COMPUTATION), ("Register codes", lean("Counter/Compile","fixed"))])])
 
@@ -438,7 +438,7 @@ def compose():
            "always belong to the stated alphabet by induction.")
     p.para("This singleton is unsafe exactly when the word problem has a positive answer. A safety test would decide it by negation. The choice of word length belongs to the trace. The finite compilation uses the rule list alone.")
     p.heading("Verification")
-    p.para("Run ./standalone/check-reduction.sh with Lean 4.33.1. The source links point to proof revision 8817d69fb335. The repository includes the independent sharp-witness checker and a complete audit. These are AI-assisted results. We make no priority claim.")
+    p.para("Run ./standalone/check-reduction.sh with Lean 4.33.1. The source links point to proof revision 1d97148e1e5a. The repository includes the independent sharp-witness checker and a complete audit. These are AI-assisted results. We make no priority claim.")
     finish(p, [("Sources", [("Dudenhefner and Rehof", DR), ("SSTS01", SSTS+"SSTS.v#L23-L38"),
                             ("Undecidability", SSTS+"SSTS_undec.v#L19-L25")]),
                ("Lean", [("Row rules", lean("Trace/Tables","Checks")), ("Tables", lean("SSTS/Source","ops")),
@@ -446,7 +446,7 @@ def compose():
 
 
     p = Page(pdf, 13, "Proof E   /   separation", "An unsafe theory with no cycles", links)
-    p.para("There are three equations for which some typable term reduces forever, yet no term typable under them can reach a nonempty β-cycle. Thus both finite tests on page 4 miss this theory.", lead=True)
+    p.para("One equation allows an infinite reduction, yet no term it types can reach a nonempty β-cycle. We prove this first for an auxiliary list of three equations, then transfer the exclusion to the single equation.", lead=True)
     p.heading("Growth under a variable")
     p.para("Use distinct atoms X, q, r. Write A ≤ B for the fixed equation A = A ∩ B. Conversion and right projection take a typing at A to one at B. The list is")
     p.math("(X → r) ≤ X                 X ≤ (X → q)                 r ≤ q", highlight=True)
@@ -454,25 +454,41 @@ def compose():
     p.math("D D    →    h (D D)    →    h (h (D D))    →    ⋯", highlight=True)
     p.heading("All typable terms reach weak head form")
     p.para("Return to the three equations. Let W(m) mean that following only the function spine reaches a lambda or a variable with any arguments. Stop there. For example h(D D) is already in weak head form. W(f u) implies W(f) by following the spine until f exposes a lambda or a variable. A head step to a term in W suffices for membership.")
-    p.para("Use two tests. At level 0 interpret r by W and all other atoms by all terms. At level 1 require W for every atom. At X require also W(m u) for every raw u, even divergent ones. Interpret meets by conjunction. A function satisfies A → B at level i if, for each j ≤ i, it takes every input satisfying A at j to a result satisfying B at j. Thus earlier tests persist.")
-    p.para("Check each inclusion. At level 0 all three targets impose no restriction. At level 1 a function passing X → r has passed the level 0 arrow test, so applying it to any raw input gives W. Hence it passes X. Conversely, for an input function at X the same property gives X → q. Finally r gives q. Each equation therefore identifies equal predicates at both levels, as does its full congruence.")
+    p.para("Write Pᵢ(B) for the terms passing the test for type B at level i. At level 0 put P₀(r) = W and let every other atom admit all raw terms. At level 1 all atoms except X denote W. At X require W(m) and W(m u) for every raw u, even divergent ones. Interpret meets by intersection.")
+    p.math("f ∈ Pᵢ(A → B)   ⇔   ∀ j ≤ i, ∀ u ∈ Pⱼ(A), f u ∈ Pⱼ(B).", highlight=True, size=11.7)
+    p.para("P₁(B) is contained in P₀(B) by induction. At an arrow simply retain j = 0.")
+    p.para("Check each inclusion. At level 0 all three targets impose no restriction. At level 1 a function passing X → r has passed the level 0 arrow test, so applying it to any raw input gives W. Hence it passes X. Conversely, for an input function at X the same property gives X → q. Finally r gives q. Thus the equations identify equal predicates at both levels. This equality is a congruence since meets and arrows use only these predicates.")
     p.para("All tests admit variable spines and are closed backwards under a head step. At arrows append the test input to the spine or step. Induction on typing now validates every substitution passing the context tests. For a lambda retain the earlier context tests, extend by the offered argument, apply induction and undo the head contraction. Use the identity substitution at level 1. Every result then has W by induction on types, testing an arrow on a variable.")
     finish(p, [("Example", [("Equations", lean("Guarded/Theory","rules")), ("Typing", lean("Guarded/Theory","start_type")), ("Divergence", lean("Guarded/Theory","start_diverges")), ("Reverse control", lean("Guarded/Theory","reverse_control"))]),
                ("Tests", [("Levels", lean("Guarded/Layers","test")), ("Conversion", lean("Guarded/Layers","respects")), ("Substitution", lean("Guarded/Layers","fundamental")), ("Weak head", lean("Guarded/Layers","weak_head"))])])
 
-    p = Page(pdf, 14, "Proof E   /   full reduction", "Why another term cannot cycle", links)
+    p = Page(pdf, 14, "Proof E   /   preservation", "Typing and the head bound", links)
     p.heading("Typing survives the path to a putative cycle")
-    p.para("We prove preservation specifically for these equations. For a lambda with body m, impose a condition on its result type. At A → B require m to have B under the extra declaration A. At X require r under X. At every other atom require nothing. At a meet require both conditions.")
+    p.para("Use only the three auxiliary equations. For a lambda with body m, impose a condition on its result type. At A → B require m to have B under the extra declaration A. At X require r under X. At every other atom require nothing. At a meet require both conditions.")
     p.para("Each equation preserves this condition in both directions. The first adds a copy of the same requirement. The second adds q under X, which follows from r under X. The third is vacuous. In a surrounding arrow one can change the bound declaration by conversion at each use of the variable, and change the body result by conversion. Surrounding meets preserve equivalence by conjunction.")
-    p.para("The condition follows by induction through all rules concluding a typing of the lambda. Thus a root step preserves the result type by ordinary substitution, proved by induction on the body typing. Induction on typing gives preservation at every position, including beneath intersections, conversions and lambdas. This covers the entire finite path to the first repeated term.")
+    p.para("Induct on the lambda typing. Abstraction supplies the body premise. Pairing and projection act on the conjunction. Conversion preserves the condition as just proved. No other rule concludes a lambda typing. We need inversion only when the final result is an arrow. The unrestricted atom cases need no claim about their inhabitants.")
+    p.para("At a root contraction, inversion gives a body typed under the domain declaration. Substitute the typed argument by induction on the body derivation, lifting under binders. Induction on typing handles steps in either child and under a lambda. For a meet or conversion repeat that rule after induction on the premises. Thus the same context and type hold along the whole finite path to a putative cycle.")
     p.heading("The number of remaining head steps cannot increase")
     p.para("Let B(k,m) mean that m reaches weak head form within k head steps. We show B(k,m) persists along every finite reduction. At zero, a lambda or variable spine keeps its shape. Suppose the head step m → v leaves a bound k. A different step m → n leaves a head step n → z with v →* z.")
-    p.para("Indeed a step in the body survives substitution. A step in the argument can be repeated at every substituted copy, possibly none. Both facts follow by induction, lifting substitution under binders. A step in a trailing argument is copied once. This exhausts the cases by induction along the function spine.")
+    p.para("To see this, write m as (λx.b) u with trailing arguments. A step b → b′ survives in b[x := u] by induction on the step, using composition of capture-free substitutions in its root case. A step u → u′ gives b[x := u] →* b[x := u′]. Induct on b. At x take the step, at other variables take no step, at an application concatenate both paths, and under a binder shift the step past the new index. This handles erasure and duplication. A step in a trailing argument survives once. Appending all remaining arguments lifts each path. These exhaust the cases.")
     p.para("By induction at k, z still has bound k. Hence n has bound k+1. Taking the head step itself also respects k+1. Induction on path length now proves persistence. A root contraction strictly decreases the least bound, so cannot occur anywhere on a cycle. Rotate the cycle to that contraction to see the contradiction.")
-    p.heading("Project the cycle")
-    p.para("Choose a smallest typable term on a nonempty cycle. A variable has no step. At a lambda the cycle projects to its body. At an application without a root contraction it projects to paths in both children, at least one nonempty. The child is typable since below final conversions or meet rules the original typing must contain the appropriate introduction or application rule. Either case contradicts minimality. Whether any other test recognizes every unsafe input remains open.")
-    finish(p, [("Typing", [("Body", lean("Guarded/Preservation","Body")), ("Inversion", lean("Guarded/Preservation","inversion")), ("Preservation", lean("Guarded/Preservation","preserve_all"))]),
-               ("Cycle", [("Residual", lean("Guarded/Head","residual")), ("Budget", lean("Guarded/Head","Budget.path")), ("Root", lean("Guarded/Head","no_root_return")), ("Projection", lean("Guarded/Separation","no_loop")), ("Separation", lean("Guarded/Separation","separation"))])])
+    finish(p, [("Typing", [("Body", lean("Guarded/Preservation","Body")), ("Inversion", lean("Guarded/Preservation","inversion")), ("Substitution", lean("Guarded/Preservation","replace")), ("Preservation", lean("Guarded/Preservation","preserve_all"))]),
+               ("Bound", [("Head cost", lean("Guarded/Head","Budget")), ("Residual", lean("Guarded/Head","residual")), ("All paths", lean("Guarded/Head","Budget.path")), ("No return", lean("Guarded/Head","no_root_return"))])])
+
+    p = Page(pdf, 15, "Proof E   /   singleton", "Why another term cannot cycle", links)
+    p.heading("Project a cycle into a smaller term")
+    p.para("Assume a term typable under the three equations reaches a cycle. By preservation the cycle starts at a typable term. Choose a smallest typable term on any nonempty cycle, counting syntax nodes. Page 13 supplies a finite bound on its weak head steps. By page 14 no step in the cycle can contract the whole term.")
+    p.para("A variable cannot move. For a lambda the entire cycle is inside the body. For an application each step lies in exactly one child. Keep just the steps on the left to obtain a return path there, and likewise on the right. At least one of the two paths is nonempty.")
+    p.para("In the typing of the starting term, pass through any final conversions and intersection rules to an abstraction or application rule. Its premise gives a fixed typing for the selected child, with an extra declaration in the body case. Preservation keeps that typing along the projected path. The child is smaller, contradicting minimality.")
+    p.heading("Transfer to one equation")
+    p.para("With the same atoms X, q and r, use just the following equation.")
+    p.math("A = X ∩ (X → q)           T = A → r           E = { T = T ∩ A }", highlight=True, size=11.7)
+    p.para("Declare h at q → r as on page 13. For D = λx.h(x x), give x the type A. Projection gives both X → q and X, so x x has q and D has T. Convert D to T ∩ A and project A. Apply the same projections to the two copies of D to give D D the type q. Its infinite path is unchanged.")
+    p.para("The second auxiliary equation says X = A. By congruence T equals X → r. The first auxiliary equation therefore entails T = T ∩ A. Induction on congruence and then on typing transfers every E-typing to the three-equation system without changing its subject. Any reachable cycle for E would contradict the result above. We did not assume preservation for E.")
+    p.heading("What this settles")
+    p.para("Thus no search for an exact return, even after any finite path from any typable term, detects every failure. The singleton is outside the covered class of page 4. A procedure could still recognize this example by detecting a copy of D D within its own reduct. Whether any procedure recognizes all unsafe theories remains open.")
+    finish(p, [("Cycle", [("Projection", lean("Guarded/Separation","no_loop")), ("Arbitrary stem", lean("Guarded/Separation","no_cycle")), ("Three equations", lean("Guarded/Separation","separation"))]),
+               ("Singleton", [("Typing", lean("Guarded/Singleton","single_start")), ("Equation", lean("Guarded/Singleton","single_equation")), ("Transfer", lean("Guarded/Singleton","transfer_typing")), ("Theorem", lean("Guarded/Singleton","singleton_separation"))])])
 
     pdf.save()
     return stream.getvalue(), links
@@ -484,7 +500,7 @@ def check_pdf(data, links):
         raise ValueError(f"Expected {PAGES} pages")
     actual = []
     keys = [TITLE, "each increment", "its own code", "failures can we",
-            "readings of one trace", "substitution can reveal", "symbolic terms count", "shared trace", "One call", "type tables", "extra arrow", "each letter", "An unsafe theory", "another term cannot"]
+            "readings of one trace", "substitution can reveal", "symbolic terms count", "shared trace", "One call", "type tables", "extra arrow", "each letter", "An unsafe theory", "Typing and the head", "another term cannot"]
     for page, key in zip(reader.pages, keys, strict=True):
         text = page.extract_text()
         if key not in text or "\ufffd" in text or len(text) < 900:
