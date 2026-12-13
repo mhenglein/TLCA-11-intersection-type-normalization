@@ -64,6 +64,7 @@ import FrontierResearch.Cube.Controls
 import FrontierResearch.SNDiag.Conflict
 import FrontierResearch.Total.Completeness
 LEAN
+# BEGIN GENERATED AUDIT
 pure=(SSTS.single Counter.singleton growM_not_strong Guarded.start_diverges Guarded.single_start Drift.parameter
       Copy.source Copy.fake_type Copy.cycle
       SProbe.S_typed SProbe.id_failure SProbe.tree_failure SProbe.ordinary Cube.D_path
@@ -133,6 +134,7 @@ classical=(Probe.extract Probe.safe_iff_no_program Probe.split_safe SSTS.accepts
            Numerical.compare_iff Numerical.upper Numerical.examples Total.register_of_primitive
            Total.primitive_of_acceptance Total.register_iff Total.member Total.pi_two_complete
            Total.register_complete)
+# END GENERATED AUDIT
 for name in "${small[@]}" "${classical[@]}" "${pure[@]}" "${prop[@]}"; do
   echo "#check FrontierResearch.$name" >> ReductionAudit.lean
   echo "#print axioms FrontierResearch.$name" >> ReductionAudit.lean
