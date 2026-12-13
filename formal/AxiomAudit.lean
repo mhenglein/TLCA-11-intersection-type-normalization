@@ -20,6 +20,8 @@ import FrontierResearch
 #print axioms FrontierResearch.Has.inverse
 #check FrontierResearch.ordinary_iff
 #print axioms FrontierResearch.ordinary_iff
+#check FrontierResearch.safe_iff_no_new_terms
+#print axioms FrontierResearch.safe_iff_no_new_terms
 #check FrontierResearch.simulation_iff
 #print axioms FrontierResearch.simulation_iff
 #check FrontierResearch.balanced_typing
@@ -348,6 +350,10 @@ import FrontierResearch
 #print axioms FrontierResearch.Cube.across
 #check FrontierResearch.Cube.simultaneous
 #print axioms FrontierResearch.Cube.simultaneous
+#check FrontierResearch.Cube.extendColumn
+#print axioms FrontierResearch.Cube.extendColumn
+#check FrontierResearch.Cube.column_substitution
+#print axioms FrontierResearch.Cube.column_substitution
 #check FrontierResearch.Cube.Sound.safe
 #print axioms FrontierResearch.Cube.Sound.safe
 #check FrontierResearch.Cube.s_many

@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
 """Generate and check the full and source-only Lean axiom audits."""
 from __future__ import annotations
+
 import argparse
 import json
 from pathlib import Path
 import re
 import sys
+
+
 ROOT = Path(__file__).resolve().parents[1]
 GROUPS = {
     "pure": (),
@@ -15,6 +18,8 @@ GROUPS = {
 }
 BEGIN, END = "# BEGIN GENERATED AUDIT", "# END GENERATED AUDIT"
 QUALIFIED = re.compile(r"[A-Za-z_][A-Za-z0-9_]*(?:\.[A-Za-z_][A-Za-z0-9_]*)*")
+
+
 def rows(path: Path) -> list[dict]:
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
@@ -25,7 +30,7 @@ def rows(path: Path) -> list[dict]:
     if version != 1 or not isinstance(entries, list) or not entries:
         raise ValueError(f"{path}: expected version 1 and a non-empty declarations list")
     errors: list[str] = []
-    names: list[str] = []
+    names: set[str] = set()
     for index, entry in enumerate(entries):
         prefix = f"{path}: declarations[{index}]"
         if not isinstance(entry, dict):
@@ -36,33 +41,38 @@ def rows(path: Path) -> list[dict]:
                 or not QUALIFIED.fullmatch(module) or (name != module and not name.startswith(module + "."))):
             errors.append(f"{prefix}: invalid name/module")
         else:
-            names.append(name)
+            if name in names:
+                errors.append(f"{prefix}: duplicate declaration: {name}")
+            names.add(name)
         if not isinstance(axioms, list) or any(not isinstance(a, str) or not QUALIFIED.fullmatch(a) for a in axioms):
             errors.append(f"{prefix}: invalid or duplicate allowed_axioms")
         elif len(set(axioms)) != len(axioms):
             errors.append(f"{prefix}: invalid or duplicate allowed_axioms")
         if isinstance(axioms, list) and "sorryAx" in axioms:
             errors.append(f"{prefix}: sorryAx cannot be allowlisted")
-    duplicates = sorted({name for name in names if names.count(name) > 1})
     missing_markers = len(entries) - sum(isinstance(entry, dict) and isinstance(entry.get("standalone"), bool) for entry in entries)
-    if duplicates:
-        errors.append(f"{path}: duplicate declaration: {', '.join(duplicates)}")
     if missing_markers:
         errors.append(f"{path}: standalone marker missing or invalid on {missing_markers} declaration(s)")
     if errors:
         raise ValueError("\n".join(errors))
     return entries
+
+
 def group(entry: dict) -> str:
     wanted = set(entry["allowed_axioms"])
     for name, axioms in GROUPS.items():
         if wanted == set(axioms):
             return name
     raise ValueError(f"unsupported axiom set for {entry['name']}: {entry['allowed_axioms']!r}")
+
+
 def formal(entries: list[dict]) -> str:
     lines = [*(f"import {module}" for module in sorted({e['module'] for e in entries})), ""]
     for entry in entries:
         lines += [f"#check {entry['name']}", f"#print axioms {entry['name']}"]
     return "\n".join(lines) + "\n"
+
+
 def standalone(entries: list[dict]) -> str:
     lines = [BEGIN]
     for name in GROUPS:
@@ -74,14 +84,18 @@ def standalone(entries: list[dict]) -> str:
         lines.append(")")
     lines.append(END)
     return "\n".join(lines) + "\n"
+
+
 def replace_block(source: str, block: str) -> str:
     start, stop = source.find(BEGIN), source.find(END)
-    if start < 0 or stop < start:
-        raise ValueError("standalone/check-reduction.sh is missing generated audit markers")
+    if source.count(BEGIN) != 1 or source.count(END) != 1 or stop < start:
+        raise ValueError("standalone/check-reduction.sh requires one ordered pair of audit markers")
     start = source.rfind("\n", 0, start) + 1
     stop = source.find("\n", stop)
     stop = len(source) if stop < 0 else stop + 1
     return source[:start] + block + source[stop:]
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--inventory", type=Path, default=ROOT / "formal/audit.json")

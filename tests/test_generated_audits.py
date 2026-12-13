@@ -62,6 +62,18 @@ class GeneratedAuditTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "duplicate declaration"):
                 generate_audits.rows(path)
 
+    def test_missing_marker_and_extra_shell_block_fail(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            inventory, formal, standalone = fixture(Path(temporary))
+            data = json.loads(inventory.read_text())
+            del data["declarations"][1]["standalone"]
+            inventory.write_text(json.dumps(data))
+            with self.assertRaisesRegex(ValueError, "standalone marker"):
+                generate_audits.rows(inventory)
+            doubled = standalone.read_text() * 2
+            with self.assertRaisesRegex(ValueError, "ordered pair"):
+                generate_audits.replace_block(doubled, "")
+
     def test_changed_generated_bytes_fail(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             inventory, formal, standalone = fixture(Path(temporary))

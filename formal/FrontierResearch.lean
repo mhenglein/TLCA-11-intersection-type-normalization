@@ -20,3 +20,5 @@ import FrontierResearch.SProbe.Tree
 import FrontierResearch.Cube.Controls
 import FrontierResearch.SNDiag.Conflict
 import FrontierResearch.Total.Completeness
+import FrontierResearch.Numerical.Controls
+import FrontierResearch.Total.Examples

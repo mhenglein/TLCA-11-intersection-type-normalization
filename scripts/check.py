@@ -42,6 +42,8 @@ def main() -> int:
         build(check=True)
         experiments.manifest(ROOT)
         check_links(ROOT)
+        if subprocess.run([sys.executable, 'scripts/generate_audits.py', '--check'], cwd=ROOT).returncode:
+            raise ValueError('Regenerate the Lean audit lists with scripts/generate_audits.py --write')
         result = subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", "tests", "-v"], cwd=ROOT)
         if result.returncode:
             raise ValueError("Tooling regression tests failed")

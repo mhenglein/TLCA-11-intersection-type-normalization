@@ -26,7 +26,7 @@ for mod in OneRedex/{Terms,Rules,Guard,Controls,Depth,Certificates,Effective} \
     FrontierResearch/Extract/{Invert,Program,Equivalence} \
     FrontierResearch/SSTS/{Source,Columns,Word,Decode,Growth,Reduction,Controls} \
     FrontierResearch/Counter/{Machine,Table,Columns,Reads,Sim,Spend,Equivalence,Controls} \
-    FrontierResearch/Counter/{Arithmetic,ListCode,Folds,ProgramCode,TypeCode,SlotCode,Compile} \
+    FrontierResearch/Counter/{Arithmetic,ListCode,Folds,TypeCode,ProgramCode,TraceCode,SlotCode,Compile} \
     FrontierResearch/Counter/{Blocks,BlocksLoop,BlocksExpr,BlocksExit,Diagonal} \
     FrontierResearch/Degree/{Inverse,Check,Boundary} FrontierResearch/Period/{TraceCycle,Growing} \
     FrontierResearch/Guarded/{Theory,Head,Preservation,Layers,Separation,Singleton} \
@@ -34,7 +34,7 @@ for mod in OneRedex/{Terms,Rules,Guard,Controls,Depth,Certificates,Effective} \
     FrontierResearch/Copy/Identity FrontierResearch/Uniform/{Tests,Controls} \
     FrontierResearch/SProbe/{Source,Target,Tree} \
     FrontierResearch/Cube/{Rows,Tests,Meaning,Change,Order,Letters,Copies,Lift,Sound} \
-    FrontierResearch/Cube/{Jobs,Ordinary,Tree,Safety,Controls} \
+    FrontierResearch/Cube/{Jobs,Ordinary,Tree,Identity,Safety,Controls} \
     FrontierResearch/Bracket/{Language,Reduction,Typing,Transfer} \
     FrontierResearch/SNDiag/{Head,Numeral,Pair,Primitive,Choice,Search,Accept} \
     FrontierResearch/Suffix/{Fixed,Iteration,Code} \
@@ -63,77 +63,283 @@ import FrontierResearch.SProbe.Tree
 import FrontierResearch.Cube.Controls
 import FrontierResearch.SNDiag.Conflict
 import FrontierResearch.Total.Completeness
+import FrontierResearch.Total.Examples
+import FrontierResearch.Numerical.Controls
 LEAN
 # BEGIN GENERATED AUDIT
-pure=(SSTS.single Counter.singleton growM_not_strong Guarded.start_diverges Guarded.single_start Drift.parameter
-      Copy.source Copy.fake_type Copy.cycle
-      SProbe.S_typed SProbe.id_failure SProbe.tree_failure SProbe.ordinary Cube.D_path
-      SNDiag.num_closed SNDiag.descent Choices.sound SNDiag.junction
-      Total.comp_typed Total.iter_eq_num Total.controls)
-prop=(growM_typed growM_unsafe Guarded.start_type Guarded.reverse_control
-      Guarded.single_equation Guarded.transfer_typing Loops.controls
-      Uniform.function_type Uniform.alias_type Uniform.alias_cycle
-      SProbe.tree_typed Cube.Tree.typed Cube.schedule_exists
-      Total.tower_fun)
-small=(Trace.accepted_unsafe Marker.Valid.safe Marker.transfer Probe.slot_typed SSTS.covered
-       Degree.roundtrip Degree.image Degree.checked accepted_reaches_omega
-       growTree_step growM_no_reachable_cycle
-       Guarded.unsafe_rules Guarded.preserve_all Guarded.Budget.path Guarded.no_root_return
-       Guarded.weak_head Guarded.separation Guarded.no_complete_cycle_test Guarded.no_omega
-       Guarded.singleton_separation
-       Loops.Repeats.unbounded Loops.Repeats.diverges Loops.sound Loops.of_cycle
-       Loops.strict Loops.certificate_iff Loops.check_unsafe
-       Drift.escaping Drift.generalize_call Drift.inhabited
-       Copy.matched Copy.safe Copy.separation
-       Uniform.joint Uniform.two Uniform.fundamental Uniform.valid_safe
-       Uniform.safe Uniform.self_control Uniform.exact_pair
-       SProbe.twice SProbe.S_passes SProbe.G_passes SProbe.all_tests
-       SProbe.obstruction SProbe.excluded SProbe.solved SProbe.separation
-       Bracket.bind_width Bracket.closed Bracket.bind_steps Bracket.compile_steps
-       Bracket.bind_type Bracket.compiled Bracket.exact_sn Bracket.closed_iff
-       Bracket.preserves_application SNDiag.Hop.back SNDiag.call SNDiag.num_ok SNDiag.pair_ok
-       SNDiag.tick_ok SNDiag.represent SNDiag.choose_path SNDiag.entry_closed SNDiag.round_move
-       SNDiag.worker_sn SNDiag.witness SNDiag.stops SNDiag.search_iff SNDiag.at_two SNDiag.never
-       Suffix.count_up Suffix.move SNDiag.of_test
-       Total.search_at Total.iter_steps Total.calls Total.trial_prim Numerical.grab_prim
-       Numerical.check_prim Numerical.certified Numerical.primitive)
-classical=(Probe.extract Probe.safe_iff_no_program Probe.split_safe SSTS.accepts_iff
-           SSTS.reduction SSTS.reverse_correct SSTS.controls
-           Counter.accepts_iff Counter.accept_table Counter.safe_iff
-           Counter.controls Counter.Coding.program_inj Counter.Coding.theory_inj
-           Counter.Coding.fixed Counter.Coding.diagonal Counter.precompose
-           Counter.prep_controls Counter.impossible Counter.no_singleton_recognizer
-           Counter.no_recognizer Counter.no_decider Degree.universal
-           Degree.in_class Degree.hard Degree.controls
-           covered_unsafe_omega_iff covered_unsafe_cycle_iff Loops.covered
-           Cube.Expose.down Cube.sat_iff Cube.sat_arr Cube.choose_meet Cube.Change.arrow
-           Cube.realize_letter Cube.match_depth Cube.accept_meet Cube.Refines.dist Cube.specialize
-           Cube.across Cube.simultaneous Cube.Sound.safe Cube.s_many Cube.k_many
-           Cube.s_request Cube.k_request Cube.both_inputs Cube.Tree.realized Cube.Tree.safe_iff
-           Cube.nested_safe Cube.diverging_unsafe Cube.controls
-           Bracket.reduction Bracket.controls Suffix.app_code Suffix.fixed Suffix.numeral
-           Suffix.printer Suffix.controls Choices.complete Choices.read_reg Choices.write_reg
-           Choices.select_code Choices.tick_code Choices.primitive Choices.exact_test
-           Choices.controls SNDiag.family_code SNDiag.family_safe SNDiag.exact_family
-           SNDiag.simulation SNDiag.reduction SNDiag.conflict SNDiag.no_tree_recognizer
-           SNDiag.no_unsafe_recognizer SNDiag.missed
-           Total.pairApply_at Total.binary_test Total.binary Total.encode Cube.Fan.View.down
-           Cube.Fan.holds_iff Cube.Fan.holds_arr Cube.Fan.split_meet Cube.Fan.Shift.arrow
-           Cube.Fan.Leq.dist Cube.Fan.Leq.request Cube.Fan.Leq.top Cube.Fan.restore
-           Cube.Fan.Leq.collect Cube.Fan.read_job Cube.Fan.test_jobs Cube.Fan.give_job
-           Cube.Fan.give_two Cube.Fan.specialize_pair Cube.Fan.plentiful Cube.Fan.leaf_s
-           Cube.Fan.leaf_k Cube.Fan.req_s Cube.Fan.req_k Cube.Fan.Models.equal
-           Cube.Fan.restore_rules Cube.Fan.fundamental Cube.Fan.Models.safe Cube.Fan.Profile.call
-           Cube.Fan.Profile.apply Cube.Fan.assign_tree Total.rich_model Total.instance_at
-           Total.All.start Total.All.shift Total.All.finish Total.All.realized Total.all_safe
-           Total.all_iff Total.instance_iff Total.reduction Total.hard Total.sections
-           Total.trial_iff Total.unbounded Total.examples Numerical.verified Numerical.proof_prefix
-           Numerical.exact_check Numerical.controls Numerical.tm_inj Numerical.print_list
-           Numerical.print_equal Numerical.print_has Numerical.print_subject Numerical.rules_work
-           Numerical.read_back Numerical.list_iff Numerical.subject_iff Numerical.inclusion_iff
-           Numerical.compare_iff Numerical.upper Numerical.examples Total.register_of_primitive
-           Total.primitive_of_acceptance Total.register_iff Total.member Total.pi_two_complete
-           Total.register_complete)
+pure=(
+  SSTS.single
+  Counter.singleton
+  growM_not_strong
+  Guarded.start_diverges
+  Guarded.single_start
+  Drift.parameter
+  Copy.source
+  Copy.fake_type
+  Copy.cycle
+  SProbe.S_typed
+  SProbe.id_failure
+  SProbe.tree_failure
+  SProbe.ordinary
+  Cube.D_path
+  SNDiag.num_closed
+  SNDiag.descent
+  Choices.sound
+  SNDiag.junction
+  Total.comp_typed
+  Total.iter_eq_num
+  Total.controls
+)
+prop=(
+  growM_typed
+  growM_unsafe
+  Guarded.start_type
+  Guarded.reverse_control
+  Guarded.single_equation
+  Guarded.transfer_typing
+  Loops.controls
+  Uniform.function_type
+  Uniform.alias_type
+  Uniform.alias_cycle
+  SProbe.tree_typed
+  Cube.Tree.typed
+  Cube.schedule_exists
+  Cube.extendColumn
+  Total.tower_fun
+)
+small=(
+  safe_iff_no_new_terms
+  Trace.accepted_unsafe
+  Marker.Valid.safe
+  Marker.transfer
+  Probe.slot_typed
+  SSTS.covered
+  Degree.roundtrip
+  Degree.image
+  Degree.checked
+  accepted_reaches_omega
+  growTree_step
+  growM_no_reachable_cycle
+  Guarded.unsafe_rules
+  Guarded.preserve_all
+  Guarded.Budget.path
+  Guarded.no_root_return
+  Guarded.weak_head
+  Guarded.separation
+  Guarded.no_complete_cycle_test
+  Guarded.no_omega
+  Guarded.singleton_separation
+  Loops.Repeats.unbounded
+  Loops.Repeats.diverges
+  Loops.sound
+  Loops.of_cycle
+  Loops.strict
+  Loops.certificate_iff
+  Loops.check_unsafe
+  Drift.escaping
+  Drift.generalize_call
+  Drift.inhabited
+  Copy.matched
+  Copy.safe
+  Copy.separation
+  Uniform.joint
+  Uniform.two
+  Uniform.fundamental
+  Uniform.valid_safe
+  Uniform.safe
+  Uniform.self_control
+  Uniform.exact_pair
+  SProbe.twice
+  SProbe.S_passes
+  SProbe.G_passes
+  SProbe.all_tests
+  SProbe.obstruction
+  SProbe.excluded
+  SProbe.solved
+  SProbe.separation
+  Bracket.bind_width
+  Bracket.closed
+  Bracket.bind_steps
+  Bracket.compile_steps
+  Bracket.bind_type
+  Bracket.compiled
+  Bracket.exact_sn
+  Bracket.closed_iff
+  Bracket.preserves_application
+  SNDiag.Hop.back
+  SNDiag.call
+  SNDiag.num_ok
+  SNDiag.pair_ok
+  SNDiag.tick_ok
+  SNDiag.represent
+  SNDiag.choose_path
+  SNDiag.entry_closed
+  SNDiag.round_move
+  SNDiag.worker_sn
+  SNDiag.witness
+  SNDiag.stops
+  SNDiag.search_iff
+  SNDiag.at_two
+  SNDiag.never
+  Suffix.count_up
+  Suffix.move
+  SNDiag.of_test
+  Total.search_at
+  Total.iter_steps
+  Total.calls
+  Total.trial_prim
+  Numerical.grab_prim
+  Numerical.check_prim
+  Numerical.certified
+  Numerical.primitive
+)
+classical=(
+  Probe.extract
+  Probe.safe_iff_no_program
+  Probe.split_safe
+  SSTS.accepts_iff
+  SSTS.reduction
+  SSTS.reverse_correct
+  SSTS.controls
+  Counter.accepts_iff
+  Counter.accept_table
+  Counter.safe_iff
+  Counter.controls
+  Counter.Coding.program_inj
+  Counter.Coding.theory_inj
+  Counter.Coding.fixed
+  Counter.Coding.diagonal
+  Counter.precompose
+  Counter.prep_controls
+  Counter.impossible
+  Counter.no_singleton_recognizer
+  Counter.no_recognizer
+  Counter.no_decider
+  Degree.universal
+  Degree.in_class
+  Degree.hard
+  Degree.controls
+  covered_unsafe_omega_iff
+  covered_unsafe_cycle_iff
+  Loops.covered
+  Cube.Expose.down
+  Cube.sat_iff
+  Cube.sat_arr
+  Cube.choose_meet
+  Cube.Change.arrow
+  Cube.realize_letter
+  Cube.match_depth
+  Cube.accept_meet
+  Cube.Refines.dist
+  Cube.specialize
+  Cube.across
+  Cube.simultaneous
+  Cube.column_substitution
+  Cube.Sound.safe
+  Cube.s_many
+  Cube.k_many
+  Cube.s_request
+  Cube.k_request
+  Cube.both_inputs
+  Cube.Tree.realized
+  Cube.Tree.safe_iff
+  Cube.nested_safe
+  Cube.diverging_unsafe
+  Cube.controls
+  Bracket.reduction
+  Bracket.controls
+  Suffix.app_code
+  Suffix.fixed
+  Suffix.numeral
+  Suffix.printer
+  Suffix.controls
+  Choices.complete
+  Choices.read_reg
+  Choices.write_reg
+  Choices.select_code
+  Choices.tick_code
+  Choices.primitive
+  Choices.exact_test
+  Choices.controls
+  SNDiag.family_code
+  SNDiag.family_safe
+  SNDiag.exact_family
+  SNDiag.simulation
+  SNDiag.reduction
+  SNDiag.conflict
+  SNDiag.no_tree_recognizer
+  SNDiag.no_unsafe_recognizer
+  SNDiag.missed
+  Total.pairApply_at
+  Total.binary_test
+  Total.binary
+  Total.encode
+  Cube.Fan.View.down
+  Cube.Fan.holds_iff
+  Cube.Fan.holds_arr
+  Cube.Fan.split_meet
+  Cube.Fan.Shift.arrow
+  Cube.Fan.Leq.dist
+  Cube.Fan.Leq.request
+  Cube.Fan.Leq.top
+  Cube.Fan.restore
+  Cube.Fan.Leq.collect
+  Cube.Fan.read_job
+  Cube.Fan.test_jobs
+  Cube.Fan.give_job
+  Cube.Fan.give_two
+  Cube.Fan.specialize_pair
+  Cube.Fan.plentiful
+  Cube.Fan.leaf_s
+  Cube.Fan.leaf_k
+  Cube.Fan.req_s
+  Cube.Fan.req_k
+  Cube.Fan.Models.equal
+  Cube.Fan.restore_rules
+  Cube.Fan.fundamental
+  Cube.Fan.Models.safe
+  Cube.Fan.Profile.call
+  Cube.Fan.Profile.apply
+  Cube.Fan.assign_tree
+  Total.rich_model
+  Total.instance_at
+  Total.All.start
+  Total.All.shift
+  Total.All.finish
+  Total.All.realized
+  Total.all_safe
+  Total.all_iff
+  Total.instance_iff
+  Total.reduction
+  Total.hard
+  Total.sections
+  Total.trial_iff
+  Total.unbounded
+  Total.examples
+  Numerical.verified
+  Numerical.proof_prefix
+  Numerical.exact_check
+  Numerical.controls
+  Numerical.tm_inj
+  Numerical.print_list
+  Numerical.print_equal
+  Numerical.print_has
+  Numerical.print_subject
+  Numerical.rules_work
+  Numerical.read_back
+  Numerical.list_iff
+  Numerical.subject_iff
+  Numerical.inclusion_iff
+  Numerical.compare_iff
+  Numerical.upper
+  Numerical.examples
+  Total.register_of_primitive
+  Total.primitive_of_acceptance
+  Total.register_iff
+  Total.member
+  Total.pi_two_complete
+  Total.register_complete
+)
 # END GENERATED AUDIT
 for name in "${small[@]}" "${classical[@]}" "${pure[@]}" "${prop[@]}"; do
   echo "#check FrontierResearch.$name" >> ReductionAudit.lean
@@ -157,4 +363,5 @@ for name in "${prop[@]}"; do
   check_axioms "$name" 'depends on axioms: [propext]'
 done
 "$bin/leanchecker" --fresh ReductionAudit
-echo "Decision proof PASS (262 exact axiom checks, fresh kernel replay)"
+count=$((${#small[@]} + ${#classical[@]} + ${#pure[@]} + ${#prop[@]}))
+echo "Decision proof PASS ($count exact axiom checks, fresh kernel replay)"
