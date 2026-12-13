@@ -94,3 +94,15 @@ import FrontierResearch
 #print axioms FrontierResearch.Effective.loop_control
 #check FrontierResearch.Effective.finite_controls
 #print axioms FrontierResearch.Effective.finite_controls
+#check FrontierResearch.Trace.accepted_unsafe
+#print axioms FrontierResearch.Trace.accepted_unsafe
+#check FrontierResearch.Trace.program_typed
+#print axioms FrontierResearch.Trace.program_typed
+#check FrontierResearch.Trace.Checks.run
+#print axioms FrontierResearch.Trace.Checks.run
+#check FrontierResearch.Trace.example_accepts
+#print axioms FrontierResearch.Trace.example_accepts
+#check FrontierResearch.Trace.example_failure
+#print axioms FrontierResearch.Trace.example_failure
+#check FrontierResearch.Trace.split_control
+#print axioms FrontierResearch.Trace.split_control
