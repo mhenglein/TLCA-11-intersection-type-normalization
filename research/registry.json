@@ -1300,7 +1300,7 @@
       "status": "active",
       "path": "research/approaches/A014.md",
       "owner": "Codex p11-release (#96)",
-      "next_step": "Check the simplified proof, manuscripts, independent reviews and source release.",
+      "next_step": "Publish the two editable LaTeX papers and matching PDFs on main, verify the release and read back all public links.",
       "depends_on": [
         "C004",
         "C006",

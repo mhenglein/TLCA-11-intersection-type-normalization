@@ -20,3 +20,7 @@ Start with the [original target and conventions](problem.md). The [claims](INDEX
 [Q021](questions/Q021.md) asks about unsafe singletons. Both general hardness constructions use many equations. A proposed compression must preserve every successful call and exclude spurious divergent typings. Test repeated demands, projections that mix different positions and discarded arguments before generalizing.
 
 [Q004](questions/Q004.md) remains separate. Does every safe theory have a candidate interpretation of the specified kind? The symbolic model for A005 only handles the generated theories. Before claiming work check [the state](../STATE.md), the relevant record and issue comments.
+
+## Publication requirement
+
+From 13 December 2026 onward, [issue 107](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/107) requires editable, compilable LaTeX for both current papers and every later revision. Keep each source, its local style, figures, references and matching compiled PDF on public main. The README must link directly to the sources and PDFs. Build from clean source, verify the layout and citations, then verify public bytes and links before declaring publication complete.

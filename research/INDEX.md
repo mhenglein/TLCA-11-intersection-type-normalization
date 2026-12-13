@@ -60,7 +60,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A014: Separate the two questions and simplify verification](../research/approaches/A014.md) (active)
   - Owner: Codex p11-release (#96)
-  - Next: Check the simplified proof, manuscripts, independent reviews and source release.
+  - Next: Publish the two editable LaTeX papers and matching PDFs on main, verify the release and read back all public links.
 
 ## Claims
 
