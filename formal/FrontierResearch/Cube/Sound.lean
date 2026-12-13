@@ -1,0 +1,74 @@
+import FrontierResearch.Cube.Lift
+
+namespace FrontierResearch.Cube
+
+theorem Field.choose (f : Field α) (P : α → β → Prop)
+    (h : ∀ r, ∃ b, P (f r) b) : ∃ g : Field β, ∀ r, P (f r) (g r) := by
+  classical
+  let b (x : α) := if e : ∃ y, P x y then Classical.choose e
+    else Classical.choose (h (fun _ => false))
+  refine ⟨f.map b,fun r => ?_⟩
+  change P _ (b (f r))
+  unfold b
+  rw [dif_pos (h r)]
+  exact Classical.choose_spec _
+
+def Realize (L : Schedule) (v : Nat → Ty) (s : Nat → Term) (G : Field Ctx) :=
+  ∀ i, Read L v (s i) (G.map (fun g => g i))
+
+theorem Realize.extend_env (env : Realize L v s G) (a : Col)
+    (hu : Read L v u a) (ρ : Nat → Nat) :
+    Realize L v (extend s ρ u) (zip push a G) := by
+  intro i
+  cases i with
+  | zero => exact hu
+  | succ i => exact (interp L _).renamed (env i) ρ
+
+/-- Induct on common syntax. The domain of an application, the last
+rule, and even the entire context may vary with the row. -/
+theorem simultaneous (ok : Sound E L v) {G : Field Ctx} {T : Col}
+    (h : ∀ r, Has E (G r) m (T r)) (env : Realize L v s G) :
+    Read L v (subst s m) T := by
+  induction m generalizing G T s with
+  | var i =>
+    let P := G.map (fun g t => t = g i)
+    apply across (P := P) ok (fun r => (h r).view)
+    intro f a
+    have e : f = G.map (fun g => g i) := Field.ext a
+    rw [e]; exact env i
+  | app m u im iu =>
+    let P := G.map (fun g b => ∃ a, Has E g m (.arr a b) ∧ Has E g u a)
+    apply across (P := P) ok (fun r => (h r).view)
+    intro f a
+    obtain ⟨x,k⟩ := (zip Prod.mk G f).choose
+      (fun p t => Has E p.1 m (.arr t p.2) ∧ Has E p.1 u t) a
+    have hf := im (T := arr x f) (fun r => (k r).1) env
+    have hu := iu (T := x) (fun r => (k r).2) env
+    exact application ((sat_arr (a := x.map (tr v)) (b := f.map (tr v))).mp hf) hu
+  | lam b ih =>
+    let P := G.map (fun g (t : Ty) => ∃ a c, t = .arr a c ∧ Has E (push a g) b c)
+    apply across (P := P) ok (fun r => (h r).view)
+    intro f a
+    obtain ⟨ac,k⟩ := (zip Prod.mk G f).choose
+      (fun p (d : Ty × Ty) => p.2 = .arr d.1 d.2 ∧ Has E (push d.1 p.1) b d.2) (by
+        intro r
+        obtain ⟨x,y,e,z⟩ := a r
+        exact ⟨(x,y),e,z⟩)
+    let x := ac.map Prod.fst
+    let y := ac.map Prod.snd
+    have eq : f = arr x y := Field.ext fun r => (k r).1
+    rw [eq]
+    apply (sat_arr (a := x.map (tr v)) (b := y.map (tr v))).mpr
+    apply abstraction
+    intro ρ u hu
+    exact ih (G := zip push x G) (T := y) (fun r => (k r).2) (env.extend_env x hu ρ)
+
+theorem Sound.safe (ok : Sound E L v) : FiniteSafe E := by
+  apply (finite_iff E).mpr
+  intro g m a t
+  have z := simultaneous ok (G := const g) (T := const a) (fun _ => t)
+    (s := Term.var) (fun i => (interp L _).variable i)
+  rw [subst_var] at z
+  exact (interp L _).strong z
+
+end FrontierResearch.Cube
