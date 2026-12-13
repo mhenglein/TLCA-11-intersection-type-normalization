@@ -8,12 +8,11 @@ from pypdf import PdfReader
 from reportlab.pdfgen import canvas
 import build as b
 
-TITLE = "One equation can hide a tape"
+TITLE = "Safety is undecidable for one equation"
 OUT = b.ROOT / "output/pdf/one-equation.pdf"
-REV = "53dff475f8be9c741b4f4653f0073cb606451826"
-DR = "https://arxiv.org/pdf/1705.06070#page=3"
-EGZ = "https://arxiv.org/pdf/0902.4723#page=8"
-DETAIL = "https://github.com/mhenglein/TLCA-11-intersection-type-normalization/blob/d1913dae0688219dcb6c38ff8869d8b09d1bfca1/notes/2026-12-13-tape.md"
+REV = "026f40deea5f4f5015c7d2ce7416e6a1e337c563"
+DR = "https://doi.org/10.3233/FI-2019-1856"
+SSTS = "https://github.com/uds-psl/coq-library-undecidability/blob/11c41e0637f0c5219ad1c4c92d11609b7e072c31/theories/StringRewriting/"
 
 
 def compose():
@@ -31,10 +30,10 @@ def compose():
     def finish(p, rows):
         p.finish(rows, date="13 December 2026")
 
-    p = page(1, "Decision problem   /   research draft", TITLE)
+    p = page(1, "Decision problem   /   system D", TITLE)
     p.para("Theorem. No algorithm decides whether every typable term strongly "
            "normalizes, even for one equation of the form T = T ∩ U. "
-           "The pair of finite types varies with the input machine.", lead=True)
+           "The pair of finite types varies with the input rule list.", lead=True)
     p.para("Use Curry-style system D on pure, possibly open lambda terms. Types are "
            "atoms, arrows and binary intersections. Use lookup, arrow introduction "
            "and elimination, both projections and intersection introduction on the "
@@ -59,66 +58,65 @@ def compose():
            "cannot certify a run. We prove that, in the absence of a shared program, "
            "every apparent shortcut gives a result that is harmless under application. "
            "This validates the whole equation, including conversions inside arrows.")
-    p.para("The construction of T and U uses finite lists alone. Given a safety "
-           "decider, compile a machine, ask once and reverse its answer. This "
-           "would decide halting on a blank tape.")
-    p.para("Lean checks the displayed equivalence for the covered tables defined "
-           "next. The reduction from machines on page 2 is a separate paper proof.")
+    p.para("We adapt the parallel checks of Dudenhefner and Rehof. Page 2 turns "
+           "an undecidable word problem into these tables. Pages 3 and 4 prove the "
+           "equivalence above. A safety algorithm would decide the word problem "
+           "by one call and negation. Neither the width nor a run is input to the map.")
+    p.para("Lean verifies the reduction in both directions. We use the existing "
+           "undecidability theorem for the source problem, linked on page 2.")
     finish(p, [("Source", [("Original question", b.TLCA), ("Rules", b.core("Rules","Has")),
                            ("Conversion", b.core("Rules","Equal"))]),
                ("Lean", [("Main equivalence", lean("Extract/Equivalence","safe_iff_no_program")),
-                         ("Coverage", lean("Extract/Program","Covered")),
-                         ("Two demands", lean("Trace/Controls","split_control"))])])
+                         ("Reduction", lean("SSTS/Reduction","reduction")),
+                         ("Decision transfer", lean("SSTS/Reduction","reverse_correct"))])])
 
-    p = page(2, "Source reduction", "A row for each tape cell")
-    p.para("Use three roles L,R,D and disjoint labels. A demand (r,A) asks for "
-           "label A with a new marker of role r. A finite program chooses one instruction "
-           "slot at each step, shared by all rows. A Stop lists accepted labels. A "
-           "Grow row for A requests a nonempty list of demands on the same child. "
-           "A Move row (r,B,A) requires one common marker index of role r and a common child "
-           "at B. Use nonempty finite tables. Include a fixed marker for each role "
-           "used by a Move (coverage).")
-    p.heading("Grow a finite tape before taking the first step")
-    p.para("Adapt Dudenhefner and Rehof’s parallel typings. Use labels F,M,P,Z for "
-           "first, middle, penultimate and last. Begin with demands (L,F),(R,P),(D,Z). "
-           "Each column below gives the child demands of one Grow instruction. "
-           "Write b for blank, q for the initial state.")
-    for row, cells in enumerate([("Parent", "F", "M", "P", "Z"),
-                                 ("Grow", "D : F", "D : M", "L : M", "R : P and D : Z"),
-                                 ("Start", "D : [q,b]", "D : b", "L : b", "R : b")]):
+    p = page(2, "Source reduction", "A row for each letter")
+    p.para("SSTS01 asks whether some nonempty word of zeros can become all ones. "
+           "A finite list gives rules ab → cd on natural numbers. Apply a rule to "
+           "any adjacent pair. For example, 00 → 12 and 20 → 11 give 000 → 120 → 111.")
+    p.para("A program is a finite list of Grow and Move instructions ending in Stop. "
+           "Each instruction names one slot. All tests read the same program. A demand "
+           "(r,A) adds a fresh marker of role r and asks for label A. Grow at A "
+           "chooses a row for A and tests the suffix on every demand in that row. "
+           "Move at A uses a row (r,B,A), checks role r at a marker index named by "
+           "the program, then tests the suffix at B. Stop lists allowed labels. "
+           "Use nonempty bundles and tables. Include a fixed marker slot for each "
+           "role used by Move (coverage).")
+    p.heading("Choose a length")
+    p.para("Start with demands (D,P) and (D,Z), one position and a guard. "
+           "Use roles L,R,D. Give the two Grow slots exactly these rows.")
+    for row, cells in enumerate([("Parent", "First P", "Other M", "Guard Z"),
+                                 ("Expand", "(R,M)", "(D,M)", "(L,P) and (D,Z)"),
+                                 ("Start", "(D,0)", "(D,0)", "(D,G)")]):
         for j, cell in enumerate(cells):
-            p.put(b.L + [0, 122, 220, 314, 432][j], p.y, cell,
+            p.put(b.L + [0, 147, 275, 413][j], p.y, cell,
                   "Bold" if j == 0 or row == 0 else "Sans", 11.4,
                   b.SEA if row == 0 else b.INK, "left" if j == 0 else "center")
         p.y += 19
     p.y += 6
-    p.para("At width w the labels are F, then w−3 copies of M, then P,Z. The w−2 "
-           "markers each give L,R at consecutive cells and D elsewhere, in order. "
-           "Grow duplicates the last row, where all old markers give D, and adds "
-           "the next edge. Start adds the last edge and gives the initial blank tape. "
-           "Only these instructions apply, so a finite success must use Start.")
-    p.heading("Read a run from the common child")
-    p.para("For a transition (p,a) writing d and moving right in state t, give its "
-           "Move slot the rows below for every symbol c. For left interchange L and R.")
-    p.math("(L,d,[p,a])                (R,[t,c],c)                (D,c,c)")
-    p.para("The marked cell forces the instruction and endpoint. Every other cell "
-           "forbids that endpoint, excluding a fixed marker. The chosen edge must "
-           "exist and forces the next configuration. Stop lists all unmarked symbols "
-           "and all symbols marked by the final state. Thus success gives acceptance. "
-           "Conversely any accepting run fits some w ≥ 3. Use w−3 Grows, Start, "
-           "the indicated moves and Stop. The tables do not depend on w.")
-    p.para("For instance, at width 3 skip Grow. The first edge has roles L,R,D "
-           "and Start adds D,L,R. A first right move must choose the first edge.")
-    p.para("Blank-tape halting reduces to this one-sided machine. Fold positions "
-           "i and −i−1 onto cell i+1 for i ≥ 0. Mark cell 1. Switch tracks there by "
-           "moving right and back. Replace a missing transition by a move to acceptance.")
-    finish(p, [("Sources", [("Dudenhefner and Rehof, §3", DR),
-                            ("Halting, Lemma 2.15", EGZ), ("Full tape proof", DETAIL)]),
-               ("Lean", [("Slots", lean("Trace/Tables","Slot")), ("Program", lean("Trace/Tables","Code")),
-                         ("Row rules", lean("Trace/Tables","Checks")), ("Acceptance", lean("Trace/Tables","Accepts"))])])
+    p.para("After k expansions there are k+1 positions P,M,…,M and a guard Z. "
+           "Each expansion copies the guard to make a new first position. All its "
+           "old markers are D apart from fixed slots. The new marker has L,R on "
+           "the new first pair and D elsewhere. Thus each adjacent pair has its own "
+           "marker. Start adds a uniform D and gives zeros and G. No Move or Stop "
+           "admits Z, so any success must reach Start.")
+    p.heading("Read the rewrite steps")
+    p.para("Give each rule ab → cd one Move slot. Use distinct labels for symbols, "
+           "separate from P,M,Z,G. Let x range over 0, 1 and all right-hand letters.")
+    p.math("(L,c,a)             (R,d,b)             (D,x,x)             (D,G,G)")
+    p.para("G forbids Grow and forces D at the chosen index. This excludes fixed L "
+           "and R. Uniform D changes nothing. Every other choice forces exactly one "
+           "rewrite at the chosen edge. The only Stop accepts G and 1. Thus success "
+           "gives a run. Conversely expand to the required length, use Start, then "
+           "the matching slot and edge for each step, then Stop. Unchanged letters "
+           "always belong to the stated alphabet by induction.")
+    finish(p, [("Sources", [("Dudenhefner and Rehof", DR), ("SSTS01", SSTS+"SSTS.v#L21-L36"),
+                            ("Undecidability", SSTS+"SSTS_undec.v#L19-L24")]),
+               ("Lean", [("Row rules", lean("Trace/Tables","Checks")), ("Tables", lean("SSTS/Source","ops")),
+                         ("Coverage", lean("SSTS/Source","covered")), ("Both directions", lean("SSTS/Reduction","accepts_iff"))])])
 
     p = page(3, "The two interpretations", "What can a free variable fake?")
-    p.para("Build T as an arrow chain over the slots. Use distinct atoms for "
+    p.para("Build T as an arrow chain over the slots. Use fresh atoms for "
            "labels and roles. A bundle of demands means the intersection of r → A "
            "over its entries. The final result is the initial bundle. Intersect the "
            "rows of each slot. Stop contributes A, Move contributes r → B → A, and "
@@ -162,7 +160,7 @@ def compose():
     p = page(4, "The converse", "Recover one shared program")
     p.para("Give roles and labels finite proof trees. Both admit an ordinary variable "
            "head with robust arguments. A role also admits a bare matching marker. "
-           "A label admits exactly the Stop, Grow and Move rules on page 2 with "
+           "A label also admits the Stop, Grow and Move rules on page 2 with "
            "operator heads from the table. For Grow test the function on a fresh "
            "marker under each demanded role. For Move the marker argument must "
            "have the row’s role. Both trees also allow undoing a head beta step "
@@ -193,7 +191,7 @@ def compose():
            "in every demand and recurse on the first child.")
     p.para("For Move the last two W arrows force both marker and child non-inert. "
            "The marker tree therefore reaches a bare marker at the same index in all "
-           "rows. Recurse on the child. Map old operator and marker indices to fixed "
+           "rows. Recurse on the child. Map old operator and used marker indices to fixed "
            "slots of their labels, possible by coverage, and new ones to their binders. "
            "This extracts one program. Without one, T implies U, validating T = T ∩ U.")
     p.para("Coverage matters even for markers already in the world. Assign one "
