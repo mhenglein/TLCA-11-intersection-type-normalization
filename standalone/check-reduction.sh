@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Check the decision and complexity theorems from a clean set of Lean source files.
+# Check the decision, complexity and candidate theorems from a clean set of Lean source files.
 set -euo pipefail
 cd "$(dirname "$0")"
 bin="$(lean --print-prefix)/bin"
@@ -9,10 +9,10 @@ version="$("$bin/lean" --version)"
 echo "$version"
 work="$(mktemp -d "${TMPDIR:-/tmp}/one-equation.XXXXXXXX")"
 trap 'rm -rf "$work"' EXIT
-mkdir -p "$work/OneRedex" "$work/FrontierResearch"/{Trace,Marker,Probe,Extract,SSTS,Counter,Degree,Period,Guarded,Loops,Drift,Copy,Uniform,SProbe,Cube,Bracket,SNDiag,Suffix,Choices,Total,Fan,Numerical,OneEquation}
+mkdir -p "$work/OneRedex" "$work/FrontierResearch"/{Trace,Marker,Probe,Extract,SSTS,Counter,Degree,Period,Guarded,Loops,Drift,Copy,Uniform,SProbe,Cube,Bracket,SNDiag,Suffix,Choices,Total,Fan,Numerical,OneEquation,ShapeTest}
 cp OneRedex/{Terms,Rules,Guard,Controls,Depth,Certificates,Effective}.lean "$work/OneRedex/"
 cp ../formal/FrontierResearch/{Candidates,Contexts,Tables,Sound,Complete}.lean "$work/FrontierResearch/"
-for folder in Trace Marker Probe Extract SSTS Counter Degree Period Guarded Loops Drift Copy Uniform SProbe Cube Bracket SNDiag Suffix Choices Total Fan Numerical OneEquation; do
+for folder in Trace Marker Probe Extract SSTS Counter Degree Period Guarded Loops Drift Copy Uniform SProbe Cube Bracket SNDiag Suffix Choices Total Fan Numerical OneEquation ShapeTest; do
   cp "../formal/FrontierResearch/$folder/"*.lean "$work/FrontierResearch/$folder/"
 done
 cd "$work"
@@ -46,7 +46,8 @@ for mod in OneRedex/{Terms,Rules,Guard,Controls,Depth,Certificates,Effective} \
     FrontierResearch/Total/{Hardness,Examples,Matrix} \
     FrontierResearch/Numerical/{Horn,Types,Rules,Print,Read,Upper,Controls} \
     FrontierResearch/Total/Completeness \
-    FrontierResearch/OneEquation/{Pack,Select,Tree,Controls,Code,Conflict,Calls,Degree,Examples}; do
+    FrontierResearch/OneEquation/{Pack,Select,Tree,Controls,Code,Conflict,Calls,Degree,Examples} \
+    FrontierResearch/ShapeTest/{Equation,Probe,Semantics,Separation}; do
   "$bin/lean" -DwarningAsError=true -o "$mod.olean" "$mod.lean"
 done
 cat > ReductionAudit.lean <<'LEAN'
@@ -68,6 +69,7 @@ import FrontierResearch.Total.Examples
 import FrontierResearch.Numerical.Controls
 import FrontierResearch.OneEquation.Conflict
 import FrontierResearch.OneEquation.Examples
+import FrontierResearch.ShapeTest.Separation
 LEAN
 # BEGIN GENERATED AUDIT
 pure=(
@@ -94,6 +96,10 @@ pure=(
   Total.controls
   OneEquation.follows
   OneEquation.tuple_has
+  ShapeTest.call_reduces
+  ShapeTest.call_diverges
+  ShapeTest.typed_call
+  ShapeTest.open_call
 )
 prop=(
   growM_typed
@@ -204,6 +210,31 @@ small=(
   OneEquation.Reaches.apply
   OneEquation.Reaches.strong
   OneEquation.empty
+  ShapeTest.augmented_unsafe
+  ShapeTest.idem_model
+  ShapeTest.idem_safe
+  ShapeTest.no_model
+  ShapeTest.arrow_typing
+  ShapeTest.apply_inert
+  ShapeTest.clean_arrow
+  ShapeTest.quiet_stable
+  ShapeTest.clean_stable
+  ShapeTest.Guard.ren
+  ShapeTest.joint_quiet
+  ShapeTest.stable_read
+  ShapeTest.respects
+  ShapeTest.interpret
+  ShapeTest.safe_of_agree
+  ShapeTest.probe
+  ShapeTest.quiet_result
+  ShapeTest.accepts
+  ShapeTest.agrees
+  ShapeTest.safe
+  ShapeTest.separation
+  ShapeTest.not_necessary
+  ShapeTest.not_typable
+  ShapeTest.identity_excluded
+  ShapeTest.union_unsafe
 )
 classical=(
   Probe.extract

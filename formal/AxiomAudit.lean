@@ -724,3 +724,61 @@ import FrontierResearch
 #print axioms FrontierResearch.OneEquation.syntax_controls
 #check FrontierResearch.OneEquation.trial_controls
 #print axioms FrontierResearch.OneEquation.trial_controls
+#check FrontierResearch.ShapeTest.call_reduces
+#print axioms FrontierResearch.ShapeTest.call_reduces
+#check FrontierResearch.ShapeTest.call_diverges
+#print axioms FrontierResearch.ShapeTest.call_diverges
+#check FrontierResearch.ShapeTest.typed_call
+#print axioms FrontierResearch.ShapeTest.typed_call
+#check FrontierResearch.ShapeTest.augmented_unsafe
+#print axioms FrontierResearch.ShapeTest.augmented_unsafe
+#check FrontierResearch.ShapeTest.idem_model
+#print axioms FrontierResearch.ShapeTest.idem_model
+#check FrontierResearch.ShapeTest.idem_safe
+#print axioms FrontierResearch.ShapeTest.idem_safe
+#check FrontierResearch.ShapeTest.no_model
+#print axioms FrontierResearch.ShapeTest.no_model
+#check FrontierResearch.ShapeTest.arrow_typing
+#print axioms FrontierResearch.ShapeTest.arrow_typing
+#check FrontierResearch.ShapeTest.apply_inert
+#print axioms FrontierResearch.ShapeTest.apply_inert
+#check FrontierResearch.ShapeTest.clean_arrow
+#print axioms FrontierResearch.ShapeTest.clean_arrow
+#check FrontierResearch.ShapeTest.quiet_stable
+#print axioms FrontierResearch.ShapeTest.quiet_stable
+#check FrontierResearch.ShapeTest.clean_stable
+#print axioms FrontierResearch.ShapeTest.clean_stable
+#check FrontierResearch.ShapeTest.Guard.ren
+#print axioms FrontierResearch.ShapeTest.Guard.ren
+#check FrontierResearch.ShapeTest.joint_quiet
+#print axioms FrontierResearch.ShapeTest.joint_quiet
+#check FrontierResearch.ShapeTest.stable_read
+#print axioms FrontierResearch.ShapeTest.stable_read
+#check FrontierResearch.ShapeTest.respects
+#print axioms FrontierResearch.ShapeTest.respects
+#check FrontierResearch.ShapeTest.interpret
+#print axioms FrontierResearch.ShapeTest.interpret
+#check FrontierResearch.ShapeTest.safe_of_agree
+#print axioms FrontierResearch.ShapeTest.safe_of_agree
+#check FrontierResearch.ShapeTest.probe
+#print axioms FrontierResearch.ShapeTest.probe
+#check FrontierResearch.ShapeTest.quiet_result
+#print axioms FrontierResearch.ShapeTest.quiet_result
+#check FrontierResearch.ShapeTest.accepts
+#print axioms FrontierResearch.ShapeTest.accepts
+#check FrontierResearch.ShapeTest.agrees
+#print axioms FrontierResearch.ShapeTest.agrees
+#check FrontierResearch.ShapeTest.safe
+#print axioms FrontierResearch.ShapeTest.safe
+#check FrontierResearch.ShapeTest.separation
+#print axioms FrontierResearch.ShapeTest.separation
+#check FrontierResearch.ShapeTest.not_necessary
+#print axioms FrontierResearch.ShapeTest.not_necessary
+#check FrontierResearch.ShapeTest.open_call
+#print axioms FrontierResearch.ShapeTest.open_call
+#check FrontierResearch.ShapeTest.not_typable
+#print axioms FrontierResearch.ShapeTest.not_typable
+#check FrontierResearch.ShapeTest.identity_excluded
+#print axioms FrontierResearch.ShapeTest.identity_excluded
+#check FrontierResearch.ShapeTest.union_unsafe
+#print axioms FrontierResearch.ShapeTest.union_unsafe

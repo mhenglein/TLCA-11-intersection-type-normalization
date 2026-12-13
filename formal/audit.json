@@ -3317,6 +3317,255 @@
         "Quot.sound"
       ],
       "standalone": true
+    },
+    {
+      "name": "FrontierResearch.ShapeTest.call_reduces",
+      "module": "FrontierResearch",
+      "allowed_axioms": [],
+      "standalone": true
+    },
+    {
+      "name": "FrontierResearch.ShapeTest.call_diverges",
+      "module": "FrontierResearch",
+      "allowed_axioms": [],
+      "standalone": true
+    },
+    {
+      "name": "FrontierResearch.ShapeTest.typed_call",
+      "module": "FrontierResearch",
+      "allowed_axioms": [],
+      "standalone": true
+    },
+    {
+      "name": "FrontierResearch.ShapeTest.augmented_unsafe",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "standalone": true
+    },
+    {
+      "name": "FrontierResearch.ShapeTest.idem_model",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "standalone": true
+    },
+    {
+      "name": "FrontierResearch.ShapeTest.idem_safe",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "standalone": true
+    },
+    {
+      "name": "FrontierResearch.ShapeTest.no_model",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "standalone": true
+    },
+    {
+      "name": "FrontierResearch.ShapeTest.arrow_typing",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "standalone": true
+    },
+    {
+      "name": "FrontierResearch.ShapeTest.apply_inert",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "standalone": true
+    },
+    {
+      "name": "FrontierResearch.ShapeTest.clean_arrow",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "standalone": true
+    },
+    {
+      "name": "FrontierResearch.ShapeTest.quiet_stable",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "standalone": true
+    },
+    {
+      "name": "FrontierResearch.ShapeTest.clean_stable",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "standalone": true
+    },
+    {
+      "name": "FrontierResearch.ShapeTest.Guard.ren",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "standalone": true
+    },
+    {
+      "name": "FrontierResearch.ShapeTest.joint_quiet",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "standalone": true
+    },
+    {
+      "name": "FrontierResearch.ShapeTest.stable_read",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "standalone": true
+    },
+    {
+      "name": "FrontierResearch.ShapeTest.respects",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "standalone": true
+    },
+    {
+      "name": "FrontierResearch.ShapeTest.interpret",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "standalone": true
+    },
+    {
+      "name": "FrontierResearch.ShapeTest.safe_of_agree",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "standalone": true
+    },
+    {
+      "name": "FrontierResearch.ShapeTest.probe",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "standalone": true
+    },
+    {
+      "name": "FrontierResearch.ShapeTest.quiet_result",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "standalone": true
+    },
+    {
+      "name": "FrontierResearch.ShapeTest.accepts",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "standalone": true
+    },
+    {
+      "name": "FrontierResearch.ShapeTest.agrees",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "standalone": true
+    },
+    {
+      "name": "FrontierResearch.ShapeTest.safe",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "standalone": true
+    },
+    {
+      "name": "FrontierResearch.ShapeTest.separation",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "standalone": true
+    },
+    {
+      "name": "FrontierResearch.ShapeTest.not_necessary",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "standalone": true
+    },
+    {
+      "name": "FrontierResearch.ShapeTest.open_call",
+      "module": "FrontierResearch",
+      "allowed_axioms": [],
+      "standalone": true
+    },
+    {
+      "name": "FrontierResearch.ShapeTest.not_typable",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "standalone": true
+    },
+    {
+      "name": "FrontierResearch.ShapeTest.identity_excluded",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "standalone": true
+    },
+    {
+      "name": "FrontierResearch.ShapeTest.union_unsafe",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "standalone": true
     }
   ]
 }
