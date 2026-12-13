@@ -124,3 +124,23 @@ import FrontierResearch
 #print axioms FrontierResearch.Probe.safe_iff_no_program
 #check FrontierResearch.Probe.split_safe
 #print axioms FrontierResearch.Probe.split_safe
+#check FrontierResearch.SSTS.covered
+#print axioms FrontierResearch.SSTS.covered
+#check FrontierResearch.SSTS.encode_run
+#print axioms FrontierResearch.SSTS.encode_run
+#check FrontierResearch.SSTS.decode_run
+#print axioms FrontierResearch.SSTS.decode_run
+#check FrontierResearch.SSTS.unroll
+#print axioms FrontierResearch.SSTS.unroll
+#check FrontierResearch.SSTS.accepts_iff
+#print axioms FrontierResearch.SSTS.accepts_iff
+#check FrontierResearch.SSTS.single
+#print axioms FrontierResearch.SSTS.single
+#check FrontierResearch.SSTS.safe_iff
+#print axioms FrontierResearch.SSTS.safe_iff
+#check FrontierResearch.SSTS.reduction
+#print axioms FrontierResearch.SSTS.reduction
+#check FrontierResearch.SSTS.reverse_correct
+#print axioms FrontierResearch.SSTS.reverse_correct
+#check FrontierResearch.SSTS.controls
+#print axioms FrontierResearch.SSTS.controls
