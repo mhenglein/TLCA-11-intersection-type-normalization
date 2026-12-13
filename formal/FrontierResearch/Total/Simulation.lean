@@ -102,10 +102,10 @@ theorem pair_endpoint (b : Term) (p n : Nat) :
   congr 1
   funext i
   cases i with
-  | zero => simp [swap, one, lift, subst, snoc, rename_num]
+  | zero => simp [swap, one, lift, subst, rename_num]
   | succ i =>
     cases i with
-    | zero => simp [swap, one, lift, subst, snoc, rename_num]
+    | zero => simp [swap, one, lift, subst, snoc]
     | succ i => simp [swap, one, lift, zero, subst]
 
 theorem pair_steps (b : Term) (p n : Nat) :
