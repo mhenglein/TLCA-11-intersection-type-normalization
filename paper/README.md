@@ -1,22 +1,26 @@
-# Safety of equations on intersection types
+# Which equations preserve normalization?
 
-[Read the paper](../output/pdf/tlca11-safety.pdf). **For the exact complexity start at [page 35](../output/pdf/tlca11-safety.pdf#page=35).** The four-page argument shows that one finite list tests all inputs. Pages 39 to 44 give the interpretation, order laws, restoration, composition and substitution proof for every typing. Page 45 gives the numerical proof comparison. The [Lean theorems](../formal/FrontierResearch/Total/Completeness.lean) use both primitive tests and register-decidable relations. The [comparison with Turing computation](../sources/README.md#exact-degree-for-finite-lists) is an ordinary argument.
+Read the [11-page paper](../output/pdf/tlca11.pdf) first. The [technical companion](../output/pdf/tlca11-safety.pdf) keeps all 45 page numbers used in earlier records. Both PDFs have bookmarks. Links in the footers open specific Lean declarations or the cited sources.
 
-The first four pages give the example, method, direct nonrecognizability theorem and exact bound on the covered family. Pages 5 to 8 prove the table lemma, including the converse for open terms. Pages 9 to 11 give the sharp witness, the infinite criterion and the printed example. Page 12 preserves the alternative SSTS01 proof. Pages 13 to 15 give one unsafe equation under which no typable term can reach a cycle. Pages 16 and 17 give a stronger finite test and show why one path can miss a witness for the same theory. Page 18 shows how a discarded argument can cause a proposed encoding to fail. Page 19 proves a general safety theorem for identity demands. Page 20 gives a safe two-leaf tree where the same tests fail for S. Pages 21 to 26 prove safety of the paired equations exactly for the strongly normalizing S,K trees. Pages 27 to 31 prove that no program recognizes exactly the unsafe finite lists. Start on page 27 for the diagonal. Pages 28 to 31 verify its ingredients, including a branching example and the delayed recursive call. Pages 32 to 34 give explicit lemmas on marked tests, substitution, the numerical printer and admissible steps.
+| Question | Paper | Companion |
+| --- | --- | --- |
+| What exactly is the condition? | [pp. 1–4](../output/pdf/tlca11.pdf) | [pp. 9–10](../output/pdf/tlca11-safety.pdf#page=9) |
+| Why is the printed pair safe? | [p. 5](../output/pdf/tlca11.pdf#page=5) | [p. 11](../output/pdf/tlca11-safety.pdf#page=11) |
+| Can a program decide safety? | [pp. 6–10](../output/pdf/tlca11.pdf#page=6) | [pp. 35–45](../output/pdf/tlca11-safety.pdf#page=35) |
+| What is formalized? | [p. 11](../output/pdf/tlca11.pdf#page=11) | [Register model, p. 4](../output/pdf/tlca11-safety.pdf#page=4) and [numerical proof check, p. 45](../output/pdf/tlca11-safety.pdf#page=45) |
 
-The direct proof uses an explicit register model in Lean. The paper explains its ordinary computability interpretation. Only the alternative argument uses an external undecidability theorem. The underlying conventions are [fixed here](../research/problem.md). See the [source guide](../sources/README.md) for provenance.
+For the earlier single-equation reduction see companion pp. 1–8 and 12. Pages 13–20 examine cycles, growth and discarded arguments. Pages 21–26 cover the paired types for S,K trees. Pages 27–34 give the diagonal argument, bracket abstraction, search and coding. The [source guide](../sources/README.md) records prior work, hypotheses and the ordinary tape comparison.
 
-## Rebuild and check
+## Rebuild
 
-Use Python 3.12. From the repository root run
+Use Python 3.12 at the repository root.
 
 ```sh
 python3.12 -m venv .venv
 .venv/bin/python -m pip install -r paper/requirements.txt
-.venv/bin/python paper/build.py --fonts /path/to/fonts.zip
-.venv/bin/python paper/build.py --fonts /path/to/fonts.zip --check
+.venv/bin/python paper/build.py --check
 ```
 
-The font archive is DejaVu 2.37 with SHA-256 `7576310b219e04159d35ff61dd4a4ec4cdba4f35c00e002a136f00e96a908b0a`. Omit `--fonts` when network access is available. The builder checks page count, text extraction, glyph coverage, margins, link annotations and deterministic bytes. It emits `output/pdf/tlca11-safety.pdf`.
+Omit `--check` to regenerate both PDFs. For offline use pass `--fonts /path/to/fonts.zip` with the [DejaVu 2.37 archive](https://github.com/dejavu-fonts/dejavu-fonts/releases/download/version_2_37/dejavu-fonts-ttf-2.37.zip). Its required SHA-256 is `7576310b219e04159d35ff61dd4a4ec4cdba4f35c00e002a136f00e96a908b0a`.
 
-The formal links in the PDF point to checked repository revision `db4b1f16cdc3ac84caa68fb96f97f51f14ac7b27`. The Lean proof is checked separately by the repository's standalone scripts.
+The builder checks glyphs, margins, page count, extracted text, bookmarks and targets, author, link annotations and deterministic bytes. [Shared layout](layout.py) finds declaration lines in the checkout. The PDFs link to [the proof revision](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/tree/286453504f87535be53e68d4a908227d9e839460). Keep that pin aligned with all linked declaration lines if proof files change. See [verification](../formal/README.md) to check the formal statements separately.
