@@ -3303,8 +3303,8 @@ choose an arrow as the result, at a λ type the body, and at a head redex use in
 the reduct and ordinary head expansion as on pp. 5–6. Now give the inert argument the required
 domain and merge contexts.
 
-A world labels each free index plain or marked, with names preserved by maps between
-worlds. A realization independently substitutes any member of J at a plain index and any
+A world labels each free index plain or marked, with a number on each label. A world map
+is any renaming preserving these labels and numbers. A realization independently substitutes any member of J at a plain index and any
 member of N at a marked index. Call a term quiet if every realization lies in J, and clean
 if every realization lies in N. Renaming along a world map preserves both, since a
 realization pulls back along the map.
@@ -3329,10 +3329,10 @@ realization pulls back along the map.
 \begin{PaperPage}{Theorem 3 / proof of safety}{What the two tests force}
 
 Use deterministic head contraction, at the root or down the function spine only. Allow a
-step when in every realization ordinary typings of the reduct expand at the same type in
-any context refined by the extra declarations needed for expansion. A root step with clean
-argument qualifies by ordinary inverse substitution, taking those declarations from a typing
-of the argument. Allowed steps persist under trailing applications by induction on typing,
+step if for each realization there is a context K such that, in every context giving each
+variable its K type, any ordinary typing of the realized reduct also types the realized source
+at the same type. A root step with clean argument qualifies by ordinary inverse substitution.
+Take K from a typing of the realized argument. Allowed steps persist under trailing applications by induction on typing,
 and under world maps by pullback. Reversing one preserves quietness and cleanness by merging
 contexts and using the ordinary characterization.
 
@@ -3365,7 +3365,7 @@ of a realization at a mark.
 For \(f\in[H]\) extend the world by a fresh variable z marked 0, shifting f. Then z passes P
 and belongs to [F] by \(N\,J\subseteq N\). Hence f z passes P and belongs to [G], so passes
 Gd. It is quiet. Realize z by the realization of any clean u. Thus f u is quiet. This works
-after any world map. Since D is an arrow, its bit is clear, so \(f\in[V]\).
+after any world map. Since D is an arrow, its bit is clear, and every quiet term passes \([D\to b]\). Hence \(f\in[V]\).
 
 Both sides of E agree in bit and predicate. Agreement is a congruence by definition. Induct
 on typing with substitutions satisfying the context. Conversion uses agreement. For λ the

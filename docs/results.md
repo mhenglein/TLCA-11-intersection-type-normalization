@@ -4,7 +4,7 @@
 
 ## What an algorithm can recognize
 
-No program recognizes exactly the safe finite lists. No program recognizes exactly the unsafe ones either. Both statements hold even for one equation. A recognizer may run forever on negative inputs.
+No program recognizes exactly the safe finite lists. No program recognizes exactly the unsafe ones either. Both statements hold even for one equation. A recognizer may run forever on negative inputs. For the singleton promise it can behave arbitrarily on malformed codes or lists of any other length.
 
 For example, take a program that needs two decrements to reach its accepting state. With one unit it gets stuck. With two it accepts. We can turn these same two runs into equations in two ways.
 
@@ -19,7 +19,9 @@ In the second construction a lambda term searches for a finite accepting run. If
 
 **One equation suffices.** [Two projections](../research/claims/C028.md) combine the tree list into one equation. All typings still transfer back to the list. In the other direction we only need a typed term that reduces to the tree. This answers [issue 86](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/86) and preserves [the full classification](../research/claims/C030.md). See [pp. 46–49](../output/pdf/tlca11-safety.pdf#page=46) and the [review](../reviews/2026-12-13-single.md). On a [restricted family](../research/claims/C013.md) there is still an exact test for failure.
 
-The [candidate-model question](../research/questions/Q004.md) remains open.
+## Are candidate models necessary?
+
+[No](../research/questions/Q004.md). In the [standard interpretation used here](../formal/FrontierResearch/Sound.lean), every valuation makes b and b ∩ b equal. One [safe equation](../output/pdf/tlca11.pdf#page=13) becomes unsafe when that equality is added. A model of the equation would also validate the unsafe union. The [proof of safety](../research/claims/C032.md) remembers whether an arrow domain is written as a meet. [Review](../reviews/2026-12-13-models.md) · [Clean proof receipt](../results/models-check.json)
 
 [Issue 7](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/7) · [Issue 52](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/52) · [Decision review](../reviews/2026-12-13-register.md) · [Tree review](../reviews/2026-12-13-columns.md) · [Recognition review](../reviews/2026-12-13-recognition.md) · [Recognition receipt](../results/recognition-check.json)
 
@@ -49,6 +51,8 @@ The tables still encode normal forms. [Even one match](../research/claims/C007.m
 
 | Result | Argument | Lean |
 | --- | --- | --- |
+| Idempotence can enable a loop | [Candidate law](../research/claims/C031.md) | [typed_call and no_model](../formal/FrontierResearch/ShapeTest/Equation.lean) |
+| Candidate models are sufficient and can miss safe theories | [A safe singleton](../research/claims/C032.md) | [separation and not_necessary](../formal/FrontierResearch/ShapeTest/Separation.lean) |
 | Safety is inclusion of typable terms | [Same subject](../research/claims/C027.md) | [safe_iff_no_new_terms](../formal/FrontierResearch/Complete.lean) |
 | Safety is Π⁰₂-complete | [Exact degree](../research/claims/C026.md) | [pi_two_complete and register_complete](../formal/FrontierResearch/Total/Completeness.lean) |
 | Safe list codes have a primitive recursive test under ∀∃ | [Two proofs](../research/claims/C025.md) | [upper](../formal/FrontierResearch/Numerical/Upper.lean) |

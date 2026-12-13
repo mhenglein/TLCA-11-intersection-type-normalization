@@ -1,7 +1,7 @@
 % Compile with Tectonic 0.17.0. The engine supplies fonts and packages.
 \documentclass[10pt,a4paper]{article}
 \usepackage{tlca11}
-\PaperTitle{Strong normalization with one intersection-type equation}{18}
+\PaperTitle{Strong normalization with one intersection-type equation}{19}
 \begin{document}
 
 
@@ -50,7 +50,7 @@ The sheet leaves the base rules implicit. With the rules on p. 2 we obtain
 Pages 3–4 reduce this to a test on types using only closed normal functions applied to the
 identity. Page 5 proves the printed example, already reported safe by David and Nour.
 Theorem 3 on pp. 13–14 shows why solving the equations in exact candidate sets can miss safe
-inputs. Page 18 gives prior work, scope and verification.
+inputs. Pages 18–19 give scope, verification and references.
 
 \begin{Notes}
 \Refs{Question}{%
@@ -380,8 +380,7 @@ Retain List since, for example, 1 has second projection 0 but codes no list.
 
 Ask for k = n and p ≠ n + 1. Parameter 0 passes every n, with unbounded witnesses. Parameter 3
 passes 0 and 1, then fails only at 2. More generally p = d + 2 passes 0 through d and fails at
-d + 1. The reduction must expose a single missing witness while ruling out every other cause of
-divergence in the positive case.
+d + 1. One missing input must suffice for divergence.
 
 \begin{Notes}
 \Refs{Upper}{%
@@ -597,7 +596,7 @@ atom at a literal arrow. Induction on the remaining prefix restores the result.
 
 \Heading{Specialization lemma / proof on p. 17}
 
-For S, K and composition the two copies refine every instance with parameters of level below
+For S, K and composition the meet of the two copies refines every instance with parameters of level below
 3. Schedule each such four-tuple at arbitrarily late depths. Beyond the prefix defining the
 region, project the printed meet using the next scheduled bit. A marked parameter and its
 scheduled type are now interchangeable. A competing mark test here must use the same depth.
@@ -832,8 +831,8 @@ choose an arrow as the result, at a λ type the body, and at a head redex use in
 the reduct and ordinary head expansion as on p. 2. Now give the inert argument the required
 domain and merge contexts.
 
-A world labels each free index plain or marked, with names preserved by maps between
-worlds. A realization independently substitutes any member of J at a plain index and any
+A world labels each free index plain or marked, with a number on each label. A world map
+is any renaming preserving these labels and numbers. A realization independently substitutes any member of J at a plain index and any
 member of N at a marked index. Call a term quiet if every realization lies in J, and clean
 if every realization lies in N. Renaming along a world map preserves both, since a
 realization pulls back along the map.
@@ -858,10 +857,10 @@ realization pulls back along the map.
 \begin{PaperPage}{Theorem 3 / proof of safety}{What the two tests force}
 
 Use deterministic head contraction, at the root or down the function spine only. Allow a
-step when in every realization ordinary typings of the reduct expand at the same type in
-any context refined by the extra declarations needed for expansion. A root step with clean
-argument qualifies by ordinary inverse substitution, taking those declarations from a typing
-of the argument. Allowed steps persist under trailing applications by induction on typing,
+step if for each realization there is a context K such that, in every context giving each
+variable its K type, any ordinary typing of the realized reduct also types the realized source
+at the same type. A root step with clean argument qualifies by ordinary inverse substitution.
+Take K from a typing of the realized argument. Allowed steps persist under trailing applications by induction on typing,
 and under world maps by pullback. Reversing one preserves quietness and cleanness by merging
 contexts and using the ordinary characterization.
 
@@ -894,7 +893,7 @@ of a realization at a mark.
 For \(f\in[H]\) extend the world by a fresh variable z marked 0, shifting f. Then z passes P
 and belongs to [F] by \(N\,J\subseteq N\). Hence f z passes P and belongs to [G], so passes
 Gd. It is quiet. Realize z by the realization of any clean u. Thus f u is quiet. This works
-after any world map. Since D is an arrow, its bit is clear, so \(f\in[V]\).
+after any world map. Since D is an arrow, its bit is clear, and every quiet term passes \([D\to b]\). Hence \(f\in[V]\).
 
 Both sides of E agree in bit and predicate. Agreement is a congruence by definition. Induct
 on typing with substitutions satisfying the context. Conversion uses agreement. For λ the
@@ -1166,6 +1165,72 @@ writing and internal review. We claim neither priority nor external peer review.
   \Lean{formal/FrontierResearch/OneEquation/Degree.lean}{register_complete}{77}{Completeness}%
   \External{https://github.com/mhenglein/TLCA-11-intersection-type-normalization/blob/47b350d482f499d27d9d6abe51e9d43ae28f4d04/formal/audit.json}{Audit}%
   \External{https://mhenglein.github.io/TLCA-11-intersection-type-normalization/tlca11-safety.pdf\#page=35}{Companion}%
+}
+\end{Notes}
+\end{PaperPage}
+
+% Page 19
+\begin{PaperPage}{References}{Selected references}
+
+\Heading{The question and ordinary typing}
+
+[1] P. Urzyczyn, submitter. \emph{Which equations on intersection types preserve
+normalization?} TLCA List of Open Problems, problem 11, 1993. Sheet revised 4 February 2014.
+The original author is unknown.
+
+[2] R. David and K. Nour. \emph{An arithmetical proof of the strong normalization for
+the λ-calculus with recursive equations on types}. arXiv:0905.1032v1, 2009.
+See §6, item 1, for the printed pair. The general development concerns simple types.
+
+[3] P. Barenbaum, S. Ronchi Della Rocca and C. Sottile. \emph{Strong normalization through
+idempotent intersection types: a new syntactical approach}. arXiv:2503.09831, 2025.
+See Corollary 4.1 for the ordinary correspondence in a related system.
+
+\Heading{Computation and typed selectors}
+
+[4] P. Urzyczyn. \emph{A simple proof of the undecidability of strong normalisation}.
+Mathematical Structures in Computer Science 13(1), 5–13, 2003.
+
+[5] O. Bournez. \emph{Foundations of Computer Science: Logic, Models, and Computations}.
+École Polytechnique, 11 July 2025 version. Theorem 8.9, pp. 124–126, gives background for
+the machine comparison on p. 18.
+
+[6] S. van Bakel. \emph{Type Systems for Programming Languages}. Imperial College London,
+lecture notes, 2001, revised 2022. Definitions 1.24–1.25 give the untyped pair and
+selectors. Page 11 keeps both selector domains fixed under conversion.
+
+\Heading{Models, subtyping and normalization}
+
+[7] D. Cousineau. \emph{On completeness of reducibility candidates as a semantics of strong
+normalization}. Logical Methods in Computer Science 8(1:3), 1–24, 2012. See Definition 4.1
+and Theorem 4.14 for the candidate algebra and the precise completeness statement.
+
+[8] O. Laurent and J.-H. Wu. \emph{Non-Wellfounded Derivations for Intersection Subtyping
+with Fixpoints}. FSCD 2026, LIPIcs 378, 22:1–22:20. See the TLCA entries on pp. 22:5
+and 22:14, and Theorems 15–16.
+
+[9] M. Dezani-Ciancaglini, B. Dundua, P. Giannini and F. Honsell.
+\emph{Sensible Intersection Type Theories}. EPTCS 441, 126–147, 2026.
+Theorem 5.19 gives a sufficient polarity condition.
+
+The linked source guide records versions, hypotheses, formal developments and provenance.
+The technical companion covers earlier reductions and their separate dependencies.
+The three theorems here use no imported external undecidability theorem.
+
+\begin{Notes}
+\Refs{Sources}{%
+  \External{https://tlca.di.unito.it/opltlca/problem11.pdf}{1 / TLCA}%
+  \External{https://arxiv.org/pdf/0905.1032\#page=13}{2 / Example}%
+  \External{https://arxiv.org/pdf/2503.09831\#page=18}{3 / Typing}%
+  \External{https://doi.org/10.1017/S096012950200381X}{4 / SN}%
+  \External{https://www.enseignement.polytechnique.fr/informatique/INF412/uploads/Main/polyinf412english-goodINF412ENGLISH.pdf\#page=125}{5 / Machines}%
+}
+\Refs{Sources}{%
+  \External{https://www.doc.ic.ac.uk/~svb/TSfPL/notes.pdf\#page=13}{6 / Pairs}%
+  \External{https://lmcs.episciences.org/845/pdf\#page=22}{7 / Models}%
+  \External{https://doi.org/10.4230/LIPIcs.FSCD.2026.22}{8 / Subtyping}%
+  \External{https://arxiv.org/pdf/2603.04004\#page=15}{9 / Sensibility}%
+  \External{https://github.com/mhenglein/TLCA-11-intersection-type-normalization/blob/6350a8af8d6fb6bfeb0c7e4e2115c3cc22239a98/sources/README.md}{Source guide}%
 }
 \end{Notes}
 \end{PaperPage}

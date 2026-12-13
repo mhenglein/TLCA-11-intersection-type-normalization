@@ -1,6 +1,6 @@
 # Which equations preserve normalization?
 
-Read the [11-page paper](../output/pdf/tlca11.pdf) first. The [technical companion](../output/pdf/tlca11-safety.pdf) keeps the first 45 pages in place and adds the single-equation proof on pp. 46–49. Both PDFs have bookmarks. Links in the footers open specific Lean declarations or the cited sources.
+Read the [19-page paper](../output/pdf/tlca11.pdf) first. The [51-page companion](../output/pdf/tlca11-safety.pdf) expands the proof. Both PDFs have bookmarks. Footer links open specific Lean declarations and cited sources. The paper states separately which comparisons with standard computability theory are on paper.
 
 Edit the [main paper](tlca11.tex) and [companion](tlca11-safety.tex) directly in LaTeX. Both use [one local style](tlca11.sty). All displays, examples and citations are in the manuscripts. Neither needs external figures or a bibliography processor. The [BibTeX file](../sources/references.bib) gives the full reference data.
 
@@ -9,8 +9,10 @@ Edit the [main paper](tlca11.tex) and [companion](tlca11-safety.tex) directly in
 | What exactly is the condition? | [pp. 1–4](../output/pdf/tlca11.pdf) | [pp. 9–10](../output/pdf/tlca11-safety.pdf#page=9) |
 | Why is the printed pair safe? | [p. 5](../output/pdf/tlca11.pdf#page=5) | [p. 11](../output/pdf/tlca11-safety.pdf#page=11) |
 | Can a program decide safety? | [pp. 6–10](../output/pdf/tlca11.pdf#page=6) | [pp. 35–45](../output/pdf/tlca11-safety.pdf#page=35) |
-| Can one equation express the same problem? | [pp. 1 and 11](../output/pdf/tlca11.pdf#page=11) | [pp. 46–49](../output/pdf/tlca11-safety.pdf#page=46) |
-| What is formalized? | [p. 11](../output/pdf/tlca11.pdf#page=11) | [Register model, p. 4](../output/pdf/tlca11-safety.pdf#page=4) and [numerical proof check, p. 45](../output/pdf/tlca11-safety.pdf#page=45) |
+| Can one equation express the same problem? | [pp. 11–12](../output/pdf/tlca11.pdf#page=11) | [pp. 46–49](../output/pdf/tlca11-safety.pdf#page=46) |
+| Are candidate solutions necessary? | [pp. 13–14](../output/pdf/tlca11.pdf#page=13) | [pp. 50–51](../output/pdf/tlca11-safety.pdf#page=50) |
+| Where are the induction details? | [pp. 15–17](../output/pdf/tlca11.pdf#page=15) | [pp. 28–31](../output/pdf/tlca11-safety.pdf#page=28) and [pp. 39–44](../output/pdf/tlca11-safety.pdf#page=39) |
+| What is formalized? | [pp. 18–19](../output/pdf/tlca11.pdf#page=18) | [Register model, p. 4](../output/pdf/tlca11-safety.pdf#page=4) and [numerical proof check, p. 45](../output/pdf/tlca11-safety.pdf#page=45) |
 
 For the earlier single-equation reduction see companion pp. 1–8 and 12. Pages 13–20 examine cycles, growth and discarded arguments. Pages 21–26 cover the paired types for S,K trees. Pages 27–34 give the diagonal argument, bracket abstraction, search and coding. The [source guide](../sources/README.md) records prior work, hypotheses and the ordinary tape comparison.
 
@@ -32,4 +34,4 @@ In a full checkout, verify both tracked PDFs without modifying them.
 .venv/bin/python paper/build.py --check
 ```
 
-This also checks every named Lean link against the local declaration and line. Keep the [proof revision](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/tree/f856bce7494740226835a12891c0174136a15f11) in the style and companion p. 12 in sync when linked declarations move. Use `--offline` once Tectonic has cached all resources. The source download can build both papers without the Lean files. Use the [repository](https://github.com/mhenglein/TLCA-11-intersection-type-normalization) for proof checks, the checked PDFs and the linked research records.
+This also checks every named Lean link against the local declaration and line. Keep the [proof revision](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/tree/47b350d482f499d27d9d6abe51e9d43ae28f4d04) in the style, paper p. 18 and companion p. 12 in sync when linked declarations move. Use `--offline` once Tectonic has cached all resources. The source download can build both papers without the Lean files. Use the [repository](https://github.com/mhenglein/TLCA-11-intersection-type-normalization) for proof checks, the checked PDFs and the linked research records.
