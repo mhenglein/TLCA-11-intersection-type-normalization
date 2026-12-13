@@ -546,44 +546,48 @@ For every finite context Γ, term m and type A, including terms unrelated to the
       \Gamma\vdash_{E_b(p)}m:A\quad\Longrightarrow\quad m\in\mathrm{SN}.}%
 }
 
-\Heading{Requests at an atom}
+\Heading{One interpretation for the whole list}
 
-Replace every atom of an ordinary typing by o. Give each node atom all such result types of
-its subtree as requests. Give Dₙ = atom 16n+14 all such requests for Vₙ. Give X exactly the
-requests Dₙ → o. These sets are inhabited by p. 2, since each tree occurs in some t Vₙ.
+Paint a type by replacing all atoms by o. Give each node atom all painted ordinary result
+types of its subtree as requests. Give Dₙ = atom 16n+14 all such requests for Vₙ. Give X
+exactly the requests Dₙ → o. All other atoms have empty request sets. Call the resulting
+assignment R. Collection below is used only at nodes, Dₙ and X. Their request sets are
+nonempty. Indeed each subtree occurs in some t Vₙ, so has an ordinary typing by p. 2.
 
-Write A ⊑ B for refinement. It respects arrow variance, meets and distribution of a common
-domain over meets of results. Every type refines o. A request atom i refines each request.
-Conversely for a nonempty request set and finite prefix Δ of argument types we have
+A row is an infinite bit sequence. A column F of types depends on a bounded initial segment.
+Fix R and the one schedule of p. 16 throughout. They define a single candidate
+\(\mathcal P(F)\) for every column, including constant types and all context types.
+Thus every atom i has the value \(\mathcal P(\mathrm{const}\ i)\). The construction acts
+on whole columns. A meet tests every split into its two components. It need not be computed
+as the intersection of the two constant values. This distinction matters for Theorem 3.
 
-\Result[12.7]{%
-  \MathLine{\text{If } H\sqsubseteq \Delta\to A\ \text{for every request }A\text{ of }i,\quad\text{then } H\sqsubseteq\Delta\to i.}%
+Write \(A\sqsubseteq B\) if replacing A by B in any region preserves membership in arbitrary
+surroundings. We will prove simultaneously for all printed rows, writing A ≤ B for the
+equation \(A=A\cap B\),
+
+\Result[12.2]{%
+  \MathLine{(A\le B)\in E_b(p)\quad\Longrightarrow\quad A\sqsubseteq B,\quad
+      A\sqsubseteq A\cap B,\quad A\cap B\sqsubseteq A.}%
 }
 
-\Heading{Collection lemma / details on pp. 16–17}
+\Heading{The two main tools}
 
-A row is an infinite bit sequence. A column of types depends on a finite prefix. For a column F
-require strong normalization and, for each exposed arrow G → H, require every renamed copy of
-the term to carry members at G to members at H. Expose one column of choices by projecting
-outer meets, optionally opening one request for an arrow. Within each block, the adjacent odd
-and even atoms used for parameters form marked pairs. A choice may follow a pair of marked
-atoms according to the next bit on an entire prefix region. It then tests the type scheduled
-for that pair at that depth.
+Expose arrows by outer meet projections and, optionally, one request. Marked pairs can
+instead expose a scheduled type using a free bit over a whole prefix region. Page 16
+defines these views. Assign levels 0 to o, 2 to X, 3 to marked atoms and 1 to the rest.
+Take maxima through constructors. Each child of an exposed arrow ranks lower by level
+then arrow height. At a row maximizing the child's rank this gives strict descent from
+the parent maximum. Page 17 uses the marked pairs to specialize printed leaves.
 
-Write \(\mathcal P(F)\) for the resulting candidate. Assign levels 0 to o, 2 to X, 3 to marked atoms and
-1 to the rest. Take maxima through constructors. Requests and scheduled
-replacements lower the level of their source atom. Literal arrow children lower arrow height.
-A column has finite range, so each child attains its maximum pair (level, height) at a row.
-There it ranks below the parent in lexicographic order, hence below the parent maximum.
-This justifies the recursion.
+Every type refines o. Each request atom refines all its requests. Conversely for any
+nonempty R(i) and finite arrow prefix Δ, writing ΔA for that prefix ending in A,
 
-Refinement means that replacing A by B throughout any finite-prefix region, with arbitrary
-surroundings, preserves membership. For any column of requests split the region into pieces where that column is constant.
-Apply the hypotheses piece by piece. We must now restore i given membership for all these
-columns. With Δ empty, each target test at i uses only finitely many arrows. Choose one
-supplying request per arrow and reuse that test. Under a prefix, keep the argument and vary
-the result. A mark test from outside cannot cross the region since it would demand a marked
-atom at a literal arrow. Induction on the remaining prefix restores the result.
+\Result[12.3]{%
+  \MathLine{(\forall A\in R(i),\ H\sqsubseteq\Delta A)\quad\Longrightarrow\quad H\sqsubseteq\Delta i.}%
+}
+
+Split a region into the finitely many pieces where a given request column is constant.
+Apply the hypothesis on each in turn. The collection lemma on p. 17 restores i under Δ.
 
 \begin{Notes}
 \Refs{Model}{%
@@ -1013,9 +1017,10 @@ strong normalization transfers in both directions.
 
 \Heading{Exact tests for page 9}
 
-A row r is a bit stream indexed from 0. Columns of values and regions of rows depend on
-a bounded initial segment. Types stand for constant columns. Use the requests of p. 9 and
-none at other atoms. Write \(A\triangleright B\) for zero or more outer meet projections.
+Rows are bit streams indexed from 0. A column is a function of at most the first k bits
+for some k, hence has at most \(2^k\) values. A region is a Boolean column. A finite
+pointwise combination or overwrite uses the maximum bound. Use constant columns for
+types and the requests R of p. 9. Write \(A\triangleright B\) for zero or more outer meet projections.
 Say Pick(A,B) if \(A\triangleright B\), or B is an arrow and \(A\triangleright i\) for an
 atom i with a request T satisfying \(T\triangleright B\).
 
@@ -1034,8 +1039,8 @@ Writing \(B=G(r)\to H(r)\), require also one of
 }
 
 Take \(\mathcal P(F)\) to be SN intersected with all \(\mathcal P(G)\Rightarrow\mathcal P(H)\)
-for these views. Take height zero at atoms, maximum at meets and one plus
-maximum at arrows. Each arrow child drops in level after a lookup or drops in height
+for these views. Height is zero at atoms, maximum at meets and one plus maximum at arrows.
+A projection alone may tie in rank. Recursion visits only arrow children. Each arrow child drops in level after a lookup or drops in height
 without raising level after projections alone. Apply p. 9 to finite ranges. Hence these are candidates by p. 2. A column of literal arrows has exactly
 its displayed children.
 
@@ -1048,8 +1053,8 @@ Write F[U,A] for F overwritten by column A on region U. Define
     \qquad A\sqsubseteq B\iff\forall U,\ A\sqsubseteq_U B.}%
 }
 
-Changes compose and join on disjoint pieces by successive overwrites. A local change need
-only hold on its stated region. Projection preserves every target Pick. Membership
+Changes compose and join on disjoint pieces by successive overwrites. On the empty region
+every change is trivial. Projection preserves every target Pick. Membership
 with a meet on U follows from membership with every split of U between its two components.
 A view picks an arrow or a mark, hence passes through one component. Choose the left side
 where it supplies that pick, the right elsewhere. This is a region by the common prefix
@@ -1106,8 +1111,8 @@ on p. 9 supplies the premise.
 
 \Heading{Specialization lemma}
 
-On the whole region U fixing exactly the first d bits, write \(a^*(r)=j_{r(d)}\) and
-\(A=J(d,j)\), similarly for another pair \(b^*,B\). Then
+Fix a bit string α of length d. On the whole region \(U=\{r:r_{<d}=\alpha\}\) put
+\(a^*(r)=j_{r(d)}\) and \(A=J(d,j)\), similarly for \(b^*,B\). Bit d is still free. Then
 
 \Result[11.9]{%
   \MathLine{a^*\sqsubseteq_U A,\qquad A\sqsubseteq_U a^*,\qquad
@@ -1117,9 +1122,9 @@ On the whole region U fixing exactly the first d bits, write \(a^*(r)=j_{r(d)}\)
 For the first change a target view on A must select arrows by level. Replace them by the
 marks on U to realize the same test. Outside matches avoid U. In reverse, even in the
 two-pair case, a selection on U must take marks with bit r(d). A matching prefix meeting U
-has depth d. Otherwise flip the later bit in a common row. The two prefixes persist,
-but the required bits now disagree. At equal depth the matching region is U itself and
-the pair is fixed. Replace the marks there by the same tested arrows, supplied by the
+has depth d. At smaller depth flip bit d. At larger depth flip that larger bit.
+Either flip preserves both prefixes but breaks agreement of the required bits. At equal
+depth the region is U. The atom index fixes the pair, even for equal scheduled types. Replace the marks there by the same tested arrows, supplied by the
 scheduled entry via projection. No outside match crosses U.
 
 \Heading{Example / The composition row}
@@ -1127,9 +1132,9 @@ scheduled entry via projection. No outside match crosses U.
 Choose d beyond a given region bound scheduling \(D_n,D_{n+1},o,o\). Split into whole
 d-prefix pieces. On each project the two copies of C according to bit d. This gives
 \((a^*\to b^*)\to(b^*\to c^*)\to a^*\to c^*\). Change the first two inputs in reverse
-and the result forward to the scheduled entries. Join the pieces to get the first line
-on p. 10. The same procedure works for K and S, using the third change for the domain meet
-of S.
+and the result forward to the scheduled entries. Join the pieces to get the first line on p. 10. Use the same method for K and S.
+For S schedule H,b,c,H on four separate pairs. The third change sends \(H\cap H\) to the
+two marked inputs together. The meet law gives \(H\sqsubseteq H\cap H\).
 
 \begin{Notes}
 \Refs{Collection}{%
@@ -1187,14 +1192,15 @@ Under the same equation hypothesis, for context and type columns Γ,T and one su
 }
 
 Induct on m. Take S(r) to consist of all results of a last syntax rule for m in Γ(r),
-allowing full typing premises. It depends only on Γ(r). The final rules derive T(r)
-from S(r). By restoration with \(v=m\sigma\), it suffices to treat every seed column W.
+allowing full typing premises. It depends only on Γ(r). There are finitely many different sets S(r),
+though each may be infinite. The final rules derive T(r) from S(r). By restoration with \(v=m\sigma\), it suffices to treat every seed column W.
 
 Lookup gives W = Γᵢ. At application choose one domain per distinct value of (Γ,W).
 These form one column. Use both inductions and literal arrow application. For λ write
 \(W=A\to B\). Given any renaming ρ and \(u\in\mathcal P(A)\), extend \(\rho\sigma\) by u.
 Renaming closure and body induction put the substituted body in \(\mathcal P(B)\).
-First use the shift and a fresh variable to normalize the body. For arbitrary ρ,u the root
+First use the shift and a fresh variable, which belongs to every candidate, to normalize
+the body. For arbitrary ρ,u the root
 reduct is exactly the substituted body by composition. Reverse the step by the candidate
 argument of p. 2. This proves the required arrow.
 
