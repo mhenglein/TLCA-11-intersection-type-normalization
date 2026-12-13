@@ -3010,8 +3010,9 @@ Combine them into the following equation. Use the very same L and R on both side
   \MathLine{H(x,y)=H(x',y')}%
 }
 
-For a list E let P(E) be the equation obtained by combining its first entry with P of the tail.
-Start with \(o=o\) for the empty list, where o is atom 0. Write [P(E)] for the one-entry list.
+Define P on lists recursively. For the empty list take \(o=o\), where o is atom 0. If E has
+first entry \(x=x'\) and tail F, write P(F) as \(y=y'\). Then P(E) is the displayed equation
+with L and R formed from x and y. Write [P(E)] for its one-entry list.
 
 By induction P(E) follows from E. At a combine step use reflexivity in both domains, the two
 equalities in the codomains, then congruence for intersection. Thus every conversion under
@@ -3068,10 +3069,11 @@ a single infinite path from the reduct would also be an infinite path from the t
 \Heading{How to supply the other argument}
 
 Work under [P(E)] in one context assigning type A to variable number code(A), using the
-decoder of page 45. This is legitimate. Each term uses only a finite prefix. We can restrict
-its typing to that prefix by agreement at free indices, pushing the same type under each λ.
-Thus safety for finite contexts applies. A variable supplies any missing input, even if its
-type refers to the very node we are trying to construct.
+decoder of page 45. A variable supplies any missing input. All witnesses share this context,
+so application needs no context merge. Restrict only the final typing to a prefix covering
+its free indices. This works by induction on the derivation. At a variable the types agree.
+Under λ prepend its domain and shift the old indices by one. All other rules preserve
+agreement on the indices they use. Thus finite-context safety applies to the typed ancestor.
 
 Say \(a=b\) admits a move if for every \(m:a\) there is an \(n:b\) with \(n\to^*m\).
 The root P(E) admits a move by conversion with zero steps. If a combination admits a move,
@@ -3137,7 +3139,8 @@ list is unsafe. We impose no condition on its behavior on any other number.}
 
 \Heading{The printer always gives R a genuine singleton}
 
-There is a total primitive recursive f taking the code of E to the code of [P(E)]. Indeed, a list has length at most its code since
+Use the coding on pages 34 and 45. There is a total primitive recursive f taking the code
+of E to the code of [P(E)]. A list has length at most its code since
 each tail has smaller code. Reverse the list by a bounded traversal. Start with the pair of
 codes for atom 0. For each entry combine it with the accumulator. Read the two source types,
 form L and R by the arrow constructor, then make the two rows using arrow and intersection.
@@ -3227,11 +3230,17 @@ At p = 0 the equation is safe with no uniform witness bound. At p = 3 only input
 
 \Heading{Include the syntax check}
 
-Count a number e as a member precisely if it codes a safe list of length one. Add to the
-nonnegative test on page 45 the value 1 for e = 0, otherwise the tail of e. On valid lists
-this vanishes exactly at length one. The old syntax test is essential since 1 has tail zero
-but codes no list. This proves Π⁰₂ membership and completes the classification, also for
-the register convention of page 35.
+Count e as a member precisely if it codes a safe list of length one. Define
+
+\Formula[11.7]{%
+  \MathLine{s(0)=1,\qquad s(e)=\operatorname{rest}(e)\ (e>0),\qquad
+  \operatorname{One}(e)\iff \operatorname{List}(e)\land s(e)=0.}%
+}
+
+For a valid nonempty list its tail code is zero exactly when its tail is empty. Add s(e)
+to the nonnegative test on page 45. A sum of zero forces both tests to pass. The original
+syntax check rejects every malformed code, including 1, even though \(s(1)=0\). This proves
+Π⁰₂ membership and completes the classification, also for the register convention of page 35.
 
 \begin{Notes}
 \Refs{Proof}{%
