@@ -3037,8 +3037,8 @@ Or select the second and apply to r. Each choice restores the corresponding inpu
   \MathLine{w\,r:y'\quad\longrightarrow^* d\,r\to r\,m\,u\to(\lambda b.b)\,u\to u}%
 }
 
-For example, combine \(x=a\) with \(x=b\) in a single step. Now \(L=R=x\to x\to x\).
-Use a second copy of m for u. Both selectors have the same type, yet one projection gives
+To illustrate just the binary operation before folding a list, take \(x=a\) and \(x=b\).
+Both source types are x, so \(L=R=x\to x\to x\). Use a second copy of m for u. Both selectors have the same type, yet one projection gives
 a term of type a and the other one of type b. Both results reduce to m. We never need to
 tell domains apart.
 
@@ -3097,8 +3097,8 @@ reduct. Nor can we simply intersect types obtained with different witnesses.
 
 \Heading{An exact equivalence for the trees of page 21}
 
-Let C(t,i) be the list for tree t starting at i. If every row occurs in E, we get
-\(t\Downarrow A_i\) for its root type. At S or K give the very same leaf both ordinary types,
+Let C(t,i) be the list for tree t starting at i, and \(A_i\) the atom for node i.
+If every row occurs in E, we get \(t\Downarrow A_i\). At S or K give the very same leaf both ordinary types,
 intersect them, then use its row. At a parent with child types \(A_j,A_k\), use the row
 \(A_j\le(A_k\to A_i)\) on the function witness, then apply it to the argument witness.
 
