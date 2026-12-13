@@ -46,23 +46,24 @@ counterexample to a simple occurrence-count test.
 One finite list can require a search to succeed on every natural number. Each input comes from
 a different term, while the equations stay fixed. Conversely, every typing certificate must
 admit an ordinary certificate for that same term. Hence neither safety nor failure can be
-recognized in general. A recognizer must halt and accept exactly the members. It may run
-forever on nonmembers.
+recognized, even for a single equation. A recognizer must accept exactly the members and
+may run forever on other inputs.
 
-Pages 6–10 give the reduction. Page 11 locates the detailed lemmas in the technical companion.
-The links below each page point to the Lean proofs or the cited work.
+Pages 6–10 give the reduction. Two typed projections preserve the full bound with just one
+equation. See the technical companion, pp. 46–49.
 
 \begin{Notes}
 \Refs{Question}{%
   \External{https://tlca.di.unito.it/opltlca/problem11.pdf}{Original sheet}%
-  \External{https://github.com/mhenglein/TLCA-11-intersection-type-normalization/blob/286453504f87535be53e68d4a908227d9e839460/research/problem.md}{Fixed rules}%
+  \External{https://github.com/mhenglein/TLCA-11-intersection-type-normalization/blob/f856bce7494740226835a12891c0174136a15f11/research/problem.md}{Fixed rules}%
   \External{https://mhenglein.github.io/TLCA-11-intersection-type-normalization/tlca11-safety.pdf}{Companion}%
-  \External{https://github.com/mhenglein/TLCA-11-intersection-type-normalization/blob/bc167c5fb374bebf3fe50e00d261c7baae1682e3/sources/README.md}{Sources}%
+  \External{https://github.com/mhenglein/TLCA-11-intersection-type-normalization/blob/165004784d8c1df27f82c6b510d63f9c57cf88c2/sources/README.md}{Sources}%
 }
 \Refs{Lean}{%
   \Lean{formal/FrontierResearch/Complete.lean}{safe_iff_no_new_terms}{88}{Term inclusion}%
   \Lean{formal/FrontierResearch/Identity.lean}{tlca11}{53}{Type criterion}%
   \Lean{formal/FrontierResearch/Total/Completeness.lean}{pi_two_complete}{14}{Completeness}%
+  \Lean{formal/FrontierResearch/OneEquation/Degree.lean}{pi_two_complete}{69}{One equation}%
 }
 \end{Notes}
 \end{PaperPage}
@@ -675,9 +676,9 @@ on p. 4.
 
 For program p on input 0, ask whether it halts within k steps, ignoring n. For the complement
 ask whether it has yet to halt after n steps, ignoring k. Both tests are primitive recursive.
-Neither safety nor failure can therefore be recognized in general. Even for single equations a
-separate reduction excludes recognition of safety. Whether failure is recognizable for single
-equations remains open here.
+Neither safety nor failure can therefore be recognized in general. The same holds for one equation.
+Combine two rows by keeping the selector types fixed. This preserves safety and lets a typed
+term reduce to each required call. See companion pp. 46–49.
 
 \Heading{What to read in the technical companion}
 
@@ -713,13 +714,14 @@ development, writing and review. No external peer review or priority is claimed.
   \External{https://doi.org/10.1017/S096012950200381X}{Urzyczyn}%
   \External{https://www.enseignement.polytechnique.fr/informatique/INF412/uploads/Main/polyinf412english-goodINF412ENGLISH.pdf\#page=125}{Bournez}%
   \External{https://math.berkeley.edu/~marks/notes/computability_notes_v1.pdf\#page=72}{Marks}%
-  \External{https://github.com/mhenglein/TLCA-11-intersection-type-normalization/blob/bc167c5fb374bebf3fe50e00d261c7baae1682e3/sources/README.md}{Bibliography}%
+  \External{https://github.com/mhenglein/TLCA-11-intersection-type-normalization/blob/165004784d8c1df27f82c6b510d63f9c57cf88c2/sources/README.md}{Bibliography}%
 }
 \Refs{Lean}{%
   \Lean{formal/FrontierResearch/Total/Matrix.lean}{register_iff}{100}{Register equivalence}%
   \Lean{formal/FrontierResearch/Total/Completeness.lean}{register_complete}{20}{Register theorem}%
-  \External{https://github.com/mhenglein/TLCA-11-intersection-type-normalization/blob/286453504f87535be53e68d4a908227d9e839460/formal/audit.json}{Audit}%
+  \External{https://github.com/mhenglein/TLCA-11-intersection-type-normalization/blob/f856bce7494740226835a12891c0174136a15f11/formal/audit.json}{Audit}%
   \External{https://mhenglein.github.io/TLCA-11-intersection-type-normalization/tlca11-safety.pdf\#page=35}{Full proof}%
+  \Lean{formal/FrontierResearch/OneEquation/Conflict.lean}{no_unsafe_singleton_recognizer}{21}{Failure}%
 }
 \end{Notes}
 \end{PaperPage}

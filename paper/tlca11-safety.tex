@@ -1,13 +1,13 @@
 % Compile with Tectonic 0.17.0. The engine supplies fonts and packages.
 \documentclass[10pt,a4paper]{article}
 \usepackage{tlca11}
-\PaperTitle{Safety of equations on intersection types | Technical companion}{45}
+\PaperTitle{Safety of equations on intersection types | Technical companion}{49}
 \begin{document}
 
 % Page 1
 \begin{PaperPage}{Technical companion}{Safety of equations on intersection types}
 
-\Lead{Safety is Π⁰₂-complete. One finite list can express that a program halts on every input.
+\Lead{Safety is Π⁰₂-complete. One equation can express that a program halts on every input.
 Neither the safe nor the unsafe lists can be recognized by an algorithm, even one allowed to
 run forever on negative inputs. This is also called semidecision.}
 
@@ -50,9 +50,9 @@ this for any covered table.
   \Line{P accepts x\qquad ⇔\qquad the table succeeds\qquad ⇔\qquad \{ T = T ∩ U \} is unsafe.}%
 }
 
-Start on page 35 for the exact bound and a worked example. Pages 2 to 4 treat the singleton
-reduction, pages 13 to 20 test cycles and growth, and pages 21 to 34 supply the tree and
-computation lemmas and a direct proof about recognizing failures.
+Start on page 35 for the exact bound and an example. Pages 46–49 prove the same bound for
+one equation. Pages 2–4 give an earlier reduction, pages 13–20 test cycles and growth, and
+pages 21–34 develop the tree construction, recognition argument and computation lemmas.
 
 \begin{Notes}
 \Refs{Source}{%
@@ -788,7 +788,7 @@ compilation uses the rule list alone.
 \Heading{Verification}
 
 Run ./standalone/check-reduction.sh with Lean 4.33.1. The source links point to proof revision
-286453504f87. The repository includes the independent sharp-witness checker and a complete
+f856bce74947. The repository includes the independent sharp-witness checker and a complete
 audit. These are AI-assisted results. We make no priority claim.
 
 \begin{Notes}
@@ -1779,8 +1779,8 @@ the list E above has code F(n). Hence
 
 This contradiction uses only valid inputs. It concerns existential finite acceptance. The
 ordinary equivalence with algorithms is on page 4. Neither safety nor its complement is
-recognizable. Pages 35 to 45 give the exact complexity. Recognition of unsafe singletons
-remains separate.
+recognizable. Pages 35–45 give the exact complexity. Pages 46–49 transfer both results to
+one equation.
 
 If the test on page 16 were complete, enumerating all its certificates would recognize every
 unsafe list. Therefore some unsafe list has no such witness for any typable term. This
@@ -2985,6 +2985,258 @@ list 0 passes.
   \Lean{formal/FrontierResearch/Numerical/Upper.lean}{inclusion_iff}{12}{Comparison}%
   \Lean{formal/FrontierResearch/Numerical/Upper.lean}{upper}{72}{Bound}%
   \Lean{formal/FrontierResearch/Numerical/Controls.lean}{examples}{16}{Controls}%
+}
+\end{Notes}
+\end{PaperPage}
+
+% Page 46
+\begin{PaperPage}{Proof L / one equation}{Two selectors, one equation}
+
+\Lead{No register program recognizes exactly the unsafe single equations. In fact, safety is
+Π⁰₂-complete even with one equation. Here is how one equation can do the work of a whole tree.}
+
+\Heading{Keep the inputs fixed}
+
+Take two equations \(x=x'\) and \(y=y'\), where the letters stand for fixed types. Define
+
+\Formula[12.4]{%
+  \MathLine{L=x\to y\to x,\qquad R=x\to y\to y,\qquad
+  H(a,b)=(L\to a)\cap(R\to b).}%
+}
+
+Combine them into the following equation. Use the very same L and R on both sides.
+
+\Result[13]{%
+  \MathLine{H(x,y)=H(x',y')}%
+}
+
+For a list E let P(E) be the equation obtained by combining its first entry with P of the tail.
+Start with \(o=o\) for the empty list, where o is atom 0. Write [P(E)] for the one-entry list.
+
+By induction P(E) follows from E. At a combine step use reflexivity in both domains, the two
+equalities in the codomains, then congruence for intersection. Thus every conversion under
+[P(E)] is valid under E, by induction on the equality proof. Replaying the typing derivation
+gives exactly the same judgment under E. Hence safety of E implies safety of [P(E)]. This
+covers arbitrary terms, open contexts, reverse conversions and mixtures of projections.
+
+\Heading{Read out either result}
+
+Given \(m:x\) and \(u:y\) in one context, form the usual pair and selectors with fresh binders.
+
+\Formula[12.1]{%
+  \MathLine{d=\lambda k.k\,m\,u,\qquad l=\lambda a b.a:L,\qquad r=\lambda a b.b:R.}%
+}
+
+Type d twice, first assuming \(k:L\), then \(k:R\). The same subject has type H(x,y).
+Suppose we can obtain \(w:H(x',y')\) reducing to d. Select the first component and apply to l.
+Or select the second and apply to r. Each choice restores the corresponding input.
+
+\Formula[11.9]{%
+  \MathLine{w\,l:x'\quad\longrightarrow^* d\,l\to l\,m\,u\to(\lambda b.m)\,u\to m}
+  \MathLine{w\,r:y'\quad\longrightarrow^* d\,r\to r\,m\,u\to(\lambda b.b)\,u\to u}%
+}
+
+For example, combine \(x=a\) with \(x=b\). Now \(L=R\). Both selectors have that type, yet
+one projection gives the result type a and the other b. We never need to tell domains apart.
+
+\begin{Notes}
+\Refs{Construction}{%
+  \Lean{formal/FrontierResearch/OneEquation/Pack.lean}{combine}{9}{Combine}%
+  \Lean{formal/FrontierResearch/OneEquation/Pack.lean}{pack}{12}{List}%
+  \Lean{formal/FrontierResearch/OneEquation/Pack.lean}{follows}{16}{Congruence}%
+  \Lean{formal/FrontierResearch/OneEquation/Pack.lean}{unpack}{40}{Every typing}%
+  \Lean{formal/FrontierResearch/OneEquation/Pack.lean}{safe}{50}{Safety}%
+}
+\Refs{Selectors}{%
+  \External{https://www.doc.ic.ac.uk/~svb/TSfPL/notes.pdf\#page=13}{van Bakel, Defs. 1.24–25}%
+  \Lean{formal/FrontierResearch/OneEquation/Select.lean}{tuple_has}{15}{Pair}%
+  \Lean{formal/FrontierResearch/OneEquation/Select.lean}{take_left}{33}{Left}%
+  \Lean{formal/FrontierResearch/OneEquation/Select.lean}{take_right}{39}{Right}%
+  \Lean{formal/FrontierResearch/OneEquation/Controls.lean}{overlap}{12}{Overlap}%
+}
+\end{Notes}
+\end{PaperPage}
+
+% Page 47
+\begin{PaperPage}{Proof L / recovery}{Recover a term by reduction}
+
+\Lead{We can recover the program we want as a reduct of a typable term. That suffices because
+a single infinite path from the reduct would also be an infinite path from the typed term.}
+
+\Heading{How to supply the other argument}
+
+Work under [P(E)] in one context assigning type A to variable number code(A), using the
+decoder of page 45. This is legitimate. Each term uses only a finite prefix. We can restrict
+its typing to that prefix by agreement at free indices, pushing the same type under each λ.
+Thus safety for finite contexts applies. A variable supplies any missing input, even if its
+type refers to the very node we are trying to construct.
+
+Say \(a=b\) admits a move if for every \(m:a\) there is an \(n:b\) with \(n\to^*m\).
+The root P(E) admits a move by conversion with zero steps. If a combination admits a move,
+pair a given input with a variable for the other side. Apply the move to this pair, then use
+the appropriate selector on page 46. Thus each child admits a move. Induction down the list
+gives a move for every entry.
+
+\Heading{Which typing rules survive?}
+
+Write \(m\Downarrow a\) when some \(n:a\) reduces in zero or more steps to m. Thus an
+actual typing suffices. Two further rules hold, writing \(a\le b\) for \(a=a\cap b\).
+
+\Result[12]{%
+  \MathLine{f\Downarrow a\to b,\quad u\Downarrow a\quad\Longrightarrow\quad f\,u\Downarrow b}
+  \MathLine{m\Downarrow a,\quad (a\le b)\in E\quad\Longrightarrow\quad m\Downarrow b}%
+}
+
+Apply the two witnesses and reduce both children. For the second rule, move the witness for
+m to type \(a\cap b\), project b, then concatenate the paths. We do not infer a typing of the
+reduct. Nor can we simply intersect types obtained with different witnesses.
+
+\Heading{An exact equivalence for the trees of page 21}
+
+For every subtree whose rows occur in E, its term reaches its root type in this sense. At S
+or K give the very same leaf both ordinary types, intersect them, then use its row. At an
+application use the function child's row of conversion supplied by the parent, then apply the
+first rule to the argument child. So safety of [P(E)] forces the tree term to normalize
+strongly. For the tree list alone, pages 21–26 give the converse together with page 46.
+
+\Formula[12]{%
+  \Line{[P(C(t,i))] safe\qquad ⇔\qquad t strongly normalizing\qquad ⇔\qquad C(t,i) safe}%
+}
+
+\begin{Notes}
+\Refs{Context}{%
+  \Lean{standalone/OneRedex/Rules.lean}{finite_iff}{72}{Finite prefix}%
+  \Lean{formal/FrontierResearch/OneEquation/Select.lean}{filler}{44}{Variable}%
+  \Lean{formal/FrontierResearch/OneEquation/Select.lean}{Moves.left}{52}{First child}%
+  \Lean{formal/FrontierResearch/OneEquation/Select.lean}{Moves.right}{60}{Second child}%
+  \Lean{formal/FrontierResearch/OneEquation/Select.lean}{select}{77}{Any entry}%
+}
+\Refs{Induction}{%
+  \Lean{formal/FrontierResearch/OneEquation/Tree.lean}{Reaches}{10}{Witness}%
+  \Lean{formal/FrontierResearch/OneEquation/Tree.lean}{Reaches.apply}{16}{Apply}%
+  \Lean{formal/FrontierResearch/OneEquation/Tree.lean}{Reaches.use}{22}{Use a row}%
+  \Lean{formal/FrontierResearch/OneEquation/Tree.lean}{tree}{34}{Tree}%
+  \Lean{formal/FrontierResearch/OneEquation/Tree.lean}{strong_iff}{53}{Equivalence}%
+}
+\end{Notes}
+\end{PaperPage}
+
+% Page 48
+\begin{PaperPage}{Proof L / recognition}{Why a recognizer must fail}
+
+\Lead{Suppose a register program R accepts the code of a list of length one exactly when the
+list is unsafe. We impose no condition on its behavior on any other number.}
+
+\Heading{The printer always gives R a genuine singleton}
+
+Let C(t,i) denote the list for tree t starting at i. There is a total primitive recursive f
+taking the code of E to the code of [P(E)]. Indeed, a list has length at most its code since
+each tail has smaller code. Reverse the list by a bounded traversal. Start with the pair of
+codes for atom 0. For each entry combine it with the accumulator. Read the two source types,
+form L and R by the arrow constructor, then make the two rows using arrow and intersection.
+Pair their codes and continue. Finally pair the result with the empty tail 0. All operations
+on numbers are total, including the projections off their intended range.
+
+Run R after f by the register construction of page 3. By page 47, on every input coding
+C(t,0) the resulting program accepts exactly when t fails to normalize strongly. Equivalently
+it recognizes the unsafe tree lists. Page 27 rules this out.
+
+\Heading{Where the contradiction occurs}
+
+In detail, let h(t) pair the node count with the code of C(t,1). The fixed function F on
+page 27 sends h(t) to the list code for t applied to the translation of the numeral for h(t),
+starting at 0. First build Q that runs R on f(F(n)) given n. Then translate the search term
+for Q to a tree t, and only now take \(n=h(t)\). Pages 27–31 and 47 give
+
+\Result[12.1]{%
+  \Line{Q accepts n\quad ⇔\quad R accepts f(F(n))\quad ⇔\quad Q does not accept n.}%
+}
+
+Thus even a program that accepts only unsafe singletons on the promised inputs must miss an
+unsafe one from this family. This existence proof need not compute a missed input.
+
+\Heading{Two checks on full reduction}
+
+Write \(I=S\,K\,K\) and \(D=S\,I\,I\). The 13 rows for \(I\,(I\,K)\) yield a safe
+singleton. The 27 rows for \(D\,D\) yield an unsafe one since D reduces to \(\lambda x.x\,x\).
+Even \(K\,K\,(D\,D)\) yields an unsafe singleton. It reduces to K in two steps, but we can
+loop forever in its last argument. Conversely the two identical leaves in \(S\,S\) are safe
+by an ordinary typing and page 47.
+
+\begin{Notes}
+\Refs{Code}{%
+  \Lean{formal/FrontierResearch/Counter/ListCode.lean}{length_le}{11}{Length}%
+  \Lean{formal/FrontierResearch/Counter/Folds.lean}{fold_right}{19}{Fold}%
+  \Lean{formal/FrontierResearch/OneEquation/Code.lean}{printer}{21}{Printer}%
+  \Lean{formal/FrontierResearch/SNDiag/Conflict.lean}{no_tree_recognizer}{38}{Diagonal}%
+  \Lean{formal/FrontierResearch/OneEquation/Conflict.lean}{no_unsafe_singleton_recognizer}{21}{Theorem}%
+}
+\Refs{Limits}{%
+  \Lean{formal/FrontierResearch/OneEquation/Conflict.lean}{missed}{28}{Missed input}%
+  \Lean{formal/FrontierResearch/OneEquation/Controls.lean}{controls}{36}{13 and 27 rows}%
+  \Lean{formal/FrontierResearch/OneEquation/Controls.lean}{discarded}{26}{Erasure}%
+  \Lean{formal/FrontierResearch/OneEquation/Controls.lean}{repeated}{17}{Repeated leaf}%
+}
+\end{Notes}
+\end{PaperPage}
+
+% Page 49
+\begin{PaperPage}{Proof L / classification}{One equation for all calls}
+
+\Lead{The same two selectors preserve the full lower bound of page 35. The new equation
+depends on the parameter p. It stays fixed as the input n varies.}
+
+\Heading{Recover every call}
+
+Take E from page 36. Recall its trees Z, U and t for zero, successor and the search program
+with p supplied. Their root types are R, Y and T. With \(B=\lambda u f x.f\,(u\,x)\) and C
+the intersection of its two ordinary types on page 36, the three extra rows are
+
+\Formula[12.3]{%
+  \MathLine{T\le X,\qquad C\le Y\to X\to X,\qquad X\le R\to o.}%
+}
+
+Use the relation on page 47 for this whole E. Tree induction needs only the presence of the
+tree rows, so \(Z\Downarrow R\), \(U\Downarrow Y\) and \(t\Downarrow T\). Intersect the
+two typings of B before using its row. We obtain \(B\Downarrow(Y\to X\to X)\).
+
+Put \(F_0=t\) and \(F_{n+1}=B\,U\,F_n\). The first row gives \(F_0\Downarrow X\).
+Application gives \(F_n\Downarrow X\) by induction. The last row gives \(F_n\,Z\Downarrow o\).
+Each \(B\,U\,f\,x\) reduces to \(f\,(U\,x)\). Hence \(F_n\,Z\) reduces to \(t\,V_n\),
+where \(V_0=Z\) and \(V_{n+1}=U\,V_n\). Safety of [P(E)] forces every such call to
+normalize strongly. Conversely, if all calls do, pages 36–44 give safety of E and page 46
+transfers it to [P(E)]. No converse for arbitrary lists is needed.
+
+\Result[12.1]{%
+  \MathLine{[P(E)]\text{ safe}\quad\Longleftrightarrow\quad
+    \forall n\,\exists k\quad b(L(p,n),k)=0}%
+}
+
+Here L denotes number pairing as on page 35. Composing the two printers gives a primitive
+recursive reduction for every such test. For example, require \(p\ne n+1\) and \(k=n\).
+At p = 0 the equation is safe with no uniform witness bound. At p = 3 only input 2 fails.
+
+\Heading{Include the syntax check}
+
+Count a number e as a member precisely if it codes a safe list of length one. Add to the
+nonnegative test on page 45 the value 1 for e = 0, otherwise the tail of e. On valid lists
+this vanishes exactly at length one. The old syntax test is essential since 1 has tail zero
+but codes no list. This proves Π⁰₂ membership and completes the classification, also for
+the register convention of page 35.
+
+\begin{Notes}
+\Refs{Proof}{%
+  \Lean{formal/FrontierResearch/OneEquation/Calls.lean}{tower_reaches}{9}{Iteration}%
+  \Lean{formal/FrontierResearch/OneEquation/Calls.lean}{all_calls}{31}{Calls}%
+  \Lean{formal/FrontierResearch/OneEquation/Degree.lean}{rules_iff}{8}{Equivalence}%
+  \Lean{formal/FrontierResearch/OneEquation/Degree.lean}{reduction}{58}{Reduction}%
+  \Lean{formal/FrontierResearch/OneEquation/Degree.lean}{membership}{36}{Upper bound}%
+}
+\Refs{Scope}{%
+  \Lean{formal/FrontierResearch/OneEquation/Degree.lean}{pi_two_complete}{69}{Completeness}%
+  \Lean{formal/FrontierResearch/OneEquation/Degree.lean}{register_complete}{77}{Registers}%
+  \Lean{formal/FrontierResearch/OneEquation/Examples.lean}{trial_controls}{26}{Example}%
+  \Lean{formal/FrontierResearch/OneEquation/Examples.lean}{syntax_controls}{11}{Invalid codes}%
 }
 \end{Notes}
 \end{PaperPage}
