@@ -17,8 +17,8 @@ OUT = ROOT / "output/pdf"
 REPO = "https://github.com/mhenglein/TLCA-11-intersection-type-normalization"
 STYLE = HERE / "tlca11.sty"
 REV = re.search(r"\\newcommand\{\\ProofRevision\}\{([a-f0-9]{40})\}", STYLE.read_text())[1]
-PAPERS = {"tlca11": 19, "tlca11-safety": 51}
-PROOF_PAGE = {"tlca11": 18, "tlca11-safety": 12}
+PAPERS = {"tlca11": 20, "tlca11-safety": 51}
+PROOF_PAGE = {"tlca11": 19, "tlca11-safety": 12}
 LINK = re.compile(r"\\Lean\{([^}]+)\}\{([^}]+)\}\{(\d+)\}|\\External\{([^}]+)\}")
 
 

@@ -1,7 +1,7 @@
 % Compile with Tectonic 0.17.0. The engine supplies fonts and packages.
 \documentclass[10pt,a4paper]{article}
 \usepackage{tlca11}
-\PaperTitle{Strong normalization with one intersection-type equation}{19}
+\PaperTitle{Strong normalization with one intersection-type equation}{20}
 \begin{document}
 
 
@@ -35,7 +35,7 @@ must rule out unintended typings, including ones using arbitrary free variables.
 A recognizer for unsafety would have to accept exactly the unsafe cases on genuine codes of
 lists of length one. It could run forever on safe cases and do anything on other numbers.
 No such program exists. The same holds with safe and unsafe exchanged. Pages 6–12 prove
-these assertions and the corresponding classification for finite lists. Pages 15–17 supply
+these assertions and the corresponding classification for finite lists. Pages 15–18 supply
 the induction details.
 
 \Heading{Theorem 2 / The question on the TLCA sheet}
@@ -50,7 +50,7 @@ The sheet leaves the base rules implicit. With the rules on p. 2 we obtain
 Pages 3–4 reduce this to a test on types using only closed normal functions applied to the
 identity. Page 5 proves the printed example, already reported safe by David and Nour.
 Theorem 3 on pp. 13–14 shows why solving the equations in exact candidate sets can miss safe
-inputs. Pages 18–19 give scope, verification and references.
+inputs. Pages 19–20 give scope, verification and references.
 
 \begin{Notes}
 \Refs{Question}{%
@@ -71,53 +71,56 @@ inputs. Pages 18–19 give scope, verification and references.
 % Page 2
 \begin{PaperPage}{Theorem 2 / calculus}{Ordinary typing detects termination}
 
-Write Γ ⊢ₑ M : A for a judgment. Write ⊢ without the subscript for the ordinary system, where
-the list of equations is empty.
+Use pure terms up to renaming of binders. Full β contracts \((\lambda x.M)\,N\) to the
+capture-avoiding substitution \(M[N/x]\), under λ and in both application children.
+Arrows associate to the right and application to the left. Atoms are natural numbers.
 
-\Formula[12.7]{%
+\Formula[12.6]{%
   \MathLine{M,N ::= x\mid\lambda x.M\mid M\,N \qquad\qquad A,B ::= a\mid A\to B\mid A\cap B}%
 }
 
-A context assigns a type to each free variable. We may reuse declarations and add unused ones.
-Atoms are natural numbers. Variables have their assigned type. Abstracting x : A over a body of type B gives A → B. Apply
-a function of type A → B to an argument of type A to obtain B. Two typings of the same term in
-the same context give their intersection. Either component can be projected.
+Write Γ ⊢ₑ M : A with a finite context covering the free variables. Declarations can be
+reused or unused. Variables have their assigned type. Abstracting x : A over a body of type B
+gives A → B. Apply a function of type A → B to an argument of type A to get B. Two typings
+of one term in one context give their intersection. Either component can be projected.
 
-Conversion changes only the result type along equality. Take reflexivity, symmetry,
-transitivity and congruence in both arguments of → and ∩, starting from the listed pairs. Atoms
-in those pairs are fixed. There is no rule for substitution into equations, arrow
-decomposition, subtyping or a universal type. Order and repetition of equations do not matter. In particular, the rules for ∩ do not add idempotence to equality.
+Conversion changes only the result type by the least equivalence containing E and compatible
+with both inputs of → and ∩. Use fixed pairs, with no substitution instances, arrow inversion,
+subtyping or universal type. Pairing adds no equality. Lists represent E by membership.
+Write ⊢ for ordinary D with the empty list.
 
-\Heading{Lemma / Ordinary D types exactly the strongly normalizing terms}
+\Heading{Lemma / Two witnesses for strong normalization}
 
-For soundness, a candidate is a set of strongly normalizing terms closed under reduction and
-renaming. It contains each non-abstraction all of whose immediate reducts it contains, in
-particular every variable. Use all strongly normalizing terms for atoms and set intersection
-for ∩. Interpret arrows by
+\Result[11.5]{%
+  \MathLine{(\exists\Gamma,A,\ \Gamma\vdash M:A)\quad\Longleftrightarrow\quad M\in\mathrm{SN}
+  \quad\Longleftrightarrow\quad\exists k,\ \text{no path of length }k\text{ starts at }M.}%
+}
 
-\Formula[12.7]{%
+Each redex position gives one successor, so branching is finite. Induct on SN, taking one
+plus the maximum successor bound (empty maximum zero). Conversely induct on the bound.
+
+A candidate is a subset of SN closed under reduction and all free-variable renamings.
+It contains each non-abstraction all of whose immediate reducts belong, hence every variable.
+Use SN at atoms, set intersection for ∩ and
+
+\Formula[12.2]{%
   \MathLine{X\Rightarrow Y=\{ f\in\mathrm{SN}\mid(\rho f)\,u\in Y\ \text{for every renaming }\rho\text{ and every }u\in X\}.}%
 }
 
-This is a candidate. For closure at a non-abstraction f, inspect steps of (ρ f) u. Steps in f
-use the hypothesis, steps in u use induction on its reductions. There is no root step.
-Induction on typing permits simultaneous substitution of candidate members. For a λ, the body
-with a fresh variable terminates. For each argument, the root reduct belongs by induction.
-Steps in the body or argument are handled by induction on their reductions and closure in the
-result candidate. Substitute variables to conclude.
+This is a candidate. For non-abstraction f, steps of (ρ f) u in f use the hypothesis,
+those in u use induction on its reductions. No root step exists. Induction on typing allows
+substitution of members. For a λ the body normalizes by testing on a fresh variable.
+For each input the root reduct belongs by induction. Induct on reductions of body and input
+to cover the other steps. The new contractum is a reduct of the old, reducing all copies
+of a changed input, possibly none. Substitute variables to conclude.
 
-Conversely induct on reduction height, breaking ties by size. At a variable head, type the
-arguments and assign the head the corresponding arrow chain. At a λ, type the body. At a head
-redex with trailing arguments type its contractum with the arguments, and separately type the
-redex argument. Reverse the step by collecting the types demanded at its substituted
-occurrences. Give the binder their intersection, using the separate typing even if erased.
-Induction through the derivation rebuilds each use by projection. Merge contexts pointwise by ∩
-throughout.
-
-\Heading{Proof of Theorem 2}
-
-Apply the lemma to every subject typable with E. Only the subject must agree. The ordinary
-context and result type may both change.
+Conversely induct on reduction height, breaking ties by size. At a variable head type each
+argument and give the head the required arrow chain. At λ type the body. At a head redex
+type its contractum with trailing arguments, and type the redex argument separately.
+Reverse substitution by collecting the types used at replaced occurrences. Give the binder
+their intersection with the separate type, even if erased. Induction through the derivation
+rebuilds each use by projection. Merge contexts pointwise by ∩. Applying the lemma to every
+E-typable subject proves Theorem 2.
 
 \begin{Notes}
 \Refs{Rules}{%
@@ -130,7 +133,7 @@ context and result type may both change.
   \Lean{formal/FrontierResearch/Sound.lean}{Has.fundamental}{32}{Substitution}%
   \Lean{formal/FrontierResearch/Contexts.lean}{Has.inverse}{65}{Inverse}%
   \Lean{formal/FrontierResearch/Complete.lean}{ordinary_iff}{81}{Ordinary D}%
-  \External{https://arxiv.org/pdf/2503.09831\#page=18}{Related result, Cor. 4.1}%
+  \Lean{standalone/OneRedex/Depth.lean}{strong_iff}{68}{Path bound}%
 }
 \end{Notes}
 \end{PaperPage}
@@ -367,14 +370,14 @@ Even m = d = 0 forces a valid list. On a valid input the implication is
 precisely the inclusion on page 1. If d fails, choose any h. If d succeeds, the required h may
 use a different context and result. Pair each block of variables to get the two quantifiers.
 
-Number finite proof trees using constructor tags, pairings and lists as above, including
-contexts, results and conversion proofs. Inspect every local rule and require its premises to
-match the children. Each child code is smaller, so a table up to the input code suffices.
-Equivalently, pop expected conclusions in preorder, push at most two premises per command
-and accept only a completed traversal. Reading and writing a proof by induction give both
-directions. Companion p. 45 gives the Lean checker. For Safe₁ add \(s(e)=0\) where \(s(0)=1\)
-and \(s(e)\) is the second projection of positive e. On valid lists this means length one.
-Retain List since, for example, 1 has second projection 0 but codes no list.
+Use tags 0,1,2 with the index, body or paired children for variable, λ or application.
+Encode contexts as lists, proofs as tagged nodes with conclusion and paired child codes.
+Include every conversion proof. Check each rule against its children. All subcodes are
+smaller, so filling a table in code order is primitive recursive. Induction reads a proof
+back and encodes every derivation. Subject codes are injective by the tags and pairing.
+Companion p. 45 gives the equivalent Lean stack checker. For Safe₁ add \(s(e)=0\) where
+\(s(0)=1\) and \(s(e)\) is the second projection for positive e. On valid lists this means
+length one. Retain List since 1 has second projection 0 but codes no list.
 
 \Heading{A family to follow through the reduction}
 
@@ -400,8 +403,7 @@ d + 1. One missing input must suffice for divergence.
 % Page 7
 \begin{PaperPage}{Theorem 1 / computation}{From search to strong normalization}
 
-Fix b. Use the Church terms Z = λf x.x, U = λn f x.f (n f x), N(0) = Z and N(i+1) = U N(i). We
-need a closed M with
+Fix b. Use the Church terms Z = λf x.x, U = λn f x.f (n f x), N(0) = Z and N(i+1) = U N(i). The search lemma gives a closed M with
 
 \Result[12.7]{%
   \MathLine{M\,N(p)\,N(n)\in\mathrm{SN}\quad\Longleftrightarrow\quad\exists k,\ b(L(p,n),k)=0.}%
@@ -429,13 +431,16 @@ success and s s x (U y) otherwise. The unchosen continuation normalizes even on 
 recursive body has variable head r and normalizing arguments. The actual s is supplied only
 after selection.
 
-Reversing these steps preserves strong normalization. For a head redex with trailing arguments,
-assume the whole contractum and the redex argument normalize. Reductions inside the body,
-argument or trailing terms cannot continue forever, and any later head contraction leads to a
-reduct of the original contractum. See companion p. 34. First take s to be a variable and both
-inputs Z. Either endpoint normalizes, proving F itself normalizes as a subterm. Now take s = F.
-A witness permits reversal of finitely many rounds from I. With no witness, each failed round
-takes at least one step to the next.
+Each head step with trailing arguments reverses safely if the contracted argument and
+whole contractum are in SN. Give both ordinary typings by p. 2, merge their contexts and
+apply inverse substitution, keeping the trailing applications. Soundness gives SN for the
+source, including every reduction in erased arguments and under λ.
+
+First use a variable s and both inputs Z. Either endpoint is in SN, so reversal gives SN
+for F as a subterm. Now use \(s=F\). With a witness, reverse the rounds from I at the first
+success. Without one, concatenate the nonempty failing rounds. The initial steps from
+\(M\,N(p)\,N(n)\) are reversible too. They contract on representatives, including
+\(Q\,N(p)\,N(n)\), which represents L(p,n).
 
 \Heading{Translation to two combinators}
 
@@ -530,21 +535,24 @@ fails. Hence safety implies success for every n.
 % Page 9
 \begin{PaperPage}{Theorem 1 / sufficiency}{How to cover unintended typings}
 
-\Lead{Suppose every t Vₙ strongly normalizes. We must cover every typable term, including ones
-unrelated to the calls on page 8. The key is to keep all ordinary types of each subtree at
-once.}
+\Heading{Soundness lemma / The list on page 8}
+
+For every finite context Γ, term m and type A, including terms unrelated to the intended calls,
+
+\Result[12.5]{%
+  \MathLine{\big(\forall n,\ t\,V_n\in\mathrm{SN}\big)\ \land\
+      \Gamma\vdash_{E_b(p)}m:A\quad\Longrightarrow\quad m\in\mathrm{SN}.}%
+}
 
 \Heading{Requests at an atom}
 
-Paint a type by replacing all atoms by o. Assign each node atom the painted ordinary types of
-its subtree, called its requests. Give Dₙ = atom 16n+14 all such requests for Vₙ. Give X
-exactly the requests Dₙ → o. All these sets are inhabited by page 2, since subterms of strongly
-normalizing terms strongly normalize. Only the interpretation uses infinite sets.
+Replace every atom of an ordinary typing by o. Give each node atom all such result types of
+its subtree as requests. Give Dₙ = atom 16n+14 all such requests for Vₙ. Give X exactly the
+requests Dₙ → o. These sets are inhabited by p. 2, since each tree occurs in some t Vₙ.
 
-Write A ⊑ B for semantic refinement, defined below. It respects arrow variance, meets and
-distribution of a common arrow domain over meets of results. Every type refines o. A request
-atom i refines each of its requests. The essential converse is collection, for a nonempty
-request set and any finite prefix Δ of argument types.
+Write A ⊑ B for refinement. It respects arrow variance, meets and distribution of a common
+domain over meets of results. Every type refines o. A request atom i refines each request.
+Conversely for a nonempty request set and finite prefix Δ of argument types we have
 
 \Result[12.7]{%
   \MathLine{\text{If } H\sqsubseteq \Delta\to A\ \text{for every request }A\text{ of }i,\quad\text{then } H\sqsubseteq\Delta\to i.}%
@@ -630,7 +638,7 @@ The lower line follows from U₀ Vₙ = Vₙ₊₁ and the requests of X. Contra
 under Y,X give C ⊑ Y → X → X. Each printed equation now holds in both directions since A ⊑ B
 implies A and A ∩ B refine each other.
 
-\Heading{Substitution lemma / proof on p. 17}
+\Heading{Substitution lemma / proof on p. 18}
 
 For columns Γ,T of contexts and types write Γᵢ for the column of declarations at i. Then
 
@@ -688,9 +696,16 @@ gives exactly the same judgment under E. Thus safety of E implies safety of [P(E
 \Heading{Recover either child}
 
 Work under [P(E)] in one context assigning type A to the variable indexed by its code,
-using any total decoding elsewhere. Restrict a final derivation to a finite prefix covering the free
-indices. Indeed, agreement there suffices by induction on typing, extending both contexts by
-the same domain under λ. Variables now supply any unused inputs.
+using any total decoding elsewhere. Different types have distinct codes by injectivity
+of pairing. This common context supplies every unused input. No reindexing of a given
+open term is needed. Under a binder shift all free indices by the injection \(i\mapsto i+1\)
+and use 0 for the new variable.
+
+In a final finite term take a prefix up to its largest free index, or the empty prefix for
+a closed term. Restriction preserves its typing. Induct on that derivation with any context
+agreeing at those indices. Lookup uses agreement, both children use its restrictions, and
+under λ prepend the same domain, so agreement holds at 0 and all shifted free indices.
+The other rules keep the subject. Thus finite-context safety applies to our witnesses.
 
 Say a pair \(a=b\) admits a move if each \(m:a\) has some \(w:b\) reducing to m.
 P(E) admits a move by conversion, with zero steps. Suppose a combination admits a move.
@@ -739,7 +754,14 @@ apply the move to the witness at A, project B from \(A\cap B\), and concatenate 
   \MathLine{m\Downarrow A,\quad(A\le B)\in E\quad\Longrightarrow\quad m\Downarrow B}%
 }
 
-There is no step inferring a typing of a reduct or pairing two different witnesses.
+These rules never infer a typing of a reduct or pair different witnesses. For the isolated
+list \(C(t,i)\) of rows of a single S,K tree t starting at i, companion pp. 21–26 and 47 give
+
+\Result[12.2]{%
+  \MathLine{[P(C(t,i))]\text{ safe}\quad\Longleftrightarrow\quad t\in\mathrm{SN}.}%
+}
+
+We prove the needed extension directly. No reflection claim for arbitrary lists is used.
 
 \Heading{Recover all calls}
 
@@ -766,15 +788,16 @@ gives an unsafe singleton, whereas p = 0 gives a safe one with no uniform bound 
 
 For a program p on its own code let \(h(p,j)\) test acceptance within j steps, by bounded
 simulation. Nonacceptance is Π⁰₂ by requiring failure of h at n and ignoring k. Acceptance
-is Π⁰₂ by requiring success at k and ignoring n. A safety recognizer after the first printer,
-or an unsafety recognizer after the second, would therefore accept exactly the programs
-that do not accept themselves. Running that composite on its own code is contradictory.
+is Π⁰₂ by requiring success at k and ignoring n. A safety recognizer after the nonacceptance printer
+would accept exactly non-self-accepting programs. An unsafety recognizer after the
+acceptance printer would do the same. Running that composite on its own code is contradictory.
 Both printers stay within the promise. Companion p. 48 gives a separate direct diagonal
 argument formalized for unsafety.
 
 \begin{Notes}
 \Refs{Proof}{%
   \Lean{formal/FrontierResearch/OneEquation/Tree.lean}{Reaches.apply}{16}{Application}%
+  \Lean{formal/FrontierResearch/OneEquation/Tree.lean}{strong_iff}{53}{One tree}%
   \Lean{formal/FrontierResearch/OneEquation/Calls.lean}{all_calls}{31}{All calls}%
   \Lean{formal/FrontierResearch/OneEquation/Code.lean}{printer}{21}{Printer}%
   \Lean{formal/FrontierResearch/OneEquation/Degree.lean}{reduction}{58}{Valid outputs}%
@@ -987,15 +1010,15 @@ strong normalization transfers in both directions.
 
 \Heading{Exact tests for page 9}
 
-A row r is a sequence of bits starting at 0. Columns of values and regions of rows depend on
+A row r is a bit stream indexed from 0. Columns of values and regions of rows depend on
 a bounded initial segment. Types stand for constant columns. Use the requests of p. 9 and
 none at other atoms. Write \(A\triangleright B\) for zero or more outer meet projections.
 Say Pick(A,B) if \(A\triangleright B\), or B is an arrow and \(A\triangleright i\) for an
 atom i with a request T satisfying \(T\triangleright B\).
 
-Within each block of 16, mark the pairs (1,2), (3,4), (5,6), (7,8). Schedule every four-tuple
+In each block of 16 atoms mark offsets (1,2), (3,4), (5,6), (7,8). Schedule every four-tuple
 of types of level below 3 infinitely often. For example at depth \(d=L(v,k)\) use the tuple
-coded by v, defaulting to four copies of o on invalid data. Give each pair j in each block
+coded by v using nested pairs, defaulting to o on invalid entries. Give each pair j in each block
 its corresponding entry \(J(d,j)\). Write \(j_b\) for its member at bit b.
 
 A view of F with children G,H has a witness column Z. Require Pick(F(r),Z(r)) in each row.
@@ -1008,19 +1031,26 @@ Writing \(B=G(r)\to H(r)\), require also one of
 }
 
 Take \(\mathcal P(F)\) to be SN intersected with all \(\mathcal P(G)\Rightarrow\mathcal P(H)\)
-for these views. The descent on p. 9 uses height zero at atoms, maximum at meets and one plus
-maximum at arrows. Hence these are candidates by p. 2. A column of literal arrows has exactly
+for these views. Take height zero at atoms, maximum at meets and one plus
+maximum at arrows. Each arrow child drops in level after a lookup or drops in height
+without raising level after projections alone. Apply p. 9 to finite ranges. Hence these are candidates by p. 2. A column of literal arrows has exactly
 its displayed children.
 
 \Heading{Local changes of type}
 
-A change on U from A to B means that membership persists on replacing A throughout U by B,
-with any column outside U. Write \(A\sqsubseteq B\) when this works on every region.
-Changes compose and join on disjoint regions. Projection works because every target Pick
-works in the source. A target meet requires membership for every split of U between its two
-components. Indeed a view picks an arrow or a mark and must have gone through a component.
-Choose a supplying side from the finitely many triples of components and picks. That split
-has the very same view. Any one split gives SN. This proves the meet law.
+Write F[U,A] for F overwritten by column A on region U. Define
+
+\Result[11.8]{%
+  \MathLine{A\sqsubseteq_U B\iff\forall F,\ \mathcal P(F[U,A])\subseteq\mathcal P(F[U,B]),
+    \qquad A\sqsubseteq B\iff\forall U,\ A\sqsubseteq_U B.}%
+}
+
+Changes compose and join on disjoint pieces by successive overwrites. When regions overlap,
+partition by their truth values first. Projection preserves every target Pick. Membership
+with a meet on U follows from membership with every split of U between its two components.
+A view picks an arrow or a mark, hence passes through one component. Choose the left side
+where it supplies that pick, the right elsewhere. This is a region by the common prefix
+bound of both components and Z. The identical view now applies. Any split supplies SN.
 
 For a change of arrows, a target view uses the literal arrow on U. Replace it by the source
 arrow, keeping all outside choices. No outside mark test crosses U. Transfer the input
@@ -1046,69 +1076,141 @@ type is available at its atom since each request is painted or a literal arrow.
 \end{PaperPage}
 
 % Page 17
-\begin{PaperPage}{Appendix B / all typings}{Restoring a common subject}
+\begin{PaperPage}{Appendix B / all typings}{Collecting and specializing requests}
 
-\Heading{Collection under an arrow prefix}
+\Heading{Collection lemma}
 
-Write \(\Delta W=A_1\to\cdots\to A_k\to W\). Suppose m belongs with \(\Delta W\) on U
-for every column W of requests of i there, with fixed surroundings. Restore \(\Delta i\)
-by induction on k, allowing arbitrary terms and surroundings. One constant choice gives SN.
-At zero, every selected value on U in a target view is an arrow supplied by a request.
-Choose one supplier per selected value. This is a column and the same view works at that
-choice. For positive k the view consumes the first domain literally on U. Replace the
-remaining result by each request choice, retaining the outside selection. Mark tests outside
-cannot cross the literal arrow. Apply each view to the same renamed m and input. Induction
-restores the result. The partition argument of p. 9 supplies the premise, proving collection.
+Let \(R(i)\ne\varnothing\) be the requests of i. Write \(\Delta W=A_1\to\cdots\to A_k\to W\).
+Fix a region U. For every surrounding column F and term m we have
 
-\Heading{Specializing both polarities}
+\Result[11.6]{%
+  \MathLine{\big(\forall W,\ (\forall r\in U,\ W(r)\in R(i))\Rightarrow
+   m\in\mathcal P(F[U,\Delta W])\big)\ \Longrightarrow\
+   m\in\mathcal P(F[U,\Delta i]).}%
+}
 
-Consider all rows with one fixed prefix of length d. There \(j_{r(d)}\) may change to
-\(J(d,j)\). A view over the scheduled type must pick an arrow there, by level. Replace its
-selection by those marks to realize exactly the same test. Outside matches avoid the region.
-Conversely a selection on the marks must take the marks themselves. Any matching prefix
-meeting this region has depth d. Otherwise flip the later bit at a common row, keeping
-both prefixes. The required bits can no longer agree. Hence the whole prefix and pair are
-forced. Replace the marks by the corresponding arrows from the scheduled type.
-This works also from a meet of two scheduled entries to the meet of their marks. The same
-bit argument forces the match to use a single pair throughout, even when the source
-of the choice has two components.
+Induct on k. A constant request supplies SN. At zero, each pick of a target view on U
+must be an arrow supplied by a request since i is unmarked. Choose one supplier per
+distinct selected value. This makes W a column bounded by the prefix bounds of U and Z.
+Use any request elsewhere. The very same Z witnesses the same test at that choice.
 
-For any region take a later scheduled depth, split into these prefix regions, and project
-the two printed copies according to bit d. Apply the changes just proved through arrows,
-reversing direction at domains. The two-pair case supplies exactly the domain meet of S.
-Join the regions. This proves specialization on p. 10.
+For positive k the view on U consumes the first domain literally. Replace the remaining
+result by the corresponding tail ending at W for each choice. No outside mark test can
+cross an arrow, so these are views with unchanged input column. Apply them all to the
+same renamed m and the same input. Induction restores the result column. The partition
+on p. 9 supplies the premise.
 
-\Heading{Restoring the last typing rules}
+\Heading{Specialization lemma}
 
-Fix the substituted subject. At each row let S be the possible results of the last syntax
-rule with full typing premises. A target on U is restorable if membership for every column
-chosen from S there implies membership for that target, in arbitrary surroundings.
-Restorations join on disjoint pieces. Hold any choices on the second piece fixed while
-restoring the first, then restore the second with the first already fixed.
+On a region U fixing exactly the first d bits, write \(a^*(r)=j_{r(d)}\) and
+\(A=J(d,j)\), similarly for another pair \(b^*,B\). Then
 
-On each constant context and target piece, S is constant. Induct on the final rules for
-every subregion. A seed uses a constant choice. Projection and conversion use refinement.
-For pairing, join the inductions on the parts of each possible split, then use the meet law.
-Join all pieces. Thus p. 10 need only handle syntax results. For λ first test on a fresh
-variable to normalize the body, then reverse the root step as on p. 2.
+\Result[11.9]{%
+  \MathLine{a^*\sqsubseteq_U A,\qquad A\sqsubseteq_U a^*,\qquad
+          A\cap B\sqsubseteq_U a^*\cap b^*.}%
+}
+
+For the first change a target view on A must select arrows by level. Replace them by the
+marks on U to realize the same test. Outside matches avoid U. In reverse, even in the
+two-pair case, a selection on U must take marks with bit r(d). A matching prefix meeting U
+has depth d. Otherwise flip the later bit in a common row. Both shorter prefixes persist,
+but the required bits now disagree. At equal depth the matching region is U itself and
+the pair is fixed. Replace the marks there by the same tested arrows, supplied by the
+scheduled entry via projection. No outside match crosses U.
+
+\Heading{Example / The composition row}
+
+Choose d beyond a given region bound scheduling \(D_n,D_{n+1},o,o\). Split into whole
+d-prefix pieces. On each project the two copies of C according to bit d. This gives
+\((a^*\to b^*)\to(b^*\to c^*)\to a^*\to c^*\). Change the first two inputs in reverse
+and the result forward to the scheduled entries. Join the pieces to get the first line
+on p. 10. The same procedure works for K and S, using the third change for the domain meet
+of S.
 
 \begin{Notes}
-\Refs{Changes}{%
-  \Lean{formal/FrontierResearch/Fan/Requests.lean}{restore}{81}{Collection}%
+\Refs{Collection}{%
+  \Lean{formal/FrontierResearch/Fan/Requests.lean}{restore}{81}{Restore}%
+  \Lean{formal/FrontierResearch/Fan/Requests.lean}{Leq.collect}{137}{Collect}%
+  \Lean{formal/FrontierResearch/Fan/Marks.lean}{read_job}{13}{Read}%
   \Lean{formal/FrontierResearch/Fan/Marks.lean}{give_two}{82}{Two pairs}%
+}
+\Refs{Instances}{%
+  \Lean{formal/FrontierResearch/Fan/Marks.lean}{specialize_pair}{100}{Copy}%
+  \Lean{formal/FrontierResearch/Fan/Closure.lean}{instance_at}{8}{Composition}%
   \Lean{formal/FrontierResearch/Fan/Schedule.lean}{leaf_s}{45}{S}%
   \Lean{formal/FrontierResearch/Fan/Schedule.lean}{leaf_k}{59}{K}%
 }
-\Refs{Typing}{%
+\end{Notes}
+\end{PaperPage}
+
+% Page 18
+\begin{PaperPage}{Appendix B / all typings}{From rows to one substitution}
+
+\Heading{Restoration lemma}
+
+Fix a subject v. Let S(r) be a set of seed types in each row. Say T is restorable on U when,
+for every surrounding column F, the following implication holds. W ranges over columns.
+
+\Result[11.6]{%
+  \MathLine{\big(\forall W,\ (\forall r\in U,\ W(r)\in S(r))\ \Rightarrow\
+    v\in\mathcal P(F[U,W])\big)\quad\Longrightarrow\quad v\in\mathcal P(F[U,T]).}%
+}
+
+If S and T depend on a bounded prefix and each T(r) follows from S(r) by meets, projections
+and conversions, T is restorable on all rows. Assume mutual refinement for each equation.
+This extends to the congruence by induction, using both directions at arrow domains.
+
+First, restoration joins on disjoint regions U and V. Under the premise on their union
+we have membership with arbitrary allowed W on U and Z on V. Fix Z. Restore on U with
+surroundings \(F[V,Z]\). This gives membership with the target on U for every Z. Now restore
+on V, leaving that target fixed. Overwriting disjoint regions commutes. Iterate over a
+finite partition, including the empty region where the assertion is immediate.
+
+Split into pieces of constant S,T. On each, induct on one derivation of T from S, proving
+restoration on every subregion. For a seed use a constant choice. For conversion or projection
+restore the premise and apply refinement. For pairing split the subregion arbitrarily,
+restore one child on each part and join. The meet lemma on p. 16 now applies. This proves
+restoration without assuming that two independent witnesses have the same syntax.
+
+\Heading{Substitution lemma}
+
+Under the same equation hypothesis, for context and type columns Γ,T and one substitution σ,
+
+\Result[11.5]{%
+  \MathLine{\big(\forall r,\ \Gamma(r)\vdash_E m:T(r)\big)\ \land\
+    \big(\forall i,\ \sigma(i)\in\mathcal P(\Gamma_i)\big)
+   \quad\Longrightarrow\quad m\sigma\in\mathcal P(T).}%
+}
+
+Induct on m. Take S(r) to consist of all results of a last syntax rule for m in Γ(r),
+allowing full typing premises. It depends only on Γ(r). The final rules derive T(r)
+from S(r). By restoration with \(v=m\sigma\), it suffices to treat every seed column W.
+
+Lookup is immediate. At application choose a witnessing domain per distinct pair (Γ,W).
+These form one column. Use both inductions and literal arrow application. For λ write
+\(W=A\to B\). Given any renaming ρ and \(u\in\mathcal P(A)\), extend \(\rho\sigma\) by u.
+Renaming closure and body induction put the substituted body in \(\mathcal P(B)\).
+First use the shift and a fresh variable to normalize the body. For arbitrary ρ,u the root
+reduct is exactly the substituted body by composition. Reverse the step by the candidate
+argument of p. 2. This proves the required arrow.
+
+\begin{Notes}
+\Refs{Restoring}{%
   \Lean{formal/FrontierResearch/Cube/Lift.lean}{Force.join}{12}{Join}%
-  \Lean{formal/FrontierResearch/Fan/Sound.lean}{lift_final}{63}{Final rules}%
+  \Lean{formal/FrontierResearch/Fan/Sound.lean}{restore_rules}{52}{Last rules}%
+  \Lean{formal/FrontierResearch/Fan/Sound.lean}{lift_final}{63}{Restoration}%
+  \Lean{formal/FrontierResearch/Fan/Sound.lean}{Models.equal}{11}{Congruence}%
+}
+\Refs{Typing}{%
+  \Lean{formal/FrontierResearch/Fan/Sound.lean}{Matches.extend_env}{78}{Binders}%
+  \Lean{formal/FrontierResearch/Candidates.lean}{abstraction}{266}{Expansion}%
   \Lean{formal/FrontierResearch/Fan/Sound.lean}{fundamental}{83}{Substitution}%
   \Lean{formal/FrontierResearch/Fan/Sound.lean}{Models.safe}{88}{Safety}%
 }
 \end{Notes}
 \end{PaperPage}
 
-% Page 18
+% Page 19
 \begin{PaperPage}{Discussion}{Scope, related work and verification}
 
 \Heading{Computability convention}
@@ -1143,7 +1245,8 @@ illustrates the gap even for a term with a short path to normal form.
 
 \Heading{What has been checked}
 
-Lean 4.33.1 checks the three theorems, the promised unsafety obstruction and the examples.
+Lean 4.33.1 checks the three theorems for the formal definitions, including the promise,
+the register convention and the controls.
 The short self-application argument on p. 12 is a paper corollary. The companion gives the
 direct machine proof on p. 48. We assume no equalities between meets beyond the chosen
 congruence. Neither our separation nor the reduction settles a different base equality.
@@ -1169,7 +1272,7 @@ writing and internal review. We claim neither priority nor external peer review.
 \end{Notes}
 \end{PaperPage}
 
-% Page 19
+% Page 20
 \begin{PaperPage}{References}{Selected references}
 
 \Heading{The question and ordinary typing}
@@ -1193,7 +1296,7 @@ Mathematical Structures in Computer Science 13(1), 5–13, 2003.
 
 [5] O. Bournez. \emph{Foundations of Computer Science: Logic, Models, and Computations}.
 École Polytechnique, 11 July 2025 version. Theorem 8.9, pp. 124–126, gives background for
-the machine comparison on p. 18.
+the machine comparison on p. 19.
 
 [6] S. van Bakel. \emph{Type Systems for Programming Languages}. Imperial College London,
 lecture notes, 2001, revised 2022. Definitions 1.24–1.25 give the untyped pair and
