@@ -7,7 +7,7 @@
 \RequirePackage[a4paper,left=49bp,right=49bp,top=32bp,bottom=26bp]{geometry}
 \RequirePackage[unicode,bookmarksopen=true,bookmarksnumbered=false]{hyperref}
 
-\setmainfont{DejaVuSerif.ttf}[BoldFont=DejaVuSerif-Bold.ttf,Ligatures=NoCommon]
+\setmainfont{DejaVuSerif.ttf}[BoldFont=DejaVuSerif-Bold.ttf,ItalicFont=DejaVuSerif-Italic.ttf,Ligatures=NoCommon]
 \setsansfont{DejaVuSans.ttf}[BoldFont=DejaVuSans-Bold.ttf,Ligatures=NoCommon]
 \definecolor{Ink}{HTML}{172943}
 \definecolor{Sea}{HTML}{006960}
@@ -23,7 +23,7 @@
 \newcommand{\PaperTitle}[2]{%
   \hypersetup{pdftitle={#1}}%
   \def\PaperTotal{#2}%
-  \ifnum#2=11 \def\BodyStyle{\Size{11}{15.5}}\else\def\BodyStyle{\Size{10.75}{14.7}}\fi}
+  \ifnum#2<30 \def\BodyStyle{\Size{11}{15.5}}\else\def\BodyStyle{\Size{10.75}{14.7}}\fi}
 \newcommand{\Divider}{\nointerlineskip{\color{Faint}\hrule height .65bp}\nointerlineskip}
 
 % Natural paragraphs inside fixed page boundaries preserve the companion's page references.
@@ -54,7 +54,7 @@
 
 % The proof revision is immutable. Each Lean link names its file, declaration,
 % source line and display label. The build checks the first three against the checkout.
-\newcommand{\ProofRevision}{f856bce7494740226835a12891c0174136a15f11}
+\newcommand{\ProofRevision}{47b350d482f499d27d9d6abe51e9d43ae28f4d04}
 \newcommand{\Lean}[4]{%
   \href{https://github.com/mhenglein/TLCA-11-intersection-type-normalization/blob/\ProofRevision/#1\#L#3}{#4}\hskip 13bp}
 \newcommand{\External}[2]{\href{#1}{#2}\hskip 13bp}

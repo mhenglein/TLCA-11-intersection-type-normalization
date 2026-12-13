@@ -2,12 +2,12 @@
   <div>
     <div class="overline">Intersection types · Problem 11</div>
     <h1>Which equations preserve normalization?</h1>
-    <p class="intro">A term can finish in three steps and still run forever. Safety requires <em>every</em> reduction to finish, including steps inside an argument that can be discarded.</p>
-    <div class="actions"><a class="button" href="tlca11.pdf">Read the paper <span>11 pp.</span></a><a href="tlca11-safety.pdf">Technical companion</a></div>
+    <p class="intro">Safety is Π⁰₂-complete even for one equation. No program can recognize exactly the unsafe equations, even when the input is guaranteed to be valid.</p>
+    <div class="actions"><a class="button" href="tlca11.pdf">Read the paper <span>20 pp.</span></a><a href="tlca11-safety.pdf">Technical companion</a></div>
   </div>
   <figure>
     <img src="paths.svg" alt="The same term reaches W B′. It can discard its argument and return I, or reduce the argument to a loop." width="560" height="340">
-    <figcaption>One initial redex, two reduction paths. <a href="tlca11.pdf#page=3">See the construction</a>.</figcaption>
+    <figcaption>One term can finish in three steps or run forever. <a href="tlca11.pdf#page=3">See the construction</a>.</figcaption>
   </figure>
 </section>
 <section class="results" aria-label="Results">
@@ -23,17 +23,18 @@
     <h2>Can an algorithm decide?</h2>
     <p>No. Safety is Π⁰₂-complete. One equation can ask whether a program succeeds on every natural number. The terms supply the inputs.</p>
     <p>Even for <a href="tlca11-safety.pdf#page=46">a single equation</a>, no program can recognize exactly the safe inputs or exactly the unsafe ones. See <a href="{{repo}}/issues/86">issue 86</a>.</p>
-    <a class="textlink" href="proofs.html#FrontierResearch.Total.pi_two_complete">Inspect the complexity theorem →</a>
+    <a class="textlink" href="proofs.html#FrontierResearch.OneEquation.pi_two_complete">Inspect the complexity theorem →</a>
   </article>
 </section>
 <section class="guide">
-  <div><div class="overline">Reading guide</div><h2>Follow the argument</h2><p>Start with the short paper. The companion gives the detailed lemmas, examples and earlier proofs.</p><p><a href="tlca11-latex.zip">Download LaTeX sources</a> · <a href="{{source}}paper/README.md#rebuild">Build instructions</a></p></div>
+  <div><div class="overline">Reading guide</div><h2>Follow the argument</h2><p>Start with the main paper. The companion gives the detailed lemmas, examples and earlier proofs.</p><p><a href="tlca11-latex.zip">Download LaTeX sources</a> · <a href="{{source}}paper/README.md#rebuild">Build instructions</a></p></div>
   <ol>
     <li><a href="tlca11.pdf#page=3">The three-step witness and the table test <span>Paper · 3–4</span></a></li>
     <li><a href="tlca11.pdf#page=5">Why the printed pair is safe <span>Paper · 5</span></a></li>
     <li><a href="tlca11.pdf#page=6">A finite list that tests every input <span>Paper · 6–10</span></a></li>
     <li><a href="tlca11-safety.pdf#page=39">Why all other typed terms terminate <span>Companion · 39–44</span></a></li>
     <li><a href="tlca11-safety.pdf#page=46">Why one equation suffices <span>Companion · 46–49</span></a></li>
+    <li><a href="tlca11.pdf#page=13">A safe equation with no candidate model <span>Paper · 13–14</span></a></li>
     <li><a href="{{source}}docs/results.md">Results and counterexamples <span>Catalogue ↗</span></a></li>
   </ol>
 </section>
