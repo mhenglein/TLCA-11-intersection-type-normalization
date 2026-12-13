@@ -3036,11 +3036,13 @@ Or select the second and apply to r. Each choice restores the corresponding inpu
   \MathLine{w\,r:y'\quad\longrightarrow^* d\,r\to r\,m\,u\to(\lambda b.b)\,u\to u}%
 }
 
-For example, combine \(x=a\) with \(x=b\). Now \(L=R\). Both selectors have that type, yet
-one projection gives the result type a and the other b. We never need to tell domains apart.
+For example, combine \(x=a\) with \(x=b\) in a single step. Now \(L=R=x\to x\to x\).
+Use a second copy of m for u. Both selectors have the same type, yet one projection gives
+a term of type a and the other one of type b. Both results reduce to m. We never need to
+tell domains apart.
 
 \begin{Notes}
-\Refs{Construction}{%
+\Refs{Fold}{%
   \Lean{formal/FrontierResearch/OneEquation/Pack.lean}{combine}{9}{Combine}%
   \Lean{formal/FrontierResearch/OneEquation/Pack.lean}{pack}{12}{List}%
   \Lean{formal/FrontierResearch/OneEquation/Pack.lean}{follows}{16}{Congruence}%
@@ -3083,7 +3085,7 @@ Write \(m\Downarrow a\) when some \(n:a\) reduces in zero or more steps to m. Th
 actual typing suffices. Two further rules hold, writing \(a\le b\) for \(a=a\cap b\).
 
 \Result[12]{%
-  \MathLine{f\Downarrow a\to b,\quad u\Downarrow a\quad\Longrightarrow\quad f\,u\Downarrow b}
+  \MathLine{f\Downarrow (a\to b),\quad u\Downarrow a\quad\Longrightarrow\quad f\,u\Downarrow b}
   \MathLine{m\Downarrow a,\quad (a\le b)\in E\quad\Longrightarrow\quad m\Downarrow b}%
 }
 
@@ -3093,11 +3095,17 @@ reduct. Nor can we simply intersect types obtained with different witnesses.
 
 \Heading{An exact equivalence for the trees of page 21}
 
-For every subtree whose rows occur in E, its term reaches its root type in this sense. At S
-or K give the very same leaf both ordinary types, intersect them, then use its row. At an
-application use the function child's row of conversion supplied by the parent, then apply the
-first rule to the argument child. So safety of [P(E)] forces the tree term to normalize
-strongly. For the tree list alone, pages 21–26 give the converse together with page 46.
+Let C(t,i) be the list for tree t starting at i. If every row occurs in E, we get
+\(t\Downarrow A_i\) for its root type. At S or K give the very same leaf both ordinary types,
+intersect them, then use its row. At a parent with child types \(A_j,A_k\), use the row
+\(A_j\le(A_k\to A_i)\) on the function witness, then apply it to the argument witness.
+
+For example, C(K K,0) starts with \(A_1\le(A_2\to A_0)\), followed by the two K rows.
+To move a leaf through the tail of the list, pair the tail input with a variable of type
+\(A_1\) at the outermost step. We need no prior construction of the first K at that type.
+
+So safety of [P(E)] forces t to normalize strongly. For E = C(t,i), pages 21–26 give the
+converse together with page 46.
 
 \Formula[12]{%
   \Line{[P(C(t,i))] safe\qquad ⇔\qquad t strongly normalizing\qquad ⇔\qquad C(t,i) safe}%
@@ -3129,8 +3137,7 @@ list is unsafe. We impose no condition on its behavior on any other number.}
 
 \Heading{The printer always gives R a genuine singleton}
 
-Let C(t,i) denote the list for tree t starting at i. There is a total primitive recursive f
-taking the code of E to the code of [P(E)]. Indeed, a list has length at most its code since
+There is a total primitive recursive f taking the code of E to the code of [P(E)]. Indeed, a list has length at most its code since
 each tail has smaller code. Reverse the list by a bounded traversal. Start with the pair of
 codes for atom 0. For each entry combine it with the accumulator. Read the two source types,
 form L and R by the arrow constructor, then make the two rows using arrow and intersection.
@@ -3152,16 +3159,18 @@ for Q to a tree t, and only now take \(n=h(t)\). Pages 27–31 and 47 give
   \Line{Q accepts n\quad ⇔\quad R accepts f(F(n))\quad ⇔\quad Q does not accept n.}%
 }
 
-Thus even a program that accepts only unsafe singletons on the promised inputs must miss an
-unsafe one from this family. This existence proof need not compute a missed input.
+Indeed, Q accepts n exactly when its translated search on that numeral normalizes strongly.
+That is exactly when the singleton is safe. By assumption R accepts its code exactly when it
+is unsafe. Thus every program that avoids false positives on the promised inputs must miss an
+unsafe singleton from this family. The argument supplies no particular missed input.
 
-\Heading{Two checks on full reduction}
+\Heading{Tests of full reduction}
 
 Write \(I=S\,K\,K\) and \(D=S\,I\,I\). The 13 rows for \(I\,(I\,K)\) yield a safe
 singleton. The 27 rows for \(D\,D\) yield an unsafe one since D reduces to \(\lambda x.x\,x\).
 Even \(K\,K\,(D\,D)\) yields an unsafe singleton. It reduces to K in two steps, but we can
-loop forever in its last argument. Conversely the two identical leaves in \(S\,S\) are safe
-by an ordinary typing and page 47.
+loop forever in its last argument. Conversely the equation from \(S\,S\) is safe despite the
+repeated leaf, by an ordinary typing and page 47.
 
 \begin{Notes}
 \Refs{Code}{%
@@ -3235,6 +3244,7 @@ the register convention of page 35.
 \Refs{Scope}{%
   \Lean{formal/FrontierResearch/OneEquation/Degree.lean}{pi_two_complete}{69}{Completeness}%
   \Lean{formal/FrontierResearch/OneEquation/Degree.lean}{register_complete}{77}{Registers}%
+  \Lean{formal/FrontierResearch/Total/Examples.lean}{unbounded}{20}{No bound}%
   \Lean{formal/FrontierResearch/OneEquation/Examples.lean}{trial_controls}{26}{Example}%
   \Lean{formal/FrontierResearch/OneEquation/Examples.lean}{syntax_controls}{11}{Invalid codes}%
 }

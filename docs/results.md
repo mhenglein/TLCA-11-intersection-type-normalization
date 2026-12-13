@@ -4,7 +4,7 @@
 
 ## What an algorithm can recognize
 
-No program recognizes exactly the safe finite lists. No program recognizes exactly the unsafe ones either. A recognizer may run forever on negative inputs.
+No program recognizes exactly the safe finite lists. No program recognizes exactly the unsafe ones either. Both statements hold even for one equation. A recognizer may run forever on negative inputs.
 
 For example, take a program that needs two decrements to reach its accepting state. With one unit it gets stuck. With two it accepts. We can turn these same two runs into equations in two ways.
 
@@ -17,7 +17,9 @@ In the second construction a lambda term searches for a finite accepting run. If
 
 [A single equation](../research/claims/C015.md) already defeats every test based on reaching a finite cycle. [A stronger test](../research/claims/C016.md) catches this example by allowing a substitution instance inside a larger term. [It too must miss some unsafe lists](../research/claims/C023.md).
 
-**Open question.** Can a program [recognize unsafe singletons](../research/questions/Q021.md)? One [restricted family](../research/claims/C013.md) has a complete Π⁰₁ safety problem.
+**One equation suffices.** [Two projections](../research/claims/C028.md) combine the tree list into one equation. All typings still transfer back to the list. In the other direction we only need a typed term that reduces to the tree. This answers [issue 86](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/86) and preserves [the full classification](../research/claims/C030.md). See [pp. 46–49](../output/pdf/tlca11-safety.pdf#page=46) and the [review](../reviews/2026-12-13-single.md). On a [restricted family](../research/claims/C013.md) there is still an exact test for failure.
+
+The [candidate-model question](../research/questions/Q004.md) remains open.
 
 [Issue 7](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/7) · [Issue 52](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/52) · [Decision review](../reviews/2026-12-13-register.md) · [Tree review](../reviews/2026-12-13-columns.md) · [Recognition review](../reviews/2026-12-13-recognition.md) · [Recognition receipt](../results/recognition-check.json)
 
@@ -53,6 +55,9 @@ The tables still encode normal forms. [Even one match](../research/claims/C007.m
 | One fixed list tests all numerical inputs | [Repeated composition](../research/claims/C024.md) | [all_iff](../formal/FrontierResearch/Total/Hardness.lean) |
 | Unsafety cannot be recognized in general | [Search and diagonal](../research/claims/C022.md) | [no_unsafe_recognizer](../formal/FrontierResearch/SNDiag/Conflict.lean) |
 | Closed terms to paired equations | [Bracket abstraction](../research/claims/C021.md) | [reduction](../formal/FrontierResearch/Bracket/Transfer.lean) |
+| One equation preserves the tree test | [Two selectors](../research/claims/C028.md) | [strong_iff](../formal/FrontierResearch/OneEquation/Tree.lean) |
+| Unsafety cannot be recognized on singletons | [Promise and diagonal](../research/claims/C029.md) | [no_unsafe_singleton_recognizer](../formal/FrontierResearch/OneEquation/Conflict.lean) |
+| Safety is Π⁰₂-complete on singletons | [All calls](../research/claims/C030.md) | [reduction and register_complete](../formal/FrontierResearch/OneEquation/Degree.lean) |
 | Safety cannot be recognized on singletons | [Direct diagonal](../research/claims/C012.md) | [no_singleton_recognizer](../formal/FrontierResearch/Counter/Diagonal.lean) |
 | Register simulation | [Control, guard and units](../research/claims/C011.md) | [safe_iff](../formal/FrontierResearch/Counter/Equivalence.lean) |
 | Exact degree of the covered family | [Recover a table](../research/claims/C013.md) | [universal and hard](../formal/FrontierResearch/Degree/Boundary.lean) |
