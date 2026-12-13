@@ -9,10 +9,10 @@ version="$("$bin/lean" --version)"
 echo "$version"
 work="$(mktemp -d "${TMPDIR:-/tmp}/one-equation.XXXXXXXX")"
 trap 'rm -rf "$work"' EXIT
-mkdir -p "$work/OneRedex" "$work/FrontierResearch"/{Trace,Marker,Probe,Extract,SSTS,Counter,Degree,Period,Guarded,Loops,Drift,Copy,Uniform,SProbe,Cube}
+mkdir -p "$work/OneRedex" "$work/FrontierResearch"/{Trace,Marker,Probe,Extract,SSTS,Counter,Degree,Period,Guarded,Loops,Drift,Copy,Uniform,SProbe,Cube,Bracket,SNDiag,Suffix,Choices}
 cp OneRedex/{Terms,Rules,Guard,Controls,Depth,Certificates,Effective}.lean "$work/OneRedex/"
 cp ../formal/FrontierResearch/{Candidates,Contexts,Tables,Sound,Complete}.lean "$work/FrontierResearch/"
-for folder in Trace Marker Probe Extract SSTS Counter Degree Period Guarded Loops Drift Copy Uniform SProbe Cube; do
+for folder in Trace Marker Probe Extract SSTS Counter Degree Period Guarded Loops Drift Copy Uniform SProbe Cube Bracket SNDiag Suffix Choices; do
   cp "../formal/FrontierResearch/$folder/"*.lean "$work/FrontierResearch/$folder/"
 done
 cd "$work"
@@ -34,7 +34,12 @@ for mod in OneRedex/{Terms,Rules,Guard,Controls,Depth,Certificates,Effective} \
     FrontierResearch/Copy/Identity FrontierResearch/Uniform/{Tests,Controls} \
     FrontierResearch/SProbe/{Source,Target,Tree} \
     FrontierResearch/Cube/{Rows,Tests,Meaning,Change,Order,Letters,Copies,Lift,Sound} \
-    FrontierResearch/Cube/{Jobs,Ordinary,Tree,Safety,Controls}; do
+    FrontierResearch/Cube/{Jobs,Ordinary,Tree,Safety,Controls} \
+    FrontierResearch/Bracket/{Language,Reduction,Typing,Transfer} \
+    FrontierResearch/SNDiag/{Head,Numeral,Pair,Primitive,Choice,Search,Accept} \
+    FrontierResearch/Suffix/{Fixed,Iteration,Code} \
+    FrontierResearch/Choices/{Run,Storage,Test} \
+    FrontierResearch/SNDiag/{Family,Conflict}; do
   "$bin/lean" -DwarningAsError=true -o "$mod.olean" "$mod.lean"
 done
 cat > ReductionAudit.lean <<'LEAN'
@@ -50,10 +55,12 @@ import FrontierResearch.Copy.Identity
 import FrontierResearch.Uniform.Controls
 import FrontierResearch.SProbe.Tree
 import FrontierResearch.Cube.Controls
+import FrontierResearch.SNDiag.Conflict
 LEAN
 pure=(SSTS.single Counter.singleton growM_not_strong Guarded.start_diverges Guarded.single_start Drift.parameter
       Copy.source Copy.fake_type Copy.cycle
-      SProbe.S_typed SProbe.id_failure SProbe.tree_failure SProbe.ordinary Cube.D_path)
+      SProbe.S_typed SProbe.id_failure SProbe.tree_failure SProbe.ordinary Cube.D_path
+      SNDiag.num_closed SNDiag.descent Choices.sound SNDiag.junction)
 prop=(growM_typed growM_unsafe Guarded.start_type Guarded.reverse_control
       Guarded.single_equation Guarded.transfer_typing Loops.controls
       Uniform.function_type Uniform.alias_type Uniform.alias_cycle
@@ -71,7 +78,13 @@ small=(Trace.accepted_unsafe Marker.Valid.safe Marker.transfer Probe.slot_typed 
        Uniform.joint Uniform.two Uniform.fundamental Uniform.valid_safe
        Uniform.safe Uniform.self_control Uniform.exact_pair
        SProbe.twice SProbe.S_passes SProbe.G_passes SProbe.all_tests
-       SProbe.obstruction SProbe.excluded SProbe.solved SProbe.separation)
+       SProbe.obstruction SProbe.excluded SProbe.solved SProbe.separation
+       Bracket.bind_width Bracket.closed Bracket.bind_steps Bracket.compile_steps
+       Bracket.bind_type Bracket.compiled Bracket.exact_sn Bracket.closed_iff
+       Bracket.preserves_application SNDiag.Hop.back SNDiag.call SNDiag.num_ok SNDiag.pair_ok
+       SNDiag.tick_ok SNDiag.represent SNDiag.choose_path SNDiag.entry_closed SNDiag.round_move
+       SNDiag.worker_sn SNDiag.witness SNDiag.stops SNDiag.search_iff SNDiag.at_two SNDiag.never
+       Suffix.count_up Suffix.move SNDiag.of_test)
 classical=(Probe.extract Probe.safe_iff_no_program Probe.split_safe SSTS.accepts_iff
            SSTS.reduction SSTS.reverse_correct SSTS.controls
            Counter.accepts_iff Counter.accept_table Counter.safe_iff
@@ -85,7 +98,13 @@ classical=(Probe.extract Probe.safe_iff_no_program Probe.split_safe SSTS.accepts
            Cube.realize_letter Cube.match_depth Cube.accept_meet Cube.Refines.dist Cube.specialize
            Cube.across Cube.simultaneous Cube.Sound.safe Cube.s_many Cube.k_many
            Cube.s_request Cube.k_request Cube.both_inputs Cube.Tree.realized Cube.Tree.safe_iff
-           Cube.nested_safe Cube.diverging_unsafe Cube.controls)
+           Cube.nested_safe Cube.diverging_unsafe Cube.controls
+           Bracket.reduction Bracket.controls Suffix.app_code Suffix.fixed Suffix.numeral
+           Suffix.printer Suffix.controls Choices.complete Choices.read_reg Choices.write_reg
+           Choices.select_code Choices.tick_code Choices.primitive Choices.exact_test
+           Choices.controls SNDiag.family_code SNDiag.family_safe SNDiag.exact_family
+           SNDiag.simulation SNDiag.reduction SNDiag.conflict SNDiag.no_tree_recognizer
+           SNDiag.no_unsafe_recognizer SNDiag.missed)
 for name in "${small[@]}" "${classical[@]}" "${pure[@]}" "${prop[@]}"; do
   echo "#check FrontierResearch.$name" >> ReductionAudit.lean
   echo "#print axioms FrontierResearch.$name" >> ReductionAudit.lean
@@ -108,4 +127,4 @@ for name in "${prop[@]}"; do
   check_axioms "$name" 'depends on axioms: [propext]'
 done
 "$bin/leanchecker" --fresh ReductionAudit
-echo "Decision proof PASS (126 exact axiom checks, fresh kernel replay)"
+echo "Decision proof PASS (181 exact axiom checks, fresh kernel replay)"

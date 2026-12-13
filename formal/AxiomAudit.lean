@@ -370,3 +370,113 @@ import FrontierResearch
 #print axioms FrontierResearch.Cube.diverging_unsafe
 #check FrontierResearch.Cube.controls
 #print axioms FrontierResearch.Cube.controls
+#check FrontierResearch.Bracket.bind_width
+#print axioms FrontierResearch.Bracket.bind_width
+#check FrontierResearch.Bracket.closed
+#print axioms FrontierResearch.Bracket.closed
+#check FrontierResearch.Bracket.bind_steps
+#print axioms FrontierResearch.Bracket.bind_steps
+#check FrontierResearch.Bracket.compile_steps
+#print axioms FrontierResearch.Bracket.compile_steps
+#check FrontierResearch.Bracket.bind_type
+#print axioms FrontierResearch.Bracket.bind_type
+#check FrontierResearch.Bracket.compiled
+#print axioms FrontierResearch.Bracket.compiled
+#check FrontierResearch.Bracket.exact_sn
+#print axioms FrontierResearch.Bracket.exact_sn
+#check FrontierResearch.Bracket.closed_iff
+#print axioms FrontierResearch.Bracket.closed_iff
+#check FrontierResearch.Bracket.reduction
+#print axioms FrontierResearch.Bracket.reduction
+#check FrontierResearch.Bracket.preserves_application
+#print axioms FrontierResearch.Bracket.preserves_application
+#check FrontierResearch.Bracket.controls
+#print axioms FrontierResearch.Bracket.controls
+#check FrontierResearch.SNDiag.Hop.back
+#print axioms FrontierResearch.SNDiag.Hop.back
+#check FrontierResearch.SNDiag.call
+#print axioms FrontierResearch.SNDiag.call
+#check FrontierResearch.SNDiag.num_closed
+#print axioms FrontierResearch.SNDiag.num_closed
+#check FrontierResearch.SNDiag.num_ok
+#print axioms FrontierResearch.SNDiag.num_ok
+#check FrontierResearch.SNDiag.pair_ok
+#print axioms FrontierResearch.SNDiag.pair_ok
+#check FrontierResearch.SNDiag.tick_ok
+#print axioms FrontierResearch.SNDiag.tick_ok
+#check FrontierResearch.SNDiag.represent
+#print axioms FrontierResearch.SNDiag.represent
+#check FrontierResearch.SNDiag.choose_path
+#print axioms FrontierResearch.SNDiag.choose_path
+#check FrontierResearch.SNDiag.entry_closed
+#print axioms FrontierResearch.SNDiag.entry_closed
+#check FrontierResearch.SNDiag.round_move
+#print axioms FrontierResearch.SNDiag.round_move
+#check FrontierResearch.SNDiag.worker_sn
+#print axioms FrontierResearch.SNDiag.worker_sn
+#check FrontierResearch.SNDiag.descent
+#print axioms FrontierResearch.SNDiag.descent
+#check FrontierResearch.SNDiag.witness
+#print axioms FrontierResearch.SNDiag.witness
+#check FrontierResearch.SNDiag.stops
+#print axioms FrontierResearch.SNDiag.stops
+#check FrontierResearch.SNDiag.search_iff
+#print axioms FrontierResearch.SNDiag.search_iff
+#check FrontierResearch.SNDiag.at_two
+#print axioms FrontierResearch.SNDiag.at_two
+#check FrontierResearch.SNDiag.never
+#print axioms FrontierResearch.SNDiag.never
+#check FrontierResearch.Suffix.app_code
+#print axioms FrontierResearch.Suffix.app_code
+#check FrontierResearch.Suffix.fixed
+#print axioms FrontierResearch.Suffix.fixed
+#check FrontierResearch.Suffix.count_up
+#print axioms FrontierResearch.Suffix.count_up
+#check FrontierResearch.Suffix.move
+#print axioms FrontierResearch.Suffix.move
+#check FrontierResearch.Suffix.numeral
+#print axioms FrontierResearch.Suffix.numeral
+#check FrontierResearch.Suffix.printer
+#print axioms FrontierResearch.Suffix.printer
+#check FrontierResearch.Suffix.controls
+#print axioms FrontierResearch.Suffix.controls
+#check FrontierResearch.Choices.sound
+#print axioms FrontierResearch.Choices.sound
+#check FrontierResearch.Choices.complete
+#print axioms FrontierResearch.Choices.complete
+#check FrontierResearch.Choices.read_reg
+#print axioms FrontierResearch.Choices.read_reg
+#check FrontierResearch.Choices.write_reg
+#print axioms FrontierResearch.Choices.write_reg
+#check FrontierResearch.Choices.select_code
+#print axioms FrontierResearch.Choices.select_code
+#check FrontierResearch.Choices.tick_code
+#print axioms FrontierResearch.Choices.tick_code
+#check FrontierResearch.Choices.primitive
+#print axioms FrontierResearch.Choices.primitive
+#check FrontierResearch.Choices.exact_test
+#print axioms FrontierResearch.Choices.exact_test
+#check FrontierResearch.Choices.controls
+#print axioms FrontierResearch.Choices.controls
+#check FrontierResearch.SNDiag.family_code
+#print axioms FrontierResearch.SNDiag.family_code
+#check FrontierResearch.SNDiag.family_safe
+#print axioms FrontierResearch.SNDiag.family_safe
+#check FrontierResearch.SNDiag.of_test
+#print axioms FrontierResearch.SNDiag.of_test
+#check FrontierResearch.SNDiag.exact_family
+#print axioms FrontierResearch.SNDiag.exact_family
+#check FrontierResearch.SNDiag.junction
+#print axioms FrontierResearch.SNDiag.junction
+#check FrontierResearch.SNDiag.simulation
+#print axioms FrontierResearch.SNDiag.simulation
+#check FrontierResearch.SNDiag.reduction
+#print axioms FrontierResearch.SNDiag.reduction
+#check FrontierResearch.SNDiag.conflict
+#print axioms FrontierResearch.SNDiag.conflict
+#check FrontierResearch.SNDiag.no_tree_recognizer
+#print axioms FrontierResearch.SNDiag.no_tree_recognizer
+#check FrontierResearch.SNDiag.no_unsafe_recognizer
+#print axioms FrontierResearch.SNDiag.no_unsafe_recognizer
+#check FrontierResearch.SNDiag.missed
+#print axioms FrontierResearch.SNDiag.missed
