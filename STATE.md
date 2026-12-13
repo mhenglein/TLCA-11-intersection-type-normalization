@@ -1,6 +1,6 @@
 # Research state
 
-13 December 2026 · [Paper](output/pdf/tlca11-safety.pdf) · [Original problem](research/problem.md) · [Proof revision](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/tree/822cc413a16565ca573a8402dea78aa68ca74b8c) · [Review](reviews/2026-12-13-identity.md)
+13 December 2026 · [Paper](output/pdf/tlca11-safety.pdf) · [Original problem](research/problem.md) · [Proof revision](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/tree/82325f34722ceb1ac34969887983edf7ac98c2c3) · [Review](reviews/2026-12-13-sprobe.md)
 
 **Safety cannot even be recognized on singleton inputs.** A correct algorithm cannot eventually answer yes on every safe equation while never answering yes on unsafe ones. This holds for fixed Curry-style system D with full β-reduction. [The source](https://tlca.di.unito.it/opltlca/problem11.pdf) asks for a condition. [Q007](research/questions/Q007.md) is the separate decision question and is resolved.
 
@@ -13,6 +13,7 @@
 - [C015](research/claims/C015.md) resolves [Q018](research/questions/Q018.md). One equation admits infinite reduction, yet no typable subject reaches a nonempty cycle.
 - [C016](research/claims/C016.md) checks returns to a substitution instance inside a context. This covers strictly more theories than cycles. A divergent term can evade this test even though another term under the same equations passes.
 - [C017](research/claims/C017.md) shows how a discarded call can defeat an encoding. [C018](research/claims/C018.md) proves safety for arbitrary identity demands from two distinct test atoms. A two-equation family is safe exactly when these atoms differ.
+- [C019](research/claims/C019.md) shows why these tests fail for S. The three equations for S S are safe, yet no stable interpretation with unrestricted fresh marks on four input atoms validates them.
 
 ## Open
 
@@ -23,6 +24,6 @@
 
 ## Evidence and ownership
 
-The [source receipt](results/identity-check.json) records formal PASS with Lean 4.33.1. The [exact audit](formal/audit.json) covers 146 declarations. The [source-only check](standalone/README.md) covers 87 declarations. The [review](reviews/2026-12-13-identity.md) separates the checked identity results from the ordinary argument about a weakened tree construction. No registered numerical experiment is needed.
+The [source receipt](results/sprobe-check.json) records formal PASS with Lean 4.33.1. The [exact audit](formal/audit.json) covers 159 declarations. The [source-only check](standalone/README.md) covers 100 declarations. The [review](reviews/2026-12-13-sprobe.md) distinguishes a failure of the model from a failure of safety. No registered numerical experiment is needed.
 
 See [recognition progress](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/52), [cycle separation](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/53) and [the earlier integration issue](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/41) for the final main revision and releases, [earlier decision issue](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/7), [sharp-bound work](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/16), [initial work](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/1) and [the index](research/INDEX.md). Review was AI-assisted. No external peer review, priority or TLCA acceptance is claimed. Check current issue comments before taking ownership.

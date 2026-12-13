@@ -911,7 +911,7 @@
       "status": "established",
       "path": "research/claims/C018.md",
       "owner": "",
-      "next_step": "Test application of one marked argument to another in Q020.",
+      "next_step": "See C019 for the obstruction to the analogous S argument.",
       "depends_on": [
         "C009",
         "C017"
@@ -933,16 +933,58 @@
       "status": "open",
       "path": "research/questions/Q020.md",
       "owner": "",
-      "next_step": "Control cross-application of marked values from different calls, or refute the fully paired construction.",
+      "next_step": "Use realizations constrained by ordinary types or find an actual divergent typing for a terminating tree.",
       "depends_on": [
         "C017",
         "C018"
       ],
       "evidence": [
-        "notes/2026-12-13-colours.md"
+        "notes/2026-12-13-colours.md",
+        "research/claims/C019.md"
       ],
       "reviews": [
-        "reviews/2026-12-13-identity.md"
+        "reviews/2026-12-13-identity.md",
+        "reviews/2026-12-13-sprobe.md"
+      ]
+    },
+    {
+      "id": "A010",
+      "title": "Test the application combinator in the identity model",
+      "status": "completed",
+      "path": "research/approaches/A010.md",
+      "owner": "",
+      "next_step": "A different interpretation is needed for Q020.",
+      "depends_on": [
+        "C018"
+      ],
+      "evidence": [
+        "notes/2026-12-13-sprobe.md",
+        "research/claims/C019.md"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-sprobe.md"
+      ]
+    },
+    {
+      "id": "C019",
+      "title": "Unrestricted marks fail on a safe two-leaf tree",
+      "status": "established",
+      "path": "research/claims/C019.md",
+      "owner": "",
+      "next_step": "Control mixed applications in Q020. The counterexample concerns the model alone.",
+      "depends_on": [
+        "C018"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/SProbe/Source.lean",
+        "formal/FrontierResearch/SProbe/Target.lean",
+        "formal/FrontierResearch/SProbe/Tree.lean",
+        "notes/2026-12-13-sprobe.md",
+        "output/pdf/tlca11-safety.pdf",
+        "results/sprobe-check.json"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-sprobe.md"
       ]
     }
   ]

@@ -10,7 +10,7 @@ Now suppose a program could recognize safe equations. Feed it the equation for a
 
 **What remains open here?** [One decidable family](research/claims/C013.md) has a complete Π⁰₁ safety problem. On that family a program can recognize every failure. Whether this works [for all finite inputs](research/questions/Q017.md) is still open. [One unsafe equation](research/claims/C015.md) rules out the cycle test. Its terms can grow forever, yet no typable term can ever reach a finite cycle. [A stronger test](research/claims/C016.md) finds a copy of the term inside a later expression, allowing substitutions. It catches this example. Its completeness is open.
 
-[Decision review](reviews/2026-12-13-register.md) · [Cycle review](reviews/2026-12-13-cycles.md) · [Instance test review](reviews/2026-12-13-loops.md) · [Identity review](reviews/2026-12-13-identity.md) · [Clean receipt](results/identity-check.json) · [Issue 7](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/7)
+[Decision review](reviews/2026-12-13-register.md) · [Cycle review](reviews/2026-12-13-cycles.md) · [Instance test review](reviews/2026-12-13-loops.md) · [Identity review](reviews/2026-12-13-identity.md) · [S review](reviews/2026-12-13-sprobe.md) · [Clean receipt](results/sprobe-check.json) · [Issue 7](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/7)
 
 ## The semantic characterization
 
@@ -43,6 +43,7 @@ The tables still encode normal forms. [Even one match](research/claims/C007.md) 
 | Exact degree of the covered family | [Recover a table](research/claims/C013.md) | [universal and hard](formal/FrontierResearch/Degree/Boundary.lean) |
 | A loop in a discarded call | [One and two demands](research/claims/C017.md) | [separation](formal/FrontierResearch/Copy/Identity.lean) |
 | A safe family with arbitrary identity demands | [Two distinct atoms](research/claims/C018.md) | [safe](formal/FrontierResearch/Uniform/Tests.lean) · [exact_pair](formal/FrontierResearch/Uniform/Controls.lean) |
+| A safe application where the same tests fail | [Three equations for S S](research/claims/C019.md) | [obstruction](formal/FrontierResearch/SProbe/Target.lean) · [separation](formal/FrontierResearch/SProbe/Tree.lean) |
 | A finite test for growing terms | [Returns and changing arguments](research/claims/C016.md) | [certificate_iff](formal/FrontierResearch/Loops/Check.lean) |
 | One unsafe equation without any reachable cycle | [Two tests for head termination](research/claims/C015.md) | [singleton_separation](formal/FrontierResearch/Guarded/Singleton.lean) |
 | Cycle witnesses and their limits | [Divergence without repetition](research/claims/C014.md) | [Covered](formal/FrontierResearch/Period/TraceCycle.lean) and [growing](formal/FrontierResearch/Period/Growing.lean) |

@@ -11,6 +11,7 @@ Start with the [original target and conventions](problem.md). The [claims](INDEX
 - [A007](approaches/A007.md) resolves [Q018](questions/Q018.md) negatively. [One unsafe equation](claims/C015.md) excludes every reachable finite cycle.
 - [A008](approaches/A008.md) proves [a stronger test](claims/C016.md) sound and effective. The same-subject shortcut fails.
 - [A009](approaches/A009.md) gives [a discarded-call example](claims/C017.md) and [a safety theorem](claims/C018.md) for arbitrary identity demands. [Q020](questions/Q020.md) tests the broader program encoding.
+- [A010](approaches/A010.md) proves that [unrestricted marks](claims/C019.md) fail for S, even on one safe application. An interpretation for Q020 must control what arguments the marks can denote or change how application is tested.
 
 The next question is [Q017](questions/Q017.md). [Q019](questions/Q019.md) allows the term to return under a surrounding expression with a substitution. This fits the new example. It is unknown whether every unsafe theory admits such a witness. An [opposing attack](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/64) tries to require termination of a particular computation by varying the finite theory. It must rule out every spurious diverging typing on the positive side. The covered class already has finite traces for all failures, so that construction alone cannot yield a higher lower bound.
 

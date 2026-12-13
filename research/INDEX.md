@@ -42,6 +42,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: The general program tree remains Q020.
 
+- [A010: Test the application combinator in the identity model](../research/approaches/A010.md) (completed)
+  - Owner: unassigned
+  - Next: A different interpretation is needed for Q020.
+
 ## Claims
 
 - [C001: The printed equations preserve strong normalization](../research/claims/C001.md) (established)
@@ -114,7 +118,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C018: Two distinct atoms suffice for arbitrary identity demands](../research/claims/C018.md) (established)
   - Owner: unassigned
-  - Next: Test application of one marked argument to another in Q020.
+  - Next: See C019 for the obstruction to the analogous S argument.
+
+- [C019: Unrestricted marks fail on a safe two-leaf tree](../research/claims/C019.md) (established)
+  - Owner: unassigned
+  - Next: Control mixed applications in Q020. The counterexample concerns the model alone.
 
 ## Experiments
 
@@ -200,4 +208,4 @@ No records yet.
 
 - [Q020: Do two independent copies of each combinator type preserve safety of a terminating tree?](../research/questions/Q020.md) (open)
   - Owner: unassigned
-  - Next: Control cross-application of marked values from different calls, or refute the fully paired construction.
+  - Next: Use realizations constrained by ordinary types or find an actual divergent typing for a terminating tree.
