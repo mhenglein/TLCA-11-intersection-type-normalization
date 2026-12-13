@@ -26,6 +26,7 @@ The tables still encode normal forms. [Even one match](research/claims/C007.md) 
 
 | Result | Argument | Lean |
 | --- | --- | --- |
+| Effective upper bound for the decision question | [Certificates and depth](output/pdf/certificates-and-depth.pdf) | [finite_test_iff](standalone/OneRedex/Effective.lean) |
 | Sharp reduction to a single call | [Three steps](research/claims/C006.md) | [finite_three_iff and sharp_probe](standalone/OneRedex.lean) |
 | Exact condition on E | [Synchronized tables](research/claims/C004.md) | [tlca11](formal/FrontierResearch/Identity.lean) |
 | What one match can encode | [Limit and counterexample](research/claims/C007.md) | [individual_test](formal/FrontierResearch/Scope.lean) |

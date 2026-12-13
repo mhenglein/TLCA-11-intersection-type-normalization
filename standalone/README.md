@@ -15,7 +15,9 @@ The script uses the [toolchain pin](lean-toolchain), Bash and standard shell uti
 3. [Optimal](OneRedex/Optimal.lean) imports only Terms. If F is normal and F I reaches any normal form in at most two steps, then every reduction terminates.
 4. [Controls](OneRedex/Controls.lean) types a literal loop. [OneRedex](OneRedex.lean) gives the finite-context statement and combines the results. `sharp_probe` transforms every counterexample. `sharp_example` and `two_example` show that the hypotheses occur in practice.
 
-The [checker](check.sh) copies only Lean sources into a fresh directory, compiles with warnings as errors, verifies the seven [axiom reports](Audit.lean), then runs `leanchecker --fresh Audit`. The lower bound and the two-step control use no axioms. The other five use exactly `propext` and `Quot.sound`. Only the full library proves the type-table criterion, its limits and the signed sufficient pattern. [Full verification guide](../formal/README.md).
+5. [Certificates](OneRedex/Certificates.lean), [Depth](OneRedex/Depth.lean) and [Effective](OneRedex/Effective.lean) give the [packet theorem](../research/claims/C008.md) for the decision question. These modules also check malformed proofs and a loop.
+
+The [checker](check.sh) copies only Lean sources into a fresh directory, compiles with warnings as errors, verifies the 15 [axiom reports](Audit.lean), then runs `leanchecker --fresh Audit`. The lower bound and the two-step control use no axioms. Three new checks use only `propext`. The remaining ten use exactly `propext` and `Quot.sound`. Only the full library proves the type-table criterion, its limits and the signed sufficient pattern. [Full verification guide](../formal/README.md).
 
 To repeat the isolation test from the repository root with a committed checkout, run
 

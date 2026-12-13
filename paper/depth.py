@@ -26,19 +26,19 @@ def compose():
     p.para("For each proposed typing proof, check the proof and look for a depth "
            "that no reduction reaches. Both checks at a given depth terminate. "
            "The depth can depend on the proof.", lead=True)
-    p.heading("Theorem   /   A uniform upper bound")
+    p.heading("Theorem   /   A bound for each valid proof")
     p.para("A finite set E of fixed type equations is safe if, whenever some finite "
            "context assigns some type to a term, that term strongly normalizes. A packet p gives "
            "a context, a term M, a type and a proposed proof. Write R(E,p,k) when the "
            "proof is invalid or M admits no sequence of exactly k beta steps.")
     p.math("E is safe    ⇔    for every packet p, some k ≥ 0 satisfies R(E,p,k).", highlight=True)
-    p.para("R is computable. Thus safety lies in the class Π⁰₂, one universal number "
+    p.para("Coding corollary (on paper only). R is computable. Safety lies in Π⁰₂, one universal number "
            "quantifier followed by one existential quantifier with a decidable test. "
            "This leaves decidability and any matching lower bound open.")
     p.para("For a single valid packet, try k = 0, 1, 2, … in order. This search "
            "halts exactly when its term strongly normalizes. It can run forever. "
            "There are also infinitely many packets even when E is empty.")
-    p.heading("Why one short path tells us so little")
+    p.heading("Worked example on paper   /   Two paths")
     p.math("I = λx.x          δ = λx.x x          Ω = δ δ          M = (λu.I) Ω")
     p.para("Take E = {o = o → o}. From x : o obtain x : o → o, so x x : o. "
            "Hence δ : o → o and by conversion δ : o. Application gives Ω : o, "
@@ -55,8 +55,8 @@ def compose():
     p.finish([("Source", [("TLCA 11", b.TLCA), ("System D", b.core("Rules","Has")),
                           ("Safety", b.core("Rules","FiniteSafe"))]),
               ("Lean", [("Main equivalence", b.core("Effective","finite_test_iff")),
-                        ("Loop", b.core("Effective","loop_control")),
-                        ("Erased argument", b.core("Effective","finite_controls"))])],
+                        ("Ω packet", b.core("Effective","loop_control")),
+                        ("First steps of M", b.core("Effective","finite_controls"))])],
              date="13 December 2026", pages=2)
 
     p = b.Page(pdf, 2, "Proof", "Two finite trees", links)
@@ -90,11 +90,11 @@ def compose():
     p.heading("3   /   Put the checks together")
     p.para("Safety supplies k for every valid packet. Invalid ones pass at zero. "
            "Conversely each typing has a valid packet, so its bound proves termination. "
-           "To quantify over numbers, write constructor tags and indices as unary "
-           "blocks ending in zero, in prefix order with explicit list constructors. "
-           "Prepend a leading one and read in binary. Reject malformed or trailing "
-           "data as invalid. Every packet occurs. Lean proves the packet statement. "
-           "This last coding step is the ordinary arithmetic corollary.")
+           "To encode E and p separately, write constructor tags and indices as unary "
+           "blocks ending in zero, in prefix order with list and pair constructors. "
+           "Prepend a one and read in binary. Zero, bad tags, incomplete or trailing "
+           "data give invalid codes. Reject invalid E, pass invalid p at zero. Every packet occurs. "
+           "Lean proves the packet statement. Number coding is separate.")
     p.finish([("Lean", [("Equality", b.core("Certificates","conversion_iff")),
                         ("Typing", b.core("Certificates","derivation_iff")),
                         ("Children", b.core("Depth","mem_next")),

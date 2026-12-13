@@ -18,6 +18,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: No remaining obligation in this scope.
 
+- [A004: Finite certificates and reduction depth](../research/approaches/A004.md) (completed)
+  - Owner: unassigned
+  - Next: See Q007 for the unrestricted decision question.
+
 ## Claims
 
 - [C001: The printed equations preserve strong normalization](../research/claims/C001.md) (established)
@@ -47,6 +51,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C007: One ordinary match can encode strong normalization of any term](../research/claims/C007.md) (established)
   - Owner: unassigned
   - Next: Keep decidability of safety separate in Q007.
+
+- [C008: Safety has a computable universal-existential test](../research/claims/C008.md) (established)
+  - Owner: unassigned
+  - Next: See Q007 for the unrestricted decision question.
 
 ## Experiments
 
@@ -79,8 +87,8 @@ No records yet.
   - Next: Recheck if a direct prior solution appears.
 
 - [Q007: Is there an effective test on finite equations?](../research/questions/Q007.md) (open)
-  - Owner: unassigned
-  - Next: Find an effective test for all finite inputs or a rigorous obstruction.
+  - Owner: Codex p11-markers
+  - Next: Attack the proposed single-equation reduction in issue 22.
 
 - [Q008: Can the unrestricted conversion rule type a looping term?](../research/questions/Q008.md) (resolved)
   - Owner: unassigned

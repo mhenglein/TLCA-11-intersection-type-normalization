@@ -96,12 +96,15 @@
       "title": "Is there an effective test on finite equations?",
       "status": "open",
       "path": "research/questions/Q007.md",
-      "owner": "",
-      "next_step": "Find an effective test for all finite inputs or a rigorous obstruction.",
+      "owner": "Codex p11-markers",
+      "next_step": "Attack the proposed single-equation reduction in issue 22.",
       "depends_on": [
         "Q001"
       ],
-      "evidence": [],
+      "evidence": [
+        "research/claims/C008.md",
+        "notes/2026-12-13-finite-attacks.md"
+      ],
       "reviews": []
     },
     {
@@ -466,6 +469,43 @@
       ],
       "reviews": [
         "reviews/2026-12-12-sharpness-and-scope.md"
+      ]
+    },
+    {
+      "id": "A004",
+      "title": "Finite certificates and reduction depth",
+      "path": "research/approaches/A004.md",
+      "status": "completed",
+      "owner": "",
+      "next_step": "See Q007 for the unrestricted decision question.",
+      "depends_on": [
+        "Q007"
+      ],
+      "evidence": [
+        "notes/2026-12-13-finite-attacks.md",
+        "results/depth-check.json"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C008",
+      "title": "Safety has a computable universal-existential test",
+      "path": "research/claims/C008.md",
+      "status": "established",
+      "owner": "",
+      "next_step": "See Q007 for the unrestricted decision question.",
+      "depends_on": [
+        "A004"
+      ],
+      "evidence": [
+        "standalone/OneRedex/Certificates.lean",
+        "standalone/OneRedex/Depth.lean",
+        "standalone/OneRedex/Effective.lean",
+        "output/pdf/certificates-and-depth.pdf",
+        "results/depth-check.json"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-depth.md"
       ]
     }
   ]
