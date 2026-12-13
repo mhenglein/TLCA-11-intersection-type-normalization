@@ -21,7 +21,7 @@ from reportlab.pdfgen import canvas
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "output/pdf/tlca11-safety.pdf"
-REV = "822cc413a16565ca573a8402dea78aa68ca74b8c"
+REV = "82325f34722ceb1ac34969887983edf7ac98c2c3"
 LOCAL = f"https://github.com/mhenglein/TLCA-11-intersection-type-normalization/blob/{REV}/"
 TLCA = "https://tlca.di.unito.it/opltlca/problem11.pdf"
 DAVID = "https://arxiv.org/pdf/0905.1032#page=13"
@@ -35,7 +35,7 @@ W, H = A4
 L, R = 49, W - 49
 INK, SEA, GREY, FAINT, TINT = map(HexColor, ["#172943", "#006960", "#40576A", "#BFCFD3", "#EEF6F4"])
 TITLE = "Safety of equations on intersection types"
-PAGES = 19
+PAGES = 20
 DATE = "13 December 2026"
 
 
@@ -174,7 +174,7 @@ def compose():
     p.heading("Why this scales")
     p.para("For a register program P on input x we build a finite table. All its tests must accept the same instruction sequence. T checks the sequence and U runs it as above. The crucial converse rules out every unintended divergent typing, including those using free variables. Pages 5 to 8 prove this for any covered table.")
     p.math("P accepts x    ⇔    the table succeeds    ⇔    { T = T ∩ U } is unsafe.", highlight=True, size=12.1)
-    p.para("Feed this compiler to a proposed recognizer and run the resulting program on its own code. Pages 2 and 3 give the contradiction. Page 4 gives the exact complexity for the covered inputs. Pages 9 to 12 give the characterization, examples and a second reduction. Pages 13 to 19 cover cycles, growth and identity types.")
+    p.para("Feed this compiler to a proposed recognizer and run the resulting program on its own code. Pages 2 and 3 give the contradiction. Page 4 gives the exact complexity for the covered inputs. Pages 9 to 12 give the characterization, examples and a second reduction. Pages 13 to 20 cover cycles, growth and tests for I and S.")
     finish(p, [("Source", [("Original question", TLCA), ("Assignment", core("Rules","Has")), ("Equality", core("Rules","Equal")), ("Finite contexts", core("Rules","finite_iff"))]),
                ("Lean", [("Table lemma", lean("Extract/Equivalence","safe_iff_no_program")), ("Register reduction", lean("Counter/Equivalence","safe_iff")), ("No recognizer", lean("Counter/Diagonal","no_singleton_recognizer"))])])
 
@@ -438,7 +438,7 @@ def compose():
            "always belong to the stated alphabet by induction.")
     p.para("This singleton is unsafe exactly when the word problem has a positive answer. A safety test would decide it by negation. The choice of word length belongs to the trace. The finite compilation uses the rule list alone.")
     p.heading("Verification")
-    p.para("Run ./standalone/check-reduction.sh with Lean 4.33.1. The source links point to proof revision 822cc413a165. The repository includes the independent sharp-witness checker and a complete audit. These are AI-assisted results. We make no priority claim.")
+    p.para("Run ./standalone/check-reduction.sh with Lean 4.33.1. The source links point to proof revision 82325f34722c. The repository includes the independent sharp-witness checker and a complete audit. These are AI-assisted results. We make no priority claim.")
     finish(p, [("Sources", [("Dudenhefner and Rehof", DR), ("SSTS01", SSTS+"SSTS.v#L23-L38"),
                             ("Undecidability", SSTS+"SSTS_undec.v#L19-L25")]),
                ("Lean", [("Row rules", lean("Trace/Tables","Checks")), ("Tables", lean("SSTS/Source","ops")),
@@ -563,6 +563,24 @@ def compose():
     finish(p, [("Tests", [("Realizations", lean("Uniform/Tests","Allows")), ("Atoms", lean("Uniform/Tests","Test")), ("Joint test", lean("Uniform/Tests","joint")), ("Arrows", lean("Uniform/Tests","two")), ("Typing", lean("Uniform/Tests","fundamental"))]),
                ("Scope", [("Theorem", lean("Uniform/Tests","safe")), ("Self-application", lean("Uniform/Controls","self_control")), ("Repeated atom", lean("Uniform/Controls","alias_cycle")), ("Exact pair", lean("Uniform/Controls","exact_pair"))])])
 
+    p = Page(pdf, 20, "Proof H   /   application", "Why the same tests fail for S", links)
+    p.para("Even the safe tree S S rules out the model of page 19 with unrestricted marks on four inputs. Its tests admit a term with a hidden loop after application.", lead=True)
+    p.math("S = λf g x.f x (g x)           δ = λx.x x           I = λx.x",
+           "T(A,B,C,D) = (A → B → C) → (D → B) → (A ∩ D) → C",
+           "G(u) = λf g x.(λw.f x (g x)) (f u u)", highlight=True)
+    p.heading("What passes the tests")
+    p.para("Use page 19. Call a predicate stable if it implies cleanliness, contains quiet terms and is closed under world maps and the stated backwards steps. Assume all atoms are stable. Suppose A and B each admit a fresh marked variable in every world. Its realization can be any strongly normalizing term.")
+    p.para("Take f in A → B → C. Extend twice, first with a fresh A variable, then with a fresh B variable. Shift f and the first variable as needed. Applying f to these variables gives a clean term. Extend each old realization by any two strongly normalizing terms. Thus f u u is clean for each closed strongly normalizing u.")
+    p.para("After any world maps, take f, g, x meeting the successive demands in T. Then f x (g x) belongs to C. Expand at the discarded argument f u u, then at each of the three abstractions using cleanliness of its input. This proves G(u) passes T. Omitting the discarded call proves S passes T even without fresh marks.")
+    p.para("So G(δ) passes T for every choice of atomic tests on page 19. Yet at A = D = B → C, the ordinary S type accepts I first. G(δ) I leaves I δ δ under two binders. Reduce there to δ δ and repeat. Cleanliness already fails after this first argument.")
+    p.heading("Three safe equations exclude the model")
+    p.para("Use fresh atoms L, R, O. Form U and V, each a meet of two copies of T. Use sixteen fresh, distinct atoms. Write X ≤ Y for the single equation X = X ∩ Y.")
+    p.math("U ≤ L                      V ≤ R                      L ≤ R → O")
+    p.para("Only A and B in each left copy need fresh marks. With k = λx.δ the equations force G(k) S at O. Under two binders its discarded S k k reduces to λx.δ δ. This contradicts cleanliness at the plain world with identity realization.")
+    p.para("Yet S has both U and V. Conversion and projection type S S at O. For safety use ordinary candidates, writing B for all strongly normalizing terms. Interpret all right labels by B, giving P = T(B,B,B,B) = X → Y → Z. Both left copies receive T(X,Y,Z,B) = P → W. Interpret R, L, O by P, P → W, W. Idempotence of intersection validates all equations, so soundness covers every typing. Safety for arbitrary terminating trees remains open.")
+    finish(p, [("Tests", [("S type", lean("SProbe/Source","S_typed")), ("Fresh marks", lean("SProbe/Source","Free")), ("Two inputs", lean("SProbe/Source","twice")), ("G", lean("SProbe/Source","G_passes")), ("Failure at I", lean("SProbe/Target","obstruction"))]),
+               ("Tree", [("Equations", lean("SProbe/Tree","tree")), ("Loop", lean("SProbe/Target","tree_failure")), ("Exclusion", lean("SProbe/Tree","excluded")), ("Model", lean("SProbe/Tree","solved")), ("Theorem", lean("SProbe/Tree","separation"))])])
+
     pdf.save()
     return stream.getvalue(), links
 
@@ -573,7 +591,7 @@ def check_pdf(data, links):
         raise ValueError(f"Expected {PAGES} pages")
     actual = []
     keys = [TITLE, "each increment", "its own code", "failures can we",
-            "readings of one trace", "substitution can reveal", "symbolic terms count", "shared trace", "One call", "type tables", "extra arrow", "each letter", "An unsafe theory", "Typing and the head", "another term cannot", "finite test for growing", "path can hide", "loop in a discarded", "tests cover every"]
+            "readings of one trace", "substitution can reveal", "symbolic terms count", "shared trace", "One call", "type tables", "extra arrow", "each letter", "An unsafe theory", "Typing and the head", "another term cannot", "finite test for growing", "path can hide", "loop in a discarded", "tests cover every", "same tests fail"]
     for page, key in zip(reader.pages, keys, strict=True):
         text = page.extract_text()
         if key not in text or "\ufffd" in text or len(text) < 900:
