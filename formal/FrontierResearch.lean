@@ -6,3 +6,7 @@ import OneRedex.Effective
 import FrontierResearch.Trace.Controls
 import FrontierResearch.Extract.Equivalence
 import FrontierResearch.SSTS.Controls
+import FrontierResearch.Counter.Diagonal
+import FrontierResearch.Degree.Boundary
+import FrontierResearch.Period.TraceCycle
+import FrontierResearch.Period.Growing
