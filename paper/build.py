@@ -21,7 +21,7 @@ from reportlab.pdfgen import canvas
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "output/pdf/tlca11-safety.pdf"
-REV = "28ff1287172efbc7d6cd7adef311103757fa8deb"
+REV = "db4b1f16cdc3ac84caa68fb96f97f51f14ac7b27"
 LOCAL = f"https://github.com/mhenglein/TLCA-11-intersection-type-normalization/blob/{REV}/"
 TLCA = "https://tlca.di.unito.it/opltlca/problem11.pdf"
 DAVID = "https://arxiv.org/pdf/0905.1032#page=13"
@@ -29,13 +29,14 @@ DR = "https://github.com/mrhaandi/lambda-cap/blob/3b08f0d5d693355b967d26f7560890
 SSTS = "https://github.com/uds-psl/coq-library-undecidability/blob/11c41e0637f0c5219ad1c4c92d11609b7e072c31/theories/StringRewriting/"
 ORDINARY = "https://arxiv.org/pdf/2503.09831#page=18"
 COMPUTATION = "https://www.enseignement.polytechnique.fr/informatique/INF412/uploads/Main/polyinf412english-goodINF412ENGLISH.pdf#page=125"
+MARKS = "https://math.berkeley.edu/~marks/notes/computability_notes_v1.pdf#page=72"
 FONT_URL = "https://github.com/dejavu-fonts/dejavu-fonts/releases/download/version_2_37/dejavu-fonts-ttf-2.37.zip"
 FONT_HASH = "7576310b219e04159d35ff61dd4a4ec4cdba4f35c00e002a136f00e96a908b0a"
 W, H = A4
 L, R = 49, W - 49
 INK, SEA, GREY, FAINT, TINT = map(HexColor, ["#172943", "#006960", "#40576A", "#BFCFD3", "#EEF6F4"])
 TITLE = "Safety of equations on intersection types"
-PAGES = 34
+PAGES = 40
 DATE = "13 December 2026"
 CURRY = "https://arxiv.org/pdf/1510.03794#page=2"
 URZY = "https://doi.org/10.1017/S096012950200381X"
@@ -164,9 +165,9 @@ def compose():
     pdf.setSubject("Strong normalization for finite equations on intersection types")
 
     p = Page(pdf, 1, "Main theorem", TITLE, links)
-    p.para("No algorithm recognizes exactly the safe finite lists. No algorithm recognizes exactly the unsafe ones either. Each proposed test must err or miss a case, even if it can run forever on negative inputs.", lead=True)
+    p.para("Safety is Π⁰₂-complete. One finite list can express that a program halts on every input. Neither the safe nor the unsafe lists can be recognized by an algorithm, even one allowed to run forever on negative inputs.", lead=True)
     p.heading("What TLCA problem 11 asks")
-    p.para("Which equations preserve strong normalization? We call a finite set E safe if every term typable in any finite context at any type admits only finite β-reductions. Steps are allowed under abstractions and in both children of an application. The source asks for a condition. Page 10 gives one. The two theorems above answer separate algorithmic questions.")
+    p.para("Which equations preserve strong normalization? We call a finite set E safe if every term typable in any finite context at any type admits only finite β-reductions. Steps are allowed under abstractions and in both children of an application. The source asks for a condition. Page 10 gives one. The algorithmic results above answer additional questions.")
     p.para("We use Curry-style system D on pure, possibly open lambda terms. Types are trees of atoms, arrows and binary intersections. Use lookup, arrow introduction and elimination, intersection introduction on the same term and both projections. Conversion changes the result type by the least congruence containing E. Atoms are fixed. We add no substitution instances, universal type or subtyping. Lists represent sets by membership.")
     p.heading("One equation in action")
     p.para("Write I = λx.x and δ = λx.x x. Take distinct atoms A, L, n. Arrows associate to the right. A single test asks for A after adding a marker of type L. A slot e already supplies A, so the closed term λe y.e passes the test.")
@@ -176,7 +177,7 @@ def compose():
     p.heading("Why this scales")
     p.para("For a register program P on input x we build a finite table. All its tests must accept the same instruction sequence. T checks the sequence and U runs it as above. The crucial converse rules out every unintended divergent typing, including those using free variables. Pages 5 to 8 prove this for any covered table.")
     p.math("P accepts x    ⇔    the table succeeds    ⇔    { T = T ∩ U } is unsafe.", highlight=True, size=12.1)
-    p.para("Pages 2 and 3 rule out recognizing safety even for this singleton form. Page 4 explains the complexity. Pages 13 to 20 test cycles and growth. For the opposite direction, pages 21 to 26 turn computations into lists. Pages 27 to 31 prove that recognizing every failure without error is impossible.")
+    p.para("Start on page 35 for the exact bound and a worked example. Pages 2 to 4 treat the singleton reduction, pages 13 to 20 test cycles and growth, and pages 21 to 34 supply the tree and computation lemmas and a direct proof about recognizing failures.")
     finish(p, [("Source", [("Original question", TLCA), ("Assignment", core("Rules","Has")), ("Equality", core("Rules","Equal")), ("Finite contexts", core("Rules","finite_iff"))]),
                ("Lean", [("Table lemma", lean("Extract/Equivalence","safe_iff_no_program")), ("Register reduction", lean("Counter/Equivalence","safe_iff")), ("Safety", lean("Counter/Diagonal","no_singleton_recognizer")), ("Unsafety", lean("SNDiag/Conflict","no_unsafe_recognizer"))])])
 
@@ -220,7 +221,7 @@ def compose():
     p.heading("Arbitrary inputs")
     p.para("Take a packet containing a finite context, term, proposed type and proof tree. Check context width and each typing rule against E, including a finite congruence tree for each conversion. Induction gives soundness and a packet for every typing. Define R(E,p,k) to accept an invalid packet or the absence of a reduction path of length k from its term.")
     p.para("List root and child steps, including under λ. The list is finite by structural recursion. Absence fails at zero. At k+1 require absence at k on every successor. A bound implies strong normalization by induction. Conversely induction on strong normalization gives a bound one above the maximum for the finite successor list, taking zero for the empty maximum.")
-    p.para("Thus safety is ∀p ∃k R(E,p,k), a Π⁰₂ upper bound. Finite trees have effective constructor codes. No shared depth cutoff is assumed.")
+    p.para("Thus safety is ∀p ∃k R(E,p,k), a Π⁰₂ upper bound. Pages 35 to 40 prove this sharp and give a numerical test.")
     p.para("Two failure tests are Σ⁰₁-complete. Seek a typed term reaching δ δ or, separately, a nonempty cycle. Enumerate valid packets with finite paths, checking the endpoint or a strict return. Either implies unsafety and both hold for every unsafe output on page 2. So the same register map proves hardness. Both miss the unsafe theory on pages 13 to 15.")
     finish(p, [("Syntax", [("Inverse", lean("Degree/Inverse","roundtrip")), ("Class", lean("Degree/Check","image")), ("Test", lean("Degree/Boundary","universal")), ("Hardness", lean("Degree/Boundary","hard")), ("Cycle", lean("Period/TraceCycle","covered_unsafe_cycle_iff"))]),
                ("Scope", [("Packets", core("Effective","finite_test_iff")), ("Paths", core("Depth","strong_iff")), ("Bournez, Thm 8.9", COMPUTATION), ("Register codes", lean("Counter/Compile","fixed"))])])
@@ -440,7 +441,7 @@ def compose():
            "always belong to the stated alphabet by induction.")
     p.para("This singleton is unsafe exactly when the word problem has a positive answer. A safety test would decide it by negation. The choice of word length belongs to the trace. The finite compilation uses the rule list alone.")
     p.heading("Verification")
-    p.para("Run ./standalone/check-reduction.sh with Lean 4.33.1. The source links point to proof revision 28ff1287172e. The repository includes the independent sharp-witness checker and a complete audit. These are AI-assisted results. We make no priority claim.")
+    p.para("Run ./standalone/check-reduction.sh with Lean 4.33.1. The source links point to proof revision db4b1f16cdc3. The repository includes the independent sharp-witness checker and a complete audit. These are AI-assisted results. We make no priority claim.")
     finish(p, [("Sources", [("Dudenhefner and Rehof", DR), ("SSTS01", SSTS+"SSTS.v#L23-L38"),
                             ("Undecidability", SSTS+"SSTS_undec.v#L19-L25")]),
                ("Lean", [("Row rules", lean("Trace/Tables","Checks")), ("Tables", lean("SSTS/Source","ops")),
@@ -681,7 +682,7 @@ def compose():
     p.para("By page 3 take Q that runs R on F of its input. Only now form its simulator M, put t equal to the translation of M, and take n = h(t). The left tree was fixed before choosing n. For this n the list E above has code F(n). Hence")
     p.math("Q accepts n    ⇔    R accepts F(n)    ⇔    E is unsafe",
            "⇔    Q does not accept n.", highlight=True)
-    p.para("This contradiction uses only valid inputs. It concerns existential finite acceptance. The ordinary equivalence with algorithms is on page 4. Neither safety nor its complement is recognizable. Safety lies in Π⁰₂, with Π⁰₂-hardness still open. Recognition of unsafe singletons is also separate.")
+    p.para("This contradiction uses only valid inputs. It concerns existential finite acceptance. The ordinary equivalence with algorithms is on page 4. Neither safety nor its complement is recognizable. Pages 35 to 40 give the exact complexity. Recognition of unsafe singletons remains separate.")
     p.para("If the test on page 16 were complete, enumerating all its certificates would recognize every unsafe list. Therefore some unsafe list has no such witness for any typable term. This existence proof uses ordinary enumeration and supplies no particular list.")
     finish(p, [("Lean", [("Simulation", lean("SNDiag/Conflict","simulation")), ("Reduction", lean("SNDiag/Conflict","reduction")), ("Diagonal", lean("SNDiag/Conflict","conflict")), ("Theorem", lean("SNDiag/Conflict","no_unsafe_recognizer"))]),
                ("Limits", [("Trees", lean("SNDiag/Conflict","no_tree_recognizer")), ("Missed", lean("SNDiag/Conflict","missed")), ("Certificate", lean("Loops/Check","certificate_iff")), ("Safety", lean("Counter/Diagonal","no_recognizer"))])])
@@ -785,6 +786,93 @@ def compose():
     p.para("In a round the three outer contractions consume s,x,y. Numeral representation with the path predicate of page 31 gives a finite sequence of admissible steps to the Boolean, including at index zero. Its two contractions consume the two normalizing continuations. The selected continuation consumes s. To avoid circularity take s a variable first. The reversals give SN of F s Z Z and any reduction of its subterm F lifts to this application. Thus F is available as a normalizing argument in all actual rounds. The entry contraction consumes N(n), also normalizing.")
     finish(p, [("Codes", [("List fold", lean("Counter/ListCode","fold_left")), ("Append", lean("Counter/Folds","appended")), ("Application", lean("Suffix/Fixed","app_code")), ("Suffix", lean("Suffix/Code","numeral"))]),
                ("Steps", [("Ordinary D", lean("Complete","ordinary_iff")), ("Expansion", lean("Complete","root")), ("Select", lean("SNDiag/Choice","pick")), ("Descent", lean("SNDiag/Accept","descent"))])])
+    p = Page(pdf, 35, "Proof K   /   main result", "The exact complexity of safety", links)
+    p.para("Safety is Π⁰₂-complete. One finite list can ask whether a computation succeeds on every natural number. The list stays fixed. Terms built using it supply the different inputs.", lead=True)
+    p.heading("What the theorem means")
+    p.para("Let Safe be the natural numbers coding safe finite lists in the calculus on page 1. Other numbers are outside Safe. Use L and its projections on page 34. A set A is Π⁰₂ if there is a primitive recursive test b such that")
+    p.math("p ∈ A    ⇔    ∀n ∃k   b(L(p,n), k) = 0.", highlight=True)
+    p.para("Lean supplies k in register 0, L(p,n) in 1 and zeros elsewhere. Safe has this form. For every such A there is a primitive recursive f printing genuine lists with p ∈ A exactly when f(p) ∈ Safe. This is many-one completeness. For a given b, the same f works for all p. It reads p in register 0 with all other registers initially zero.")
+    p.para("This is the usual hierarchy. Given any computable relation R(p,n,j), take two fixed register programs recognizing its yes and no answers on triples L(L(p,n),j), with complementary answers on all numbers. This step uses ordinary tape and register simulation (page 4). Each relation can have its own programs. For totality take R to ask whether program p halts on n within j steps.")
+    p.para("Lean checks both directions from here. For ∃j R pair j with a run certificate of the yes program (page 29) to obtain k. Conversely decode a triple, evaluate b, and accept on zero for yes or positive for no. The compiler on page 3 gives finite programs. Thus even the version with arbitrary register-decidable relations has the same bound.")
+    p.heading("Upper bound by comparing two proofs")
+    p.para("For a valid list E, safety says precisely that every subject typable with E is typable without equations. Indeed ordinary D types exactly the strongly normalizing terms, including open terms (pages 11 and 34). Only the subject must agree. For every proposed first proof require an ordinary proof if the first passes. Always require evidence of list syntax. Page 40 gives the numerical test. Page 4 gives a separate path argument.")
+    p.heading("A worked family")
+    p.para("Accept exactly when k = n and p ≠ n+1. For p = 0 the resulting list is safe, though no bound on k works for all n. For p = 3 the first two calls succeed. Input 2 fails for every k. Two uses of the same composition rule expose that failure (page 36). For p = 1 even input 0 fails. For every proposed cutoff d the parameter d+2 passes the first d+1 inputs and fails the next. The challenge is proving that for p = 0 every other typable term also terminates.")
+    finish(p, [("Theorem", [("Definition", lean("Total/Hardness","PiTwo")), ("Completeness", lean("Total/Completeness","pi_two_complete")), ("Valid outputs", lean("Total/Hardness","reduction")), ("Register version", lean("Total/Completeness","register_complete"))]),
+               ("Checks", [("Marks, Prop. 17.4", MARKS), ("Equivalence", lean("Total/Matrix","register_iff")), ("Examples", lean("Total/Examples","examples")), ("No bound", lean("Total/Examples","unbounded")), ("Ordinary D", lean("Complete","ordinary_complete"))])])
+
+    p = Page(pdf, 36, "Proof K   /   construction", "One list, every input", links)
+    p.para("Fix b. Write N(n) for the Church terms on page 30. There is a closed M with M N(p) N(n) strongly normalizing exactly when b(L(p,n), k) vanishes for some k.", lead=True)
+    p.para("Represent L by a Church program Q as on page 30. Abstract its first two inputs in order, filling other variables with zero. After two contractions Q N(p) N(n) represents L(p,n). Representation is stable backwards over both steps since the arguments normalize. Use M = λx y.Search (Q x y), with Search from page 31 for b. The rounds there need only a representative at their first input. A witness gives strong normalization by reversing admissible steps, including the two outer ones. Without one, each round reaches the next in a positive number of steps.")
+    p.heading("The finite equations")
+    p.para("Translate zero, successor and M N(p) separately to S,K trees Z,U,t by page 28. Put V(0) = Z and V(n+1) = U V(n). Translation preserves application and reflects and preserves strong normalization here. Print the tree lists of pages 21 and 34 consecutively, numbering nodes from 1. Write R,Y,T for their root atoms. Reserve X = atom 15 and o = atom 0. Prepend three equations, abbreviating A = A ∩ B by A ≤ B.")
+    p.math("T ≤ X                   C ≤ Y → X → X                   X ≤ R → o",
+           "C = meet of two copies of   (a → b) → (b → c) → a → c", highlight=True, size=12.1)
+    p.para("Use atoms (1,3,5) and (2,4,6) for (a,b,c). These positions at node 0 are unused. The three equations and first two lists are constant. For t at j print the application row, the fixed tree for M at j+1, then the numeral for p immediately after that tree using the bounded recurrence on page 34 with this new start. Append is primitive recursive. No index in this printer depends on n or a search result.")
+    p.math("i = 1 + size(Z)         j = i + size(U)         T = atom (16j+15)",
+           "output = header ++ C(Z,1) ++ C(U,i) ++ C(t,j)", size=11.7)
+    p.para("In this display C(tree,start) means the list from page 34. Its variable final part puts the first numeral node at j+1+size(translation of M). Each successor layer advances by 1+size(U).")
+    p.heading("Safety implies all calls terminate")
+    p.para("B = λu f x.f (u x) has type C. By conversion and projection, B U takes X to X. The tree typings give Z at R, U at Y and t at T, hence also t at X. Put F₀ = t and Fᵢ₊₁ = B U Fᵢ. Every Fᵢ has type X. Thus F₂ Z has type o and reduces to F₁ (U Z), then to t (U (U Z)). Generally Fᵢ y reduces to t applied to i iterations of U on y, by induction. Safety gives strong normalization of each reduct t V(n).")
+    finish(p, [("Search", [("Representative", lean("Total/Simulation","pairApply_at")), ("Rounds", lean("Total/Simulation","search_at")), ("Two inputs", lean("Total/Simulation","binary_test")), ("Translation", lean("Bracket/Transfer","preserves_application"))]),
+               ("Printer", [("Equations", lean("Total/Syntax","rules")), ("Primitive recursion", lean("Total/Encode","encode")), ("Iteration", lean("Total/Calls","calls")), ("Both directions", lean("Total/Hardness","instance_iff"))])])
+
+    p = Page(pdf, 37, "Proof K   /   the model", "Collecting infinitely many requests", links)
+    p.para("Assume every t V(n) strongly normalizes. The subterms t, Z, U and all their nodes then normalize, using n = 0 and 1. Give each node atom the set of all ordinary types of its subtree, in any context, with every atom replaced by o. Call this set its requests.", lead=True)
+    p.para("In the interpretation alone, give D(n) = atom 16n+14 the same kind of requests for V(n). If needed, fill unused positive node positions with the requests of Z. All these sets are inhabited by ordinary completeness. Give X all requests D(n) → o. Other atoms have no requests. No infinite meet occurs in the syntax.")
+    p.heading("Open a request when an arrow is needed")
+    p.para("Use the columns and candidates of page 22. Allow an outer meet projection to end at a slot, then take an arrow component of one of its requests. Call this extended choice Pick. Use Pick both for choosing the one column of components and for reading the value of a marked test. Page 39 justifies recursion and the laws of ⊑ in this model.")
+    p.para("Every type refines o since o cannot supply an arrow. A slot i refines each request A. Indeed a component of A after outer projections is an arrow or o. Only the former can contribute to an exposure. Retain that same arrow by opening i, leaving the whole chosen column unchanged.")
+    p.para("For clarity, write ⊑ for preservation of membership after replacement on any finite-prefix region of rows with arbitrary entries outside, as on page 22. Reading a request works in this strong sense. In particular two disjoint regions may need different requests. Membership for the constant choices alone would lose precisely such tests.")
+    p.heading("Conversely, restore one slot")
+    p.math("If H ⊑ Δ → A for every request A of i, then H ⊑ Δ → i.", highlight=True, size=12.3)
+    p.para("Here Δ is any finite prefix of fixed argument types and i has at least one request. Replace H throughout any region by Δ → A with A varying by finite prefix. Split into constant pieces and use the hypotheses successively, with all earlier changes in the surroundings. It remains to recover membership at Δ → i from membership for every such choice.")
+    p.para("With no prefix fix a target exposure. At i it must use an arrow of a request. The chosen column has finite range. Choose one supplying request on each constant piece, preserving that column and hence all tests. Any constant choice already gives normalization. For a nonempty prefix fix the exposure, renaming and input. On the region the arrow is literal. Vary only its result as above. No outside test can cross it. Apply to that same input for each choice. Induction restores the shorter prefix in the result.")
+    finish(p, [("Model", [("Requests", lean("Fan/Alphabet","demands")), ("Choices", lean("Fan/Profiles","Pick")), ("Exposure", lean("Fan/Profiles","View")), ("Candidates", lean("Fan/Rank","denote"))]),
+               ("Lemma", [("Read", lean("Fan/Requests","Leq.request")), ("Restore", lean("Fan/Requests","restore")), ("Collect", lean("Fan/Requests","Leq.collect")), ("Result o", lean("Fan/Requests","Leq.top"))])])
+
+    p = Page(pdf, 38, "Proof K   /   all typings", "Why no other term can escape", links)
+    p.heading("The application rule for slots")
+    p.para("Let F and A be slots for all painted ordinary typings of f and a, respectively, where painting replaces atoms by o. For every ordinary typing of f a at W we have F ⊑ A → paint(W). Induct through the last rules. At application use the requests for the two premises and arrow variance. Pairing uses distribution over the two results, projection uses covariance, and equality without equations is literal. If G is the slot for f a and this term normalizes, collect under the prefix A to get F ⊑ A → G.")
+    p.para("This proves the application equations of all three trees. At S and K the two copies refine every painted typing by the instance argument of pages 23 and 24, using the schedule on page 39. Collect with empty prefix to get the leaf equations. Node assignments agree because the preorder intervals of the three trees are disjoint.")
+    p.para("More explicitly, for S take any one body application with x declared at H. Use the tuple of painted types H,B,Z,H from page 24, where B is the result for g x and Z the requested result of f x (g x). For K take the two declared types. The fresh depth may depend on this introduction. If last rules combine several results, distribution under the common argument prefix combines their refinements before collecting.")
+    p.heading("The three extra equations")
+    p.para("Fix n. An ordinary typing exists for t V(n). Use the application rule and weaken its result to o. Thus T ⊑ D(n) → o. Collect over n to get T ⊑ X. Since Z = V(0), every request at D(0) is available at R. Collect to get R ⊑ D(0), whence X ⊑ R → o.")
+    p.para("For the middle equation, put D = D(n), E = D(n+1). The two copies of composition specialize by page 39, even though D and E themselves name whole sets of requests.")
+    p.math("C ⊑ (D → E) → (E → o) → D → o",
+           "Y ⊑ D → E                  X ⊑ E → o", highlight=True)
+    p.para("The second line uses the application rule at U V(n) = V(n+1) and one request of X. By contravariance C ⊑ Y → X → D → o. Collect under the two fixed inputs Y, X. This proves C ⊑ Y → X → X.")
+    p.heading("Close the proof")
+    p.para("Each printed A ≤ B now satisfies A ⊑ B, so A and A ∩ B refine each other. The substitution lemma on page 39 gives safety for all terms. Together with page 36 this proves that the printed list is safe exactly when every n has a successful k. List coding is injective, so its number belongs to Safe exactly in this case. This proves hardness and completes the theorem on page 35.")
+    finish(p, [("Trees", [("Call", lean("Fan/Trees","Profile.call")), ("Application", lean("Fan/Trees","Profile.apply")), ("All nodes", lean("Fan/Trees","assign_tree")), ("Composition", lean("Fan/Closure","instance_at"))]),
+               ("Conclusion", [("Start", lean("Fan/Closure","All.start")), ("Shift", lean("Fan/Closure","All.shift")), ("Finish", lean("Fan/Closure","All.finish")), ("Safety", lean("Fan/Safety","all_safe")), ("Equivalence", lean("Total/Hardness","all_iff")), ("Hardness", lean("Total/Hardness","hard"))])])
+
+    p = Page(pdf, 39, "Proof details   /   the model", "Unbounded heights and mixed rows", links)
+    p.heading("Why the recursion terminates")
+    p.para("Give o level 0, X level 2, atoms with residues 1 through 8 modulo 16 level 3 and all others level 1. Only level 3 pairs are active as marks. Extend level by maximum through both constructors. A column has the maximum lexicographic pair (level, height) of its rows. For height count arrows along a longest path. The maximum exists by finite range.")
+    p.para("In the formula on page 25 replace both Part tests by Pick. Opening a request strictly lowers level. Reading a mark does too, since scheduled values have level below 3. Projection increases neither measure. Passing to either child of an exposed arrow now strictly decreases the pair in each row, hence the column maximum. Counting the greatest height over all rows separately would fail when opening a slot. Recur with exactly the candidate equation on page 25.")
+    p.heading("Marks can name slots")
+    p.para("For every group of four pairs schedule every tuple of four types below level 3 arbitrarily late. At depth L(v,k) use the same tuple coded by v in all groups, nesting L to the right on four type codes. Use o for missing values. Since L(v,k) exceeds k, choose the depth beyond any given prefix. Pick at a marked atom can only retain it. Pick from a scheduled type can never yield a mark.")
+    p.para("Thus the bit argument on pages 23 and 32 applies unchanged. On a whole cylinder the marked column forces that exact test, even when selecting between two parameter pairs. Its arrow choices are precisely Pick from the selected value. Conversely a selected arrow there can be realized by marking the cylinder. Outside tests cannot cross either replacement. This proves the two transfers for a single pair and the required transfer from a meet of values to a meet of marked parameters.")
+    p.para("For composition choose the tuple D,E,o,o. On each whole cylinder select the copy by its free bit. Interchange its marked parameters with those values, using contravariance in arrow inputs. Join the finitely many cylinders covering the region. This proves the first line of the display on page 38 in arbitrary surroundings.")
+    p.heading("Transport and substitution")
+    p.para("A literal arrow still forces itself. A Pick from a meet that contributes to an exposure comes from one side. Choose the side by the local type and chosen component, leaving the witness column fixed. Thus pages 22 to 26 and 32 to 33 give the same projection, meet, arrow, distribution, congruence and substitution proofs. In particular, on literal pieces keep the exposed domain fixed while changing results. On the complement keep the entire selection, including every cylinder needed for a mark. Restore the final rules of each typing on its constant pieces, as on page 33. At a binder extend the renamed substitution by one arbitrary argument for the whole domain column. Taking a constant typing and identity substitution gives strong normalization.")
+    finish(p, [("Rank", [("Decrease", lean("Fan/Rank","View.down")), ("Schedule", lean("Fan/Schedule","plentiful")), ("Two pairs", lean("Fan/Marks","give_two")), ("Instances", lean("Fan/Marks","specialize_pair"))]),
+               ("Laws", [("Arrow", lean("Fan/Shift","Shift.arrow")), ("Meet", lean("Fan/Shift","split_meet")), ("Equality", lean("Fan/Sound","Models.equal")), ("Substitution", lean("Fan/Sound","fundamental")), ("Safety", lean("Fan/Sound","Models.safe"))])])
+
+    p = Page(pdf, 40, "Proof details   /   arithmetic", "A numerical test for both proofs", links)
+    p.para("Use L for pairs and list cons, 0 for nil. Let V(e,c,w) check a proof of claim c under list code e, returning 0 on success. Write List(e) for the syntax claim, Sub(m) for existence of a typing of subject code m. Decode n as (m,d), k as (s,h) by the total projections on page 34. The test for page 35 is")
+    p.math("V(0, List(e), s) = 0     and     ( V(e, Sub(m), d) = 0  ⇒  V(0, Sub(m), h) = 0 ).", highlight=True, size=11.4)
+    p.para("For every n some k must pass. At n = 0 this already forces a valid list. Pairing any subject with any proof as n then gives the inclusion on page 35. Conversely for each n pair a syntax proof with the required ordinary proof, using 0 if the antecedent fails. This handles even numbers outside the range of L.")
+    p.heading("Finite proofs on numbers")
+    p.para("Claim 0 is always true. A command gives one conclusion and two premises, padding with 0. Start a stack at [c]. Decode w as fuel and command stream. A tick pops a zero goal without reading a command. Otherwise the next instruction gives a command and two proposed premises. Check that the command yields exactly the stack head with those premises. Replace the top by the two premises, second first. The state pairs stack and unread stream. Zero denotes permanent failure. An empty stack stays empty. Accept after the given ticks exactly on success with empty stack. Indexed reads iterate rest. All operations are primitive recursive.")
+    p.para("Working backwards, provability of the remaining goals gives provability of the earlier ones, even for noncanonical streams. Conversely visit each nonzero conclusion before the second and then first subtree. Induction gives a stream and tick count clearing this goal over any remaining stack. A zero goal takes one tick and no instruction.")
+    p.heading("What the commands mean")
+    p.para("Use distinct claim tags 1 to 6 for type, pair, list, equality, typing and subject. Term tags 0,1,2 carry a variable index, body or pair of children. Cases 0–5 build types, pairs and lists by constructors. Cases 6–11 give a listed equation by position, reflexivity, symmetry, transitivity and the two congruences. A missing position gives reflexivity at the default type. Cases 12–18 are lookup, λ, application, pairing, two projections and conversion. Case 19 forgets context and type. Other commands give only 0.")
+    p.para("Decode auxiliary type numbers as arrows or meets on exact constructor codes, otherwise as atoms indexed by rest. Each child is smaller. Contexts read these types by index. Thus pushing commutes with decoding. Induction recovers the indicated judgments on valid lists. Subject codes are built exactly, using disjoint tags, so pairing and the two proofs agree on the term. Conversely encode every proof using the context prefix covering the free indices. Under λ prepend its domain. This proves the displayed test exact. Input 1 fails even though the empty list 0 passes.")
+    finish(p, [("Machine", [("Reader", lean("Numerical/Horn","check")), ("Recursion", lean("Numerical/Horn","check_prim")), ("Exactness", lean("Numerical/Horn","exact_check")), ("Commands", lean("Numerical/Rules","rule"))]),
+               ("Proofs", [("Print", lean("Numerical/Print","print_subject")), ("Read", lean("Numerical/Read","subject_iff")), ("Comparison", lean("Numerical/Upper","inclusion_iff")), ("Bound", lean("Numerical/Upper","upper")), ("Controls", lean("Numerical/Controls","examples"))])])
+
     pdf.save()
     return stream.getvalue(), links
 
@@ -795,7 +883,7 @@ def check_pdf(data, links):
         raise ValueError(f"Expected {PAGES} pages")
     actual = []
     keys = [TITLE, "each increment", "its own code", "failures can we",
-            "readings of one trace", "substitution can reveal", "symbolic terms count", "shared trace", "One call", "type tables", "extra arrow", "each letter", "An unsafe theory", "Typing and the head", "another term cannot", "finite test for growing", "path can hide", "loop in a discarded", "tests cover every", "same tests fail", "tree as a list", "term in every row", "two copies serve", "one typing to safety", "replacements compose", "restore the last rules", "cannot all be recognized", "lambda terms to finite", "choices make a run", "Church iteration", "recursive call", "outside tests survive", "premises for substitution", "header and the search"]
+            "readings of one trace", "substitution can reveal", "symbolic terms count", "shared trace", "One call", "type tables", "extra arrow", "each letter", "An unsafe theory", "Typing and the head", "another term cannot", "finite test for growing", "path can hide", "loop in a discarded", "tests cover every", "same tests fail", "tree as a list", "term in every row", "two copies serve", "one typing to safety", "replacements compose", "restore the last rules", "cannot all be recognized", "lambda terms to finite", "choices make a run", "Church iteration", "recursive call", "outside tests survive", "premises for substitution", "header and the search", "exact complexity", "every input", "infinitely many requests", "no other term", "heights and mixed", "test for both proofs"]
     for page, key in zip(reader.pages, keys, strict=True):
         text = page.extract_text()
         if key not in text or "\ufffd" in text or len(text) < 900:
