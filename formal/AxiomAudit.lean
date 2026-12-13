@@ -260,3 +260,15 @@ import FrontierResearch
 #print axioms FrontierResearch.Drift.inhabited
 #check FrontierResearch.Loops.covered
 #print axioms FrontierResearch.Loops.covered
+#check FrontierResearch.Copy.source
+#print axioms FrontierResearch.Copy.source
+#check FrontierResearch.Copy.fake_type
+#print axioms FrontierResearch.Copy.fake_type
+#check FrontierResearch.Copy.cycle
+#print axioms FrontierResearch.Copy.cycle
+#check FrontierResearch.Copy.matched
+#print axioms FrontierResearch.Copy.matched
+#check FrontierResearch.Copy.safe
+#print axioms FrontierResearch.Copy.safe
+#check FrontierResearch.Copy.separation
+#print axioms FrontierResearch.Copy.separation
