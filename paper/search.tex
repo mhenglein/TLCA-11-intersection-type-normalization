@@ -1,0 +1,1761 @@
+\section{Non-recognizability of unsafety and diagonal search}
+\label{c27}
+
+The first result answers the opposite question. No program accepts exactly the
+unsafe finite equation lists. This remains true for lists printed from
+combinator trees, so the obstruction is not an artifact of arbitrary syntax.
+The argument uses full $\beta$-reduction in system $D$, including reductions under
+abstractions and in both children of an application. The open-term lemma uses
+finite branching as in \cref{c4} and the head-expansion argument of
+\cref{c6}.
+
+\subsubsection{Why a terminating computation matters}
+\label{c27a}
+
+For each register program $Q$ we compute a finite equation list $E$ from an
+input $n$ such that $E$ is safe exactly when $Q$ accepts $n$. A successful run
+is a finite witness, and a closed $\lambda$-term can search for such a witness.
+If the search finds one, every reduction terminates, including reductions in
+parts of the term that the search discards. If no witness exists, the search
+has an infinite reduction. Thus, for a closed term $M$ depending only on $Q$
+and a Church numeral $N(n)$,
+\begin{equation}
+  Q\text{ accepts }n
+  \quad\Longleftrightarrow\quad
+  M N(n)\in\mathrm{SN}
+  \quad\Longleftrightarrow\quad
+  E\text{ is safe}.
+\label{eq:search-safety}
+\end{equation}
+Here $N(n)$ is obtained by applying the successor $n$ times to zero. The
+translation in \cref{c28} turns both terms into $S,K$ trees and preserves
+strong normalization in both directions. Applying the first tree to the
+second, the construction of \cref{c21}--\cref{c26} produces $E$ and excludes
+every unintended divergent typing on the safe side. The finite search is
+verified in \cref{c29}--\cref{c31}, and the model, substitution, printer and
+head-path arguments appear in \cref{c32}--\cref{c34}. In particular,
+nonacceptance reduces to unsafety.
+
+\subsubsection{One input gives a contradiction}
+\label{c27b}
+
+Suppose that a register program $R$ accepts exactly the unsafe lists using the
+codes described in \cref{c3}. For a left tree $t$, let $h(t)$ pair its node
+count with the code of its equation list starting at node $1$. There is one
+primitive-recursive function $F$ such that $F(h(t))$ prints the code for $t$
+applied to the translated numeral $N(h(t))$, starting at node $0$. The
+translation in \cref{c28} proves this without reconstructing $t$.
+
+Construct $Q$ to run $R$ on $F$ of its input. Only after constructing $Q$ do
+we form its simulator $M$. Let $t$ be the translation of $M$ and set
+$n=h(t)$. The left tree was fixed before $n$ was chosen. For this $n$, the
+list $E$ in \eqref{eq:search-safety} has code $F(n)$. Consequently,
+\begin{equation}
+\begin{aligned}
+  Q\text{ accepts }n
+  &\quad\Longleftrightarrow\quad R\text{ accepts }F(n)\\
+  &\quad\Longleftrightarrow\quad E\text{ is unsafe}\\
+  &\quad\Longleftrightarrow\quad Q\text{ does not accept }n.
+\end{aligned}
+\label{eq:unsafe-diagonal}
+\end{equation}
+This contradiction uses only valid inputs and concerns existential finite
+acceptance. The ordinary equivalence with algorithms is the register--tape
+comparison in \cref{c4}. Neither safety nor its complement is recognizable.
+The exact complexity is established in \cref{c35}--\cref{c45}, and the
+one-equation transfer appears in \cref{c46}--\cref{c49}.
+
+If the certificate test of \cref{c16} were complete, enumerating all its
+certificates would recognize every unsafe list. Therefore some unsafe list has
+no such witness for any typable term. This is an existence result obtained by
+ordinary enumeration and supplies no particular list.
+
+\subsection{Exact translation from $\lambda$-terms to finite lists}
+\label{c28}
+
+\subsubsection{Eliminating abstractions inside out}
+\label{c28a}
+
+Keep variables and applications. For each abstraction $\lambda x.b$, translate
+the body first and abstract $x$ using Curry's rules in the following order,
+with fresh names to avoid capture. In de Bruijn notation, older indices
+decrease by one.
+\begin{equation}
+\begin{aligned}
+  [x](f\,u) &= S\,([x]f)\,([x]u),\\
+  [x]x &= S\,K\,K,\\
+  [x]c &= K\,c.
+\end{aligned}
+\label{eq:bracket-rules}
+\end{equation}
+The last clause applies when $c$ is a different variable, or is $S$ or $K$.
+This is the usual bracket abstraction construction \cite[p.~2]{czajka2015}.
+
+Expand $S$ and $K$ as $\lambda$-terms. By induction, $[x]b$ applied to the new
+$x$ reduces to $b$. For an application, use the $S$ contraction and both
+induction hypotheses. Also $[x]b$ reduces to $\lambda x.b$. For an
+application, the first two contractions expose the abstraction, after which
+the preceding fact applies under it. At leaves, contract $S\,K\,K$ to the
+identity or contract $K\,c$. Thus the translated term reduces to the
+original. In particular, divergence is preserved.
+
+\subsubsection{Ordinary typing goes forward}
+\label{c28b}
+
+If $b$ has type $B$ with $x$ declared at $A$, then $[x]b$ has type
+$A\to B$ without $x$. For $x$ itself, give the first $K$ the type
+$A\to(A\to A)\to B$ by weakening the given typing of $x$. Give the second
+$K$ the type $A\to A\to A$. Use $S$ at
+\[
+  (A\to(A\to A)\to B)\to(A\to A\to A)\to A\to B,
+\]
+which follows by two applications in its body. For another leaf, remove the
+unused declaration and use $K$.
+
+For an application $f\,u$, let $F$ and $U$ be their brackets. Every typing of
+$f$ or $u$ can be replaced by one of $F\,x$ or $U\,x$ by induction. Replay
+application and intersection rules. This types
+$\lambda x.F\,x\,(U\,x)$ at $A\to B$. Undo the two head steps from
+$S\,F\,U$ using the open-term construction of \cref{c6}. Each bracket has a
+typing in the original context, since at least one application rule occurs.
+Induction on typing therefore preserves every ordinary result. Ordinary
+completeness and soundness give preservation of strong normalization. Closed
+terms translate to actual trees.
+
+\subsubsection{Printing the same input}
+\label{c28c}
+
+For a starting node $i$, an application prints its equation, then the left
+list at $i+1$, then the right list at $i+1+\operatorname{size}(f)$. For a
+fixed tree this is primitive recursive in $i$ by the type and list operations
+of \cref{c3}. At the outer application take $i=0$ and use the count and the
+complete left list from the header.
+
+For the right list starting at $j$, put
+$d=1+\operatorname{size}(t_1)$, where $t_1$ is the translated successor.
+Print translated zero at $j+nd$. After $k$ rounds, the numeral $k$ is at
+$j+(n-k)d$. For $k<n$, move back $d$, prepend the application, and place the
+fixed successor list at the new offset plus one. Induction gives the asserted
+list at $j$. The bounded iteration also works at $n=0$.
+
+\subsection{Finite witnesses for register acceptance}
+\label{c29}
+
+Start at location $1$ with $n$ in register $0$ and all other registers zero.
+A finite path to location $0$ accepts. The path may choose any enabled
+outgoing edge. Use the program's list order and count edges from zero. One
+tick is a bounded attempt to execute an edge.
+
+\subsubsection{One number for the whole path}
+\label{c29a}
+
+Let $k$ be both the code of the choices and the number of ticks allowed. A
+tick reads the first projection of the current code as an edge index and
+replaces the code by the second projection. Take the indexed edge if it
+exists, starts at the current location and is enabled. Otherwise leave the
+state unchanged. Once at location $0$, stay there. Let $T(n,k)$ be the
+location after exactly $k$ ticks. The projections are total, including on
+numbers outside the pairing image.
+\begin{proposition}
+  For every input $n$,
+  \[
+    Q\text{ accepts }n
+    \quad\Longleftrightarrow\quad
+    \exists k\; T(n,k)=0.
+  \]
+\end{proposition}
+For the reverse implication, induct on the tick budget from an arbitrary
+state. At budget zero, success means that the state is already at location
+$0$. Otherwise use the run for the remaining ticks. Either the state stayed
+put, or we prepend the chosen enabled edge. No assumption that $k$ is a legal
+list code is needed.
+
+For the forward implication, induct on a finite accepting run. At location
+$0$, use code $0$ with any budget. For a first edge of index $i$ and tail code
+$t$, use
+\[
+  k=1+(i+t)^2+i.
+\]
+Its projections are $i$ and $t$, and $k>t$. Hence any budget at least $k$
+leaves enough ticks for the induction. This also handles edges leaving the
+accepting location, where we can stop immediately.
+
+\subsubsection{An input with a dead end}
+\label{c29b}
+
+From location $1$, let the first edge increment register $0$ and go to
+location $2$, with no outgoing edges there. Let the second edge test register
+$0$ for zero and go to location $0$. Let a third edge increment from location
+$0$ to location $1$. At input $0$, code $1$ chooses the first edge and gets
+stuck. Code $3$ chooses the second edge, and the two remaining ticks stay at
+location $0$. Code $2$ is malformed. Its first projection is zero, so the
+program again goes to location $2$. The empty program and a single disabled
+decrement have no accepting path at input $0$. Thus testing only the first
+branch can give the wrong answer.
+
+\subsubsection{Why the test is primitive recursive}
+\label{c29c}
+
+Choose $b$ above all registers named by the fixed program. Store the first
+$b$ registers as a nested pair list in decreasing index order. Projection at
+a fixed index needs only finitely many projections. Rebuild the list with one
+entry changed for an increment or an enabled decrement. Zero tests and
+equality use the arithmetic of \cref{c3}. Scan the fixed edge list by nested
+cases. Pair the remaining choices, location and list into one accumulator.
+Start from the actual input and iterate this tick operation $k$ times.
+Induction identifies the accumulator after every tick. Only configurations
+produced by the test itself need decoding.
+
+\subsection{Primitive recursion inside the search term}
+\label{c30}
+
+\subsubsection{A head step that may be reversed}
+\label{c30a}
+
+Call a head step admissible when its contracted argument strongly normalizes,
+and allow trailing arguments. If the target strongly normalizes, type it by
+ordinary completeness, type the contracted argument separately, and merge the
+contexts. Head expansion from \cref{c6} gives an ordinary typing of the
+source, hence strong normalization. This covers reductions in all positions.
+A predicate is stable when it implies strong normalization and is closed
+backwards under these steps.
+
+Let
+\begin{equation}
+  Z=\lambda f\,z.z,
+  \qquad U=\lambda m\,f\,z.f\,(m\,f\,z),
+  \qquad N(0)=Z,
+  \qquad N(i+1)=U\,N(i).
+\label{eq:church-terms}
+\end{equation}
+Say that $m$ represents $i$ when the following holds for every stable
+predicate $P$ and every strongly normalizing $f$ that takes $P(j)$ to
+$P(j+1)$ by application. For every $z\in P(0)$, the term $m\,f\,z$ belongs
+to $P(i)$. This predicate on $m$ is stable. To obtain normalization, take all
+$P(j)$ equal to $\mathrm{SN}$ and take $f$ and $z$ to be variables. A
+variable applied to normalizing arguments normalizes, and each subterm of a
+normalizing term does so as well. Backwards closure appends $f$ and $z$ to
+the head step. The term $Z$ represents zero and $U$ maps representatives to
+successors by reversing the contractions in \eqref{eq:church-terms}. Their
+arguments all normalize.
+
+\subsubsection{Carrying the index and accumulator}
+\label{c30b}
+
+Write
+\[
+  \langle x,y\rangle=(\lambda x\,y\,h.h\,x\,y)\,x\,y.
+\]
+Say that $p$ represents $(i,a)$ when, for every stable $P$ and normalizing
+$h$, if $h\,x\,y$ belongs to $P$ for all representatives $x$ of $i$ and
+$y$ of $a$, then $p\,h$ belongs to $P$. Pairing representatives works by
+head expansion. Taking $h=Z$ returns the second component as a representative,
+which gives normalization of $p$. Backwards closure follows by appending $h$,
+so the pair predicate is stable.
+
+Compile a primitive expression to an open term taking representatives for all
+its free variables. Constants use $N$, projections use variables, and
+successor uses $U$. For a loop of length $l$ starting at $a$, let $B(i,x)$ be
+the compiled body with current index $i$, accumulator $x$, and the old inputs.
+Apply the representative of $l$ to the step below and the initial pair of
+$Z$ and the representative of $a$. Project the second component with $Z$.
+\begin{equation}
+  \lambda p.\,p\,(\lambda i\,x.\,p\,\langle U\,i,B(i,x)\rangle).
+\label{eq:primitive-loop}
+\end{equation}
+At stage $j$, use the predicate for $(j,\text{actual accumulator})$. The
+body induction sends each representative pair of inputs to the required next
+pair. The handler normalizes by testing it on canonical numerals and taking a
+subterm. The step normalizes by testing it on the initial pair. Iteration now
+proves the assertion by induction on the expression, including a loop of
+length zero.
+
+\subsection{Unbounded search with a delayed recursive call}
+\label{c31}
+
+A direct recursive branch can diverge even when its result will be discarded.
+Give the branch a variable $r$ instead, and pass the actual self argument only
+after the choice.
+
+\subsubsection{Selection by a finite head path}
+\label{c31a}
+
+Let $Y=\lambda x\,y.x$ and $Z=\lambda x\,y.y$. For a representative $b$ of
+$i$, use $b\,(\lambda u.Z)\,Y$. This reaches $Y$ by admissible head steps at
+zero and $Z$ at every positive index. Let $P(j)$ say that the term reaches
+the indicated Boolean by zero or more such steps. Both Booleans normalize, so
+backwards closure makes each $P(j)$ stable. The constant function
+$\lambda u.Z$ erases a normalizing input and takes $P(j)$ to $P(j+1)$.
+Apply the numeral specification. Trailing arguments may be appended
+throughout.
+
+\subsubsection{A fixed closed term for each program}
+\label{c31b}
+
+Let $B(n,k)$ be the open term for the test of \cref{c29}, with bound inputs
+$n,k$ and any further inputs replaced by $Z$. Parentheses below denote
+meta-level substitution. Let $I=\lambda x.x$ and let $U$ be as in
+\eqref{eq:church-terms}. Application associates to the left. Define
+\begin{equation}
+\begin{aligned}
+  F &= \lambda s\,n\,k.
+       B(n,k)\,(\lambda u.Z)\,Y\,(\lambda r.I)\,
+       (\lambda r.r\,r\,n\,(U\,k))\,s,\\
+  M &= \lambda n.F\,F\,n\,Z.
+\end{aligned}
+\label{eq:delayed-search}
+\end{equation}
+
+Throughout, normalization means strong normalization. Suppose $s$ normalizes
+and $x,y$ represent $n,k$. The following path has at least one admissible
+step, with all its other arguments normalizing:
+\begin{equation}
+  F\,s\,x\,y
+  \;\longrightarrow^{*}\;
+  \begin{cases}
+    I, & T(n,k)=0,\\
+    s\,s\,x\,(U\,y), & T(n,k)\ne0.
+  \end{cases}
+\label{eq:search-round}
+\end{equation}
+The selected Boolean receives the two continuations and then $s$. Both
+continuations normalize. For the recursive continuation, its body has a
+variable head and normalizing arguments, including $U\,y$. It duplicates its
+own input only when it receives $s$, and the resulting term need not
+normalize.
+
+To prove that $F$ itself normalizes, first take $s$ to be a variable and both
+inputs to be $Z$. Either endpoint in \eqref{eq:search-round} normalizes.
+Reverse the path and take the subterm $F$. Now $s$ may be $F$. Starting from
+$M\,N(n)$, each failed round reaches the next round with exactly
+$N(k+1)$. A finite witness therefore implies full strong normalization by
+reversing finitely many admissible steps from $I$. With no witness,
+concatenate the nonempty rounds to obtain an infinite reduction. Equivalently,
+induction on accessibility forces a successful round.
+
+This completes the proof of \cref{c27}. The direct simulation for these
+registers combines with the reduction to finite ground equations. The strong
+normalization behavior of computations on Church numerals was already
+described by Urzyczyn \cite{urzyczyn2003sn}.
+
+\section{Open-term columns and primitive recursion}
+\label{c32}
+
+\subsubsection{All choices use one column}
+\label{c32a}
+
+Fix the schedule used in the tree construction of \cref{c25}. All columns and
+regions below have finite prefix bounds. Write $C[U,X]$ for a column $C$ with
+the column $X$ substituted throughout a region $U$, and regard a type as a
+constant column. Let $C[U,X]$ use the notation of \cref{c25}. Write
+$D(n,r)$ for the rows agreeing with $r$ below $n$. Define
+$\operatorname{Match}(Z,r,n,i)$ by the condition
+\[
+  Z(s)=\operatorname{mark}(i,s(n))
+  \quad\text{for every }s\in D(n,r).
+\]
+Define $E(F,G,H)$ by the existence of a single column $Z$ such that, for every
+$r$, with $B=G(r)\to H(r)$,
+\begin{equation}
+  Z(r)=B
+  \quad\text{or}\quad
+  \exists n,i.
+  \operatorname{Match}(Z,r,n,i)\land
+  \operatorname{Part}(\operatorname{value}(n,i),B).
+\label{eq:column-exposure}
+\end{equation}
+Thus $P(F)$ consists of the strongly normalizing terms $m$ such that, for all
+$G,H$ with $E(F,G,H)$, every renaming $\rho$ and every $u\in P(G)$ satisfy
+$(\rho m)u\in P(H)$. This is the induction on height used in \cref{c25}.
+
+Write $\operatorname{Change}(U,X,Y)$ when
+\[
+  P(C[U,X])\subseteq P(C[U,Y])
+\]
+holds for every column $C$. Write $X\sqsubseteq Y$ when this holds for every
+region $U$ as well. The basic transport statement is
+\begin{proposition}
+  \label{prop:column-change}
+  For every finite-prefix region $U$,
+  \[
+    P(C[U,X])\subseteq P(C[U,Y])
+  \]
+  whenever $X\sqsubseteq Y$.
+\end{proposition}
+
+\subsubsection{Transporting an exposure from right to left}
+\label{c32b}
+
+To prove inclusion, take any exposure of the new column and retain its $G,H$.
+Construct a witness for the old column. At a projection, compose the two
+projection paths by induction on the first projection. The witness $Z$ is
+unchanged. At an intersection, choose a side supplying $Z$, breaking ties to
+the left. In each row $Z$ is a mark or an arrow, so the path took a side. The
+side depends only on prefixes of $Z$ and of the two operands, while the
+witness itself stays fixed. This proves the all-choices equivalence even when
+the chosen sides cut through a test cylinder. The argument of \cref{c22}
+then gives the greatest lower bound by two successive changes.
+
+For a marked replacement let $U=D(n,q)$. Suppose that $Z$ on $U$ consists of
+marks of bit $n$, possibly with different pairs. A test from outside $r$ with
+witness $D(j,r)$ meeting $U$ would give a row $t$ in both regions. By
+injectivity, bit $j$ equals bit $n$ on that row. If $j\ne n$, flip bit
+$\max(j,n)$ of $t$. The new row remains in both cylinders while the bits
+differ. Thus $j=n$, forcing $r\in U$, a contradiction.
+
+Inside $U$, the same argument forces depth $n$ and one pair throughout $U$.
+When moving from an ordinary intersection to a marked intersection, replace
+$Z$ on $U$ by $G\to H$, a component of that ordinary intersection in each
+row. Conversely, for one pair, a witness over its ordinary value can select
+only literal arrows there. Replace those arrows by the marked column, with the
+test at $n$ supplying exactly those arrows. No outside test can meet an
+ordinary value, which has no marked component. All replacements are therefore
+finite-prefix overwrites.
+
+On a depth-one cylinder, if bit $1$ selects $a$ on one half and a different
+pair $d$ on the other, neither test holds. Choosing literal arrows from two
+copies in different rows is allowed. The mixed case follows directly. If
+literal rows retain their selected arrows and every test cylinder retains $Z$
+throughout, each old witness remains valid. Side selection preserves $Z$
+everywhere, so the argument also applies when one exposure uses both kinds of
+row.
+
+\subsection{A simultaneous typing lemma}
+\label{c33}
+
+Let $v$ translate atoms to types and commute with both type constructors.
+Assume $v(A)\sqsubseteq v(B)$ and $v(B)\sqsubseteq v(A)$ for every equation
+$A=B$. Let $\Gamma,T$ be finite-prefix columns of contexts and types. For a
+column $X$, write $vX$ for pointwise translation. Fix an open term $m$ and a
+capture-avoiding simultaneous substitution $\sigma$.
+
+\begin{lemma}[Simultaneous typing]
+  \label{lem:simultaneous}
+  If, for every row $r$, $\Gamma(r)\vdash m:T(r)$ under the equations, and,
+  for every variable index $i$,
+  \[
+    \sigma(i)\in P\bigl(v(\Gamma(\mathord{-})(i))\bigr),
+  \]
+  then
+  \[
+    m\sigma\in P(vT).
+  \]
+\end{lemma}
+
+For congruence, induct on equality. The given and reflexive cases follow from
+the two assumptions and identity. Swap or compose the inclusions for symmetry
+or transitivity. At intersections, project, use the induction results, and
+pair by the greatest lower bound. At arrows, apply the opposite inclusion in
+the domain and the forward inclusion in the result. On a region $U$, take an
+exposure of the new column. Its witness consists of literal arrows on $U$, so
+no outside test overlaps $U$. Restore the old literal arrows there. For any
+renaming, transfer the offered input by the domain inclusion, apply the old
+exposure, and transfer the output by the result inclusion.
+
+Now induct on $m$, with $\Gamma,T$ and $\sigma$ arbitrary. At every row, the
+typing induction derives the conclusion from the syntax rules by pairing,
+projection and conversion. For a conversion, use the equality induction in
+the current surrounding column. For a projection, use
+$\operatorname{Part}$. For a pairing, restore each finite-prefix split by the
+disjoint join of \cref{c26}. On each split, the induction hypothesis for the
+first premise is valid on its piece with the other piece filled arbitrarily.
+The second premise is then usable for the changed surrounding column. This
+covers every choice, so the all-choices law applies.
+
+It remains to treat a column of syntax conclusions. At variable $i$, that
+column is $\Gamma(\mathord{-})(i)$ by lookup, so the environment premise gives
+the result. At an application, for each distinct context and conclusion $t$,
+choose one $A$ such that the function has type $A\to t$ and the argument has
+type $A$. This defines a column with a finite-prefix bound. Apply both
+induction hypotheses with the same $\sigma$ and then use the literal arrow at
+identity renaming.
+
+For $\lambda x.b$, choose one domain $A$ and result $B$ per case, so
+$T=A\to B$. Given $\rho$ and $u\in P(vA)$, substitute $u$ for $x$ and
+$\rho\sigma(i)$ for every old variable. The context becomes $\Gamma$ extended
+by $A$. Closure under renaming validates all old declarations. Body induction
+gives the contractum in $P(vB)$.
+
+Taking a fresh variable and shifting the old images first proves body
+normalization. For any offered $u$, restore the redex by induction on body and
+argument reductions as in \cref{c26}. If $x$ occurs zero times, reducing the
+smaller argument leaves the contractum unchanged. If it occurs several times,
+reduce all copies. This proves the literal arrow. Taking constant $\Gamma,T$
+and $\sigma(i)=i$ gives safety for arbitrary typings.
+
+\subsection{The printer and the search path}
+\label{c34}
+
+\subsubsection{A total numerical definition}
+\label{c34a}
+
+Use the pairing function
+\[
+  L(x,y)=1+(x+y)^2+x.
+\]
+At input $w$, put $u=w-1$, $s=\lfloor\sqrt u\rfloor$,
+$\operatorname{first}(w)=u-s^2$, and
+$\operatorname{rest}(w)=s-\operatorname{first}(w)$, truncating all
+subtractions at zero. Let $a(j)$ be atom $16j+15$. At an application starting
+at $i$ with right child at $j$, let $R(i,j)$ be the code of the pair
+\[
+  X,\quad X\cap(a(j)\to a(i)),
+  \qquad X=a(i+1).
+\]
+Let $C(t,i)$ be the encoded list of $t$ at $i$, and put
+$p(r,b)=\operatorname{atom}(16i+2r+1+b)$. For $S$, use
+\[
+  W(b)=T(p(0,b),p(1,b),p(2,b),p(3,b)),
+\]
+and for $K$ use $W(b)=J(p(0,b),p(1,b))$, as in \cref{c21}. At a leaf take
+$X=W(0)\cap W(1)$. With type codes from \cref{c3}, and with $++$ denoting
+coded append,
+\begin{equation}
+\begin{aligned}
+  C(\mathrm{leaf},i) &=
+    L\bigl(L(\operatorname{code}(X),
+             \operatorname{code}(X\cap a(i))),0\bigr),\\
+  C(f\,u,i) &=
+    L\bigl(R(i,j),C(f,i+1)++C(u,j)\bigr),
+  \qquad j=i+1+\operatorname{size}(f).
+\end{aligned}
+\label{eq:tree-code}
+\end{equation}
+
+For arbitrary input $z$, put $c=\operatorname{first}(z)$,
+$x=\operatorname{rest}(z)$ and $j=1+c$. Let $t_0,t_1$ translate zero and
+successor and put $d=1+\operatorname{size}(t_1)$. Compute
+$a_0=C(t_0,j+zd)$. For $k$ from $0$ to $z-1$, put
+$i=j+(z-k-1)d$ and compute
+\begin{equation}
+\begin{aligned}
+  a_{k+1}&=L\bigl(R(i,i+d),C(t_1,i+1)++a_k\bigr),\\
+  F(z)&=L\bigl(R(0,j),x++a_z\bigr).
+\end{aligned}
+\label{eq:numeral-code}
+\end{equation}
+List append reverses its first list and prepends its entries in that order to
+its second list. Bound every pass by the code of the list it reads. Keep the
+accumulator fixed when the remainder is empty. Each valid nonempty tail is
+smaller. The bounded arithmetic of \cref{c3} supplies the operations. On junk,
+the same operations still give a total output. For $z=h(t)$, let
+$x=C(t,1)$. Induction on $k$ gives
+\[
+  a_k=C(\text{translation of }N(k),j+(z-k)d),
+\]
+which proves the required code equation.
+
+\subsubsection{Why the head path can be reversed}
+\label{c34b}
+
+For every raw term $m$, including open terms, strong normalization is
+equivalent to existence of some context and type in ordinary D. For
+completeness, induct on maximum reduction length and then on size. Proper
+subterms have no greater length because their steps lift. A variable spine can
+take any result by typing its arguments and merging contexts. Under a
+$\lambda$-abstraction,
+type the body and abstract its first declaration. At a head redex, type the
+immediate contractum by its shorter length and type the argument by smaller
+size. Undo the head step by \cref{c6}. Soundness follows from reducibility
+candidates with every atom interpreted by $\mathrm{SN}$.
+
+In a round, the three outer contractions consume $s,x,y$. The numeral
+representation and the path predicate of \cref{c31} give a finite sequence of
+admissible steps to the Boolean, including at index zero. Its two contractions
+consume the two normalizing continuations. The selected continuation consumes
+$s$. To avoid circularity, first take $s$ to be a variable. Reversing the
+steps gives strong normalization of $F\,s\,Z\,Z$, and every reduction of its
+subterm $F$ lifts to this application. Thus $F$ is available as a normalizing
+argument in all actual rounds. The entry contraction consumes $N(n)$, which
+also normalizes.
+
+\section{The exact complexity of safety}
+\label{c35}
+
+Safety is $\Pi^0_2$-complete. One finite list can ask whether a computation
+succeeds on every natural number, while the list remains fixed. Terms built
+with it supply the different inputs.
+
+\subsubsection{What the theorem means}
+\label{c35a}
+
+Let $\mathrm{Safe}$ be the natural numbers coding safe finite lists in the
+calculus of \cref{c1}. Other numbers lie outside $\mathrm{Safe}$. A set $A$ is
+$\Pi^0_2$ when there is a primitive-recursive test $b$ such that
+\begin{equation}
+  p\in A
+  \quad\Longleftrightarrow\quad
+  \forall n\,\exists k\;
+  b(L(p,n),k)=0.
+\label{eq:pi-two-form}
+\end{equation}
+The register implementation supplies $k$ in register $0$, $L(p,n)$ in
+register $1$, and zeros elsewhere. The set $\mathrm{Safe}$ has this form.
+For every such $A$, there is a primitive-recursive $f$ that prints genuine
+finite lists with
+\[
+  p\in A\quad\Longleftrightarrow\quad f(p)\in\mathrm{Safe}.
+\]
+This is many-one completeness, and the same $f$ works for all $p$ once $b$ is
+fixed. It reads $p$ in register $0$ with all other registers initially zero.
+
+This is the usual arithmetical hierarchy. Given any computable relation
+$R(p,n,j)$, take two fixed register programs recognizing its yes and no
+answers on triples $L(L(p,n),j)$, with complementary answers on every number.
+The tape--register simulation in \cref{c4} supplies this step. Conversely,
+run both searches for acceptance in parallel. Exactly one succeeds. For
+totality, take $R$ to ask whether program $p$ halts on $n$ within $j$ steps.
+
+The formal development checks both directions for register-decidable
+relations. Pair a successful $j$ with its accepting run certificate from
+\cref{c29} to obtain $k$. Conversely, decode a triple, evaluate $b$, and
+accept on zero for yes or on a positive result for no. The compiler of
+\cref{c3} gives finite programs. Thus the same bound holds for arbitrary
+register-decidable relations.
+
+\subsubsection{The upper bound by comparing two proofs}
+\label{c35b}
+
+For a valid list $E$, safety says precisely that every subject typable with
+$E$ is typable without equations. Ordinary D types exactly the strongly
+normalizing terms, including open terms, as shown in \cref{c11} and
+\cref{c34}. Only the subject must agree. For every proposed first proof,
+require an ordinary proof if the first passes, and always require evidence of
+list syntax. The numerical test is given in \cref{c45}, while \cref{c4}
+supplies a separate path argument.
+
+\subsubsection{A worked family}
+\label{c35c}
+
+Consider the test that accepts exactly when $k=n$ and $p\ne n+1$. For $p=0$,
+the resulting list is safe, although no bound on $k$ works for every $n$. For
+$p=3$, the first two calls succeed and input $2$ fails for every $k$. Two uses
+of the same composition rule expose that failure as in \cref{c36}. For $p=1$,
+even input $0$ fails. For every proposed cutoff $d$, the parameter $d+2$
+passes the first $d+1$ inputs and fails the next one. The challenge is proving
+that, for $p=0$, every other typable term also terminates.
+
+\begin{theorem}[Complexity of safety]
+  \label{thm:pi-two-complete}
+  The set of codes of safe finite equation lists in system D is
+  $\Pi^0_2$-complete under primitive-recursive many-one reductions. The same
+  classification holds when the underlying numerical tests are restricted to
+  register-decidable relations.
+\end{theorem}
+
+\subsection{One finite list for every input}
+\label{c36}
+
+Fix a primitive-recursive test $b$. Let $N(n)$ be the Church terms of
+\eqref{eq:church-terms}. There is a closed term $M$ such that
+\[
+  M\,N(p)\,N(n)\in\mathrm{SN}
+  \quad\Longleftrightarrow\quad
+  \exists k\;b(L(p,n),k)=0.
+\]
+Represent $L$ by a Church program $Q$ as in \cref{c30}. Abstract its first
+two inputs in order and fill other variables with zero. After two
+contractions, $Q\,N(p)\,N(n)$ represents $L(p,n)$. Representation is stable
+backwards over both steps because the arguments normalize. Use
+$M=\lambda x\,y.\,\operatorname{Search}(Q\,x\,y)$, with the search term of
+\cref{c31} for $b$. Its rounds need only a representative at the first input.
+A witness gives strong normalization by reversing admissible steps, including
+the two outer contractions. Without a witness, each round reaches the next in
+a positive number of steps.
+
+\subsubsection{The finite equations}
+\label{c36a}
+
+Translate zero, successor and $M\,N(p)$ separately to $S,K$ trees $Z,U,t$ by
+\cref{c28}. Let
+$V(0)=Z$ and $V(n+1)=U\,V(n)$. Translation preserves application and both
+preserves and reflects strong normalization here.
+
+Print the tree lists of \cref{c21} and \cref{c34} consecutively, numbering
+nodes from $1$. Let $R,Y,T$ be their root atoms. Reserve
+$X=\operatorname{atom}(15)$ and $o=\operatorname{atom}(0)$. Prepend three
+equations. For readability, write $A\leq B$ for the equation
+$A=A\cap B$.
+\begin{align}
+  T&\leq X,\\
+  C&\leq Y\to X\to X,\\
+  X&\leq R\to o,\\
+  C&=\bigl((a\to b)\to(b\to c)\to a\to c\bigr)
+    \cap\bigl((a'\to b')\to(b'\to c')\to a'\to c'\bigr).
+\label{eq:three-extra-equations}
+\end{align}
+Use atoms $(1,3,5)$ and $(2,4,6)$ for $(a,b,c)$ in the two copies. These
+positions at node $0$ are unused. The three equations and the first two lists
+are constant. For $t$ at $j$, print the application row, the fixed tree for
+$M$ at $j+1$, and then the numeral for $p$ immediately after that tree using
+the bounded recurrence of \cref{c34}. Append is primitive recursive. No index
+in this printer depends on $n$ or on a search result.
+
+More explicitly, let
+\begin{equation}
+  i=1+\operatorname{size}(Z),
+  \qquad j=i+\operatorname{size}(U),
+  \qquad T=\operatorname{atom}(16j+15),
+\label{eq:hardness-offsets}
+\end{equation}
+and output the header followed by
+$C(Z,1)++C(U,i)++C(t,j)$. Here $C(\mathord{-},\mathord{-})$ denotes the
+list from \cref{c34}. Its variable final part puts the first numeral node at
+$j+1+\operatorname{size}(M)$, and each successor layer advances by
+$1+\operatorname{size}(U)$.
+
+\subsubsection{Safety implies that all calls terminate}
+\label{c36b}
+
+Let $B=\lambda u\,f\,x.f\,(u\,x)$. It has type $C$. By conversion and
+projection, $B\,U$ maps $X$ to $X$. The tree typings give $Z$ type $R$, $U$
+type $Y$ and $t$ type $T$, hence also $t$ type $X$. Put $F_0=t$ and
+$F_{i+1}=B\,U\,F_i$. Every $F_i$ has type $X$. Thus $F_2\,Z$ has type $o$
+and reduces to $F_1\,(U\,Z)$, then to $t\,(U\,(U\,Z))$. In general,
+\[
+  F_i\,y\longrightarrow^* t\,(U^i y)
+\]
+by induction. Safety therefore gives strong normalization of each reduct
+$t\,V(n)$.
+
+\subsection{The model collecting infinitely many requests}
+\label{c37}
+
+Assume that every $t\,V(n)$ strongly normalizes. The subterms $t$, $Z$, $U$
+and all their nodes then normalize, using $n=0$ and $n=1$. Give each node
+atom the set of all ordinary types of its subtree in any context, after
+replacing every atom by $o$. Call this set its requests.
+
+In the interpretation, give
+$D(n)=\operatorname{atom}(16n+14)$ the same kind of requests for $V(n)$.
+Unused positive node positions may copy any one leaf. All these sets are
+inhabited by ordinary completeness. Give $X$ all requests $D(n)\to o$. Other
+atoms have no requests. No infinite intersection occurs in the syntax.
+
+\subsubsection{Opening a request when an arrow is needed}
+\label{c37a}
+
+Use the columns and candidates of \cref{c22}. Allow an outer intersection
+projection to end at a slot and then take an arrow component of one of its
+requests. Call this extended choice $\operatorname{Pick}$. Use $\operatorname{Pick}$
+both for choosing the one column of components and for reading a marked test.
+The candidate construction and the laws of $\sqsubseteq$ are proved in
+\cref{c39} and \cref{c40}. A slot is an unmarked atom with requests.
+
+Every type refines $o$ since $o$ cannot supply an arrow. A slot $i$ refines
+each request $A$. Project $A$ until no outer intersection remains. The result
+is an arrow or $o$, and only the former can contribute to an exposure. Retain
+that same arrow by opening $i$, leaving the whole chosen column unchanged.
+
+The relation $\sqsubseteq$ preserves membership after replacement on any
+finite-prefix region, with arbitrary entries outside. Reading a request works
+in this strong sense. In particular, two disjoint regions may need different
+requests. Membership for constant choices alone would lose precisely such
+tests.
+
+\subsubsection{Restoring one slot}
+\label{c37b}
+
+Let $\Delta$ be any finite prefix of fixed argument types and let $i$ have at
+least one request. If $H\sqsubseteq\Delta\to A$ for every request $A$ of $i$,
+then
+\begin{equation}
+  H\sqsubseteq\Delta\to i.
+\label{eq:slot-restoration}
+\end{equation}
+To see this, replace $H$ throughout any region by $\Delta\to A$, with $A$
+varying by finite prefix. Split into constant pieces and use the hypotheses
+successively, with all earlier changes retained in the surroundings. It
+remains to recover membership at $\Delta\to i$ from membership for every such
+choice.
+
+With no prefix, fix a target exposure. At $i$, it must use an arrow of a
+request. The chosen column has finite range. Choose one supplying request on
+each constant piece, preserving that column and hence all tests. Any constant
+choice already gives normalization. For a nonempty prefix, fix the exposure,
+renaming and input. On the region the arrow is literal. Vary only its result
+as above. No outside test can cross it. Apply the same input for each choice,
+and induct to restore the shorter prefix in the result.
+
+\subsection{All typings are covered}
+\label{c38}
+
+\subsubsection{The application rule for slots}
+\label{c38a}
+
+Let $F$ and $A$ be slots for all painted ordinary typings of $f$ and $a$,
+respectively, where painting replaces atoms by $o$. For every ordinary typing
+of $f\,a$ at $W$, induction through the last rules gives
+\[
+  F\sqsubseteq A\to\operatorname{paint}(W).
+\]
+At application, use requests for the two premises and arrow variance. Pairing
+uses distribution over the two results, projection uses covariance, and
+equality without equations is literal. If $G$ is the slot for $f\,a$ and this
+term normalizes, collect under the prefix $A$ to obtain
+$F\sqsubseteq A\to G$.
+
+This proves the application equations of all three trees. At $S$ and $K$, the
+two copies refine every painted typing by the instance argument of
+\cref{c23} and \cref{c24}, using the schedule of \cref{c42}. Collect with
+empty prefix to get the leaf equations. Node assignments agree because the
+preorder intervals of the three trees are disjoint.
+
+For $S$, take one body application with $x$ declared at $H$. Use the tuple of
+painted types $H,B,Z,H$ from \cref{c24}, where $B$ is the result for $g\,x$
+and $Z$ is the requested result of $f\,x\,(g\,x)$. For $K$, use the two
+declared types. The fresh depth may depend on this introduction. If final
+rules combine several results, distribution under the common argument prefix
+combines their refinements before collection.
+
+\subsubsection{The three extra equations}
+\label{c38b}
+
+Fix $n$. An ordinary typing exists for $t\,V(n)$. Use the application rule
+and replace its painted result by $o$ under $\sqsubseteq$, which is a semantic
+inclusion. Thus $T\sqsubseteq D(n)\to o$. Collect over $n$ to obtain
+$T\sqsubseteq X$. Since $Z=V(0)$, every request at $D(0)$ is available at
+$R$. Collecting gives $R\sqsubseteq D(0)$, hence
+$X\sqsubseteq R\to o$.
+
+For the middle equation, put $D=D(n)$ and $E=D(n+1)$. The two copies of
+composition specialize by \cref{c42}, even though $D$ and $E$ name whole sets
+of requests. We have
+\begin{equation}
+\begin{aligned}
+  C&\sqsubseteq(D\to E)\to(E\to o)\to D\to o,\\
+  Y&\sqsubseteq D\to E,\\
+  X&\sqsubseteq E\to o.
+\end{aligned}
+\label{eq:composition-requests}
+\end{equation}
+For each $n$, collect all results at $U\,V(n)$, literally $V(n+1)$, to get
+the first inclusion on the second line. Open $X$ at request $n+1$ for the
+second. By contravariance,
+$C\sqsubseteq Y\to X\to D(n)\to o$ for every $n$. These exhaust the requests
+$D(n)\to o$ of $X$. Collecting with prefix $Y,X$ gives
+$C\sqsubseteq Y\to X\to X$.
+
+\subsubsection{Closing the safety proof}
+\label{c38c}
+
+Each printed $A\leq B$ now satisfies $A\sqsubseteq B$, so $A$ and
+$A\cap B$ refine one another. The substitution lemma of \cref{c43}--\cref{c44}
+gives safety for all terms. Together with \cref{c36}, this proves that the
+printed list is safe exactly when every $n$ has a successful $k$. Since list
+coding is injective, its number belongs to $\mathrm{Safe}$ exactly in this
+case. This proves hardness and completes \cref{thm:pi-two-complete}.
+
+\section{Semantic model and proof of safety}
+\label{c39}
+
+Let $Q(m)$ be the set of all painted ordinary types of $m$ in any context. For
+$j\geq1$, let $t(j)$ be the subtree at preorder index $j$ in the three
+consecutive trees, using $K$ beyond them. Give each atom $i$ the following
+request set $R(i)$, which is empty in every unlisted case:
+\begin{equation}
+\begin{aligned}
+  R(16j+15)&=Q(t(j)) && (j\geq1),\\
+  R(16n+14)&=Q(V(n)) && (n\geq0),\\
+  R(15)&=\{D(n)\to o\mid n\geq0\}.
+\end{aligned}
+\label{eq:request-sets}
+\end{equation}
+
+A row is an infinite bit string. A column depends only on its first $d$ bits
+for some finite $d$, and therefore takes at most $2^d$ values. This covers
+regions, truth values, contexts, types and all witnesses below.
+
+\subsubsection{One simultaneous test}
+\label{c39a}
+
+Write $\operatorname{Part}(A,B)$ when $B$ follows from $A$ by zero or more
+outer intersection projections. Write $\operatorname{Pick}(A,B)$ when either
+$\operatorname{Part}(A,B)$ holds, or $B$ is an arrow and there are $i$ and
+$T$ such that $\operatorname{Part}(A,i)$, $T\in R(i)$ and
+$\operatorname{Part}(T,B)$. Only one request may be opened. A slot is an atom
+with nonempty $R$, and its use in an arrow domain is unrestricted.
+
+Let $\operatorname{mark}(j,b)$ be atom $2j+1+b$. The pair is active when
+$j$ modulo $8$ is below $4$. Active marks have no requests. Fix the schedule
+$J(d,j)$ of \cref{c42}. Define
+$\operatorname{Match}(Z,r,d,j)$ to mean
+\[
+  Z(s)=\operatorname{mark}(j,s(d))
+  \quad\text{for every }s\text{ agreeing with }r\text{ below }d.
+\]
+Let $\operatorname{View}(F,G,H)$ hold when there is a single column $Z$ such
+that, at every $r$, with $B=G(r)\to H(r)$,
+\begin{equation}
+\begin{aligned}
+  &\operatorname{Pick}(F(r),Z(r)),\\
+  &\text{and either }Z(r)=B,\\
+  &\text{or }\exists d,j.
+    \ j\text{ is active},\quad
+    \operatorname{Match}(Z,r,d,j),\quad
+    \operatorname{Pick}(J(d,j),B).
+\end{aligned}
+\label{eq:view}
+\end{equation}
+
+Define $P$ on columns by well-founded recursion. Its defining property is
+\begin{equation}
+\begin{aligned}
+  m\in P(F)\quad\Longleftrightarrow\quad
+  &m\in\mathrm{SN}\text{ and, for every }\operatorname{View}(F,G,H),\\
+  &\text{every renaming }\rho\text{ and every }u\in P(G),
+    \quad(\rho m)u\in P(H).
+\end{aligned}
+\label{eq:candidate-recursion}
+\end{equation}
+At a slot $i$, these are precisely the tests where, in each row, some
+$T\in R(i)$ has $G(r)\to H(r)$ as a part. Forwards, $\operatorname{Pick}$ at
+$i$ supplies $i$ or a requested arrow. The unmarked $i$ fails both alternatives
+of $\operatorname{View}$. Backwards, take $Z=G\to H$, which is a column since
+$G$ and $H$ are columns.
+
+\subsubsection{Well-founded recursion}
+\label{c39b}
+
+Give $o$ level $0$, $X$ level $2$, active marks level $3$, and other atoms
+level $1$. Both constructors take the maximum. Give atoms height $0$, let an
+intersection take the maximum of its children, and let an arrow take one plus
+the maximum of its children. Let the rank of $F$ be the lexicographic maximum
+of $(\operatorname{level}(F(r)),\operatorname{height}(F(r)))$ over all rows.
+
+Projection raises neither coordinate. To expose $B$ by a request, the level
+drops from $1$ to $0$ or $2$ to $1$. At an active mark it drops from $3$ to at
+most $2$, even if a request is then used. Otherwise $B$ follows by projection
+alone. Each child of $B$ has no greater level and strictly smaller height than
+$B$. At a row attaining the maximum for $G$ or $H$, this proves
+\[
+  \operatorname{rank}(G),\operatorname{rank}(H)
+  <\operatorname{rank}(F),
+\]
+separately. Hence the recursion in \eqref{eq:candidate-recursion} is
+well-founded.
+
+\subsection{Candidate laws and change of surroundings}
+\label{c40}
+
+\subsubsection{Closure before typing}
+\label{c40a}
+
+A candidate lies in $\mathrm{SN}$, is closed under reduction and renaming,
+and contains every non-abstraction whose immediate reducts all belong. In
+particular, it contains every variable. The set $\mathrm{SN}$ itself is a
+candidate. Renaming preserves and reflects steps and changes indices without
+changing the position of an abstraction or application.
+
+Induct on the rank of \cref{c39}. Intersect $\mathrm{SN}$ with the arrow
+candidate $P(G)\Rightarrow P(H)$ for each $\operatorname{View}$. Intersections
+preserve all three closure properties. An arrow requires strong normalization
+and the application test in \eqref{eq:view}. It is closed under reduction by
+reducing the function in each test, and under renaming by composition.
+
+For a non-abstraction $f$ whose immediate reducts all lie in the arrow,
+$f$ normalizes. Fix $\rho$ and induct on reductions of $u\in P(G)$. Each
+step of $(\rho f)u$ is either a function step from a reduct of $f$, covered
+by its arrow test, or an input step covered by induction and closure of
+$P(G)$. No root step is possible. Closure of $P(H)$ at non-abstractions gives
+the result. This uses only smaller candidates. For a literal arrow $G\to H$,
+the only possible view has children $G,H$ and it exists. Thus $P(G\to H)$ is
+exactly this arrow candidate.
+
+\subsubsection{Changes in arbitrary surroundings}
+\label{c40b}
+
+Write $F[U,A]$ for $F$ with $A$ throughout region $U$. Define
+$\operatorname{Change}(U,A,B)$ by
+\[
+  P(F[U,A])\subseteq P(F[U,B])
+  \quad\text{for every column }F,
+\]
+and write $A\sqsubseteq B$ when this holds for every $U$. Columns and regions
+always have finite prefix bounds, and a finite sequence of overwrites uses the
+maximum of those bounds.
+
+\subsubsection{Order laws}
+\label{c40c}
+
+Projection preserves every target view with the same $Z$, since
+$\operatorname{Pick}$ admits earlier projections. For the converse intersection
+law, $Z(r)$ is an arrow or a mark. At an intersection, its pick therefore
+starts on a side. Choose the left side wherever it supplies $Z$, and the right
+side elsewhere. This region depends only on the operand columns and $Z$.
+Thus membership for every finite-prefix split suffices. If $A$ refines both
+sides, change $A$ on each piece in turn. This proves the greatest lower bound.
+
+Assume $\operatorname{Change}(U,A',A)$ and
+$\operatorname{Change}(U,B,B')$. To change $A\to B$ to $A'\to B'$ on $U$,
+take any target view with children $G,H$. Its selection is literal on $U$,
+forcing $G,H$ there to equal $A',B'$. Restore the old selection $A\to B$.
+This gives a source view with children $G[U,A]$ and $H[U,B]$, since no
+outside match can cross a literal arrow. Any $u\in P(G)$ belongs to
+$P(G[U,A])$ by the first change. Apply the source test with $u$ and the given
+renaming. The second change transfers its result from $P(H[U,B])$ to $P(H)$.
+
+For
+\[
+  (A\to B)\cap(A\to C)\sqsubseteq A\to(B\cap C),
+\]
+fix a target test. For each split of $U$, choose the corresponding literal
+arrows in the source intersection, retaining the same outside selection and
+domain. Apply the test with the same input. Every result split is available,
+which gives the intersection by the preceding law.
+
+\subsection{Why a finite selection suffices}
+\label{c41}
+
+Fix $i$ with $R(i)$ nonempty. Write
+$\Delta W=A_1\to\cdots\to A_k\to W$ for a fixed finite list $\Delta$ of
+types, pointwise when $W$ is a column, and allow $k=0$. Fix a region $U$.
+Write $W\in\mathcal{S}(U)$ when $W$ is a column with
+$W(r)\in R(i)$ at every $r\in U$, while it is unrestricted outside $U$.
+
+\subsubsection{The restoration lemma}
+\label{c41a}
+
+For every column $F$, term $m$, region $U$ and prefix $\Delta$,
+\begin{equation}
+\left(\forall W\in\mathcal{S}(U),\quad
+  m\in P(F[U,\Delta W])\right)
+\quad\Longrightarrow\quad
+  m\in P(F[U,\Delta i]).
+\label{eq:restoration}
+\end{equation}
+
+Induct on $\Delta$, with $F$ and $m$ arbitrary. A constant request gives
+strong normalization in either case. Take a target view with witness $Z$ and
+children $G,H$. For empty $\Delta$, the selected $Z(r)$ on $U$ must be an
+arrow supplied by a request, by \cref{c39}. For each distinct value of $Z$ on
+$U$, choose one supplying request. Set $W(r)$ to that supplier on $U$ and to
+one fixed request elsewhere. The larger of the bounds for $U$ and $Z$ bounds
+$W$. On $U$ we now have $\operatorname{Part}(W(r),Z(r))$, and elsewhere
+nothing changed. The same $Z$ therefore witnesses the same $G,H$ for this
+choice of $W$, so the test follows from the premise.
+
+For $\Delta=A,\Delta'$, the selection on $U$ is the literal
+$A\to\Delta'i$. Thus $G=A$ and $H=\Delta'i$ there. Fix a renaming $\rho$ and
+$u\in P(G)$. For each $W\in\mathcal{S}(U)$ put
+\[
+  Z'=Z[U,A\to\Delta'W],
+  \qquad H'=H[U,\Delta'W].
+\]
+Then $Z'$ witnesses
+$\operatorname{View}(F[U,\Delta W],G,H')$. On $U$ this is literal. Outside
+$U$, a match cannot have met $U$, since it would have required a mark at a
+literal arrow. The premise gives $(\rho m)u\in P(H[U,\Delta'W])$ for every
+$W$. Apply induction with surrounding column $H$ and term $(\rho m)u$ to
+obtain membership in $P(H[U,\Delta'i])=P(H)$, which proves the test.
+
+\subsubsection{Collecting constant refinements into a slot}
+\label{c41b}
+
+Suppose $B\sqsubseteq\Delta T$ for every $T\in R(i)$. Fix $F,U$ and
+$m\in P(F[U,B])$. Let the distinct values of any
+$W\in\mathcal{S}(U)$ on $U$ be $T(1),\ldots,T(s)$. Let $U(j)$ consist of
+the rows in $U$ with $W(r)=T(j)$. Each $U(j)$ is a region. Start at
+$F(0)=F[U,B]$ and put
+\[
+  F(j)=F(j-1)[U(j),\Delta T(j)].
+\]
+Disjointness gives
+$F(j-1)=F(j-1)[U(j),B]$. Use
+$B\sqsubseteq\Delta T(j)$ on $U(j)$ with surroundings $F(j-1)$. Thus
+$m\in P(F(j))$ successively. The last column is $F[U,\Delta W]$, including
+when $U$ is empty. Since $W$ was arbitrary, \eqref{eq:restoration} gives
+$m\in P(F[U,\Delta i])$. Varying $F,U,m$ proves
+$B\sqsubseteq\Delta i$.
+
+\subsubsection{Two different choices}
+\label{c41c}
+
+Take $i=X$ and $\Delta=Y,X$. Split $U$ by the first bit. Suppose $W$ uses
+$D(0)\to o$ on bit $0$ and $D(2)\to o$ on bit $1$. First change $B$ to
+$Y\to X\to D(0)\to o$ on bit $0$. The bit-one part still carries $B$.
+Use the second hypothesis there with the entire first part already changed.
+In \eqref{eq:restoration}, the same two arguments are tested for both choices
+before the final $X$ is restored. The schedule of \cref{c42} supplies these
+hypotheses for $B=C$ at every index.
+
+\subsection{The six-parameter composition schedule}
+\label{c42}
+
+Given any four types below level $3$ with codes $a,b,c,e$ and any prefix bound
+$k$, put
+\[
+  v=L(a,L(b,L(c,e))),
+  \qquad d=L(v,k).
+\]
+Then $d>k$. At any depth, read the first projection as $v$ and unpack the four
+entries. Decode an invalid or level-three entry as $o$. Assign the results to
+pairs $8j$ through $8j+3$ in every group $j$. At this $d$, the projection laws
+of \cref{c34} recover exactly the four prescribed types. Thus one schedule
+$J$ works beyond every bound.
+
+\subsubsection{Transport through a whole cylinder}
+\label{c42a}
+
+Let $U$ fix the first $d$ bits. For active $j$, write
+$a^*(r)=\operatorname{mark}(j,r(d))$ and $A=J(d,j)$. We prove
+$\operatorname{Change}(U,a^*,A)$. In a target view over $A$, the selection on
+$U$ cannot be an active mark by level. Hence every selected value there is
+the literal arrow $B=G(r)\to H(r)$, with $\operatorname{Pick}(A,B)$.
+Replace this selection on $U$ by $a^*$, obtaining $Z'$.
+
+Now $\operatorname{Pick}(a^*(r),Z'(r))$ holds by zero projections,
+$\operatorname{Match}(Z',r,d,j)$ holds on the entire cylinder, and the other
+pick in $\operatorname{View}$ is
+$\operatorname{Pick}(J(d,j),B)$, exactly the original pick. No request of a
+mark is used. Outside matches avoid $U$, since $U$ held only literal arrows.
+The same $G,H$ are therefore tested at the source.
+
+Conversely, over $a^*$ only the mark itself can be selected. Any test whose
+cylinder meets $U$ must have depth $d$. Otherwise flip the later of the two
+bits in a common row. This preserves both prefixes and contradicts equality of
+the prescribed bits. At equal depth, the cylinder must be $U$ itself and its
+pair is forced. Replace the marks there by the requested literal arrows from
+$A$. The same bit argument forces one pair on $U$ even for $a^*\cap b^*$, so
+$A\cap B$ may be changed to the corresponding meet of marks, as required for
+$S$.
+
+\subsubsection{Composition at every requested output}
+\label{c42b}
+
+For $D=D(n)$ and $E=D(n+1)$, choose a depth schedule
+$D,E,o,o$ beyond the region being changed. Split that region into whole
+cylinders at this depth. On each cylinder, project the printed intersection
+according to the free bit. Use the parameter triples
+\[
+  \begin{array}{c|c}
+    \text{bit }0&(1,3,5)\\
+    \text{bit }1&(2,4,6)
+  \end{array}
+  \qquad
+  (a^*,b^*,c^*)\longleftrightarrow(D,E,o).
+\]
+To change the selected type to
+$(D\to E)\to(E\to o)\to D\to o$, change $D\to E$ to
+$a^*\to b^*$ and $E\to o$ to $b^*\to c^*$ in the two contravariant inputs.
+In the result, change $a^*\to c^*$ to $D\to o$. Each change uses the two
+transfers above and the order laws of \cref{c40}, with arbitrary surroundings.
+Join the cylinders. This proves the specialization used in \cref{c38}.
+
+\subsubsection{Closing the shift}
+\label{c42c}
+
+Let $Y$ be the successor slot. The typing argument of \cref{c43} proves
+$Y\sqsubseteq D\to E$ by collecting its painted results. The slot $X$ refines
+$E\to o$ by opening its request at $n+1$. Change the first input to $Y$ and
+the second to $X$. The result $D\to o$ is the $n$th request of $X$. Apply
+\cref{c41} under the prefix $Y,X$. This holds for each proposed exposure of
+the final result, even when different rows read different numeral requests.
+
+\subsection{Restoring the typing rules}
+\label{c43}
+
+\subsubsection{Ordinary applications in the three inclusions}
+\label{c43a}
+
+Write $Q$ for painted ordinary types as in \cref{c39}. Suppose slots $F,A$
+request $Q(f),Q(a)$. For every $W\in Q(f\,a)$, prove
+$F\sqsubseteq A\to W$ by induction on the ordinary typing. An application
+with painted domain $B$ gives $F\sqsubseteq B\to W$ and $A\sqsubseteq B$ by
+reading requests, so use contravariance. Pairing combines the two results by
+the distribution law of \cref{c40}. Projection uses covariance and ordinary
+equality is literal. No other rule can end such a typing.
+
+For every $n$, choose $W\in Q(t\,V(n))$ by ordinary completeness. Therefore
+$T\sqsubseteq D(n)\to W\sqsubseteq D(n)\to o$. Collect over $n$ with empty
+prefix to obtain $T\sqsubseteq X$. For every
+$W\in Q(V(n+1))$, literally $Q(U\,V(n))$, we have
+$Y\sqsubseteq D(n)\to W$. Collect with prefix $D(n)$ to obtain
+$Y\sqsubseteq D(n)\to D(n+1)$. The schedule of \cref{c42} now applies for
+every $n$. Finally, $R$ reads every request of $D(0)$, so collection gives
+$R\sqsubseteq D(0)$. The zeroth request of $X$ gives
+$X\sqsubseteq R\to o$.
+
+\subsubsection{A separate lemma for the final rules of D}
+\label{c43b}
+
+Assume that the sides of each equation refine one another. This extends to
+the generated congruence by induction, using both directions at arrow inputs,
+the intersection law, composition and symmetry. Fix a term $v$. For each row
+$r$, let $S(r)$ be a set of possible syntax results. Say that $T$ can be
+restored on $U$ when, for every surrounding column $F$,
+\begin{equation}
+\left(\forall W,\quad W(r)\in S(r)\text{ on }U
+  \Longrightarrow v\in P(F[U,W])\right)
+\quad\Longrightarrow\quad
+v\in P(F[U,T]).
+\label{eq:restorable}
+\end{equation}
+
+Suppose disjoint regions $U,V$ have restorable targets $A,B$. To restore $A$
+on $U$ and $B$ on $V$ simultaneously, assume the premise on their union. For
+arbitrary allowed $W$ on $U$ and $Z$ on $V$,
+\[
+  v\in P(F[U,W][V,Z])
+   =P(F[V,Z][U,W]).
+\]
+Fix $Z$ and use restoration on $U$ with surroundings $F[V,Z]$. This gives
+membership in $P(F[U,A][V,Z])$ for every $Z$. Restore on $V$ with surroundings
+$F[U,A]$ to obtain $P(F[U,A][V,B])$. Overwrites combine choices because the
+maximum of finite bounds remains finite. Induct to join any finite partition.
+
+On a piece with constant $S$, suppose a type follows from $S$ by pairing,
+projection and conversion. It can be restored on every subregion. Induct on
+this derivation. For a seed, take $W$ equal to it. After projection or
+conversion, restore the premise and use its refinement on that region. For
+pairing, split the region arbitrarily. Restore the first child on one part and
+the other on the rest. Apply the join just proved to the two child targets.
+All such splits imply the intersection by \cref{c40}. The two subderivations
+therefore never need to make the same choice on a given row.
+
+\subsection{Substitution for every open typing}
+\label{c44}
+
+Assume that the equations are valid as in \cref{c43}. For arbitrary columns
+$\Gamma,T$ of contexts and types, a term $m$ and a simultaneous substitution
+$\sigma$, we prove
+\begin{equation}
+\left(\forall r,\quad\Gamma(r)\vdash m:T(r)\right)
+\quad\land\quad
+\left(\forall i,\quad\sigma(i)\in P(\Gamma(\mathord{-})(i))\right)
+\quad\Longrightarrow\quad
+ m\sigma\in P(T).
+\label{eq:fundamental-substitution}
+\end{equation}
+Induct on $m$, with all other data arbitrary. Let $S(r)$ be all results
+obtainable by a last lookup, application or abstraction for this $m$ in
+$\Gamma(r)$, allowing full typings as premises. Each $T(r)$ follows from
+these by the three final rules of \cref{c43}. Split into constant
+$(\Gamma,T)$ pieces. Each has constant $S$. Apply \cref{c43} to
+$v=m\sigma$ on each piece and join. It therefore suffices to prove membership
+for every column $W$ with $W(r)\in S(r)$ everywhere.
+
+\subsubsection{The three syntax cases}
+\label{c44a}
+
+Lookup gives $W(r)=\Gamma(r)(i)$, so use the hypothesis on $\sigma$. For an
+application, choose one witnessing domain for each distinct value of
+$(\Gamma,W)$. This gives a column $A$ and typings of the function at
+$A\to W$ and the argument at $A$ in every row. Apply both induction
+hypotheses, then use the literal arrow with identity renaming.
+
+For $\lambda b$, choose domain and result in the same way, giving
+$W=A\to B$ and a typing of $b$ at $B$ under $\Gamma$ extended by $A$ in each
+row. Fix a renaming $\rho$ and $u\in P(A)$. Put
+\[
+  \tau(0)=u,
+  \qquad \tau(i+1)=\rho(\sigma(i)).
+\]
+Renaming closure from \cref{c40} gives the substitution hypothesis for all old
+indices. Body induction yields $b\tau\in P(B)$.
+
+First take $\rho(i)=i+1$ and $u$ to be the variable $0$, which belongs to
+every candidate. Then $b\tau$ is the body of $(\lambda b)\sigma$, so that
+body and abstraction normalize. For arbitrary $\rho,u$, let $c$ be the body
+of $\rho((\lambda b)\sigma)$. It normalizes by renaming. Its contraction
+$c[u]$ equals $b\tau$ by substitution composition, since index $0$ becomes
+$u$ and each old index $i+1$ becomes $\rho(\sigma(i))$.
+
+\subsubsection{Restoring the root redex}
+\label{c44b}
+
+For any candidate $P$, if $c$ and $u$ normalize and $c[u]\in P$, then
+$(\lambda c)u\in P$. Induct on reductions of $c$ and, inside that, on
+reductions of $u$. A body step induces a step after substitution. An input
+step induces a finite sequence reducing all copies, possibly none. Both facts
+follow by structural induction with lifting under binders. Closure gives
+membership of the new contractum, and the induction gives membership of the
+corresponding reduct. The application is a non-abstraction, so the candidate
+closure of \cref{c40} applies.
+
+Use $P=P(B)$. This proves every arrow test. Constant columns and identity
+substitution now give strong normalization for every typing, including open
+terms and discarded arguments.
+
+\subsubsection{A discarded argument still matters}
+\label{c44c}
+
+If $b$ always returns zero, every numeral call normalizes. The proof still
+excludes both $\Omega=\delta\delta$ and
+$(\lambda x.I)\Omega$ at every type under the corresponding equations. The
+latter can return $I$, but it can also contract inside $\Omega$ forever. The
+normalization hypothesis for the input is essential even when no copy of that
+input survives.
+
+\subsection{A numerical test for both proofs}
+\label{c45}
+
+Use $L$ for pairs and list cons, and use $0$ for nil. Let $V(e,c,w)$ check a
+proof of claim $c$ under list code $e$, returning $0$ on success. Write
+$\operatorname{List}(e)$ for the syntax claim and
+$\operatorname{Sub}(m)$ for existence of a typing of subject code $m$ in some
+context at some type. The certificate supplies both. Decode $n$ as $(m,d)$
+and $k$ as $(s,h)$ using the total projections of \cref{c34}. The numerical
+test is
+\begin{equation}
+\begin{aligned}
+  V(0,\operatorname{List}(e),s)&=0,\\
+  V(e,\operatorname{Sub}(m),d)=0
+  &\quad\Longrightarrow\quad
+  V(0,\operatorname{Sub}(m),h)=0.
+\end{aligned}
+\label{eq:numerical-safety-test}
+\end{equation}
+
+For every $n$, some $k$ must pass. At $n=0$, this already forces a valid list.
+Pairing any subject with any proof as $n$ then gives the inclusion in
+\cref{c35}. Conversely, for each $n$, pair a syntax proof with the required
+ordinary proof, using $0$ if the antecedent fails. This also handles numbers
+outside the range of $L$.
+
+\subsubsection{Finite proofs on numbers}
+\label{c45a}
+
+Claim $0$ is always true. A command gives one conclusion and two premises,
+padding with $0$. Start a stack at $[c]$. Decode $w$ as fuel and a command
+stream. A tick pops a zero goal without reading a command. Otherwise the next
+instruction gives a command and two proposed premises. Check that the command
+yields exactly the stack head with those premises. Replace the top by the two
+premises, second first. The state pairs the stack with the unread stream. Zero
+denotes permanent failure. An empty stack remains empty. Accept after the given
+ticks exactly on success with an empty stack. Indexed reads iterate rest. All
+operations are primitive recursive.
+
+Working backwards, provability of the remaining goals gives provability of the
+earlier goals, even for noncanonical streams. Conversely, visit each nonzero
+conclusion before the second and then the first subtree. Induction gives a
+stream and tick count clearing this goal over any remaining stack. A zero goal
+takes one tick and no instruction.
+
+\subsubsection{What the commands mean}
+\label{c45b}
+
+Use distinct claim tags $1$ through $6$ for type, pair, list, equality,
+typing and subject. Term tags $0,1,2$ carry a variable index, body or pair of
+children. Cases $0$ through $5$ build types, pairs and lists by constructors.
+Cases $6$ through $11$ give a listed equation by position, reflexivity,
+symmetry, transitivity and the two congruences. A missing position gives
+reflexivity at a default type. Cases $12$ through $18$ are lookup, abstraction,
+application, pairing, the two projections and conversion. Case $19$ forgets
+the context and type. Other commands give only $0$.
+
+Decode auxiliary type numbers as arrows or intersections on exact constructor
+codes. Otherwise decode them as atoms indexed by the remainder. Each child is
+smaller. Contexts read these types by index, so pushing commutes with decoding.
+Induction recovers the indicated judgments on valid lists. Subject codes are
+built exactly with disjoint tags, so pairing and the two proofs agree on the
+term. Conversely, encode every proof using the context prefix covering its
+free indices. Under abstraction, prepend its domain. This proves that
+\eqref{eq:numerical-safety-test} is exact. Input $1$ fails even though the
+empty list $0$ passes.
+
+\section{One-equation packing and classification}
+\label{c46}
+
+No register program recognizes exactly the unsafe single equations. In fact,
+safety is $\Pi^0_2$-complete even with one equation. One equation can perform
+the work of a whole tree.
+
+\subsubsection{Keeping the inputs fixed}
+\label{c46a}
+
+Take two equations $x=x'$ and $y=y'$, where the letters stand for fixed
+types. Define
+\begin{equation}
+  L=x\to y\to x,
+  \qquad R=x\to y\to y,
+  \qquad H(a,b)=(L\to a)\cap(R\to b).
+\label{eq:selector-types}
+\end{equation}
+Combine them into the single equation
+\begin{equation}
+  H(x,y)=H(x',y'),
+\label{eq:selector-combine}
+\end{equation}
+using the same $L$ and $R$ on both sides.
+
+Define $P$ on lists recursively. For the empty list, take $o=o$, with $o$ an
+atom. If $E$ has first entry $x=x'$ and tail $F$, write $P(F)$ as $y=y'$.
+Then $P(E)$ is \eqref{eq:selector-combine} with $L$ and $R$ formed from $x$
+and $y$. Write $[P(E)]$ for its one-entry list.
+
+\begin{lemma}[Packing a list into one equation]
+  \label{lem:pack}
+  Every conversion under $[P(E)]$ is valid under $E$. Consequently, safety
+  of $E$ implies safety of $[P(E)]$.
+\end{lemma}
+
+Induct on $E$. At a combine step, use reflexivity in both domains, the two
+equalities in the codomains, and congruence for intersection. Thus every
+conversion under $[P(E)]$ is valid under $E$, by induction on the equality
+proof. Replay the typing derivation to obtain exactly the same judgment under
+$E$. This covers arbitrary terms, open contexts, reverse conversions and
+mixtures of projections.
+
+\subsubsection{Reading out either result}
+\label{c46b}
+
+Given $m:x$ and $u:y$ in one context, form the usual pair and selectors with
+fresh binders
+\begin{equation}
+  d=\lambda k.k\,m\,u,
+  \qquad l=\lambda a\,b.a:L,
+  \qquad r=\lambda a\,b.b:R.
+\label{eq:selectors}
+\end{equation}
+Type $d$ twice, first assuming $k:L$ and then assuming $k:R$. The same subject
+has type $H(x,y)$. Suppose that $w:H(x',y')$ reduces to $d$. Select the first
+component and apply it to $l$, or select the second component and apply it to
+$r$. Each choice restores the corresponding input:
+\begin{align}
+  w\,l:x'&\longrightarrow^{*}d\,l
+    \longrightarrow l\,m\,u
+    \longrightarrow(\lambda b.m)u
+    \longrightarrow m,\\
+  w\,r:y'&\longrightarrow^{*}d\,r
+    \longrightarrow r\,m\,u
+    \longrightarrow(\lambda b.b)u
+    \longrightarrow u.
+\label{eq:selector-recovery}
+\end{align}
+
+To illustrate the binary operation before folding a list, take $x=a$ and
+$x=b$. Both source types are $x$, so
+$L=R=x\to x\to x$. Use a second copy of $m$ for $u$. Both selectors have the
+same type, yet one projection gives a term of type $a$ and the other gives a
+term of type $b$. Both results reduce to $m$. Domains never need to be
+distinguished.
+
+\subsection{Recovering a term by reduction}
+\label{c47}
+
+We can recover the desired program as a reduct of a typable term. A single
+infinite path from the reduct is also an infinite path from the typed term.
+
+\subsubsection{Supplying the other argument}
+\label{c47a}
+
+Work under $[P(E)]$ in one context that assigns type $A$ to the variable whose
+number is the code of $A$, using the decoder of \cref{c45}. A variable supplies
+any missing input. All witnesses share this context, so application needs no
+context merge. Restrict only the final typing to a prefix covering its free
+indices. This works by induction on the derivation. At a variable the types
+agree. Under abstraction, prepend its domain and shift old indices by one. All
+other rules preserve agreement on the indices they use. Thus finite-context
+safety applies to the typed ancestor.
+
+Say that $a=b$ admits a move when, for every $m:a$, there is an $n:b$ with
+$n\to^{*}m$. The root $P(E)$ admits a move by conversion with zero steps. If a
+combination admits a move, pair a given input with a variable for the other
+side. Apply the move to this pair and use the appropriate selector of
+\cref{c46}. Thus each child admits a move. Induction down the list gives a
+move for every entry.
+
+\subsubsection{Which typing rules survive}
+\label{c47b}
+
+Write $m\Downarrow a$ when some $n:a$ reduces in zero or more steps to $m$.
+An actual typing therefore suffices. Writing $a\leq b$ for the equation
+$a=a\cap b$, two further rules hold:
+\begin{equation}
+\begin{aligned}
+  f\Downarrow(a\to b),\quad u\Downarrow a
+    &\quad\Longrightarrow\quad f\,u\Downarrow b,\\
+  m\Downarrow a,\quad(a\leq b)\in E
+    &\quad\Longrightarrow\quad m\Downarrow b.
+\end{aligned}
+\label{eq:down-rules}
+\end{equation}
+Apply the two witnesses and reduce both children. For the second rule, move
+the witness for $m$ to type $a\cap b$, project $b$, and concatenate the paths.
+We do not infer a typing of the reduct, nor can we simply intersect types
+obtained with different witnesses.
+
+\subsubsection{An exact equivalence for the tree lists}
+\label{c47c}
+
+Let $C(t,i)$ be the list for tree $t$ starting at $i$, and let $A_i$ be the
+atom for node $i$. If every row occurs in $E$, then $t\Downarrow A_i$. At $S$
+or $K$, give the same leaf both ordinary types, intersect them, and use its
+row. At a parent with child types $A_j,A_k$, use the row
+$A_j\leq(A_k\to A_i)$ on the function witness, then apply it to the argument
+witness.
+
+For example, $C(K\,K,0)$ starts with
+$A_1\leq(A_2\to A_0)$, followed by the two $K$ rows. To move a leaf through
+the tail of the list, pair the tail input with a variable of type $A_1$ at the
+outermost step. No prior construction of the first $K$ at that type is needed.
+
+Thus safety of $[P(E)]$ forces $t$ to normalize strongly. For
+$E=C(t,i)$, the construction of \cref{c21}--\cref{c26} gives the converse
+together with \cref{c46}.
+\begin{equation}
+  [P(C(t,i))]\text{ is safe}
+  \quad\Longleftrightarrow\quad
+  t\text{ is strongly normalizing}
+  \quad\Longleftrightarrow\quad
+  C(t,i)\text{ is safe}.
+\label{eq:one-equation-tree-equivalence}
+\end{equation}
+
+\subsection{Why a recognizer must fail}
+\label{c48}
+
+Suppose a register program $R$ accepts the code of a list of length one
+exactly when that list is unsafe. No condition is imposed on its behavior on
+other numbers.
+
+\subsubsection{The printer always gives a genuine singleton}
+\label{c48a}
+
+Use the coding of \cref{c34} and \cref{c45}. There is a total
+primitive-recursive $f$ taking the code of $E$ to the code of $[P(E)]$. A list
+has length at most its code because each tail has a smaller code. Reverse the
+list by a bounded traversal. Start with the pair of codes for atom $0$. For
+each entry, combine it with the accumulator. Read the two source types, form
+$L$ and $R$ by the arrow constructor, then make the two rows using arrow and
+intersection. Pair their codes and continue. Finally, pair the result with the
+empty tail $0$. All operations on numbers are total, including projections
+outside their intended range.
+
+Run $R$ after $f$ by the register construction of \cref{c3}. By
+\cref{c47}, on every input coding $C(t,0)$ the resulting program accepts
+exactly when $t$ fails to normalize strongly. Equivalently, it recognizes the
+unsafe tree lists. This contradicts \cref{c27}.
+
+\subsubsection{Where the contradiction occurs}
+\label{c48b}
+
+Let $h(t)$ pair the node count with the code of $C(t,1)$. The fixed function
+$F$ of \cref{c27} sends $h(t)$ to the list code for $t$ applied to the
+translation of the numeral for $h(t)$, starting at $0$. First build $Q$ to run
+$R$ on $f(F(n))$ given $n$. Then translate the search term for $Q$ to a tree
+$t$, and only now take $n=h(t)$. The preceding results give
+\begin{equation}
+  Q\text{ accepts }n
+  \quad\Longleftrightarrow\quad
+  R\text{ accepts }f(F(n))
+  \quad\Longleftrightarrow\quad
+  Q\text{ does not accept }n.
+\label{eq:singleton-diagonal}
+\end{equation}
+Indeed, $Q$ accepts $n$ exactly when its translated search on that numeral
+normalizes strongly. This is exactly when the singleton is safe. By the
+assumption on $R$, it is also exactly when the singleton is unsafe. Therefore
+every program that avoids false positives on the promised inputs must miss an
+unsafe singleton from this family. The argument supplies no particular missed
+input.
+
+\subsubsection{Tests of full reduction}
+\label{c48c}
+
+Write $I=S\,K\,K$ and $D=S\,I\,I$. The $13$ rows for $I\,(I\,K)$ yield a
+safe singleton. The $27$ rows for $D\,D$ yield an unsafe one because $D$
+reduces to $\lambda x.x\,x$. Even $K\,K\,(D\,D)$ yields an unsafe singleton.
+It reduces to $K$ in two steps, but its last argument can loop forever.
+Conversely, the equation from $S\,S$ is safe despite its repeated leaf, by an
+ordinary typing and \cref{c47}.
+
+\subsection{One equation for all calls}
+\label{c49}
+
+The same two selectors preserve the full lower bound of \cref{c35}. The new
+equation depends on the parameter $p$ and stays fixed while the input $n$
+varies.
+
+\subsubsection{Recovering every call}
+\label{c49a}
+
+Take the equations of \cref{c36}. Recall their trees $Z,U,t$ for zero,
+successor and the search program with $p$ supplied. Their root types are
+$R,Y,T$. With
+\[
+  B=\lambda u\,f\,x.f\,(u\,x)
+\]
+and $C$ the intersection of its two ordinary types from \cref{c36}, the three
+extra rows are
+\begin{equation}
+  T\leq X,
+  \qquad C\leq Y\to X\to X,
+  \qquad X\leq R\to o.
+\label{eq:one-equation-calls}
+\end{equation}
+Use the relation of \cref{c47} for the whole $E$. Tree induction needs only
+the tree rows, so $Z\Downarrow R$, $U\Downarrow Y$ and $t\Downarrow T$.
+Intersect the two typings of $B$ before using its row. We obtain
+$B\Downarrow(Y\to X\to X)$.
+
+Put $F_0=t$ and $F_{n+1}=B\,U\,F_n$. The first row gives
+$F_0\Downarrow X$. Application gives $F_n\Downarrow X$ by induction, and the
+last row gives $F_n\,Z\Downarrow o$. Each
+$B\,U\,f\,x$ reduces to $f\,(U\,x)$. Hence $F_n\,Z$ reduces to
+$t\,V_n$, where $V_0=Z$ and $V_{n+1}=U\,V_n$. Safety of $[P(E)]$ forces
+every such call to normalize strongly. Conversely, if all calls normalize,
+\cref{c36}--\cref{c44} give safety of $E$ and \cref{c46} transfers it to
+$[P(E)]$. No converse for arbitrary lists is needed.
+
+\begin{theorem}[One-equation classification]
+  \label{thm:one-equation-complete}
+  For the printed one-equation list $[P(E)]$,
+  \begin{equation}
+    [P(E)]\text{ is safe}
+    \quad\Longleftrightarrow\quad
+    \forall n\,\exists k\;b(L(p,n),k)=0.
+  \end{equation}
+  The printer is primitive recursive.
+\end{theorem}
+
+For example, require $p\ne n+1$ and $k=n$. At $p=0$, the equation is safe
+with no uniform witness bound. At $p=3$, only input $2$ fails. Composing the
+two printers gives a primitive-recursive reduction for every test of the form
+in \cref{c35}.
+
+\subsubsection{Including the syntax check}
+\label{c49b}
+
+Count $e$ as a member precisely when it codes a safe list of length one. Let
+\[
+  s(0)=1,
+  \qquad s(e)=\operatorname{rest}(e)\quad(e>0),
+\]
+and put
+\[
+  \operatorname{One}(e)\quad\Longleftrightarrow\quad
+  \operatorname{List}(e)\land s(e)=0.
+\]
+For a valid nonempty list, the tail code is zero exactly when its tail is
+empty. Add $s(e)$ to the nonnegative test of \cref{c45}. A sum of zero forces
+both tests to pass. The syntax check rejects every malformed code, including
+$1$, even though $s(1)=0$. This proves $\Pi^0_2$ membership and completes the
+classification, including the register convention of \cref{c35}.
+
+\section{Candidate-model separation}
+\label{c50}
+
+Must every safe theory have an exact candidate model? No. Even one safe
+equation can become unsafe when we add a law that every such model satisfies.
+
+\subsubsection{A counterexample}
+\label{c50a}
+
+Use the candidates of \cref{c11}, with literal intersection and an arrow
+testing all renamings. An exact model assigns candidates to atoms and makes
+the two sides of every equation equal as sets. Take distinct atoms $p,b,c$
+and put
+\begin{equation}
+\begin{aligned}
+  F&=b\to c, & G&=(b\cap b)\to c,\\
+  H&=(p\to p)\cap(F\to G), &
+  D&=(b\cap(b\to b))\to b,\\
+  V&=D\to D\to b, & E&=[H=H\cap V].
+\end{aligned}
+\label{eq:candidate-counterexample}
+\end{equation}
+Then $E$ is safe and has no exact model. Every candidate assignment validates
+$b=b\cap b$. With this extra equation, congruence gives $F=G$. The identity
+$I=\lambda x.x$ has both types $p\to p$ and $F\to G$, hence has type $H$
+and, by conversion and projection, type $V$. Since
+$\delta=\lambda x.x\,x$ has type $D$, the typed call diverges:
+\begin{equation}
+  I\,\delta\,\delta:b
+  \quad\longrightarrow\quad
+  \delta\,\delta
+  \quad\longrightarrow\quad
+  \delta\,\delta.
+\label{eq:candidate-loop}
+\end{equation}
+Any model of $E$ would model the union, contrary to soundness. The extra
+equation alone is safe. In $E$ alone one may duplicate a result of type $b$ by
+pairing, but changing a domain inside an arrow requires equality. Safety is
+proved by an interpretation that remembers this difference.
+
+\subsubsection{A fresh variable as a test}
+\label{c50b}
+
+Call a term inert if, at every type, it has some ordinary D typing, with the
+context allowed to vary. Inert terms are strongly normalizing. Let
+$N=\mathrm{SN}$ and let $J$ be the inert terms. Variables belong to $J$.
+Moreover,
+\[
+  J\,N\subseteq J
+  \qquad\text{and}\qquad
+  N\,J\subseteq N.
+\]
+For the first inclusion, type the argument, choose the needed arrow for the
+function, and merge contexts. For the second, every strongly normalizing term
+admits an ordinary arrow type. At a variable head, choose an arrow as the
+result. At a $\lambda$-abstraction, type the body. At a head redex, use induction on the
+reduct and ordinary head expansion as in \cref{c5}--\cref{c6}. Then give the
+inert argument the required domain and merge contexts.
+
+A world labels each free index plain or marked, with a number on each label. A
+world map is a renaming preserving these labels and numbers. A realization
+independently substitutes any member of $J$ at a plain index and any member of
+$N$ at a marked index. Call a term quiet if every realization lies in $J$,
+and clean if every realization lies in $N$. Renaming along a world map
+preserves both properties, since a realization pulls back along the map.
+
+\subsection{Safety of the candidate counterexample}
+\label{c51}
+
+Use deterministic head contraction, at the root or down the function spine
+only. Allow a step if, for each realization, there is a context $K$ such that,
+in every context giving each variable its $K$ type, any ordinary typing of the
+realized reduct also types the realized source at the same type. A root step
+with a clean argument qualifies by ordinary inverse substitution. Allowed
+steps persist under trailing applications by induction on typing and under
+world maps by pullback. Reversing one preserves quietness and cleanness by
+merging contexts and using the ordinary characterization.
+
+\subsubsection{Keeping one bit of syntax}
+\label{c51a}
+
+Let $P$ be the backwards closure under these steps of quiet terms and bare
+variables marked $0$. Let $G_d$ be the corresponding closure of quiet terms
+and abstractions. A term passing both tests is quiet. Follow the two finite
+paths together by determinism. At the first quiet endpoint, expand backwards.
+Otherwise a bare variable and a $\lambda$-abstraction would have to coincide, since neither
+takes a head step. The set $G_d$ alone need not imply cleanness.
+
+Interpret $p$ by $P$, $b$ by quietness, all other atoms by cleanness and
+intersections by conjunction. Retain one bit for each type recording whether
+its outer constructor is an intersection. Interpret $A\to B$ by the following
+two requirements on $f$:
+\begin{equation}
+\begin{aligned}
+  &\text{for every world map }\rho,\quad
+    u\in[A]\Longrightarrow(\rho f)u\in[B]
+    \text{ in the target world},\\
+  &\text{if the bit of }A\text{ is set, then }f\text{ passes }G_d.
+\end{aligned}
+\label{eq:quiet-arrow}
+\end{equation}
+
+Every type predicate contains all quiet terms, implies cleanness, and is
+closed under world maps and backwards steps. Induct on types. For arrows, use
+$J\,N\subseteq J$, test on a fresh plain variable realized by a variable to
+deduce cleanness of $f$ as a subterm, compose maps and append the input to a
+head step. The set $G_d$ has the required closure. For $P$, use the definition
+of a realization at a marked index.
+
+\subsubsection{The same argument in both applications}
+\label{c51b}
+
+For $f\in[H]$, extend the world by a fresh variable $z$ marked $0$, shifting
+$f$. Then $z$ passes $P$ and belongs to $[F]$ by $N\,J\subseteq N$. Hence
+$f\,z$ passes $P$ and belongs to $[G]$, so it passes $G_d$. It is quiet.
+Realize $z$ by the realization of any clean $u$. Thus $f\,u$ is quiet. This
+works after any world map. Since $D$ is an arrow, its bit is clear, and every
+quiet term passes $[D\to b]$. Hence $f\in[V]$.
+
+Both sides of $E$ agree in bit and predicate. Agreement is a congruence by
+definition. Induct on typing with substitutions satisfying the context.
+Conversion uses agreement. For abstraction, the guard holds outright. Extend
+the renamed substitution by $u$, use body induction and reverse the clean root
+step. All other rules follow directly. Use variables in an all-plain world
+and the identity realization to conclude safety, including for open terms.
