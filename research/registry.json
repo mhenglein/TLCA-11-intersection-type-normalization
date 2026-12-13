@@ -731,7 +731,7 @@
       "path": "research/questions/Q017.md",
       "status": "open",
       "owner": "Codex p11-recog (#52)",
-      "next_step": "Prove completeness of Q019 or test the computation encoding in issue 64.",
+      "next_step": "Prove completeness for Q019 or settle the mixed applications in Q020.",
       "depends_on": [
         "C008",
         "C012",
@@ -864,6 +864,85 @@
       ],
       "reviews": [
         "reviews/2026-12-13-loops.md"
+      ]
+    },
+    {
+      "id": "A009",
+      "title": "Test whether typing an intended computation can exclude other divergent calls",
+      "status": "completed",
+      "path": "research/approaches/A009.md",
+      "owner": "",
+      "next_step": "The general program tree remains Q020.",
+      "depends_on": [
+        "C009",
+        "C016"
+      ],
+      "evidence": [
+        "notes/2026-12-13-copy.md",
+        "notes/2026-12-13-uniform.md",
+        "research/claims/C017.md",
+        "research/claims/C018.md"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-identity.md"
+      ]
+    },
+    {
+      "id": "C017",
+      "title": "An extra identity demand separates two singleton theories",
+      "status": "established",
+      "path": "research/claims/C017.md",
+      "owner": "",
+      "next_step": "No remaining obligation for these two singletons.",
+      "depends_on": [],
+      "evidence": [
+        "formal/FrontierResearch/Copy/Identity.lean",
+        "notes/2026-12-13-copy.md",
+        "output/pdf/tlca11-safety.pdf",
+        "results/identity-check.json"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-identity.md"
+      ]
+    },
+    {
+      "id": "C018",
+      "title": "Two distinct atoms suffice for arbitrary identity demands",
+      "status": "established",
+      "path": "research/claims/C018.md",
+      "owner": "",
+      "next_step": "Test application of one marked argument to another in Q020.",
+      "depends_on": [
+        "C009",
+        "C017"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Uniform/Tests.lean",
+        "formal/FrontierResearch/Uniform/Controls.lean",
+        "notes/2026-12-13-uniform.md",
+        "output/pdf/tlca11-safety.pdf",
+        "results/identity-check.json"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-identity.md"
+      ]
+    },
+    {
+      "id": "Q020",
+      "title": "Do two independent copies of each combinator type preserve safety of a terminating tree?",
+      "status": "open",
+      "path": "research/questions/Q020.md",
+      "owner": "",
+      "next_step": "Control cross-application of marked values from different calls, or refute the fully paired construction.",
+      "depends_on": [
+        "C017",
+        "C018"
+      ],
+      "evidence": [
+        "notes/2026-12-13-colours.md"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-identity.md"
       ]
     }
   ]

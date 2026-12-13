@@ -38,6 +38,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: See Q019 for completeness on arbitrary theories.
 
+- [A009: Test whether typing an intended computation can exclude other divergent calls](../research/approaches/A009.md) (completed)
+  - Owner: unassigned
+  - Next: The general program tree remains Q020.
+
 ## Claims
 
 - [C001: The printed equations preserve strong normalization](../research/claims/C001.md) (established)
@@ -103,6 +107,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C016: Finite returns to substitution instances certify more failures than cycles](../research/claims/C016.md) (established)
   - Owner: unassigned
   - Next: See Q019 for completeness on arbitrary theories.
+
+- [C017: An extra identity demand separates two singleton theories](../research/claims/C017.md) (established)
+  - Owner: unassigned
+  - Next: No remaining obligation for these two singletons.
+
+- [C018: Two distinct atoms suffice for arbitrary identity demands](../research/claims/C018.md) (established)
+  - Owner: unassigned
+  - Next: Test application of one marked argument to another in Q020.
 
 ## Experiments
 
@@ -176,7 +188,7 @@ No records yet.
 
 - [Q017: Is failure of safety recognizable for all finite equation lists?](../research/questions/Q017.md) (open)
   - Owner: Codex p11-recog (#52)
-  - Next: Prove completeness of Q019 or test the computation encoding in issue 64.
+  - Next: Prove completeness for Q019 or settle the mixed applications in Q020.
 
 - [Q018: Must some typable term under each unsafe theory reach a finite beta cycle?](../research/questions/Q018.md) (resolved)
   - Owner: unassigned
@@ -185,3 +197,7 @@ No records yet.
 - [Q019: Can a substitution instance returning within a context witness every failure?](../research/questions/Q019.md) (open)
   - Owner: unassigned
   - Next: Handle uses that inspect a changing argument, or rule out every witness for some unsafe theory.
+
+- [Q020: Do two independent copies of each combinator type preserve safety of a terminating tree?](../research/questions/Q020.md) (open)
+  - Owner: unassigned
+  - Next: Control cross-application of marked values from different calls, or refute the fully paired construction.

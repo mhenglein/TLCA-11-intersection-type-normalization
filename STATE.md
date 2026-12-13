@@ -1,6 +1,6 @@
 # Research state
 
-13 December 2026 · [Paper](output/pdf/tlca11-safety.pdf) · [Original problem](research/problem.md) · [Proof revision](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/tree/207e0a26659b15c7abb387a78cb984533cf9a67c) · [Review](reviews/2026-12-13-loops.md)
+13 December 2026 · [Paper](output/pdf/tlca11-safety.pdf) · [Original problem](research/problem.md) · [Proof revision](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/tree/822cc413a16565ca573a8402dea78aa68ca74b8c) · [Review](reviews/2026-12-13-identity.md)
 
 **Safety cannot even be recognized on singleton inputs.** A correct algorithm cannot eventually answer yes on every safe equation while never answering yes on unsafe ones. This holds for fixed Curry-style system D with full β-reduction. [The source](https://tlca.di.unito.it/opltlca/problem11.pdf) asks for a condition. [Q007](research/questions/Q007.md) is the separate decision question and is resolved.
 
@@ -12,15 +12,17 @@
 - [C013](research/claims/C013.md) gives a decidable syntax class whose safe members are Π⁰₁-complete. [C014](research/claims/C014.md) classifies two finite witness predicates and gives a divergent term whose reducts never cycle. [C008](research/claims/C008.md) supplies the general Π⁰₂ upper bound.
 - [C015](research/claims/C015.md) resolves [Q018](research/questions/Q018.md). One equation admits infinite reduction, yet no typable subject reaches a nonempty cycle.
 - [C016](research/claims/C016.md) checks returns to a substitution instance inside a context. This covers strictly more theories than cycles. A divergent term can evade this test even though another term under the same equations passes.
+- [C017](research/claims/C017.md) shows how a discarded call can defeat an encoding. [C018](research/claims/C018.md) proves safety for arbitrary identity demands from two distinct test atoms. A two-equation family is safe exactly when these atoms differ.
 
 ## Open
 
 - [Q017](research/questions/Q017.md) asks whether failure of safety is recognizable in general. The current bounds are Π⁰₁-hard and in Π⁰₂ for safety, including unrestricted singletons.
 - [Q019](research/questions/Q019.md) asks whether a substitution instance returning within a context suffices. See the active [recognition issue](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/52) and [the opposing construction](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/64) before claiming work. The [growth test](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/60) has a sound checker and an open converse.
+- [Q020](research/questions/Q020.md) asks whether the two-copy construction for trees over S and K is safe whenever the original computation strongly normalizes. Dropping one test at a single leaf can fail.
 - [Q004](research/questions/Q004.md) asks whether every safe theory admits an exact candidate interpretation. The [fixed-context attempt](notes/2026-12-12-candidates.md) fails.
 
 ## Evidence and ownership
 
-The [source receipt](results/loop-check.json) records formal PASS with Lean 4.33.1. The [exact audit](formal/audit.json) covers 130 declarations. The [source-only check](standalone/README.md) covers 71 declarations. The [review](reviews/2026-12-13-loops.md) distinguishes the formal results from ordinary interpretation in the arithmetic hierarchy. No registered numerical experiment is needed.
+The [source receipt](results/identity-check.json) records formal PASS with Lean 4.33.1. The [exact audit](formal/audit.json) covers 146 declarations. The [source-only check](standalone/README.md) covers 87 declarations. The [review](reviews/2026-12-13-identity.md) separates the checked identity results from the ordinary argument about a weakened tree construction. No registered numerical experiment is needed.
 
 See [recognition progress](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/52), [cycle separation](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/53) and [the earlier integration issue](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/41) for the final main revision and releases, [earlier decision issue](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/7), [sharp-bound work](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/16), [initial work](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/1) and [the index](research/INDEX.md). Review was AI-assisted. No external peer review, priority or TLCA acceptance is claimed. Check current issue comments before taking ownership.
