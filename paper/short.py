@@ -7,6 +7,7 @@ from reportlab.pdfgen import canvas
 from layout import (AUTHOR, COMPUTATION, DAVID, LOCAL, MARKS, ORDINARY, Page, URZY,
                     ROOT, TLCA, core, lean)
 
+SOURCES = "https://github.com/mhenglein/TLCA-11-intersection-type-normalization/blob/bc167c5fb374bebf3fe50e00d261c7baae1682e3/sources/README.md"
 COMPANION = "https://mhenglein.github.io/TLCA-11-intersection-type-normalization/tlca11-safety.pdf"
 OUT = ROOT / "output/pdf/tlca11.pdf"
 TITLES = [
@@ -28,7 +29,7 @@ def compose():
     stream, links = BytesIO(), []
     pdf = canvas.Canvas(stream, pagesize=A4, invariant=1, pageCompression=1, lang="en")
     pdf.setCreator("TLCA 11 project / paper/build.py")
-    pdf.setTitle("TLCA 11 | Which equations on intersection types preserve normalization?")
+    pdf.setTitle("TLCA 11 · Which equations on intersection types preserve normalization?")
     pdf.setAuthor(AUTHOR)
     pdf.setSubject("A criterion in Curry-style system D and the complexity of safety")
     pdf.total_pages = len(TITLES)
@@ -38,20 +39,20 @@ def compose():
         return Page(pdf, i, topic, TITLES[i-1], links)
 
     p = page(1, "Main results")
-    p.para("Marcus Henglein", lead=True, gap=12)
+    p.para(AUTHOR, lead=True, gap=12)
     p.para("Adding a type equation can give a type to a program that runs forever. Can we tell exactly when all typable programs still terminate, whatever order we reduce them in?", lead=True)
     p.heading("The question")
-    p.para("The 1993 problem submitted by Paweł Urzyczyn asks for a condition on a finite set E of equations between intersection types. We call E safe if every typable term, open or closed, is strongly normalizing. That means every sequence of β-steps is finite, even inside an abstraction or a discarded argument.")
+    p.para("The 1993 problem submitted by Paweł Urzyczyn asks for a condition on a finite set E of equations between intersection types. We call E safe if every typable term, open or closed, is strongly normalizing. Write SN for the terms whose every sequence of β-steps is finite. Steps are allowed under λ and in both children of an application.")
     p.para("The problem sheet leaves the base rules implicit. Throughout we use Curry-style system D, fixed atoms and conversion by the least congruence containing E. Page 2 gives every rule. The choice matters for comparing results.")
     p.heading("Theorem 1   /   An exact condition")
     p.math("E is safe   ⇔   every term typable with E has an ordinary D typing.", highlight=True, size=12.2)
-    p.para("There is a smaller test. We need only closed normal functions F applied to the identity I. Even the result type can be fixed. A variable hides all applications of an arbitrary program until we supply I. The resulting call can finish in three steps, yet it can still run the entire hidden program. Pages 3–4 turn this into an infinite condition using only operations on types.")
-    p.para("The original pair of equations is safe. Its proof on page 5 also shows why counting positive and negative occurrences alone is inadequate.")
+    p.para("There is a smaller test. We need only closed normal functions F applied to the identity I. Even the result type can be fixed. A variable hides the applications of an arbitrary program until we supply I. The resulting call can finish in three steps, yet it can still run the entire hidden program. Pages 3–4 turn this into an infinite condition using only operations on types.")
+    p.para("David and Nour already reported the original pair safe. Page 5 gives a checked proof and a counterexample to a simple occurrence-count test.")
     p.heading("Theorem 2   /   The separate decision problem")
     p.math("The set of codes of safe finite equation lists is Π⁰₂-complete.", highlight=True)
     p.para("One finite list can require a search to succeed on every natural number. Each input comes from a different term, while the equations stay fixed. Conversely, every typing certificate must admit an ordinary certificate for that same term. Hence neither safety nor failure can be recognized in general.")
     p.para("Pages 6–10 give the reduction. Page 11 locates the detailed lemmas in the technical companion. The links below each page point to the Lean proofs or the cited work.")
-    p.finish([("Question", [("Original sheet", TLCA), ("Fixed rules", LOCAL+"research/problem.md"), ("Companion", COMPANION), ("Sources", LOCAL+"sources/README.md")]),
+    p.finish([("Question", [("Original sheet", TLCA), ("Fixed rules", LOCAL+"research/problem.md"), ("Companion", COMPANION), ("Sources", SOURCES)]),
               ("Lean", [("Term inclusion", lean("Complete","safe_iff_no_new_terms")), ("Type criterion", lean("Identity","tlca11")), ("Completeness", lean("Total/Completeness","pi_two_complete"))])])
 
     p = page(2, "Theorem 1   /   calculus")
@@ -62,7 +63,7 @@ def compose():
     p.heading("Lemma   /   Ordinary D types exactly the strongly normalizing terms")
     p.para("For soundness, a candidate is a set of strongly normalizing terms closed under reduction and renaming. It contains each non-abstraction all of whose immediate reducts it contains, in particular every variable. Use all strongly normalizing terms for atoms and set intersection for ∩. Interpret arrows by")
     p.math("X ⇒ Y = { f ∈ SN  |  (ρ f) u ∈ Y for every renaming ρ and every u ∈ X }.")
-    p.para("This is a candidate. For closure at a non-abstraction f, inspect steps of (ρ f) u. Steps in f use the hypothesis, steps in u use induction on its reductions. There is no root step. Induction on typing now permits simultaneous substitution of candidate members. For a λ, the body with a fresh variable terminates. For each argument, the root reduct belongs by induction. Steps in the body or argument are handled by induction on their reductions and closure in the result candidate. Substitute variables to conclude.")
+    p.para("This is a candidate. For closure at a non-abstraction f, inspect steps of (ρ f) u. Steps in f use the hypothesis, steps in u use induction on its reductions. There is no root step. Induction on typing permits simultaneous substitution of candidate members. For a λ, the body with a fresh variable terminates. For each argument, the root reduct belongs by induction. Steps in the body or argument are handled by induction on their reductions and closure in the result candidate. Substitute variables to conclude.")
     p.para("Conversely induct on reduction height, breaking ties by size. At a variable head, type the arguments and assign the head the corresponding arrow chain. At a λ, type the body. At a head redex with trailing arguments type its contractum with the arguments, and separately type the redex argument. Reverse the step by collecting the types demanded at its substituted occurrences. Give the binder their intersection, using the separate typing even if erased. Induction through the derivation rebuilds each use by projection. Merge contexts pointwise by ∩ throughout.")
     p.heading("Proof of the first equivalence")
     p.para("Apply the lemma to every subject typable with E. Only the subject must agree. The ordinary context and result type may both change.")
@@ -156,7 +157,7 @@ def compose():
     p = page(8, "Theorem 2   /   construction")
     p.para("Write Z₀, U₀ and t for the translated trees of Z, U and M N(p). Thus V₀ = Z₀ and Vₙ₊₁ = U₀ Vₙ give the translations of all N(n). Only t depends on p.", lead=True)
     p.heading("The printer")
-    p.para("Write A ≤ B as shorthand for the single ground equation A = A ∩ B. A term of type A can then receive B by conversion and projection. Number the nodes of the three trees consecutively in preorder from 1. At node j give the subtree its own type atom qⱼ = 16j+15. At an application of subtrees f and u print qᶠ ≤ qᵘ → qⱼ, where superscripts indicate their root atoms.")
+    p.para("Write A ≤ B as shorthand for the single ground equation A = A ∩ B. A term of type A can then receive type B by conversion and projection. Number the nodes of the three trees consecutively in preorder from 1. At node j give the subtree its own type atom qⱼ = 16j+15. At an application of subtrees f and u print qᶠ ≤ qᵘ → qⱼ, where superscripts indicate their root atoms.")
     p.para("For a leaf print the meet of two copies of the corresponding type below, on the left of ≤, with qⱼ on the right. Use atoms 16j+1, 16j+3, 16j+5, 16j+7 for a,b,c,d in one copy and the respective next atoms in the other. This is a finite pair of fixed types.")
     p.math("S   (a → b → c) → (d → b) → (a ∩ d) → c             K   a → b → a")
     p.para("Let R,Y,T be the root atoms of Z₀,U₀,t. Reserve X = atom 15 and o = atom 0. For C take the meet of two copies of (a → b) → (b → c) → a → c, using triples (1,3,5) and (2,4,6). Prepend just these three equations.")
@@ -206,8 +207,8 @@ def compose():
     p.para("P. Urzyczyn submitted TLCA problem 11 from the 1993 Gentzen meeting. The sheet asks for a condition. It does not specify all typing rules. R. David and K. Nour, An arithmetical proof of the strong normalization for the λ-calculus with recursive equations on types (2009 preprint), §6(1), report the printed example. Their general recursive-type result does not give the present classification.")
     p.para("For computation see P. Urzyczyn, A simple proof of the undecidability of strong normalisation (2003), O. Bournez, Foundations of Computer Science, Theorem 8.9, and A. Marks, Computability theory, Proposition 17.4. The linked bibliography records sources, versions, differences in conventions and related formal work.")
     p.heading("Verification")
-    p.para("The links identify Lean 4.33.1 declarations. Run the full checks and fresh kernel replay from the repository. AI assisted with research, proof development, writing and review. No external peer review or priority is claimed.")
-    p.finish([("Sources", [("Problem", TLCA), ("David and Nour", DAVID), ("Urzyczyn", URZY), ("Bournez", COMPUTATION), ("Marks", MARKS), ("Bibliography", LOCAL+"sources/README.md")]),
+    p.para("The links identify Lean 4.33.1 declarations. For the full checks and fresh kernel replay run python3.12 scripts/check_formal.py at the repository root. AI assisted with research, proof development, writing and review. No external peer review or priority is claimed.")
+    p.finish([("Sources", [("Problem", TLCA), ("David and Nour", DAVID), ("Urzyczyn", URZY), ("Bournez", COMPUTATION), ("Marks", MARKS), ("Bibliography", SOURCES)]),
               ("Lean", [("Register equivalence", lean("Total/Matrix","register_iff")), ("Register theorem", lean("Total/Completeness","register_complete")), ("Audit", LOCAL+"formal/audit.json"), ("Full proof", COMPANION+"#page=35")])])
 
     pdf.save()
