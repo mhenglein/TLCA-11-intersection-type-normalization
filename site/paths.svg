@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="340" viewBox="0 0 560 340" role="img" aria-labelledby="title desc">
+  <title id="title">Two reductions of the same term</title>
+  <desc id="desc">Start with F I. After two steps W B′ can discard its argument and return I. It can also reduce inside the argument to W (δ δ) and take the same step forever.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L6 3L0 6" fill="none" stroke="#526768" stroke-width="1.4"/></marker>
+    <pattern id="dots" width="15" height="15" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".7" fill="#d3dfdb"/></pattern>
+  </defs>
+  <rect width="560" height="340" rx="12" fill="#f1f6f3"/>
+  <rect width="560" height="340" rx="12" fill="url(#dots)"/>
+  <g font-family="Georgia, 'Times New Roman', serif" fill="#152f34" text-anchor="middle">
+    <text x="280" y="58" font-size="33" font-style="italic">F I</text>
+    <text x="280" y="115" font-size="30" font-style="italic">I W B′</text>
+    <text x="280" y="171" font-size="30" font-style="italic">W B′</text>
+    <text x="137" y="263" font-size="34" font-style="italic" fill="#00685b">I</text>
+    <text x="410" y="263" font-size="31" font-style="italic" fill="#944126">W (δ δ)</text>
+  </g>
+  <g fill="none" stroke="#526768" stroke-width="1.5" marker-end="url(#arrow)">
+    <path d="M280 66v21"/><path d="M280 123v20"/>
+    <path d="M280 182v14q0 8-10 8H147q-10 0-10 10v15"/>
+    <path d="M280 182v14q0 8 10 8h110q10 0 10 10v15"/>
+    <path d="M470 239c48-24 50 44 6 25"/>
+  </g>
+  <g font-family="Arial, sans-serif" text-anchor="middle" font-size="15" fill="#344f54">
+    <text x="137" y="192">Discard the argument</text>
+    <text x="410" y="192">Reduce inside it</text>
+    <text x="137" y="304" font-size="16" fill="#00685b">Stops in three steps</text>
+    <text x="410" y="304" font-size="16" fill="#944126">Can run forever</text>
+  </g>
+</svg>

@@ -1,0 +1,18 @@
+<section class="proofs">
+  <div class="overline">Formalization · Lean 4.33.1</div>
+  <h1>Lean proofs</h1>
+  <p>Search all {{count}} audited declarations by name, type, module or axiom. Expand a statement to see its exact axiom dependencies and linked source.</p>
+  <div class="start"><a href="#FrontierResearch.safe_iff_no_new_terms">Term inclusion</a> · <a href="#FrontierResearch.tlca11">Type tables</a> · <a href="#FrontierResearch.printed_safe">Printed example</a> · <a href="#FrontierResearch.Total.pi_two_complete">Completeness</a></div>
+  <div class="controls" hidden>
+    <label for="query">Search declarations</label>
+    <input type="search" id="query" spellcheck="false" autocomplete="off" placeholder="Try FiniteSafe or Total.reduction">
+    <div class="filters">
+      <label><input type="checkbox" id="independent"> Included in the standalone decision check</label>
+      <output aria-live="polite" id="count">{{count}} statements</output>
+    </div>
+  </div>
+  <p id="empty" hidden>No matching statements. Try a shorter name or clear the filter.</p>
+  <div id="list">{{entries}}</div>
+  <noscript>All statements are available here. Use your browser’s find command to locate a name.</noscript>
+</section>
+<script src="search.js"></script>
