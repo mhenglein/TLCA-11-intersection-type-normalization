@@ -103,6 +103,28 @@ def verify(pdf, folder, checkout):
           f"{len(urls)} external, {len(expected)} Lean references, SHA-256 {sha256(pdf.read_bytes()).hexdigest()}")
 
 
+def report_difference(saved, built):
+    """Locate a cross-platform discrepancy without relaxing byte equality."""
+    a, b = PdfReader(saved), PdfReader(built)
+    print(f"Sizes: {saved.stat().st_size} committed, {built.stat().st_size} rebuilt")
+    for i, (left, right) in enumerate(zip(a.pages, b.pages), 1):
+        old = left.get_contents().get_data()
+        new = right.get_contents().get_data()
+        if old != new:
+            k = next((j for j, (x, y) in enumerate(zip(old, new)) if x != y), min(len(old), len(new)))
+            window = slice(max(0, k - 64), k + 80)
+            print(f"Page {i}, content byte {k}: {old[window]!r} vs {new[window]!r}")
+    for n in sorted(a.xref[0].keys() & b.xref[0].keys()):
+        x, y = a.get_object(n), b.get_object(n)
+        if not hasattr(x, "get_data") or not hasattr(y, "get_data") or x.get("/Type") == "/XRef":
+            continue
+        old, new = x.get_data(), y.get_data()
+        if old != new:
+            k = next((j for j, (l, r) in enumerate(zip(old, new)) if l != r), min(len(old), len(new)))
+            window = slice(max(0, k - 40), k + 60)
+            print(f"Stream {n} ({x.get('/Type')}), byte {k}: {old[window]!r} vs {new[window]!r}")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="compare both PDFs with the checkout")
@@ -134,6 +156,7 @@ def main():
             pdf = folder / f"{name}.pdf"
             verify(pdf, folder, checkout)
             if args.check and pdf.read_bytes() != (OUT / pdf.name).read_bytes():
+                report_difference(OUT / pdf.name, pdf)
                 raise ValueError(f"Committed {pdf.name} differs from this rebuild")
         if not args.check:
             OUT.mkdir(parents=True, exist_ok=True)
