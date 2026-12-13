@@ -106,3 +106,21 @@ import FrontierResearch
 #print axioms FrontierResearch.Trace.example_failure
 #check FrontierResearch.Trace.split_control
 #print axioms FrontierResearch.Trace.split_control
+#check FrontierResearch.Marker.Valid.safe
+#print axioms FrontierResearch.Marker.Valid.safe
+#check FrontierResearch.Marker.transfer
+#print axioms FrontierResearch.Marker.transfer
+#check FrontierResearch.Marker.safe_of_observations
+#print axioms FrontierResearch.Marker.safe_of_observations
+#check FrontierResearch.Probe.good_atoms
+#print axioms FrontierResearch.Probe.good_atoms
+#check FrontierResearch.Probe.slot_typed
+#print axioms FrontierResearch.Probe.slot_typed
+#check FrontierResearch.Probe.cell_real
+#print axioms FrontierResearch.Probe.cell_real
+#check FrontierResearch.Probe.extract
+#print axioms FrontierResearch.Probe.extract
+#check FrontierResearch.Probe.safe_iff_no_program
+#print axioms FrontierResearch.Probe.safe_iff_no_program
+#check FrontierResearch.Probe.split_safe
+#print axioms FrontierResearch.Probe.split_safe
