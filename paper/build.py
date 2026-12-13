@@ -35,7 +35,7 @@ W, H = A4
 L, R = 49, W - 49
 INK, SEA, GREY, FAINT, TINT = map(HexColor, ["#172943", "#006960", "#40576A", "#BFCFD3", "#EEF6F4"])
 TITLE = "Safety of equations on intersection types"
-PAGES = 10
+PAGES = 12
 DATE = "13 December 2026"
 
 
@@ -164,7 +164,7 @@ def compose():
     p = Page(pdf, 1, "Main theorem", TITLE, links)
     p.para("Even for one equation T = T ∩ U, no algorithm recognizes exactly the safe inputs. It cannot always say yes on safe equations and avoid saying yes on unsafe ones, even with unlimited time on the latter.", lead=True)
     p.heading("What TLCA problem 11 asks")
-    p.para("Which equations preserve strong normalization? We call a finite set E safe if every term typable in any finite context at any type admits only finite β-reductions. Steps are allowed under abstractions and in both children of an application. The source asks for a condition. Page 8 gives one. The theorem above answers the separate algorithmic question.")
+    p.para("Which equations preserve strong normalization? We call a finite set E safe if every term typable in any finite context at any type admits only finite β-reductions. Steps are allowed under abstractions and in both children of an application. The source asks for a condition. Page 10 gives one. The theorem above answers the separate algorithmic question.")
     p.para("We use Curry-style system D on pure, possibly open lambda terms. Types are trees of atoms, arrows and binary intersections. Use lookup, arrow introduction and elimination, intersection introduction on the same term and both projections. Conversion changes the result type by the least congruence containing E. Atoms are fixed. We add no substitution instances, universal type or subtyping. Lists represent sets by membership.")
     p.heading("One equation in action")
     p.para("Write I = λx.x and δ = λx.x x. Take distinct atoms A, L, n. Arrows associate to the right. A single test asks for A after adding a marker of type L. A slot e already supplies A, so the closed term λe y.e passes the test.")
@@ -172,9 +172,9 @@ def compose():
            "T = A → L → A                    U = H → Y → N", highlight=True)
     p.para("The term has type T. Convert to T ∩ U and project U. Now supply δ at H and I at Y. The result V has type N and reduces to δ. Project n → n and n from the two copies of V. Thus V V has type n and reduces to δ δ, which contracts to itself.")
     p.heading("Why this scales")
-    p.para("For a register program P on input x we build a finite table. All its tests must accept the same instruction sequence. T checks the sequence and U runs it as above. The crucial converse rules out every unintended divergent typing, including those using free variables. Pages 5 and 6 prove this for any covered table.")
+    p.para("For a register program P on input x we build a finite table. All its tests must accept the same instruction sequence. T checks the sequence and U runs it as above. The crucial converse rules out every unintended divergent typing, including those using free variables. Pages 5 to 8 prove this for any covered table.")
     p.math("P accepts x    ⇔    the table succeeds    ⇔    { T = T ∩ U } is unsafe.", highlight=True, size=12.1)
-    p.para("Feed this compiler to a proposed recognizer and run the resulting program on its own code. Pages 2 and 3 give the contradiction. Page 4 locates the exact complexity of the covered inputs. Pages 7 to 10 give the characterization, examples and a second reduction.")
+    p.para("Feed this compiler to a proposed recognizer and run the resulting program on its own code. Pages 2 and 3 give the contradiction. Page 4 gives the exact complexity for the covered inputs. Pages 9 to 12 give the characterization, examples and a second reduction.")
     finish(p, [("Source", [("Original question", TLCA), ("Assignment", core("Rules","Has")), ("Equality", core("Rules","Equal")), ("Finite contexts", core("Rules","finite_iff"))]),
                ("Lean", [("Table lemma", lean("Extract/Equivalence","safe_iff_no_program")), ("Register reduction", lean("Counter/Equivalence","safe_iff")), ("No recognizer", lean("Counter/Diagonal","no_singleton_recognizer"))])])
 
@@ -184,8 +184,10 @@ def compose():
     p.para("A table lists slots and a nonempty bundle of demands. Each demand (r,A) pushes a marker of role r at index zero, shifting older indices up one, and asks for label A. A trace is a list of Grow or Move instructions followed by Stop. Each names a slot index. All demands use exactly the same trace, but each may choose a different row in the named slot.")
     p.para("At A, Stop accepts a listed A. Grow chooses a row (bundle,A) and checks the rest on every demand of the bundle. Move also names a marker index j. Choose a row (r,B,A), require role r at j and check the rest at B without a push. Slot rows are nonempty. Coverage means a fixed marker slot exists for every role used by Move.")
     p.heading("The simulation")
-    p.para("Use fixed markers 0, 1, 2. Start with two demands of role 0, one for the starting control label and one for a guard. There is one slot per edge. Require the edge’s source control label and change it to its target. The guard persists. Use disjoint labels for control locations, guard, spent units and live units of each mentioned register. Each increment adds one demand for a unit. At any point the value of r counts its live units.")
+    p.para("Use fixed markers of roles 0, 1 and 2. A column records one marker index across all tests. Start with two demands of role 0, one for the starting control label and one for a guard. There is one slot per edge. Require the edge’s source control label and change it to its target. The guard persists. Use disjoint labels for control locations, guard, spent units and live units of each mentioned register. The value of r is its number of live units.")
     p.para("Increment r uses Grow. Push role 1 on control. Split the guard into guard with role 0 and a new live r with role 2. On all old units keep the label and push role 0. Hence each new column has a unique 2, in its own unit. Future units inherit all old columns from the guard.")
+    p.para("After two increments, read control, guard, old unit and new unit in that order.")
+    p.math("Old marker    (1, 0, 2, 0)                     New marker    (1, 0, 0, 2)", highlight=True, size=11.5)
     p.para("Decrement r uses Move. Require 1 on control and 0 on the guard. This excludes every uniform column. The chosen column has a unique 2, where only a live r may pass and must become spent. All other units require 0 and keep their labels. Zero test r uses Move with role 0 throughout and omits every live r row. The fixed zero marker always works when r is empty.")
     p.para("Stop accepts only control 0, guard and unit labels. These rules exhaust the slots. The invariant above proves by induction that a successful trace gives a run. Conversely choose the corresponding edge each time, choosing any live unit for a decrement, then Stop. With just one input unit, two successive decrements cannot succeed. With two they can.")
     finish(p, [("Lean", [("Machine", lean("Counter/Machine","Runs")), ("Input", lean("Counter/Table","boot_iff")), ("Slots", lean("Counter/Table","instruction")), ("All demands", lean("Counter/Columns","Scene"))]),
@@ -202,116 +204,84 @@ def compose():
     p.heading("The register implementation")
     p.para("A block occupies a fresh interval of source locations. In any program with exactly its outgoing edges there, acceptance at entry equals acceptance at exit in the resulting state. Disjoint consecutive blocks compose. Clear by decrementing until zero. To copy, clear target and temporary, drain the source into both, then drain the temporary back. Paired decrement and zero edges force each choice.")
     p.para("Read arguments below a boundary k. Return the result at k, preserving all lower registers. Literals, projections and successor use the blocks above. For iteration put the seed at k, count at k+1 and index zero at k+2. Decrement the count, evaluate the body at k+3 on the accumulator, index and old inputs, copy back and increment the index. Repeat until zero. Induction gives the specified iterate, including the empty loop.")
-    p.para("Only finitely many registers are touched. Read input at 0 and all other parameters at 1. Return at 2. Shift the continuation beyond the block, keeping location 0. Read its first register at 2 and the rest above all scratch space. Projection commutes with every update, so both directions hold even for branching continuations.")
+    p.para("Only finitely many registers are touched. Read input at 0 and all other parameters at 1. Return at 2. For block width w shift positive locations by w, fixing 0. If cells ≥ m are untouched, map register 0 to 2 and i+1 to m+3+i. Projection commutes with every update, so both directions hold even for branching continuations.")
     finish(p, [("Coding", [("Pair", lean("Counter/Arithmetic","root_link")), ("Fold", lean("Counter/ListCode","fold_left")), ("Print", lean("Counter/Compile","compile")), ("Diagonal input", lean("Counter/Compile","diagonal"))]),
                ("Lean", [("Blocks", lean("Counter/Blocks","Real")), ("Iteration", lean("Counter/BlocksExpr","body_run")), ("Precompose", lean("Counter/BlocksExit","precompose")), ("Contradiction", lean("Counter/Diagonal","impossible"))])])
 
     p = Page(pdf, 4, "Complexity", "Which failures can we recognize?", links)
     p.heading("Why registers suffice")
-    p.para("Recognizable means that a program accepts exactly the members. It may run forever elsewhere. Register acceptance has this usual meaning. Enumerate finite runs to simulate it. Conversely, store the two sides of a Turing tape as stacks with nonzero digits in a fixed base. Keep the current symbol in finite control. Push by multiplication and addition, pop by division with remainder, and read blank at empty. A spare register and finite control implement each by repeated unit transfers. Load unary input by decrementing the input register. This standard equivalence and the hierarchy terminology below are ordinary mathematics.")
+    p.para("Enumerate finite runs to recognize register acceptance. Conversely keep the current tape symbol in finite control and the two sides in stacks of nonzero digits. Push by multiplying by the base and adding a digit. Pop by division with remainder. Empty gives blank. Use unit transfers, a spare register and finite control. Load unary input by decrementing its register. This simulation and the hierarchy interpretation are ordinary arguments.")
     p.heading("A decidable family with an exact bound")
-    p.para("Let C consist of literal singleton lists printed from covered tables. Recover the number of slots from U. The last arrow ends in the meet N. All earlier ones end in arrows. Its successive domains Y, H, K or W identify the slot kinds. Read the corresponding domains of T. A bundle is printed as its tail nested to the right, ending with its head. No individual row has a meet at the root. Strip the meets, recover the rows and invert the role and label indices. Induction recovers every table exactly. On malformed inputs use defaults. Reprint and compare both types in full, then check finite coverage.")
+    p.para("Let C consist of the literal singleton lists printed from covered tables. Recover the number of slots from U. Only the last arrow ends in the meet N. Earlier domains Y, H, K or W identify the slot kinds. Read the corresponding domains of T. A bundle ends in its head after a right-nested tail. No row starts with a meet. Strip the meets, recover the rows and invert the role and label indices. Induction recovers every table exactly. On malformed inputs use defaults. Reprint and compare both types in full, then check finite coverage.")
     p.math("E ∈ C and safe   ⇔   for every trace c, E ∈ C and c fails on its table.", highlight=True, size=11.9)
-    p.para("A trace is finite syntax. Check it recursively, scanning finite rows and keeping the same suffix for every child. Enumerate all traces by length and index bound together. Thus the safe members of C form a Π⁰₁ set, meaning the complement is recognizable. Every recognizable language has a register program P. The computable map x ↦ E(P,x) always lands in C and reduces its complement to this set. Hence the set is Π⁰₁-complete. For members of C, unsafety even has a typed witness reducing to δ δ.")
-    p.heading("Arbitrary finite inputs")
+    p.para("A trace is finite syntax. Check it recursively, scanning finite rows and keeping the same suffix for every child. Enumerate all traces by length and index bound together. The safe members of C form a Π⁰₁ set, meaning the complement is recognizable. Every recognizable language has a register program P. The computable map x ↦ E(P,x) always lands in C and reduces its complement to this set. Hence the set is Π⁰₁-complete. Unsafe members admit a typed term reaching δ δ.")
+    p.heading("Arbitrary inputs")
     p.para("Take a packet containing a finite context, term, proposed type and proof tree. Check context width and each typing rule against E, including a finite congruence tree for each conversion. Induction gives soundness and a packet for every typing. Define R(E,p,k) to accept an invalid packet or the absence of a reduction path of length k from its term.")
-    p.para("List each root contraction and every lifted child step, including under λ. This is finite by structural recursion. The absence test is false at zero and at k+1 requires absence at k on every successor. A bound implies strong normalization by induction. Conversely induction on strong normalization gives a bound one above the maximum for the finite successor list, using zero for the empty maximum.")
-    p.para("Thus safety is ∀p ∃k R(E,p,k), a Π⁰₂ upper bound. Finite trees have effective constructor codes. No shared cutoff is assumed. Whether every unsafe E has a finite cycle witness, or even a recognizable failure test, remains open here.")
+    p.para("List root and child steps, including under λ. The list is finite by structural recursion. Absence fails at zero. At k+1 require absence at k on every successor. A bound implies strong normalization by induction. Conversely induction on strong normalization gives a bound one above the maximum for the finite successor list, taking zero for the empty maximum.")
+    p.para("Thus safety is ∀p ∃k R(E,p,k), a Π⁰₂ upper bound. Finite trees have effective constructor codes. No shared depth cutoff is assumed.")
+    p.para("Two failure tests are Σ⁰₁-complete. Seek a typed term reaching δ δ or, separately, a nonempty cycle. Enumerate valid packets with finite paths, checking the endpoint or a strict return. Either implies unsafety and both hold for every unsafe output on page 2. So the same register map proves hardness. Whether either detects every failure remains open.")
     finish(p, [("Syntax", [("Inverse", lean("Degree/Inverse","roundtrip")), ("Class", lean("Degree/Check","image")), ("Test", lean("Degree/Boundary","universal")), ("Hardness", lean("Degree/Boundary","hard")), ("Cycle", lean("Period/TraceCycle","covered_unsafe_cycle_iff"))]),
                ("Scope", [("Packets", core("Effective","finite_test_iff")), ("Paths", core("Depth","strong_iff")), ("Bournez, Thm 8.9", COMPUTATION), ("Register codes", lean("Counter/Compile","fixed"))])])
 
-    p = Page(pdf, 5, "Proof A   /   covered tables", "What can a free variable fake?", links)
-    p.para("Build T as an arrow chain, last slot outermost. Use distinct fresh atoms for "
-           "role i and label i, numbered 2i+1 and 2i+2. Take n to be atom 0. A bundle of demands means the intersection of r → A "
-           "over its entries. The final result is the initial bundle. Intersect the "
-           "rows x₀,…,xₖ as x₁ ∩ (… ∩ (xₖ ∩ x₀)…), or x₀ alone. Stop contributes A, Move contributes r → B → A, and "
-           "Grow contributes its child bundle → A. A fixed marker has its role.")
-    p.para("Use the same slots in U, replacing a fixed marker by Y, Stop by H, "
-           "Grow by K and Move by W. The result is Y → N. Take N, H, Y from page 1 and put")
+    p = Page(pdf, 5, "Proof A   /   construction", "Two readings of one trace", links)
+    p.para("Table lemma. For any covered table s, its single equation is unsafe exactly when one trace succeeds. Pages 5 to 8 prove the lemma, including arbitrary open terms in the converse.", lead=True)
+    p.heading("Write the two types")
+    p.para("Reserve atom 0 for n. Use atoms 2i+1 for role i and 2i+2 for label i. For entries x₀,…,xₖ take x₁ ∩ (… ∩ (xₖ ∩ x₀)…), or x₀ alone. A demand bundle means the meet of r → A over its entries. Start T at the goal bundle. For each slot in list order, prepend an arrow with that slot’s type as domain. Thus the last slot is outermost. A marker has its role. For an operator take the meet of its row types. Stop contributes A, Grow contributes the child bundle → A and Move contributes r → B → A for its row (r,B,A).")
+    p.para("For U use the same construction starting at Y → N. Use Y, H, K, W for marker, Stop, Grow, Move respectively. Use N, H and Y from page 1 and put")
     p.math("K = ((Y → H) → H) ∩ ((Y → N) → N)",
            "W = (Y → H → H) ∩ (((H → N) → H → N) ∩ (Y → N → N))")
-    p.para("Abstract the slots and initial marker. Use e for Stop, g (λy.child) "
-           "for Grow and t y child for Move. Induction on a successful trace types "
-           "it at T by projection and pairing on identical syntax. Convert as on page 1. "
-           "Supply I, δ, λf.f I and λm v.m v respectively, then I. Each has its U "
-           "input type by the displayed arrows. Each marker becomes I, so induction "
-           "reduces the result to δ and page 1 gives a loop.")
-    p.para("For Grow the supplied function has type (Y → H) → H by applying its input to I at Y. The same argument gives the second conjunct of K. For Move the supplied term applies its first input to its second. Project H → H or N → N from Y in the outer two cases. The middle case uses H → N directly.")
-    p.heading("Real terms and symbolic terms")
-    p.para("Call a real term inert if ordinary D can give it every type, choosing "
-           "the context separately. Interpret n by these terms, intersections by "
-           "intersection and arrows by mapping every input into the output set. "
-           "Variables are inert. An inert head applied to a strongly normalizing "
-           "argument stays inert by ordinary completeness and merging contexts. "
-           "Thus every type here contains inert terms and implies strong normalization "
-           "by induction, testing arrows on a variable. N means exactly inert.")
-    p.para("For the application fact, type the argument at some A by ordinary "
-           "completeness. For any goal B, type the head at A → B. Intersect the "
-           "two declarations of each variable and use projection to recover both.")
-    p.para("For symbolic terms a world labels each free index by an ordinary variable "
-           "name or a slot. A realization substitutes that variable or any real member "
-           "of that slot’s real type. Call a term robust if all realizations strongly "
-           "normalize. Interpret n by inertness under every realization. At arrows "
-           "test after every label-preserving renaming into any world, on every "
-           "symbolic input there. Intersections again use both tests.")
-    p.para("On types built from n this equals testing all realizations. Induct on "
-           "types. In the forward arrow case keep the old world on even indices and "
-           "put ordinary names on odd indices. Copy any real argument onto the odd indices. "
-           "Every realization restores it unchanged. Conversely pull the realization back along the renaming.")
-    finish(p, [("Lean", [("Slot types", lean("Trace/Tables","symbolic")), ("Program typing", lean("Trace/Compile","program_typed")),
-                        ("Reduction", lean("Trace/Run","accepted_unsafe"))]),
-               ("Model", [("Inert terms", lean("Marker/Real","Inert")), ("Arrows", lean("Marker/World","point_arrow")),
-                          ("Transfer", lean("Marker/Transfer","transfer"))])])
+    p.heading("A successful trace gives a loop")
+    p.para("Abstract the slots in outermost-first order and then the initial marker. Index 0 denotes the nearest binder. For Stop use the indicated variable e. For Grow use g (λy.child). For Move use t y child, with y the named marker. Induct on a successful check. Project the row from the operator type. At Grow, abstract over each requested marker, then pair the typings of the same abstraction. At Move use the projected role and child. Pairing the initial demands types the single resulting term at T.")
+    p.para("Convert to T ∩ U and project U. Supply I, δ, λf.f I and λm v.m v by slot kind, in argument order, then I. For K use I at Y in both cases. For W project H → H or N → N from Y in the outer cases and use H → N directly in the middle. Each marker becomes I. Stop returns δ, Grow passes I into its child and Move applies I to its child. Induction gives V : N reducing to δ. Page 1 now gives the required loop.")
+    p.heading("Real terms for the converse")
+    p.para("Call m inert if for every type it has that type in some equation-free context, chosen separately. Use the ordinary D theorem that typability is equivalent to strong normalization. Variables are inert. If m is inert and u strongly normalizes, type u at some A and m at A → B for arbitrary B. Intersect their contexts entry by entry. Projection recovers both typings, so m u is inert.")
+    p.para("Interpret n by inertness, meets by intersection and real arrows by mapping every input member into the result set by application. By joint induction each real type contains all inert terms and implies strong normalization. For arrows apply the preceding fact in one direction and test on a variable in the other. Thus real N is precisely inertness.")
+    finish(p, [("Trace", [("Compiler", lean("Trace/Tables","equations")), ("Typing", lean("Trace/Compile","program_typed")), ("Run", lean("Trace/Run","accepted_unsafe")), ("Reaches Ω", lean("Period/TraceCycle","accepted_reaches_omega"))]),
+               ("Real", [("Ordinary D", lean("Complete","ordinary_iff")), ("Inert", lean("Marker/Real","Inert")), ("Bounds", lean("Marker/Real","bounds")), ("Real N", lean("Marker/Real","real_N"))])])
 
-    p = Page(pdf, 6, "Proof A   /   converse", "Recover one shared trace", links)
-    p.para("Give roles and labels finite proof trees. Both admit an ordinary variable "
-           "head with robust arguments. A role also admits a bare matching marker. "
-           "A label also admits the Stop, Grow and Move rules on page 2 with "
-           "operator heads from the table. For Grow test the function on a fresh "
-           "marker under each demanded role. For Move the marker argument must "
-           "have the row’s role. Both trees also allow undoing a head beta step "
-           "whose argument is robust, anywhere on the function spine.")
-    p.para("All role trees realize into Y and label trees into H. Induct on trees. "
-           "For Grow vary the fresh marker’s realization over all Y in one demand. "
-           "The first K arrow applies. For Move use the first W arrow. Undoing a "
-           "head step preserves inertness by ordinary head expansion with a typed "
-           "argument. This lifts to arrows by retaining the trailing inputs.")
-    p.para("These interpretations contain ordinary variable spines with robust "
-           "arguments, are robust, respect renaming and allow that head expansion. "
-           "All four facts lift through arrows and meets. For robustness at an arrow "
-           "apply to a fresh ordinary variable. Thus substitution respects typing "
-           "if the equation holds. At abstraction test an arbitrary input after "
-           "renaming, use the body induction, then expand the head step. At conversion "
-           "use compositionality. Ordinary variables then give safety for open terms.")
-    p.para("To see the synchronization point, induct on one tree with the other tests arbitrary. Require the same syntax, realization and index map. A head step cannot coexist with a bare token or a variable spine. A root contraction and a step in its left child are disjoint. Induction down the spine gives a unique target. This holds before realization, which might introduce new redexes.")
-    p.heading("Suppose T fails to imply U")
-    p.para("Choose a realization and real inputs giving a non-inert result. Apply "
-           "the T term to fresh slot indices realized by those inputs. These satisfy "
-           "their symbolic types by the tree rules. For every initial demand use the "
-           "same new index and real marker, varying its role. This gives label trees "
-           "for identical syntax and a common non-inert realization.")
-    p.para("Induct on the first tree. An ordinary head is impossible. A head step "
-           "is unique and common to all trees. Its realization remains a step, and "
-           "inertness afterwards would imply inertness before. Otherwise the same "
-           "operator index occurs in every row. Stop finishes. For Grow the second K "
-           "arrow forces some Y input giving a non-inert child. Push that value "
-           "in every demand and recurse on the first child.")
-    p.para("For Move the last two W arrows force both marker and child non-inert. "
-           "By unique head steps the marker reaches the same bare index in all "
-           "rows. Recurse on the child. Map old operator and used marker indices to fixed "
-           "slots of their labels, possible by coverage, and new ones to their binders. "
-           "This extracts one trace. Without one, T implies U, validating T = T ∩ U.")
-    p.para("Coverage matters even for markers already in the world. Assign one "
-           "fixed slot per usable old label. New markers are tracked by position, "
-           "so their roles can vary from cell to cell without changing the trace.")
-    finish(p, [("Lean", [("Trees", lean("Probe/Trees","Cell")), ("Probes", lean("Probe/Slots","slot_typed")),
-                         ("Substitution", lean("Marker/Sound","Valid.fundamental")), ("Safety", lean("Marker/Sound","Valid.safe"))]),
-               ("Proof", [("Common marker", lean("Extract/Invert","shared_role")),
-                          ("Extraction", lean("Extract/Program","extract")),
-                          ("Goal", lean("Extract/Equivalence","demand_test")),
-                          ("Safe control", lean("Extract/Equivalence","split_safe"))])])
+    p = Page(pdf, 6, "Proof A   /   open terms", "What substitution can reveal", links)
+    p.heading("Head expansion")
+    p.para("A head step contracts ((λx.b) u) v₁ … vₖ to b[u/x] v₁ … vₖ, allowing k = 0. If u strongly normalizes and the target is inert then the source is inert. Here is the ordinary D argument for any requested result type.")
+    p.para("Type u by ordinary completeness and combine its context with the target’s by pointwise intersection. In the derivation of b[u/x], collect the types used for the substituted occurrences of x. Replace each occurrence by x and take the meet of all requests as its declaration. If unused, take the available type of u. At an application or intersection introduction merge requests by intersection and project to recover each premise. Under a binder rename to avoid capture and remove its unused declaration from each typing of u. Projections keep their premise requests. This induction reconstructs the body, with u typable at the chosen meet. Abstract and apply. Trailing arguments stay in place by replaying their application rules and any final intersection rules.")
+    p.para("Hence membership in every real type expands over such a step. The atom case was just proved. Meets are immediate. At an arrow append the test input to the trailing arguments and use the result induction.")
+    p.heading("Symbolic worlds")
+    p.para("A world w labels every free index by plain(j) or slot(x), with x a full slot description, even one absent from s. A realization σ sends a plain index to variable j and a slot index to any member of its real type. Distinct indices with equal descriptions may receive different values. Substitution mσ is simultaneous and capture avoiding. Robust means mσ strongly normalizes for every σ realizing w.")
+    p.para("A map ρ from w to v renames indices with v(ρ(i)) = w(i). It may identify them. Any realization τ of v pulls back to τ ∘ ρ. Adding a label to a world puts it at 0 and shifts old indices up one. Lift a map by fixing 0 and shifting its old values. Write m⁺ for the shifted term. Under a binder substitution fixes 0 and shifts all old images. Consequently renaming then realizing equals realizing by the pullback, and m⁺ realized in an extension gives mσ.")
+    p.heading("Interpret the type constructors")
+    p.para("Interpret n by inertness at every realization. Page 7 defines the other atoms. Meet requires both predicates. A symbolic A → B holds of f at w if for every map ρ into any v and every symbolic A input u there, (f renamed by ρ) u satisfies B there.")
+    p.para("For types built from n alone this means real membership at every realization. Prove it by induction. In the forward arrow case fix σ and a real input a. Put w(i) at 2i and plain(i) at 2i+1. Copy a onto the odd indices. Every realization restores it, so domain induction gives a symbolic input. Use the even map and extend σ to this world. Result induction gives (fσ) a in the real output. Conversely pull each realization back along ρ and use both inductions. This proves the assertion for U.")
+    finish(p, [("Expansion", [("Inverse", lean("Contexts","Has.inverse")), ("Root", lean("Contexts","expand_head")), ("Trailing inputs", lean("Complete","Expands.liftApp")), ("Real types", lean("Marker/Real","Real.expand"))]),
+               ("Worlds", [("Fits", lean("Marker/World","Fits")), ("Extension", lean("Marker/World","realize_push")), ("Arrow", lean("Marker/World","point_arrow")), ("Transfer", lean("Marker/Transfer","transfer"))])])
 
-    p = Page(pdf, 7, "Proof B   /   sharp witness", "One call captures every failure", links)
+    p = Page(pdf, 7, "Proof A   /   interpretation", "Which symbolic terms count?", links)
+    p.para("Fix s. The role and label atoms mean existence of finite trees Role(r,w,m) and Cell(A,w,m). The following clauses are exhaustive. A plain spine is a variable with a plain label applied to zero or more robust terms. Write w[r] for w extended by a marker of role r.")
+    p.heading("Tree rules")
+    p.para("Every plain spine has every Role and Cell. Both predicates allow undoing a symbolic head step whose contracted argument is robust. A bare variable with marker label r has Role r. For each operator below the head index i must be labelled by that exact slot and the slot must occur in s. Write xᵢ for its variable.")
+    p.para("Stop listing A gives Cell A to xᵢ. A Grow row (ds,A) gives Cell A to xᵢ f when for every (r,B) in ds we have Cell(B,w[r],f⁺ x₀). A Move row (r,B,A) gives Cell A to xᵢ u v when Role(r,w,u) and Cell(B,w,v) hold.")
+    p.heading("Four properties of all interpretations")
+    p.para("Realized roles belong to Y and realized cells to H. Induct on the trees. A plain spine realizes to an inert term by page 5. Bare markers and Stop use their real types. For Grow take one demand, possible by nonemptiness, and extend σ by any real Y input u. The child realizes to (fσ) u in H. Thus fσ has real Y → H and the first K arrow applies. Move uses the first W arrow. A head step remains a head step after substitution. Robustness supplies the argument condition on page 6 for real expansion.")
+    p.para("Consequently all atoms imply robustness, admit plain spines, respect maps and allow that head expansion. The last two facts follow by tree induction, lifting the map at Grow, and by the expansion rule. For n use pullback and real expansion. Meets preserve all four properties. At arrows test on a new plain variable to get robustness of the function as a subterm. A renamed plain spine extends by the offered robust input. For maps compose them. For expansion rename the step and append that input to its trailing arguments.")
+    p.heading("Why even nested conversions are sound")
+    p.para("Suppose T implies U at every world. Then T and T ∩ U have equal interpretations. By induction this holds for every equal pair in the generated congruence. At either constructor replace the equal predicate in its defining formula, including under the universal arrow test. No arrow decomposition is needed.")
+    p.para("Induct on typing after substituting arbitrary symbolic terms satisfying their declarations. Lookup uses the substitution. Application uses the identity map and intersection rules use conjunction. At abstraction rename the substitution along the offered map, extend it by the offered input and apply body induction. This gives the contractum. Expand using robustness of the input. Conversion uses the equality just proved. In the world plain(i) at i, variables satisfy every declaration and the identity realizes this world. Robustness now proves safety for open terms.")
+    finish(p, [("Trees", [("Role", lean("Probe/Trees","Role")), ("Cell", lean("Probe/Trees","Cell")), ("Real Y", lean("Probe/Trees","role_real")), ("Real H", lean("Probe/Trees","cell_real")), ("Atoms", lean("Probe/Slots","good_atoms"))]),
+               ("Safety", [("Arrows", lean("Marker/Sound","Good.arrow")), ("Equality", lean("Marker/Sound","Valid.congr")), ("Substitution", lean("Marker/Sound","Valid.fundamental")), ("Safety", lean("Marker/Sound","Valid.safe"))])])
+
+    p = Page(pdf, 8, "Proof A   /   extraction", "Recover one shared trace", links)
+    p.para("Call m active at σ if mσ is not inert. Suppose a symbolic T term fails U. By page 6 some realization, real slot inputs and a final Y input yield an active result, since real N is inertness.")
+    p.heading("Turn the failure into simultaneous trees")
+    p.para("An index labelled by an original slot satisfies its symbolic type. Marker and Stop use the bare rules. For Grow test each arrow on a function satisfying its bundle. In each demanded extension that function accepts the fresh marker by the role rule, giving the required child. For Move carry the role argument along any further map, then use the child cell. These checks hold after every map, so give the required arrows.")
+    p.para("Apply the T term to fresh slot variables in argument order, shifting at each extension. Realize each by the corresponding real input. For every goal demand apply to the same new index 0 with that demand’s role. Realize it by the same final Y input. The push law on page 6 gives Cell trees on identical active syntax with a common σ. Only marker roles vary.")
+    p.heading("The strengthened induction")
+    p.para("Given Cell(A,w,m), σ realizing w, m active at σ and any index map d, produce a trace c working for every Cell(B,v,m) with σ realizing v, in every slot list g representing v via d. Representation requires g[d(i)] = x whenever v(i) is slot(x) and x occurs in s. Here d selects list positions. Induct on the first tree only.")
+    p.para("A plain spine is inert, hence impossible. If the first tree undoes a head contraction, every other tree must do so too. A variable spine admits no head contraction. A head redex has a unique target by inspection of the left spine. The target stays active since otherwise page 6 gives inertness before the step. Recurse on that smaller tree. This argument on a Role tree instead ends at a single bare index j whose role matches in each world.")
+    p.para("Otherwise the same head i and its number of arguments force Stop, Grow or Move in every tree. Use d(i). Stop finishes. For Grow the second K arrow forces some real Y input making the child active. Otherwise fσ would map Y into N. Extend σ by that one input for every role. Recurse on the first child with d lifted. Prepending each demanded marker to g preserves representation, so this one suffix passes every child test.")
+    p.para("At Move the marker and child are active. An inert marker would have H → N, so the middle W arrow would give N. An inert child would give N by the last arrow. Use the common Role index j. Coverage puts its marker description in s, so d(j) works. Recurse on the child.")
+    p.para("Initially choose one fixed occurrence for every old description present in s. Lift this choice at the goal marker, preserving every new position thereafter. The induction gives one successful trace. Without a trace T therefore implies U everywhere. Page 7 proves safety.")
+    finish(p, [("Inputs", [("Slots", lean("Probe/Slots","slot_typed")), ("Representation", lean("Extract/Program","Represents")), ("Initial tests", lean("Extract/Equivalence","demand_test"))]),
+               ("Proof", [("Head", lean("Marker/Real","Head.unique")), ("Marker", lean("Extract/Invert","shared_role")), ("Extract", lean("Extract/Program","extract")), ("Full lemma", lean("Extract/Equivalence","safe_iff_no_program"))])])
+
+    p = Page(pdf, 9, "Proof B   /   sharp witness", "One call captures every failure", links)
     p.para("Fix o and I = λx.x. Safety is equivalent to strong normalization of every F I typable at o → o with closed normal F and a three-step path to I. Write K = λu.I.")
     p.para("Take any E-typing of M. Bind all free variables to obtain a closed "
            "term N. The typing extends by arrow introduction. Any infinite reduction "
@@ -346,7 +316,7 @@ def compose():
            "one preserves every other one. Disjoint calls are untouched, calls in V "
            "survive, and an enclosing call still has head I. If the second step "
            "finishes, there was no competing choice. All paths therefore finish. "
-           "This needs no typing or closedness. Take M = δ δ under o = o → o to attain three.")
+           "This needs no typing or closedness. M = δ δ under o = o → o attains three.")
     p.heading("Divergence without a cycle in any reduct")
     p.para("Put D(a,b,c) = a ∩ ((a → b) ∩ (b → c)). Let P = D(a,b,c), Q = D(d,e,f) and E = {P = Q → f}. Then J = λx.x(x x) has both P → c and Q → f by projection, hence P by conversion. Thus J J has c. J J → J (J J) repeats inside. All reducts are trees of applications of J. Every step replaces J S by S (S S) and strictly increases size since S contains at least one J. No cycle is reachable. This leaves open a different witness for E.")
     p.finish([("Lean", [("Close M", core("Guard","close_term")), ("Normality", core("Guard","guard_normal")),
@@ -354,7 +324,7 @@ def compose():
               ("Checks", [("Build F", core("Guard","make_probe")), ("Exact length", core("","sharp_probe")),
                          ("Two steps", core("Optimal","two_steps_force_strong")), ("Growth", lean("Period/Growing","growM_no_reachable_cycle"))])])
 
-    p = Page(pdf, 8, "Proof B   /   characterization", "What the type tables must agree on", links)
+    p = Page(pdf, 10, "Proof B   /   characterization", "What the type tables must agree on", links)
     p.para("X(g) is a set of types in context g. Write cl for closure under pairing, "
            "projection and conversion, and a :: g for adding a first declaration.")
     p.math("Pᵢ(g) = cl { g(i) }",
@@ -381,12 +351,12 @@ def compose():
     p.para("If E is safe, the premise types F I under E. Hence it strongly normalizes "
            "and ordinary D types it. Reading back the application rule gives the match. "
            "Conversely, a match types F I in ordinary D, implying strong normalization. "
-           "Page 7 constructs such an F satisfying the premise for every original typing.")
+           "Page 9 constructs such an F satisfying the premise for every original typing.")
     p.para("For example, pairing an arbitrary left tree with an unrelated right one would fail even for E empty. On the left take λz.I. On the right take λz.z δ δ. It is normal, yet applying it to I reaches δ δ, so it cannot have the required ordinary match.")
     p.heading("The cost of a single match")
-    p.para("Fix E = {o = o → o}. Induction types every M at o, so page 7 gives "
+    p.para("Fix E = {o = o → o}. Induction types every M at o, so page 9 gives "
            "the premise. A match implies M strongly normalizes. If it does, type M "
-           "in ordinary D and repeat page 7 to get the same F and hence a match. "
+           "in ordinary D and repeat page 9 to get the same F and hence a match. "
            "This encodes strong normalization in one tree for a fixed unsafe E. The decision proof on pages 1 to 3 varies E.")
     p.finish([("Lean", [("Operations", lean("Tables","table_app")), ("Same F", lean("Basis","Basis.realize")),
                          ("Match", lean("Basis","accepts_iff")), ("Criterion", lean("Identity","tlca11")),
@@ -394,7 +364,7 @@ def compose():
               ("Details", [("Ordinary D", lean("Complete","ordinary_iff")), ("Barenbaum et al., Cor. 4.1", ORDINARY),
                            ("One match", lean("Scope","individual_test")), ("Exact transfer", lean("Scope","probe_strong_iff"))])])
 
-    p = Page(pdf, 9, "Proof C   /   examples", "Why the extra arrow is harmless", links)
+    p = Page(pdf, 11, "Proof C   /   examples", "Why the extra arrow is harmless", links)
     p.para("The problem sheet asks about the following pair. David and Nour "
            "already reported it as strongly normalizing. We give a checked proof "
            "and extend the construction to finite families.")
@@ -433,11 +403,11 @@ def compose():
                          ("Printed pair", lean("Example","printed_safe")), ("Instance", lean("Example","Signed.printed_instance")), ("Families", lean("Signed","signed_safe")),
                          ("Loop", lean("Balanced","balanced_unsafe"))])])
 
-    p = Page(pdf, 10, "Proof D   /   alternate reduction", "A row for each letter", links)
+    p = Page(pdf, 12, "Proof D   /   alternate reduction", "A row for each letter", links)
     p.para("SSTS01 asks whether some nonempty word of zeros can become all ones. "
            "A finite list gives rules ab → cd on natural numbers. Apply a rule to "
            "any adjacent pair. For example, 00 → 12 and 20 → 11 give 000 → 120 → 111.")
-    p.para("Here is the earlier proof via SSTS01. It uses the external undecidability theorem linked below. The register proof on pages 1 to 6 is independent of it. We adapt the parallel tests of Dudenhefner and Rehof to the trace language of page 2. Include fixed markers of all three roles. A single trace must serve the whole word, so a rewrite must work at the same index in every test.")
+    p.para("Here is the earlier proof via SSTS01. It uses the external undecidability theorem linked below. The register proof on pages 1 to 8 is independent of it. We adapt the parallel tests of Dudenhefner and Rehof to the trace language of page 2. Include fixed markers of all three roles. A single trace must serve the whole word, so a rewrite must work at the same index in every test.")
     p.heading("Choose a length")
     p.para("Start with demands (D,P) and (D,Z), one position and a guard. "
            "Use roles L,R,D. Give the two Grow slots exactly these rows.")
@@ -466,7 +436,7 @@ def compose():
            "gives a run. Conversely expand to the required length, use Start, then "
            "the matching slot and edge for each step, then Stop. Unchanged letters "
            "always belong to the stated alphabet by induction.")
-    p.para("The table maps to a singleton unsafe exactly when that word problem has a positive answer. A safety test would decide it by negation. The choice of word length belongs to the trace. The finite compilation uses the rule list alone.")
+    p.para("This singleton is unsafe exactly when the word problem has a positive answer. A safety test would decide it by negation. The choice of word length belongs to the trace. The finite compilation uses the rule list alone.")
     p.heading("Verification")
     p.para("Run ./standalone/check-reduction.sh with Lean 4.33.1. The source links point to proof revision 7db990e9e16b. The repository includes the independent sharp-witness checker and a complete audit. These are AI-assisted results. We make no priority claim.")
     finish(p, [("Sources", [("Dudenhefner and Rehof", DR), ("SSTS01", SSTS+"SSTS.v#L23-L38"),
@@ -484,7 +454,7 @@ def check_pdf(data, links):
         raise ValueError(f"Expected {PAGES} pages")
     actual = []
     keys = [TITLE, "each increment", "its own code", "failures can we",
-            "free variable", "shared trace", "One call", "type tables", "extra arrow", "each letter"]
+            "readings of one trace", "substitution can reveal", "symbolic terms count", "shared trace", "One call", "type tables", "extra arrow", "each letter"]
     for page, key in zip(reader.pages, keys, strict=True):
         text = page.extract_text()
         if key not in text or "\ufffd" in text or len(text) < 900:

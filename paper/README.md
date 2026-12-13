@@ -1,6 +1,6 @@
 # Safety of equations on intersection types
 
-[Read the paper](../output/pdf/tlca11-safety.pdf). The first four pages give the example, method, direct nonrecognizability theorem and exact bound on the covered family. Pages 5 and 6 prove the table lemma. Pages 7 to 9 give the sharp witness, the infinite criterion and the printed example. Page 10 preserves the alternative SSTS01 proof.
+[Read the paper](../output/pdf/tlca11-safety.pdf). The first four pages give the example, method, direct nonrecognizability theorem and exact bound on the covered family. Pages 5 to 8 prove the table lemma, including the converse for open terms. Pages 9 to 11 give the sharp witness, the infinite criterion and the printed example. Page 12 preserves the alternative SSTS01 proof.
 
 The direct proof uses an explicit register model in Lean. The paper explains its ordinary computability interpretation. Only the alternative argument uses an external undecidability theorem. The underlying conventions are [fixed here](../research/problem.md). See the [source guide](../sources/README.md) for provenance.
 
