@@ -9,10 +9,10 @@ version="$("$bin/lean" --version)"
 echo "$version"
 work="$(mktemp -d "${TMPDIR:-/tmp}/one-equation.XXXXXXXX")"
 trap 'rm -rf "$work"' EXIT
-mkdir -p "$work/OneRedex" "$work/FrontierResearch"/{Trace,Marker,Probe,Extract,SSTS,Counter,Degree,Period,Guarded,Loops,Drift,Copy,Uniform}
+mkdir -p "$work/OneRedex" "$work/FrontierResearch"/{Trace,Marker,Probe,Extract,SSTS,Counter,Degree,Period,Guarded,Loops,Drift,Copy,Uniform,SProbe}
 cp OneRedex/{Terms,Rules,Guard,Controls,Depth,Certificates,Effective}.lean "$work/OneRedex/"
 cp ../formal/FrontierResearch/{Candidates,Contexts,Tables,Sound,Complete}.lean "$work/FrontierResearch/"
-for folder in Trace Marker Probe Extract SSTS Counter Degree Period Guarded Loops Drift Copy Uniform; do
+for folder in Trace Marker Probe Extract SSTS Counter Degree Period Guarded Loops Drift Copy Uniform SProbe; do
   cp "../formal/FrontierResearch/$folder/"*.lean "$work/FrontierResearch/$folder/"
 done
 cd "$work"
@@ -31,7 +31,8 @@ for mod in OneRedex/{Terms,Rules,Guard,Controls,Depth,Certificates,Effective} \
     FrontierResearch/Degree/{Inverse,Check,Boundary} FrontierResearch/Period/{TraceCycle,Growing} \
     FrontierResearch/Guarded/{Theory,Head,Preservation,Layers,Separation,Singleton} \
     FrontierResearch/Loops/{Sound,Check,Controls} FrontierResearch/Drift/Example \
-    FrontierResearch/Copy/Identity FrontierResearch/Uniform/{Tests,Controls}; do
+    FrontierResearch/Copy/Identity FrontierResearch/Uniform/{Tests,Controls} \
+    FrontierResearch/SProbe/{Source,Target,Tree}; do
   "$bin/lean" -DwarningAsError=true -o "$mod.olean" "$mod.lean"
 done
 cat > ReductionAudit.lean <<'LEAN'
@@ -45,12 +46,15 @@ import FrontierResearch.Loops.Controls
 import FrontierResearch.Drift.Example
 import FrontierResearch.Copy.Identity
 import FrontierResearch.Uniform.Controls
+import FrontierResearch.SProbe.Tree
 LEAN
 pure=(SSTS.single Counter.singleton growM_not_strong Guarded.start_diverges Guarded.single_start Drift.parameter
-      Copy.source Copy.fake_type Copy.cycle)
+      Copy.source Copy.fake_type Copy.cycle
+      SProbe.S_typed SProbe.id_failure SProbe.tree_failure SProbe.ordinary)
 prop=(growM_typed growM_unsafe Guarded.start_type Guarded.reverse_control
       Guarded.single_equation Guarded.transfer_typing Loops.controls
-      Uniform.function_type Uniform.alias_type Uniform.alias_cycle)
+      Uniform.function_type Uniform.alias_type Uniform.alias_cycle
+      SProbe.tree_typed)
 small=(Trace.accepted_unsafe Marker.Valid.safe Marker.transfer Probe.slot_typed SSTS.covered
        Degree.roundtrip Degree.image Degree.checked accepted_reaches_omega
        growTree_step growM_no_reachable_cycle
@@ -62,7 +66,9 @@ small=(Trace.accepted_unsafe Marker.Valid.safe Marker.transfer Probe.slot_typed 
        Drift.escaping Drift.generalize_call Drift.inhabited
        Copy.matched Copy.safe Copy.separation
        Uniform.joint Uniform.two Uniform.fundamental Uniform.valid_safe
-       Uniform.safe Uniform.self_control Uniform.exact_pair)
+       Uniform.safe Uniform.self_control Uniform.exact_pair
+       SProbe.twice SProbe.S_passes SProbe.G_passes SProbe.all_tests
+       SProbe.obstruction SProbe.excluded SProbe.solved SProbe.separation)
 classical=(Probe.extract Probe.safe_iff_no_program Probe.split_safe SSTS.accepts_iff
            SSTS.reduction SSTS.reverse_correct SSTS.controls
            Counter.accepts_iff Counter.accept_table Counter.safe_iff
@@ -94,4 +100,4 @@ for name in "${prop[@]}"; do
   check_axioms "$name" 'depends on axioms: [propext]'
 done
 "$bin/leanchecker" --fresh ReductionAudit
-echo "Decision proof PASS (87 exact axiom checks, fresh kernel replay)"
+echo "Decision proof PASS (100 exact axiom checks, fresh kernel replay)"

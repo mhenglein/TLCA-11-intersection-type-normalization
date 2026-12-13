@@ -292,3 +292,29 @@ import FrontierResearch
 #print axioms FrontierResearch.Uniform.self_control
 #check FrontierResearch.Uniform.exact_pair
 #print axioms FrontierResearch.Uniform.exact_pair
+#check FrontierResearch.SProbe.S_typed
+#print axioms FrontierResearch.SProbe.S_typed
+#check FrontierResearch.SProbe.id_failure
+#print axioms FrontierResearch.SProbe.id_failure
+#check FrontierResearch.SProbe.tree_failure
+#print axioms FrontierResearch.SProbe.tree_failure
+#check FrontierResearch.SProbe.ordinary
+#print axioms FrontierResearch.SProbe.ordinary
+#check FrontierResearch.SProbe.tree_typed
+#print axioms FrontierResearch.SProbe.tree_typed
+#check FrontierResearch.SProbe.twice
+#print axioms FrontierResearch.SProbe.twice
+#check FrontierResearch.SProbe.S_passes
+#print axioms FrontierResearch.SProbe.S_passes
+#check FrontierResearch.SProbe.G_passes
+#print axioms FrontierResearch.SProbe.G_passes
+#check FrontierResearch.SProbe.all_tests
+#print axioms FrontierResearch.SProbe.all_tests
+#check FrontierResearch.SProbe.obstruction
+#print axioms FrontierResearch.SProbe.obstruction
+#check FrontierResearch.SProbe.excluded
+#print axioms FrontierResearch.SProbe.excluded
+#check FrontierResearch.SProbe.solved
+#print axioms FrontierResearch.SProbe.solved
+#check FrontierResearch.SProbe.separation
+#print axioms FrontierResearch.SProbe.separation
