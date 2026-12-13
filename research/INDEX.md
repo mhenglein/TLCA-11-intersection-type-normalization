@@ -56,15 +56,15 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A013: Supply the input by repeated composition](../research/approaches/A013.md) (completed)
   - Owner: unassigned
-  - Next: Q022 is resolved. Q021 asks about unsafe singletons.
+  - Next: C026 covers arbitrary lists. C030 extends the bound to one equation.
 
 - [A014: Separate the two questions and simplify verification](../research/approaches/A014.md) (completed)
   - Owner: unassigned
   - Next: Keep both LaTeX manuscripts and their checked PDFs together. Verify each release on GitHub as in issue 96.
 
-- [A015: Compress the S,K equations with two projections](../research/approaches/A015.md) (active)
-  - Owner: Codex p11-single (#86)
-  - Next: Test both directions, primitive recursion and the register diagonal.
+- [A015: Compress the S,K equations with two projections](../research/approaches/A015.md) (completed)
+  - Owner: unassigned
+  - Next: Q021 is resolved. See C028 to C030 for the scope.
 
 ## Claims
 
@@ -154,11 +154,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C022: No program recognizes precisely the unsafe finite equation lists](../research/claims/C022.md) (established)
   - Owner: unassigned
-  - Next: C026 proves completeness for general lists. Q021 concerns singleton inputs.
+  - Next: C029 transfers the negative answer to a single equation.
 
 - [C023: Some unsafe lists have no returning substitution instance](../research/claims/C023.md) (established)
   - Owner: unassigned
-  - Next: Existence is settled. This argument gives no particular missed list.
+  - Next: C029 transfers this existence proof to one equation. No specific missed example is given.
 
 - [C024: One finite list tests all numeral calls](../research/claims/C024.md) (established)
   - Owner: unassigned
@@ -170,11 +170,23 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C026: Safety of arbitrary finite lists is Π⁰₂-complete](../research/claims/C026.md) (established)
   - Owner: unassigned
-  - Next: Resolves Q022. The reduction makes no singleton guarantee.
+  - Next: C026 covers arbitrary lists. C030 extends the bound to one equation.
 
 - [C027: Safety is inclusion of typable terms in ordinary D](../research/claims/C027.md) (established)
   - Owner: unassigned
   - Next: Use the equivalent formulation for the upper bound. It is an infinite condition.
+
+- [C028: One fixed equation preserves the tree test](../research/claims/C028.md) (established)
+  - Owner: unassigned
+  - Next: Safety reflects here for the tree family. No general converse is used.
+
+- [C029: No register program recognizes unsafe single equations](../research/claims/C029.md) (established)
+  - Owner: unassigned
+  - Next: Resolves Q021. The missed-input theorem is existential.
+
+- [C030: Safety is Π⁰₂-complete even for one equation](../research/claims/C030.md) (established)
+  - Owner: unassigned
+  - Next: Both conventions are proved. The tape comparison is an ordinary argument.
 
 ## Experiments
 
@@ -262,10 +274,10 @@ No records yet.
   - Owner: unassigned
   - Next: C020 proves the paired tree equivalence by simultaneous typings.
 
-- [Q021: Can a program recognize unsafe singleton equations?](../research/questions/Q021.md) (open)
-  - Owner: Codex p11-single (#86)
-  - Next: Test the typed selectors of A015 and precomposition with their numerical fold.
+- [Q021: Can a program recognize unsafe singleton equations?](../research/questions/Q021.md) (resolved)
+  - Owner: unassigned
+  - Next: C029 rules out recognition on the promise. C030 proves the full degree.
 
 - [Q022: Is the Π⁰₂ upper bound for safety sharp?](../research/questions/Q022.md) (resolved)
   - Owner: unassigned
-  - Next: C026 proves Π⁰₂-completeness. Q021 remains separate.
+  - Next: C026 covers arbitrary lists. C030 extends the bound to one equation.

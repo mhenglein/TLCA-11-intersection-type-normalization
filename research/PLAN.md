@@ -1,6 +1,6 @@
 # Proof routes and next work
 
-Start with the [original target and conventions](problem.md). The [claims](INDEX.md) and [review](../reviews/2026-12-13-release.md) record the completed steps.
+Start with the [original target and conventions](problem.md). The [claims](INDEX.md) and [latest review](../reviews/2026-12-13-single.md) record the completed steps.
 
 - [A001](approaches/A001.md) interprets equations by candidates. It gives the example and a family of finite sufficient certificates.
 - [A002](approaches/A002.md) compares type tables. Its restricted form gives [the exact semantic test](claims/C004.md).
@@ -16,9 +16,9 @@ Start with the [original target and conventions](problem.md). The [claims](INDEX
 - [A012](approaches/A012.md) combines [bracket abstraction](claims/C021.md), an exact register search and a [numerical diagonal](claims/C022.md). No program recognizes every failure without false positives. This answers [Q017](questions/Q017.md) and implies [incompleteness of the substitution test](claims/C023.md) in [Q019](questions/Q019.md).
 - [A013](approaches/A013.md) resolves [Q022](questions/Q022.md). [One finite list](claims/C024.md) tests every input. A [proof comparison](claims/C025.md) supplies numerical membership. [C026](claims/C026.md) gives the exact degree and connects the two conventions.
 - [A014](approaches/A014.md) separates [term inclusion](claims/C027.md) and the one-redex test from the complexity theorem. It checks shared proofs, readable accounts and the precise public artifact.
-- [A015](approaches/A015.md) tests whether two fixed projections can package the equations in C022. Check the [proof outline](../notes/2026-12-13-single.md).
+- [A015](approaches/A015.md) resolves [Q021](questions/Q021.md). [Two typed projections](claims/C028.md) give a [direct impossibility result](claims/C029.md) and [the full degree for one equation](claims/C030.md). The [outline](../notes/2026-12-13-single.md) and [extension](../notes/2026-12-13-single-degree.md) record the two reductions.
 
-[Q021](questions/Q021.md) asks about unsafe singletons. Both general hardness constructions use many equations. A proposed compression must preserve every successful call and exclude spurious divergent typings. Test repeated demands, projections that mix different positions and discarded arguments before generalizing.
+## Open question
 
 [Q004](questions/Q004.md) remains separate. Does every safe theory have a candidate interpretation of the specified kind? The symbolic model for A005 only handles the generated theories. Before claiming work check [the state](../STATE.md), the relevant record and issue comments.
 

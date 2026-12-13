@@ -5,6 +5,7 @@ For the exact complexity and both recognition results use `./standalone/check-re
 | Read in this order | What to check |
 | --- | --- |
 | [Term inclusion](FrontierResearch/Complete.lean) and [exact test](FrontierResearch/Identity.lean) | [C027](../research/claims/C027.md) compares the same term. [C004](../research/claims/C004.md) compares the same type-table construction. |
+| [One equation](FrontierResearch/OneEquation/Conflict.lean), [tree](FrontierResearch/OneEquation/Tree.lean) and [all calls](FrontierResearch/OneEquation/Degree.lean) | [C028](../research/claims/C028.md) gives a typed expansion. [C029](../research/claims/C029.md) excludes a recognizer even with a promise. [C030](../research/claims/C030.md) gives the full degree and excludes invalid codes from the language. |
 | [Completeness](FrontierResearch/Total/Completeness.lean), [two conventions](FrontierResearch/Total/Matrix.lean) and [reduction](FrontierResearch/Total/Hardness.lean) | [C026](../research/claims/C026.md) proves membership and hardness by primitive recursive maps. Read [the ordinary computability step](../sources/README.md#exact-degree-for-finite-lists) separately. |
 | [Numerical checker](FrontierResearch/Numerical/Horn.lean), [rules](FrontierResearch/Numerical/Rules.lean), [inclusion](FrontierResearch/Numerical/Upper.lean) and [controls](FrontierResearch/Numerical/Controls.lean) | [C025](../research/claims/C025.md) compares proofs of the same subject and rejects numbers outside the list encoding. |
 | [Construction](FrontierResearch/Total/Syntax.lean), [calls](FrontierResearch/Total/Calls.lean), [collection](FrontierResearch/Fan/Requests.lean), [all typings](FrontierResearch/Fan/Safety.lean) and [examples](FrontierResearch/Total/Examples.lean) | [C024](../research/claims/C024.md) uses the same equations for every numerical argument. |
@@ -50,13 +51,13 @@ For the exact complexity and both recognition results use `./standalone/check-re
 | [Depth](../standalone/OneRedex/Depth.lean) | All beta successors and finite bounds. |
 | [Effective](../standalone/OneRedex/Effective.lean) | Packet theorem and executable controls. |
 
-The [earlier clean receipt](../results/complexity-check.json) records the infrastructure and formal checks at the earlier complexity revision. The current [inventory](audit.json) lists 324 declarations. Their only reported axioms are `propext`, `Classical.choice` and `Quot.sound`, with smaller sets for some. The template's top-level `INFRASTRUCTURE_ONLY` label reflects the absence of registered numerical experiments. Read the separate `formal` field for the kernel replay.
+The [earlier clean receipt](../results/complexity-check.json) records the infrastructure and formal checks at the earlier complexity revision. The current [inventory](audit.json) lists 362 declarations. Their only reported axioms are `propext`, `Classical.choice` and `Quot.sound`, with smaller sets for some. The template's top-level `INFRASTRUCTURE_ONLY` label reflects the absence of registered numerical experiments. Read the separate `formal` field for the kernel replay.
 
 The [dependency comparison](../reviews/2026-12-12-sharpness-and-scope.md) counts lines in each import closure, including the source defining the theorem. The proof checker validates formal declarations. Compare them separately with [the source question](../research/problem.md).
 
 ## Browse and maintain the proof index
 
-[Search all 324 checked statements](https://mhenglein.github.io/TLCA-11-intersection-type-normalization/proofs.html) or read the [generated statements](../docs/lean.json). Each record names its source file and location. The audit inventory owns the expected axiom sets and the `standalone` flag. From the root, regenerate the full audit and the marked shell block with `python3.12 scripts/generate_audits.py --write`. Run `python3.12 scripts/check.py` to catch drift. The standalone script needs no Python.
+[Search all 362 checked statements](https://mhenglein.github.io/TLCA-11-intersection-type-normalization/proofs.html) or read the [generated statements](../docs/lean.json). Each record names its source file and location. The audit inventory owns the expected axiom sets and the `standalone` flag. From the root, regenerate the full audit and the marked shell block with `python3.12 scripts/generate_audits.py --write`. Run `python3.12 scripts/check.py` to catch drift. The standalone script needs no Python.
 
 After building the library, run these commands in `formal/` to regenerate and compare the index without network access.
 

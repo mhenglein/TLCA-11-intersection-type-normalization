@@ -1101,7 +1101,7 @@
       "status": "established",
       "path": "research/claims/C022.md",
       "owner": "",
-      "next_step": "C026 proves completeness for general lists. Q021 concerns singleton inputs.",
+      "next_step": "C029 transfers the negative answer to a single equation.",
       "depends_on": [
         "C021",
         "C012"
@@ -1137,7 +1137,7 @@
       "status": "established",
       "path": "research/claims/C023.md",
       "owner": "",
-      "next_step": "Existence is settled. This argument gives no particular missed list.",
+      "next_step": "C029 transfers this existence proof to one equation. No specific missed example is given.",
       "depends_on": [
         "C016",
         "C022"
@@ -1155,20 +1155,26 @@
     {
       "id": "Q021",
       "title": "Can a program recognize unsafe singleton equations?",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q021.md",
-      "owner": "Codex p11-single (#86)",
-      "next_step": "Test the typed selectors of A015 and precomposition with their numerical fold.",
+      "owner": "",
+      "next_step": "C029 rules out recognition on the promise. C030 proves the full degree.",
       "depends_on": [
         "C012",
         "C013",
         "C015",
-        "C022"
+        "C022",
+        "C029",
+        "C030"
       ],
       "evidence": [
-        "research/claims/C022.md"
+        "research/claims/C022.md",
+        "formal/FrontierResearch/OneEquation/Conflict.lean",
+        "formal/FrontierResearch/OneEquation/Degree.lean"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/2026-12-13-single.md"
+      ]
     },
     {
       "id": "Q022",
@@ -1176,7 +1182,7 @@
       "status": "resolved",
       "path": "research/questions/Q022.md",
       "owner": "",
-      "next_step": "C026 proves Π⁰₂-completeness. Q021 remains separate.",
+      "next_step": "C026 covers arbitrary lists. C030 extends the bound to one equation.",
       "depends_on": [
         "C008",
         "C012",
@@ -1200,7 +1206,7 @@
       "status": "completed",
       "path": "research/approaches/A013.md",
       "owner": "",
-      "next_step": "Q022 is resolved. Q021 asks about unsafe singletons.",
+      "next_step": "C026 covers arbitrary lists. C030 extends the bound to one equation.",
       "depends_on": [
         "C008",
         "C020",
@@ -1279,7 +1285,7 @@
       "status": "established",
       "path": "research/claims/C026.md",
       "owner": "",
-      "next_step": "Resolves Q022. The reduction makes no singleton guarantee.",
+      "next_step": "C026 covers arbitrary lists. C030 extends the bound to one equation.",
       "depends_on": [
         "C021",
         "C022",
@@ -1359,10 +1365,10 @@
     {
       "id": "A015",
       "title": "Compress the S,K equations with two projections",
-      "status": "active",
+      "status": "completed",
       "path": "research/approaches/A015.md",
-      "owner": "Codex p11-single (#86)",
-      "next_step": "Test both directions, primitive recursion and the register diagonal.",
+      "owner": "",
+      "next_step": "Q021 is resolved. See C028 to C030 for the scope.",
       "depends_on": [
         "C012",
         "C013",
@@ -1372,9 +1378,82 @@
       ],
       "evidence": [
         "notes/2026-12-13-single.md",
-        "formal/FrontierResearch/OneEquation/Pack.lean"
+        "formal/FrontierResearch/OneEquation/Pack.lean",
+        "notes/2026-12-13-single-degree.md",
+        "research/claims/C028.md",
+        "research/claims/C029.md",
+        "research/claims/C030.md"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/2026-12-13-single.md"
+      ]
+    },
+    {
+      "id": "C028",
+      "title": "One fixed equation preserves the tree test",
+      "status": "established",
+      "path": "research/claims/C028.md",
+      "owner": "",
+      "next_step": "Safety reflects here for the tree family. No general converse is used.",
+      "depends_on": [
+        "C020"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/OneEquation/Pack.lean",
+        "formal/FrontierResearch/OneEquation/Select.lean",
+        "formal/FrontierResearch/OneEquation/Tree.lean",
+        "formal/FrontierResearch/OneEquation/Controls.lean",
+        "paper/tlca11-safety.tex",
+        "output/pdf/tlca11-safety.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-single.md"
+      ]
+    },
+    {
+      "id": "C029",
+      "title": "No register program recognizes unsafe single equations",
+      "status": "established",
+      "path": "research/claims/C029.md",
+      "owner": "",
+      "next_step": "Resolves Q021. The missed-input theorem is existential.",
+      "depends_on": [
+        "C022",
+        "C028"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/OneEquation/Code.lean",
+        "formal/FrontierResearch/OneEquation/Conflict.lean",
+        "paper/tlca11-safety.tex",
+        "output/pdf/tlca11-safety.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-single.md"
+      ]
+    },
+    {
+      "id": "C030",
+      "title": "Safety is Π⁰₂-complete even for one equation",
+      "status": "established",
+      "path": "research/claims/C030.md",
+      "owner": "",
+      "next_step": "Both conventions are proved. The tape comparison is an ordinary argument.",
+      "depends_on": [
+        "C024",
+        "C025",
+        "C026",
+        "C028"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/OneEquation/Calls.lean",
+        "formal/FrontierResearch/OneEquation/Degree.lean",
+        "formal/FrontierResearch/OneEquation/Examples.lean",
+        "paper/tlca11-safety.tex",
+        "output/pdf/tlca11-safety.pdf"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-single.md"
+      ]
     }
   ]
 }
