@@ -10,7 +10,7 @@ from reportlab.lib.pagesizes import A4
 from reportlab.pdfgen import canvas
 
 from layout import (AUTHOR, COMPUTATION, CURRY, DAVID, DR, INK, L, MARKS,
-                    ORDINARY, Page, ROOT, SEA, SSTS, TLCA, URZY, core, finish, fonts, lean)
+                    ORDINARY, Page, REV, ROOT, SEA, SSTS, TLCA, URZY, core, finish, fonts, lean)
 import short
 
 TITLE = "Safety of equations on intersection types"
@@ -304,7 +304,7 @@ def compose():
            "always belong to the stated alphabet by induction.")
     p.para("This singleton is unsafe exactly when the word problem has a positive answer. A safety test would decide it by negation. The choice of word length belongs to the trace. The finite compilation uses the rule list alone.")
     p.heading("Verification")
-    p.para("Run ./standalone/check-reduction.sh with Lean 4.33.1. The source links point to proof revision db4b1f16cdc3. The repository includes the independent sharp-witness checker and a complete audit. These are AI-assisted results. We make no priority claim.")
+    p.para(f"Run ./standalone/check-reduction.sh with Lean 4.33.1. The source links point to proof revision {REV[:12]}. The repository includes the independent sharp-witness checker and a complete audit. These are AI-assisted results. We make no priority claim.")
     finish(p, [("Sources", [("Dudenhefner and Rehof", DR), ("SSTS01", SSTS+"SSTS.v#L23-L38"),
                             ("Undecidability", SSTS+"SSTS_undec.v#L19-L25")]),
                ("Lean", [("Row rules", lean("Trace/Tables","Checks")), ("Tables", lean("SSTS/Source","ops")),
@@ -827,6 +827,8 @@ def compose():
 def check_pdf(data, links, expected=None):
     reader = PdfReader(BytesIO(data), strict=True)
 
+    if expected is None and REV[:12] not in reader.pages[11].extract_text():
+        raise ValueError("Companion must name the linked proof revision")
     actual = []
     keys = expected or [TITLE, "each increment", "its own code", "failures can we",
             "readings of one trace", "substitution can reveal", "symbolic terms count", "shared trace", "One call", "type tables", "extra arrow", "each letter", "An unsafe theory", "Typing and the head", "another term cannot", "finite test for growing", "path can hide", "loop in a discarded", "tests cover every", "same tests fail", "tree as a list", "term in every row", "two copies serve", "one typing to safety", "replacements compose", "restore the last rules", "cannot all be recognized", "lambda terms to finite", "choices make a run", "Church iteration", "recursive call", "outside tests survive", "premises for substitution", "header and the search", "exact complexity", "every input", "infinitely many requests", "no other term", "a slot denotes", "laws of the interpretation", "finite selection suffices", "six parameter letters", "Restoring the typing rules", "every open typing", "test for both proofs"]
