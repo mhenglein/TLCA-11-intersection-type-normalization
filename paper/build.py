@@ -21,7 +21,7 @@ from reportlab.pdfgen import canvas
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "output/pdf/tlca11-safety.pdf"
-REV = "badc35c2d275cdf3a24b8a29c380152de4f3465a"
+REV = "28ff1287172efbc7d6cd7adef311103757fa8deb"
 LOCAL = f"https://github.com/mhenglein/TLCA-11-intersection-type-normalization/blob/{REV}/"
 TLCA = "https://tlca.di.unito.it/opltlca/problem11.pdf"
 DAVID = "https://arxiv.org/pdf/0905.1032#page=13"
@@ -35,8 +35,10 @@ W, H = A4
 L, R = 49, W - 49
 INK, SEA, GREY, FAINT, TINT = map(HexColor, ["#172943", "#006960", "#40576A", "#BFCFD3", "#EEF6F4"])
 TITLE = "Safety of equations on intersection types"
-PAGES = 26
+PAGES = 31
 DATE = "13 December 2026"
+CURRY = "https://arxiv.org/pdf/1510.03794#page=2"
+URZY = "https://doi.org/10.1017/S096012950200381X"
 
 
 def fonts(archive):
@@ -162,9 +164,9 @@ def compose():
     pdf.setSubject("Strong normalization for finite equations on intersection types")
 
     p = Page(pdf, 1, "Main theorem", TITLE, links)
-    p.para("Even for one equation T = T ∩ U, no algorithm recognizes exactly the safe inputs. It cannot always say yes on safe equations and avoid saying yes on unsafe ones, even with unlimited time on the latter.", lead=True)
+    p.para("No algorithm recognizes exactly the safe finite lists. No algorithm recognizes exactly the unsafe ones either. Each proposed test must err or miss a case, even if it can run forever on negative inputs.", lead=True)
     p.heading("What TLCA problem 11 asks")
-    p.para("Which equations preserve strong normalization? We call a finite set E safe if every term typable in any finite context at any type admits only finite β-reductions. Steps are allowed under abstractions and in both children of an application. The source asks for a condition. Page 10 gives one. The theorem above answers the separate algorithmic question.")
+    p.para("Which equations preserve strong normalization? We call a finite set E safe if every term typable in any finite context at any type admits only finite β-reductions. Steps are allowed under abstractions and in both children of an application. The source asks for a condition. Page 10 gives one. The two theorems above answer separate algorithmic questions.")
     p.para("We use Curry-style system D on pure, possibly open lambda terms. Types are trees of atoms, arrows and binary intersections. Use lookup, arrow introduction and elimination, intersection introduction on the same term and both projections. Conversion changes the result type by the least congruence containing E. Atoms are fixed. We add no substitution instances, universal type or subtyping. Lists represent sets by membership.")
     p.heading("One equation in action")
     p.para("Write I = λx.x and δ = λx.x x. Take distinct atoms A, L, n. Arrows associate to the right. A single test asks for A after adding a marker of type L. A slot e already supplies A, so the closed term λe y.e passes the test.")
@@ -174,9 +176,9 @@ def compose():
     p.heading("Why this scales")
     p.para("For a register program P on input x we build a finite table. All its tests must accept the same instruction sequence. T checks the sequence and U runs it as above. The crucial converse rules out every unintended divergent typing, including those using free variables. Pages 5 to 8 prove this for any covered table.")
     p.math("P accepts x    ⇔    the table succeeds    ⇔    { T = T ∩ U } is unsafe.", highlight=True, size=12.1)
-    p.para("Feed this compiler to a proposed recognizer and run the resulting program on its own code. Pages 2 and 3 give the contradiction. Page 4 gives the exact complexity for the covered inputs. Pages 9 to 12 give the characterization, examples and a second reduction. Pages 13 to 20 cover cycles, growth and tests for I and S. Pages 21 to 26 reduce strong normalization of S,K trees to safety.")
+    p.para("Pages 2 and 3 rule out recognizing safety even for this singleton form. Page 4 explains the complexity. Pages 13 to 20 test cycles and growth. For the opposite direction, pages 21 to 26 turn computations into lists. Pages 27 to 31 prove that recognizing every failure without error is impossible.")
     finish(p, [("Source", [("Original question", TLCA), ("Assignment", core("Rules","Has")), ("Equality", core("Rules","Equal")), ("Finite contexts", core("Rules","finite_iff"))]),
-               ("Lean", [("Table lemma", lean("Extract/Equivalence","safe_iff_no_program")), ("Register reduction", lean("Counter/Equivalence","safe_iff")), ("No recognizer", lean("Counter/Diagonal","no_singleton_recognizer"))])])
+               ("Lean", [("Table lemma", lean("Extract/Equivalence","safe_iff_no_program")), ("Register reduction", lean("Counter/Equivalence","safe_iff")), ("Safety", lean("Counter/Diagonal","no_singleton_recognizer")), ("Unsafety", lean("SNDiag/Conflict","no_unsafe_recognizer"))])])
 
     p = Page(pdf, 2, "The reduction", "One marker for each increment", links)
     p.para("A finite program has edges (p, operation, register, q). At location p take any enabled edge to q. Increment always works. Decrement requires a positive value. A zero test succeeds only at zero and leaves it unchanged. Start at 1 with x in register 0 and zero elsewhere. Acceptance means some finite path reaches 0. First double all old locations. Load x by a chain of x increments from empty registers into location 2. From odd location 2i+1 increment to the preceding odd location, using 2 as the exit from 1. Start at 2x−1 for x positive, otherwise at 2.")
@@ -438,7 +440,7 @@ def compose():
            "always belong to the stated alphabet by induction.")
     p.para("This singleton is unsafe exactly when the word problem has a positive answer. A safety test would decide it by negation. The choice of word length belongs to the trace. The finite compilation uses the rule list alone.")
     p.heading("Verification")
-    p.para("Run ./standalone/check-reduction.sh with Lean 4.33.1. The source links point to proof revision badc35c2d275. The repository includes the independent sharp-witness checker and a complete audit. These are AI-assisted results. We make no priority claim.")
+    p.para("Run ./standalone/check-reduction.sh with Lean 4.33.1. The source links point to proof revision 28ff1287172e. The repository includes the independent sharp-witness checker and a complete audit. These are AI-assisted results. We make no priority claim.")
     finish(p, [("Sources", [("Dudenhefner and Rehof", DR), ("SSTS01", SSTS+"SSTS.v#L23-L38"),
                             ("Undecidability", SSTS+"SSTS_undec.v#L19-L25")]),
                ("Lean", [("Row rules", lean("Trace/Tables","Checks")), ("Tables", lean("SSTS/Source","ops")),
@@ -486,7 +488,7 @@ def compose():
     p.para("Declare h at q → r as on page 13. For D = λx.h(x x), give x the type A. Projection gives both X → q and X, so x x has q and D has T. Convert D to T ∩ A and project A. Apply the same projections to the two copies of D to give D D the type q. Its infinite path is unchanged.")
     p.para("The second auxiliary equation says X = A. By congruence T equals X → r. The first auxiliary equation therefore entails T = T ∩ A. Induction on congruence and then on typing transfers every E-typing to the three-equation system without changing its subject. Any reachable cycle for E would contradict the result above. We did not assume preservation for E.")
     p.heading("What this settles")
-    p.para("Thus no search for an exact return, even after any finite path from any typable term, detects every failure. The singleton is outside the covered class of page 4. Pages 16 and 17 give a stronger test that detects the surviving copy of D D. Whether any procedure recognizes all unsafe theories remains open.")
+    p.para("Thus no search for an exact return, even after any finite path from any typable term, detects every failure. The singleton is outside the covered class of page 4. Pages 16 and 17 give a stronger test that detects the surviving copy of D D. Page 27 rules out every complete and sound procedure.")
     finish(p, [("Cycle", [("Projection", lean("Guarded/Separation","no_loop")), ("Arbitrary stem", lean("Guarded/Separation","no_cycle")), ("Three equations", lean("Guarded/Separation","separation"))]),
                ("Singleton", [("Typing", lean("Guarded/Singleton","single_start")), ("Equation", lean("Guarded/Singleton","single_equation")), ("Transfer", lean("Guarded/Singleton","transfer_typing")), ("Theorem", lean("Guarded/Singleton","singleton_separation"))])])
 
@@ -502,7 +504,7 @@ def compose():
     p.para("Take ρ to be the identity. Every strongly normalizing term has a bound by taking one above the maximum for its finitely many successors (page 4). Thus t and its predecessor M fail strong normalization. We used no preservation of typing along the path.")
     p.heading("Exactly which certificates can be found?")
     p.para("Check a finite typing derivation, each step by enumerating redex positions, and the occurrence by listing subtrees. Only indices below the free width of t need images. Fill the rest by identity. Conversely any witness supplies those finite lists and a typing packet. Enumerate by total size and largest index together. Each stage is finite.")
-    p.para("This language is Σ⁰₁-complete. It includes all cycles, so page 4 gives hardness on the covered family. The singleton on page 15 proves strict inclusion. Whether the test detects every unsafe E remains open.")
+    p.para("This language is Σ⁰₁-complete. It includes all cycles, so page 4 gives hardness on the covered family. The singleton on page 15 proves strict inclusion. Page 27 proves that this test also misses some unsafe E.")
     finish(p, [("Test", [("Witness", lean("Loops/Sound","Witness")), ("Depth", lean("Loops/Sound","Repeats.unbounded")), ("Soundness", lean("Loops/Sound","sound")), ("Checker", lean("Loops/Check","check")), ("Equivalence", lean("Loops/Check","certificate_iff"))]),
                ("Scope", [("Strictness", lean("Loops/Sound","strict")), ("Covered", lean("Loops/Sound","covered")), ("Tests", lean("Loops/Controls","controls")), ("Zantema and Geser, §1", "https://ics-archive.science.uu.nl/research/techreps/repo/CS-1996/1996-03.pdf#page=1")])])
 
@@ -559,7 +561,7 @@ def compose():
     p.para("If either test ends in quiet syntax, insertion preserves quietness since u is clean. If both end in a bare mark, it must be 0. Older indices have unchanged labels and a differs from b. This gives u itself. A bare variable admits no head step.")
     p.para("Otherwise both undo a head step. It is the same step, since the left spine has only one first redex. Insertion preserves it by substitution. Expansion persists since each realization extends by the image of u at 0. Induct on the common successor and expand in A. Thus f u belongs to A. The equations hold. Typing induction as on page 7 and a plain world give strong normalization.")
     p.heading("Distinctness matters")
-    p.para("Use P from page 18. For the same a, b request P and P → P. If a = b, the variable i of type U gains both arrows needed in F, with both copies of δ using P. Thus F takes U. Under x of type a, λy.x has U, so J has U. F J reaches the same inner cycle. For this pair safety is exactly a ≠ b. The general recognition question remains open.")
+    p.para("Use P from page 18. For the same a, b request P and P → P. If a = b, the variable i of type U gains both arrows needed in F, with both copies of δ using P. Thus F takes U. Under x of type a, λy.x has U, so J has U. F J reaches the same inner cycle. For this pair safety is exactly a ≠ b. Page 27 settles the general recognition question.")
     finish(p, [("Tests", [("Realizations", lean("Uniform/Tests","Allows")), ("Atoms", lean("Uniform/Tests","Test")), ("Joint test", lean("Uniform/Tests","joint")), ("Arrows", lean("Uniform/Tests","two")), ("Typing", lean("Uniform/Tests","fundamental"))]),
                ("Scope", [("Theorem", lean("Uniform/Tests","safe")), ("Self-application", lean("Uniform/Controls","self_control")), ("Repeated atom", lean("Uniform/Controls","alias_cycle")), ("Exact pair", lean("Uniform/Controls","exact_pair"))])])
 
@@ -667,6 +669,80 @@ def compose():
     p.para("In each syntax case of page 24 choose one witness per distinct context and selected conclusion. This gives finite-prefix premise columns. At abstraction a body step commutes with substitution. An argument step gives zero or more steps in the contractum, one per copy. Hence closure supplies the smaller contracta in the neutral expansion argument even with erasure or duplication.")
     finish(p, [("Lifting", [("Statement", lean("Cube/Lift","Force")), ("Join", lean("Cube/Lift","Force.join")), ("Pair", lean("Cube/Lift","Force.pair")), ("Closure", lean("Cube/Lift","seeds"))]),
                ("Witnesses", [("Selection", lean("Cube/Sound","Field.choose")), ("Binders", lean("Candidates","abstraction")), ("Period", lean("Cube/Jobs","schedule_exists")), ("Nodes", lean("Cube/Safety","Tree.realized"))])])
+    p = Page(pdf, 27, "Proof J   /   the opposite question", "Failures cannot all be recognized", links)
+    p.para("No program accepts exactly the unsafe finite equation lists. Even on lists printed from S,K trees, every program that only accepts genuine failures misses at least one.", lead=True)
+    p.heading("Why a terminating computation matters")
+    p.para("For each finite register program Q we effectively vary a list E with input n so that E is safe exactly when Q accepts n. A successful run gives a finite witness. A closed lambda term searches for one. If it finds one, every reduction terminates, even reductions in parts of the term the search discards. If none exists, there is an infinite reduction.")
+    p.math("Q accepts n    ⇔    M N(n) strongly normalizes    ⇔    E is safe", highlight=True)
+    p.para("Here M depends only on Q. N(n) is a Church numeral, written as n successors on zero. Page 28 translates both terms separately into S,K trees, preserving strong normalization in both directions. Apply the first tree to the second. Pages 21 to 26 turn that tree into E and exclude every unintended divergent typing on the safe side. Pages 29 to 31 construct and verify the search. In particular nonacceptance reduces to unsafety.")
+    p.heading("One input gives a contradiction")
+    p.para("Suppose R accepts just the unsafe lists, using the codes on page 3. For any left tree t let h(t) pair its node count with the code of its equation list starting at node 1. There is a single primitive recursive function F such that F(h(t)) prints the code for t applied to the translated numeral N(h(t)), starting at node 0. Page 28 proves this without having to reconstruct t.")
+    p.para("By page 3 take Q that runs R on F of its input. Only now form its simulator M, put t equal to the translation of M, and take n = h(t). The left tree was fixed before choosing n. For this n the list E above has code F(n). Hence")
+    p.math("Q accepts n    ⇔    R accepts F(n)    ⇔    E is unsafe",
+           "⇔    Q does not accept n.", highlight=True)
+    p.para("This contradiction uses only valid inputs. It concerns existential finite acceptance. The ordinary equivalence with algorithms is on page 4. Neither safety nor its complement is recognizable. Safety lies in Π⁰₂, with Π⁰₂-hardness still open. Recognition of unsafe singletons is also separate.")
+    p.para("If the test on page 16 were complete, enumerating all its certificates would recognize every unsafe list. Therefore some unsafe list has no such witness for any typable term. This existence proof uses ordinary enumeration and supplies no particular list.")
+    finish(p, [("Lean", [("Simulation", lean("SNDiag/Conflict","simulation")), ("Reduction", lean("SNDiag/Conflict","reduction")), ("Diagonal", lean("SNDiag/Conflict","conflict")), ("Theorem", lean("SNDiag/Conflict","no_unsafe_recognizer"))]),
+               ("Limits", [("Trees", lean("SNDiag/Conflict","no_tree_recognizer")), ("Missed", lean("SNDiag/Conflict","missed")), ("Certificate", lean("Loops/Check","certificate_iff")), ("Safety", lean("Counter/Diagonal","no_recognizer"))])])
+
+    p = Page(pdf, 28, "Proof J   /   exact translation", "From lambda terms to finite lists", links)
+    p.heading("Eliminate abstractions inside out")
+    p.para("Keep variables and applications. For each λx.b translate the body first and abstract x using Curry’s rules in the following order, with I written S K K. Use fresh names to avoid capture. In de Bruijn notation the older indices decrease by one.")
+    p.math("[x](f u) = S ([x]f) ([x]u)         [x]x = S K K         [x]c = K c",
+           "The last clause is for a different variable, S or K.", highlight=True, size=12.1)
+    p.para("Expand S and K as lambda terms. Then [x]b applied to the new x reduces to b by induction. For an application use the S contraction and both inductions. Also [x]b reduces to λx.b. For an application the first two contractions expose the abstraction, then use the preceding fact under it. At the leaves contract S K K to I or contract K c. Thus the translated term reduces to the original. In particular divergence is preserved.")
+    p.heading("Ordinary typing goes forward")
+    p.para("If b has type B with x declared at A, then [x]b has type A → B without x. For x itself give the first K type A → (A → A) → B by weakening the given typing of x. Give the second K type A → A → A. Use S at (A → (A → A) → B) → (A → A → A) → A → B. This type follows by two applications in its body. For another leaf remove the unused declaration and use K.")
+    p.para("For f u let F and U be their brackets. Every typing used for f or u can be replaced by one of F x or U x by induction. Replay application and the outer meet rules. This types λx.F x (U x) at A → B. Undo the two head steps from S F U using page 6. Each bracket has a typing in the original context, since at least one application rule occurs. Thus the erased arguments needed for expansion are available. Induction on typing now preserves every ordinary result. Ordinary completeness and soundness give preservation of strong normalization. Closed terms translate to actual trees.")
+    p.heading("Printing the same input")
+    p.para("For starting node i an application prints its equation, then the left list at i+1, then the right at i+1 plus the left size. For any fixed tree this is primitive recursive in i by the type and list operations on page 3. At the outer application take i = 0 and use the count and the complete left list from the header.")
+    p.para("For the right list starting at j put d = 1 plus the size of the translated successor. Print translated zero at j+nd. After k rounds we have numeral k at j+(n−k)d. For k below n, move back d, prepend the application and the fixed successor list at the new offset plus one. Induction gives the asserted list at j. This bounded iteration also works at n = 0.")
+    finish(p, [("Bracket", [("Curry via Czajka, p. 2", CURRY), ("Reduction", lean("Bracket/Reduction","compile_steps")), ("Types", lean("Bracket/Typing","bind_type")), ("Closed", lean("Bracket/Transfer","reduction"))]),
+               ("Print", [("Fixed", lean("Suffix/Fixed","fixed")), ("Offsets", lean("Suffix/Code","move")), ("Numeral", lean("Suffix/Code","numeral")), ("Header", lean("Suffix/Code","printer")), ("Join", lean("SNDiag/Family","junction"))])])
+
+    p = Page(pdf, 29, "Proof J   /   finite witnesses", "Which choices make a run accept?", links)
+    p.para("Start at location 1 with n in register 0 and all other registers zero. A finite path to location 0 accepts. The path may choose any enabled outgoing edge. Use the program’s list order and count edges from zero. A tick is one bounded attempt to execute an edge.", lead=True)
+    p.heading("One number for the whole path")
+    p.para("Let k be both the code of the choices and the number of ticks allowed. A tick reads the first projection of the current code as an edge index. It replaces the code by the second projection. Take the indexed edge if it exists, starts at the current location and is enabled. Otherwise keep the state unchanged. Once at 0 stay there. Define T(n,k) to be the location after exactly k ticks. Projections are total, even on numbers outside the pairing image.")
+    p.math("Q accepts n    ⇔    there exists k with T(n,k) = 0", highlight=True)
+    p.para("For the reverse direction induct on the tick budget from an arbitrary state. At budget zero success means we are at 0. Otherwise use the run for the remaining ticks. Either the state stayed put or we may prepend the chosen enabled edge. No assumption that k is a legal list code enters this direction.")
+    p.para("Forwards induct on a finite accepting run. At 0 use code 0 with any budget. For a first edge of index i and tail code t use k = 1+(i+t)²+i. Its projections are i,t and k exceeds t. Thus any budget at least k leaves enough ticks for the induction. This also handles edges leaving the accepting location, where we can stop immediately.")
+    p.heading("An input with a dead end")
+    p.para("From 1 the first edge increments register 0 and goes to 2, with no outgoing edges there. The second tests register 0 for zero and goes to 0. A third edge increments from 0 to 1. At input 0, code 1 chooses the first edge and gets stuck. Code 3 chooses the second. The two remaining ticks stay at 0. Code 2 is malformed. Its first projection is zero, so the program again goes to 2. The empty program and a single disabled decrement have no accepting path at input 0. Thus testing only the first branch could give the wrong answer.")
+    p.heading("Why the test is primitive recursive")
+    p.para("Choose b above all registers named by this fixed program. Store the first b registers as a nested pair list in decreasing index order. Projection at a fixed index needs only finitely many projections. Rebuild the list with one entry changed for increment or enabled decrement. Each zero test or equality uses the arithmetic of page 3. Scan the fixed edge list by nested cases. Pair the remaining choices, location and list into one accumulator. Start from the actual input and iterate this tick k times. Induction identifies the accumulator after each tick. Only configurations produced by the test itself need decoding.")
+    finish(p, [("Machine", [("Execution", lean("Choices/Run","run")), ("Sound", lean("Choices/Run","sound")), ("Complete", lean("Choices/Run","complete")), ("Fork", lean("Choices/Test","controls"))]),
+               ("Cost", [("Registers", lean("Choices/Storage","write_reg")), ("Iteration", lean("Suffix/Iteration","count_up")), ("Program", lean("Choices/Test","primitive")), ("Exact test", lean("Choices/Test","exact_test"))])])
+
+    p = Page(pdf, 30, "Proof J   /   primitive recursion", "Church iteration with a proof invariant", links)
+    p.heading("A head step we may reverse")
+    p.para("Call a head step admissible when its contracted argument strongly normalizes. It may have any trailing arguments. If the target strongly normalizes, type it by ordinary completeness, type the contracted argument separately and merge contexts. Head expansion on page 6 gives an ordinary typing of the source, hence strong normalization. This covers reductions in all positions. A predicate is stable here when it implies strong normalization and is closed backwards under these steps.")
+    p.math("Z = λf z.z              U = λm f z.f (m f z)              N(0) = Z",
+           "N(i+1) = U N(i)", highlight=True)
+    p.para("Say m represents i if the following holds for every sequence of stable predicates P and every strongly normalizing f taking P(j) to P(j+1) by application. For any z in P(0), the term m f z belongs to P(i). This predicate on m is stable. To get normalization take all P(j) equal to SN and f,z variables. A variable applied to normalizing arguments normalizes, and every subterm of a normalizing term does too. Backwards closure appends f and z to the head step. Z represents zero and U takes representatives to successors, by reversing the displayed head contractions. Their arguments all normalize.")
+    p.heading("Carrying the index and the accumulator")
+    p.para("Write pair x y for (λx y h.h x y) x y. Say p represents (i,a) when for every stable P and normalizing h, if h x y belongs to P for all representatives x of i and y of a, then p h belongs to P. Pairing representatives works by expansion. Taking h = Z returns the second component as a representative. This gives normalization of p. Backwards closure follows by appending h, so the pair predicate is stable.")
+    p.para("Compile a primitive expression to an open term taking representatives for all its free variables. Constants use N, projections use variables, and successor uses U. For a loop of length l starting at a, let B(i,x) be the compiled body with current index i, accumulator x, and the old inputs. Apply the representative of l to the step below and the initial pair of Z and the representative of a. Project the second component with Z.")
+    p.math("λp.p (λi x.pair (U i) B(i,x))")
+    p.para("At stage j use the predicate for (j,actual accumulator). The body induction sends each representative pair of inputs to the required next pair. The handler normalizes by testing it on canonical numerals and taking a subterm. Thus the pair specification applies. The step normalizes by testing it on the initial pair. Iteration now proves the assertion by induction on the expression, including a loop of length zero.")
+    finish(p, [("Lean", [("Expansion", lean("SNDiag/Head","Hop.back")), ("Numerals", lean("SNDiag/Numeral","NatAt")), ("Pairs", lean("SNDiag/Pair","PairAt")), ("Step", lean("SNDiag/Primitive","tick_ok"))]),
+               ("Loops", [("Rule", lean("Counter/Machine","Prim")), ("Loop", lean("SNDiag/Primitive","recursor_ok")), ("Representation", lean("SNDiag/Primitive","represent")), ("Readout", lean("SNDiag/Pair","take_second"))])])
+
+    p = Page(pdf, 31, "Proof J   /   unbounded search", "Delay the recursive call", links)
+    p.para("A direct recursive branch can diverge even when its result will be discarded. Give the branch a variable r instead. Pass the actual self argument only after the choice.", lead=True)
+    p.heading("Select by a finite head path")
+    p.para("Take Y = λx y.x and Z = λx y.y. For a representative b of i use b (λu.Z) Y. This reaches Y by admissible head steps at zero and Z at every positive index. Indeed let P(j) say the term reaches the indicated Boolean by zero or more such steps. Both Booleans normalize, so backwards closure makes each P(j) stable. The constant function λu.Z erases a normalizing input and takes P(j) to P(j+1). Now apply the numeral specification. Trailing arguments may be appended throughout.")
+    p.heading("A fixed closed term for each program")
+    p.para("Let B(n,k) be the open term for the test on page 29, with bound inputs n,k and any further inputs replaced by Z. Parentheses below are meta-notation for substitution. Use I = λx.x and U from page 30. Application associates to the left.")
+    p.math("F = λs n k.B(n,k) (λu.Z) Y (λr.I) (λr.r r n (U k)) s",
+           "M = λn.F F n Z", highlight=True, size=12.3)
+    p.para("Throughout, normalization means strong normalization. Suppose s normalizes and x,y represent n,k. The following path has at least one step, all admissible.")
+    p.math("F s x y   →*   I    if T(n,k) = 0,     otherwise   s s x (U y).", size=12.1)
+    p.para("The first three arguments normalize. The selected Boolean has two more arguments, the continuations, and then s. Both continuations normalize. For the recursive one, its body has variable head and normalizing arguments, including U y. The recursive continuation duplicates its own input only when it receives s. The resulting term need not normalize.")
+    p.para("To prove that F itself normalizes, first take s to be a variable and both inputs Z. Either endpoint normalizes. Reverse the path and take the subterm F. Now s may be F. Starting from M N(n), each failed round reaches the next round with exactly N(k+1). A finite witness therefore implies full strong normalization by reversing finitely many admissible steps from I. With no witness, concatenate the nonempty rounds to obtain an infinite reduction. Equivalently, induction on accessibility forces a successful round.")
+    p.para("This completes the proof on page 27. Urzyczyn’s 2003 paper already describes strong normalization for computations on Church numerals. Here we verify the simulation directly for these registers and combine it with the reduction to finite ground equations.")
+    finish(p, [("Search", [("Choice", lean("SNDiag/Choice","choose_path")), ("Round", lean("SNDiag/Search","round_move")), ("Function", lean("SNDiag/Search","worker_sn")), ("Closed", lean("SNDiag/Search","entry_closed"))]),
+               ("Proof", [("Exact search", lean("SNDiag/Accept","search_iff")), ("Success", lean("SNDiag/Accept","at_two")), ("Failure", lean("SNDiag/Accept","never")), ("Urzyczyn, abstract", URZY)])])
     pdf.save()
     return stream.getvalue(), links
 
@@ -677,7 +753,7 @@ def check_pdf(data, links):
         raise ValueError(f"Expected {PAGES} pages")
     actual = []
     keys = [TITLE, "each increment", "its own code", "failures can we",
-            "readings of one trace", "substitution can reveal", "symbolic terms count", "shared trace", "One call", "type tables", "extra arrow", "each letter", "An unsafe theory", "Typing and the head", "another term cannot", "finite test for growing", "path can hide", "loop in a discarded", "tests cover every", "same tests fail", "tree as a list", "term in every row", "two copies serve", "one typing to safety", "replacements compose", "restore the last rules"]
+            "readings of one trace", "substitution can reveal", "symbolic terms count", "shared trace", "One call", "type tables", "extra arrow", "each letter", "An unsafe theory", "Typing and the head", "another term cannot", "finite test for growing", "path can hide", "loop in a discarded", "tests cover every", "same tests fail", "tree as a list", "term in every row", "two copies serve", "one typing to safety", "replacements compose", "restore the last rules", "cannot all be recognized", "lambda terms to finite", "choices make a run", "Church iteration", "recursive call"]
     for page, key in zip(reader.pages, keys, strict=True):
         text = page.extract_text()
         if key not in text or "\ufffd" in text or len(text) < 900:
