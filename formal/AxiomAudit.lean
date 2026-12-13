@@ -318,3 +318,55 @@ import FrontierResearch
 #print axioms FrontierResearch.SProbe.solved
 #check FrontierResearch.SProbe.separation
 #print axioms FrontierResearch.SProbe.separation
+#check FrontierResearch.Cube.D_path
+#print axioms FrontierResearch.Cube.D_path
+#check FrontierResearch.Cube.Tree.typed
+#print axioms FrontierResearch.Cube.Tree.typed
+#check FrontierResearch.Cube.schedule_exists
+#print axioms FrontierResearch.Cube.schedule_exists
+#check FrontierResearch.Cube.Expose.down
+#print axioms FrontierResearch.Cube.Expose.down
+#check FrontierResearch.Cube.sat_iff
+#print axioms FrontierResearch.Cube.sat_iff
+#check FrontierResearch.Cube.sat_arr
+#print axioms FrontierResearch.Cube.sat_arr
+#check FrontierResearch.Cube.choose_meet
+#print axioms FrontierResearch.Cube.choose_meet
+#check FrontierResearch.Cube.Change.arrow
+#print axioms FrontierResearch.Cube.Change.arrow
+#check FrontierResearch.Cube.realize_letter
+#print axioms FrontierResearch.Cube.realize_letter
+#check FrontierResearch.Cube.match_depth
+#print axioms FrontierResearch.Cube.match_depth
+#check FrontierResearch.Cube.accept_meet
+#print axioms FrontierResearch.Cube.accept_meet
+#check FrontierResearch.Cube.Refines.dist
+#print axioms FrontierResearch.Cube.Refines.dist
+#check FrontierResearch.Cube.specialize
+#print axioms FrontierResearch.Cube.specialize
+#check FrontierResearch.Cube.across
+#print axioms FrontierResearch.Cube.across
+#check FrontierResearch.Cube.simultaneous
+#print axioms FrontierResearch.Cube.simultaneous
+#check FrontierResearch.Cube.Sound.safe
+#print axioms FrontierResearch.Cube.Sound.safe
+#check FrontierResearch.Cube.s_many
+#print axioms FrontierResearch.Cube.s_many
+#check FrontierResearch.Cube.k_many
+#print axioms FrontierResearch.Cube.k_many
+#check FrontierResearch.Cube.s_request
+#print axioms FrontierResearch.Cube.s_request
+#check FrontierResearch.Cube.k_request
+#print axioms FrontierResearch.Cube.k_request
+#check FrontierResearch.Cube.both_inputs
+#print axioms FrontierResearch.Cube.both_inputs
+#check FrontierResearch.Cube.Tree.realized
+#print axioms FrontierResearch.Cube.Tree.realized
+#check FrontierResearch.Cube.Tree.safe_iff
+#print axioms FrontierResearch.Cube.Tree.safe_iff
+#check FrontierResearch.Cube.nested_safe
+#print axioms FrontierResearch.Cube.nested_safe
+#check FrontierResearch.Cube.diverging_unsafe
+#print axioms FrontierResearch.Cube.diverging_unsafe
+#check FrontierResearch.Cube.controls
+#print axioms FrontierResearch.Cube.controls

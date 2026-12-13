@@ -9,10 +9,10 @@ version="$("$bin/lean" --version)"
 echo "$version"
 work="$(mktemp -d "${TMPDIR:-/tmp}/one-equation.XXXXXXXX")"
 trap 'rm -rf "$work"' EXIT
-mkdir -p "$work/OneRedex" "$work/FrontierResearch"/{Trace,Marker,Probe,Extract,SSTS,Counter,Degree,Period,Guarded,Loops,Drift,Copy,Uniform,SProbe}
+mkdir -p "$work/OneRedex" "$work/FrontierResearch"/{Trace,Marker,Probe,Extract,SSTS,Counter,Degree,Period,Guarded,Loops,Drift,Copy,Uniform,SProbe,Cube}
 cp OneRedex/{Terms,Rules,Guard,Controls,Depth,Certificates,Effective}.lean "$work/OneRedex/"
 cp ../formal/FrontierResearch/{Candidates,Contexts,Tables,Sound,Complete}.lean "$work/FrontierResearch/"
-for folder in Trace Marker Probe Extract SSTS Counter Degree Period Guarded Loops Drift Copy Uniform SProbe; do
+for folder in Trace Marker Probe Extract SSTS Counter Degree Period Guarded Loops Drift Copy Uniform SProbe Cube; do
   cp "../formal/FrontierResearch/$folder/"*.lean "$work/FrontierResearch/$folder/"
 done
 cd "$work"
@@ -32,7 +32,9 @@ for mod in OneRedex/{Terms,Rules,Guard,Controls,Depth,Certificates,Effective} \
     FrontierResearch/Guarded/{Theory,Head,Preservation,Layers,Separation,Singleton} \
     FrontierResearch/Loops/{Sound,Check,Controls} FrontierResearch/Drift/Example \
     FrontierResearch/Copy/Identity FrontierResearch/Uniform/{Tests,Controls} \
-    FrontierResearch/SProbe/{Source,Target,Tree}; do
+    FrontierResearch/SProbe/{Source,Target,Tree} \
+    FrontierResearch/Cube/{Rows,Tests,Meaning,Change,Order,Letters,Copies,Lift,Sound} \
+    FrontierResearch/Cube/{Jobs,Ordinary,Tree,Safety,Controls}; do
   "$bin/lean" -DwarningAsError=true -o "$mod.olean" "$mod.lean"
 done
 cat > ReductionAudit.lean <<'LEAN'
@@ -47,14 +49,15 @@ import FrontierResearch.Drift.Example
 import FrontierResearch.Copy.Identity
 import FrontierResearch.Uniform.Controls
 import FrontierResearch.SProbe.Tree
+import FrontierResearch.Cube.Controls
 LEAN
 pure=(SSTS.single Counter.singleton growM_not_strong Guarded.start_diverges Guarded.single_start Drift.parameter
       Copy.source Copy.fake_type Copy.cycle
-      SProbe.S_typed SProbe.id_failure SProbe.tree_failure SProbe.ordinary)
+      SProbe.S_typed SProbe.id_failure SProbe.tree_failure SProbe.ordinary Cube.D_path)
 prop=(growM_typed growM_unsafe Guarded.start_type Guarded.reverse_control
       Guarded.single_equation Guarded.transfer_typing Loops.controls
       Uniform.function_type Uniform.alias_type Uniform.alias_cycle
-      SProbe.tree_typed)
+      SProbe.tree_typed Cube.Tree.typed Cube.schedule_exists)
 small=(Trace.accepted_unsafe Marker.Valid.safe Marker.transfer Probe.slot_typed SSTS.covered
        Degree.roundtrip Degree.image Degree.checked accepted_reaches_omega
        growTree_step growM_no_reachable_cycle
@@ -77,7 +80,12 @@ classical=(Probe.extract Probe.safe_iff_no_program Probe.split_safe SSTS.accepts
            Counter.prep_controls Counter.impossible Counter.no_singleton_recognizer
            Counter.no_recognizer Counter.no_decider Degree.universal
            Degree.in_class Degree.hard Degree.controls
-           covered_unsafe_omega_iff covered_unsafe_cycle_iff Loops.covered)
+           covered_unsafe_omega_iff covered_unsafe_cycle_iff Loops.covered
+           Cube.Expose.down Cube.sat_iff Cube.sat_arr Cube.choose_meet Cube.Change.arrow
+           Cube.realize_letter Cube.match_depth Cube.accept_meet Cube.Refines.dist Cube.specialize
+           Cube.across Cube.simultaneous Cube.Sound.safe Cube.s_many Cube.k_many
+           Cube.s_request Cube.k_request Cube.both_inputs Cube.Tree.realized Cube.Tree.safe_iff
+           Cube.nested_safe Cube.diverging_unsafe Cube.controls)
 for name in "${small[@]}" "${classical[@]}" "${pure[@]}" "${prop[@]}"; do
   echo "#check FrontierResearch.$name" >> ReductionAudit.lean
   echo "#print axioms FrontierResearch.$name" >> ReductionAudit.lean
@@ -100,4 +108,4 @@ for name in "${prop[@]}"; do
   check_axioms "$name" 'depends on axioms: [propext]'
 done
 "$bin/leanchecker" --fresh ReductionAudit
-echo "Decision proof PASS (100 exact axiom checks, fresh kernel replay)"
+echo "Decision proof PASS (126 exact axiom checks, fresh kernel replay)"
