@@ -734,8 +734,8 @@ We next separate infinite reduction from finite cycles.  Use distinct atoms $X,q
 write $A\leq B$ for the equation $A=A\cap B$.  Conversion and right projection turn a
 typing at $A$ into one at $B$.  Consider the three equations
 \begin{equation}
-  (X\to r)\leq X,qquad
-  X\leq(X\to q),qquad
+  (X\to r)\leq X,\qquad
+  X\leq(X\to q),\qquad
   r\leq q.
   \label{eq:guarded-three}
 \end{equation}
@@ -843,7 +843,7 @@ the projected path.  The child is smaller, contradicting minimality.
 Now transfer the exclusion to one equation.  With the same atoms $X,q,r$, put
 \begin{equation}
   A\coloneqq X\cap(X\to q),\qquad
-  T\coloneqq A\to r,qquad
+  T\coloneqq A\to r,\qquad
   E\coloneqq\{T=T\cap A\}.
   \label{eq:single-no-cycle}
 \end{equation}
@@ -870,8 +870,8 @@ in \cref{c16}--\cref{c17}, and the complete nonrecognizability result is in
 The divergent term in \cref{c15} keeps its original term as a subterm.  This suggests a
 stronger test than a literal cycle.  Accept a finite certificate consisting of
 \begin{equation}
-  \Gamma\vdash_E M:A,qquad M\longrightarrow^*t,qquad
-  t\longrightarrow u\longrightarrow^*v,qquad
+  \Gamma\vdash_E M:A,\qquad M\longrightarrow^*t,\qquad
+  t\longrightarrow u\longrightarrow^*v,\qquad
   t\sigma\text{ occurs in }v,
   \label{eq:return-certificate}
 \end{equation}
