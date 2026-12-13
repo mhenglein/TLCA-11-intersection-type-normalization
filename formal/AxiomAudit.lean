@@ -144,3 +144,63 @@ import FrontierResearch
 #print axioms FrontierResearch.SSTS.reverse_correct
 #check FrontierResearch.SSTS.controls
 #print axioms FrontierResearch.SSTS.controls
+#check FrontierResearch.Counter.accepts_iff
+#print axioms FrontierResearch.Counter.accepts_iff
+#check FrontierResearch.Counter.accept_table
+#print axioms FrontierResearch.Counter.accept_table
+#check FrontierResearch.Counter.safe_iff
+#print axioms FrontierResearch.Counter.safe_iff
+#check FrontierResearch.Counter.singleton
+#print axioms FrontierResearch.Counter.singleton
+#check FrontierResearch.Counter.controls
+#print axioms FrontierResearch.Counter.controls
+#check FrontierResearch.Counter.Coding.program_inj
+#print axioms FrontierResearch.Counter.Coding.program_inj
+#check FrontierResearch.Counter.Coding.theory_inj
+#print axioms FrontierResearch.Counter.Coding.theory_inj
+#check FrontierResearch.Counter.Coding.fixed
+#print axioms FrontierResearch.Counter.Coding.fixed
+#check FrontierResearch.Counter.Coding.diagonal
+#print axioms FrontierResearch.Counter.Coding.diagonal
+#check FrontierResearch.Counter.precompose
+#print axioms FrontierResearch.Counter.precompose
+#check FrontierResearch.Counter.prep_controls
+#print axioms FrontierResearch.Counter.prep_controls
+#check FrontierResearch.Counter.impossible
+#print axioms FrontierResearch.Counter.impossible
+#check FrontierResearch.Counter.no_singleton_recognizer
+#print axioms FrontierResearch.Counter.no_singleton_recognizer
+#check FrontierResearch.Counter.no_recognizer
+#print axioms FrontierResearch.Counter.no_recognizer
+#check FrontierResearch.Counter.no_decider
+#print axioms FrontierResearch.Counter.no_decider
+#check FrontierResearch.Degree.roundtrip
+#print axioms FrontierResearch.Degree.roundtrip
+#check FrontierResearch.Degree.image
+#print axioms FrontierResearch.Degree.image
+#check FrontierResearch.Degree.checked
+#print axioms FrontierResearch.Degree.checked
+#check FrontierResearch.Degree.universal
+#print axioms FrontierResearch.Degree.universal
+#check FrontierResearch.Degree.in_class
+#print axioms FrontierResearch.Degree.in_class
+#check FrontierResearch.Degree.hard
+#print axioms FrontierResearch.Degree.hard
+#check FrontierResearch.Degree.controls
+#print axioms FrontierResearch.Degree.controls
+#check FrontierResearch.accepted_reaches_omega
+#print axioms FrontierResearch.accepted_reaches_omega
+#check FrontierResearch.covered_unsafe_omega_iff
+#print axioms FrontierResearch.covered_unsafe_omega_iff
+#check FrontierResearch.covered_unsafe_cycle_iff
+#print axioms FrontierResearch.covered_unsafe_cycle_iff
+#check FrontierResearch.growM_typed
+#print axioms FrontierResearch.growM_typed
+#check FrontierResearch.growM_not_strong
+#print axioms FrontierResearch.growM_not_strong
+#check FrontierResearch.growTree_step
+#print axioms FrontierResearch.growTree_step
+#check FrontierResearch.growM_unsafe
+#print axioms FrontierResearch.growM_unsafe
+#check FrontierResearch.growM_no_reachable_cycle
+#print axioms FrontierResearch.growM_no_reachable_cycle
