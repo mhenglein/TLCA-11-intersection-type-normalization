@@ -1,0 +1,45 @@
+<section class="hero">
+  <div>
+    <div class="overline">Intersection types · Problem 11</div>
+    <h1>Which equations preserve normalization?</h1>
+    <p class="intro">A term can finish in three steps and still run forever. Safety requires <em>every</em> reduction to finish, including steps inside an argument that can be discarded.</p>
+    <div class="actions"><a class="button" href="tlca11.pdf">Read the paper <span>11 pp.</span></a><a href="tlca11-safety.pdf">Technical companion</a></div>
+  </div>
+  <figure>
+    <img src="paths.svg" alt="The same term reaches W B′. It can discard its argument and return I, or reduce the argument to a loop." width="560" height="340">
+    <figcaption>One initial redex, two reduction paths. <a href="tlca11.pdf#page=3">See the construction</a>.</figcaption>
+  </figure>
+</section>
+<section class="results" aria-label="Results">
+  <article>
+    <p class="overline">01 &nbsp; The original question</p>
+    <h2>Which equations are safe?</h2>
+    <p>Exactly those that give a type only to terms already typable in ordinary system D. The term stays fixed. Its context and result type may change.</p>
+    <p>It suffices to compare two tables for each closed normal function. This is an infinite test. The <a href="https://tlca.di.unito.it/opltlca/problem11.pdf">problem sheet</a> leaves the base calculus implicit. We use <a href="{{source}}research/problem.md">fixed equations and conversion by congruence</a>.</p>
+    <a class="textlink" href="proofs.html#FrontierResearch.tlca11">Inspect the exact criterion →</a>
+  </article>
+  <article>
+    <p class="overline">02 &nbsp; The decision problem</p>
+    <h2>Can an algorithm decide?</h2>
+    <p>No. Safety is Π⁰₂-complete. A single finite list of equations can ask whether a program succeeds on every natural number. The terms supply the inputs.</p>
+    <p>Neither safety nor failure can be recognized in general. Even for single equations safety cannot be recognized. <a href="{{repo}}/issues/86">Recognizing unsafe single equations</a> remains open.</p>
+    <a class="textlink" href="proofs.html#FrontierResearch.Total.pi_two_complete">Inspect the complexity theorem →</a>
+  </article>
+</section>
+<section class="guide">
+  <div><div class="overline">Reading guide</div><h2>Follow the argument</h2><p>Start with the short paper. The companion gives the detailed lemmas, examples and earlier proofs.</p></div>
+  <ol>
+    <li><a href="tlca11.pdf#page=3">The three-step witness and the table test <span>Paper · 3–4</span></a></li>
+    <li><a href="tlca11.pdf#page=5">Why the printed pair is safe <span>Paper · 5</span></a></li>
+    <li><a href="tlca11.pdf#page=6">A finite list that tests every input <span>Paper · 6–10</span></a></li>
+    <li><a href="tlca11-safety.pdf#page=39">Why all other typed terms terminate <span>Companion · 39–44</span></a></li>
+    <li><a href="{{source}}docs/results.md">Results and counterexamples <span>Catalogue ↗</span></a></li>
+  </ol>
+</section>
+<section class="verify">
+  <div class="overline">Reproduce the proof</div>
+  <h2>Verify the Lean development</h2>
+  <p>Use Lean 4.33.1 and Python 3.12 at the repository root. This builds the library, checks the axiom sets of {{count}} declarations and runs a fresh kernel replay.</p>
+  <pre><code>python3.12 scripts/check_formal.py</code></pre>
+  <div class="actions"><a href="proofs.html">Search Lean statements</a><a href="{{source}}standalone/README.md">Standalone checks</a><a href="{{source}}docs/reproduction.md">Clean reproduction</a></div>
+</section>
