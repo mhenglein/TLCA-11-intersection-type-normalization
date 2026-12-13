@@ -22,6 +22,7 @@ Neither safety nor unsafety is recognizable for arbitrary finite equation lists.
 - [C024](research/claims/C024.md) proves that one fixed list tests all numeral calls and still excludes every unintended divergence on the positive side.
 - [C025](research/claims/C025.md) checks membership on numbers, including malformed codes, by comparing typings of the same term.
 - [C026](research/claims/C026.md) proves Π⁰₂-completeness. The reduction is primitive recursive and outputs only valid finite lists.
+- [C027](research/claims/C027.md) isolates the ordinary typing of the identical subject used in C025.
 
 ## Open
 
@@ -30,6 +31,8 @@ Neither safety nor unsafety is recognizable for arbitrary finite equation lists.
 
 ## Evidence and ownership
 
-The [source receipt](results/complexity-check.json) records formal PASS with Lean 4.33.1. The [full audit](formal/audit.json) checks 321 declaration reports. The [standalone check](standalone/README.md) checks 262. Both include fresh kernel replay. The [review](reviews/2026-12-13-complexity.md) distinguishes the formal register result from the ordinary computability arguments. No numerical experiment is registered.
+[A014](research/approaches/A014.md) is active under [issue 96](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/96). Codex p11-release owns integration. See [review and checks](reviews/2026-12-13-release.md).
+
+At the earlier proof revision the [source receipt](results/complexity-check.json) records formal PASS with Lean 4.33.1. The [full audit](formal/audit.json) checks 321 declaration reports. The [standalone check](standalone/README.md) checks 262. Both include fresh kernel replay. The [review](reviews/2026-12-13-complexity.md) distinguishes the formal register result from the ordinary computability arguments. No numerical experiment is registered.
 
 See [the complexity integration](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/87), [recognition progress](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/52), [cycle separation](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/53) and [the earlier integration issue](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/41) for the final main revision and releases, [earlier decision issue](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/7), [sharp-bound work](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/16), [initial work](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/1) and [the index](research/INDEX.md). Review was AI-assisted. No external peer review, priority or TLCA acceptance is claimed. Check current issue comments before taking ownership.

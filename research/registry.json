@@ -1293,6 +1293,47 @@
       "reviews": [
         "reviews/2026-12-13-complexity.md"
       ]
+    },
+    {
+      "id": "A014",
+      "title": "Separate the two questions and simplify verification",
+      "status": "active",
+      "path": "research/approaches/A014.md",
+      "owner": "Codex p11-release (#96)",
+      "next_step": "Check the simplified proof, manuscripts, independent reviews and source release.",
+      "depends_on": [
+        "C004",
+        "C006",
+        "C020",
+        "C024",
+        "C025",
+        "C026"
+      ],
+      "evidence": [
+        "notes/2026-12-13-proof-outline.md",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-release.md"
+      ]
+    },
+    {
+      "id": "C027",
+      "title": "Safety is inclusion of typable terms in ordinary D",
+      "status": "established",
+      "path": "research/claims/C027.md",
+      "owner": "",
+      "next_step": "Use the equivalent formulation for the upper bound. It is an infinite condition.",
+      "depends_on": [
+        "C004"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Complete.lean",
+        "formal/FrontierResearch/Numerical/Upper.lean"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-release.md"
+      ]
     }
   ]
 }

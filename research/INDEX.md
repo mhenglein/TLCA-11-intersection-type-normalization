@@ -58,6 +58,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Q022 is resolved. Q021 asks about unsafe singletons.
 
+- [A014: Separate the two questions and simplify verification](../research/approaches/A014.md) (active)
+  - Owner: Codex p11-release (#96)
+  - Next: Check the simplified proof, manuscripts, independent reviews and source release.
+
 ## Claims
 
 - [C001: The printed equations preserve strong normalization](../research/claims/C001.md) (established)
@@ -163,6 +167,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C026: Safety of arbitrary finite lists is Π⁰₂-complete](../research/claims/C026.md) (established)
   - Owner: unassigned
   - Next: Resolves Q022. The reduction makes no singleton guarantee.
+
+- [C027: Safety is inclusion of typable terms in ordinary D](../research/claims/C027.md) (established)
+  - Owner: unassigned
+  - Next: Use the equivalent formulation for the upper bound. It is an infinite condition.
 
 ## Experiments
 

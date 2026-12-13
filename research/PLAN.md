@@ -15,6 +15,7 @@ Start with the [original target and conventions](problem.md). The [claims](INDEX
 - [A011](approaches/A011.md) proves [the full S,K equivalence](claims/C020.md) for [Q020](questions/Q020.md) by interpreting families of typings of one term.
 - [A012](approaches/A012.md) combines [bracket abstraction](claims/C021.md), an exact register search and a [numerical diagonal](claims/C022.md). No program recognizes every failure without false positives. This answers [Q017](questions/Q017.md) and implies [incompleteness of the substitution test](claims/C023.md) in [Q019](questions/Q019.md).
 - [A013](approaches/A013.md) resolves [Q022](questions/Q022.md). [One finite list](claims/C024.md) tests every input. A [proof comparison](claims/C025.md) supplies numerical membership. [C026](claims/C026.md) gives the exact degree and connects the two conventions.
+- [A014](approaches/A014.md) separates [term inclusion](claims/C027.md) and the one-redex test from the complexity theorem. It checks shared proofs, readable accounts and the precise public artifact.
 
 [Q021](questions/Q021.md) asks about unsafe singletons. Both general hardness constructions use many equations. A proposed compression must preserve every successful call and exclude spurious divergent typings. Test repeated demands, projections that mix different positions and discarded arguments before generalizing.
 
