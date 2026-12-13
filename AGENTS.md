@@ -115,8 +115,8 @@ per-page links or disclosures.
 2. Use numbered sections and native theorem, lemma, definition, example
    and proof environments. Use math mode throughout mathematical notation.
    Use labels, cross-references and BibTeX citations. Keep the bibliography
-   in `sources/references.bib`. Use minimal shared macros. Check all inputs
-   into the source archive, including local styles and any figures.
+   in `sources/references.bib`. Use minimal shared macros. Include every input
+   in the source archive, including local styles and any figures.
 3. Preserve authorship and disclose AI assistance once in each paper. Group
    direct links to exact Lean declarations in a verification appendix.
    Include toolchain versions and checks. If a linked source changes, verify

@@ -29,18 +29,16 @@ in $E$ are fixed symbols.  The exact rules and quantifiers are fixed throughout.
 The principal reduction is most transparent when one equation is used to hide an
 arbitrary computation.  Let $I\coloneqq\lambda x.x$ and
 $\delta\coloneqq\lambda x.x\,x$.  Choose distinct atoms $A,L,n$, and put
-\begin{equation}
+\[
   N\coloneqq n\cap(n\to n),\qquad
   H\coloneqq N\to n,\qquad
   Y\coloneqq(H\to H)\cap(N\to N),
-  \label{eq:marker-types}
-\end{equation}
-\begin{equation}
+\]
+\[
   T\coloneqq A\to L\to A,
   \qquad
   U\coloneqq H\to Y\to N.
-  \label{eq:first-equation-types}
-\end{equation}
+\]
 
 The closed normal term $\lambda e\,y.e$ has type $T$.  A single equation
 $T=T\cap U$ lets us convert its result to $T\cap U$ and project the $U$ component.
@@ -57,9 +55,9 @@ This is the basic loop used by all of the trace constructions.
 The forward direction constructs the loop just described.  The converse rules out all
 other divergent typings, including typings that use free variables.  The construction
 therefore gives an exact reduction.  The
-algorithmic classification and its sharper complexity appear in \cref{c35}--\cref{c45}.
-The earlier single-equation construction is in \cref{c1}--\cref{c3}, while the tree
-construction and its simultaneous typing argument are in \cref{c21}--\cref{c26}.
+algorithmic classification and its sharper complexity appear in \cref{c35,c39}.
+The earlier single-equation construction is in \cref{c1}, while the tree
+construction and its simultaneous typing argument are in \cref{c21}.
 
 \subsection{A counter-machine table}\label{c2}
 
@@ -107,13 +105,12 @@ the guard into a guard with role $0$ and a new live-$r$ unit with role $2$, and 
 all old units with role $0$.  The new column has a unique role $2$ in its own unit.  Each
 later unit inherits the old columns from the guard.  After two increments, reading the
 control, guard, old unit, and new unit gives
-\begin{equation}
+\[
   \begin{array}{c@{\qquad}c}
     \text{old marker} & (1,0,2,0),\\
     \text{new marker} & (1,0,0,2).
   \end{array}
-  \label{eq:increment-columns}
-\end{equation}
+\]
 
 A decrement of $r$ uses Move.  It requires role $1$ on the control and role $0$ on the
 guard, so no uniform column can be selected.  The selected column has its unique role
@@ -135,22 +132,20 @@ $P$ and input $x$.  Assume for contradiction that a register program $R$ recogni
 safety on singleton codes.  On input $i$, a new finite program $Q$ computes the code of
 $E(P,i)$ when $i=\operatorname{code}(P)$ and then runs $R$ on that code.  Let
 $j=\operatorname{code}(Q)$.  The construction gives
-\begin{equation}
+\[
   \begin{aligned}
   Q\text{ accepts }j
   &\Longleftrightarrow R\text{ accepts }\operatorname{code}(E(Q,j))\\
   &\Longleftrightarrow E(Q,j)\text{ is safe}
   \Longleftrightarrow Q\text{ does not accept }j,
   \end{aligned}
-  \label{eq:counter-diagonal}
-\end{equation}
+\]
 which is impossible.  Every query in this diagonal argument is a valid singleton code.
 
 The numerical part is primitive recursive.  Pair numbers by
-\begin{equation}
+\[
   \langle a,b\rangle\coloneqq 1+(a+b)^2+a.
-  \label{eq:pairing}
-\end{equation}
+\]
 The integer square root of the predecessor recovers $a+b$, subtracting its square
 recovers $a$, and the remaining difference recovers $b$.  Use zero for the empty list
 and pairing for cons.  Tag increment, decrement, and zero by $0,1,2$.  Encode an edge
@@ -204,11 +199,10 @@ path.  At length $k+1$ it requires absence at length $k$ from every immediate su
 
 \begin{lemma}[Finite path bound]
   For every term $M$,
-  \begin{equation}
+  \[
     \mathrm{SN}(M)\quad\Longleftrightarrow\quad
     \exists k\,\text{such that no reduction path of length $k$ starts at $M$}.
-    \label{eq:finite-path-bound}
-  \end{equation}
+  \]
 \end{lemma}
 \begin{proof}
   If $M$ is strongly normalizing, apply induction to its finitely many immediate
@@ -219,12 +213,11 @@ path.  At length $k+1$ it requires absence at length $k$ from every immediate su
 
 Induction on typing supplies a valid packet for each derivation, and induction
 on the check reads each valid packet back. Hence
-\begin{equation}
+\[
   E\text{ is safe}
   \quad\Longleftrightarrow\quad
   \forall p\,\exists k\,R(E,p,k),
-  \label{eq:pi-two-upper}
-\end{equation}
+\]
 and safety lies in $\Pi^0_2$.  This form makes the quantifiers effective without
 replacing the universal term condition by a bounded search.  The standard hierarchy
 comparison used here is an ordinary computability argument \cite{bournez2025}.
@@ -262,17 +255,16 @@ There are two useful $\Sigma^0_1$ failure tests.  Enumerate valid packets and fi
 reduction paths, and accept when a typed subject reaches $\delta\,\delta$, or when a
 typed subject reaches a term with a strict nonempty return path.  Either witness implies
 unsafety.  Every output for an accepting run in \cref{c2} has both witnesses, so the same reduction
-proves $\Sigma^0_1$-completeness for each test.  The examples in \cref{c13}--\cref{c15} show that both
+proves $\Sigma^0_1$-completeness for each test.  The examples in \cref{c13,c14,c15} show that both
 tests miss unsafe theories in general.
 
 \section{Trace tables and the exact criterion}\label{c5}
 
 We now prove the table lemma.  Reserve atom $0$ for $n$, use atom $2i+1$ for role $i$,
 and atom $2i+2$ for label $i$.  Encode a finite sequence $x_0,\ldots,x_k$ by
-\begin{equation}
+\[
   x_1\cap(\cdots\cap(x_k\cap x_0)\cdots),
-  \label{eq:sequence-encoding}
-\end{equation}
+\]
 with the evident singleton case.  A demand bundle is the intersection of the arrows
 $r\to A$ for its entries.
 
@@ -284,15 +276,14 @@ contributes $r\to B\to A$ for a row $(r,B,A)$.
 
 For $U$, begin at $Y\to N$ and use the respective marker, Stop, Grow and Move types
 $Y,H,K,W$, respectively.  With $N,H,Y$ as in \cref{c1}, put
-\begin{equation}
+\[
   \begin{aligned}
   K&\coloneqq((Y\to H)\to H)\cap((Y\to N)\to N),\\
   W&\coloneqq(Y\to H\to H)\\
     &\qquad\cap(((H\to N)\to H\to N)\cap
        (Y\to N\to N)).
   \end{aligned}
-  \label{eq:trace-operators}
-\end{equation}
+\]
 
 Abstract the slots in outermost-first order and then the initial marker.  Index $0$ is
 the nearest binder.  A Stop row uses its indicated variable.  A Grow row uses
@@ -497,7 +488,7 @@ $U$ everywhere, and the interpretation argument in \cref{c7} proves safety.
 We turn to a different characterization.  Fix an atom $o$ and
 write $I=\lambda x.x$.  Safety of $E$ is equivalent to strong normalization of every
 closed term $F I$ typable at $o\to o$ where $F$ is closed and normal and the
-call has a shortest terminating path of three steps.
+call has a path to $I$ in exactly three steps.
 
 Take an $E$-typing of $M$.  Bind all free variables to obtain a closed $N$.  Arrow
 introduction extends the typing, and every infinite reduction of $M$ persists under the
@@ -505,12 +496,11 @@ new lambdas.  Put $W\coloneqq\lambda u.I$.  Since $W$ ignores $N$, the call
 $W N$ has type $A\coloneqq o\to o$, regardless of the type of $N$.
 
 Choose a fresh variable $z$ and rename binders to avoid capture.  Define
-\begin{equation}
+\[
   G(x)\coloneqq x,
   \qquad G(\lambda x.P)\coloneqq\lambda x.G(P),
   \qquad G(P\,Q)\coloneqq z\,G(P)\,G(Q).
-  \label{eq:guard-translation}
-\end{equation}
+\]
 All applications in $G(P)$ have head $z$.  Thus
 \[
   B\coloneqq G(N),\qquad F\coloneqq\lambda z.z\,W\,B
@@ -524,7 +514,7 @@ out.  Structural induction on $N$ recovers $W N$.  Therefore strong normalizatio
 $F I$ implies strong normalization of $M$.
 
 It remains to type the guard with one declaration for $z$.  At every application in the
-original derivation, let $S$ be the arrow type of its function premise and request
+derivation of $W N:A$, let $S$ be the arrow type of its function premise and request
 $S\to S$.  Intersect all finitely many requests, using $A\to A$ when
 there are none.  At each occurrence project the component needed to pass the function
 through $z$.  Intersection introduction includes requests from both premises, which
@@ -539,7 +529,19 @@ substitutes $I$ into a normal body.  Every redex then has the form $I V$.  Contr
 one preserves every other redex, whether disjoint, nested inside $V$, or enclosing it.
 If the second step reaches normal form, there was no competing choice.  Every reduction
 path therefore terminates.  The term $\delta\,\delta$ under $o=o\to o$ attains
-the bound three.
+the bound three via its guard: the call reaches $I$ in three steps and cannot
+reach a normal form in fewer.
+
+\begin{example}[A divergent subject with no cycle]
+  Put $D(a,b,c)=a\cap((a\to b)\cap(b\to c))$, $P=D(a,b,c)$ and
+  $Q=D(d,e,f)$. Under $E=\{P=Q\to f\}$, projection gives
+  $J=\lambda x.x(x\,x)$ both $P\to c$ and $Q\to f$, hence also $P$.
+  Thus $J\,J:c$. Its step to $J\,(J\,J)$ repeats inside. Every reduct
+  is an application tree with leaves $J$. Each step replaces a subtree
+  $J\,S$ by $S\,(S\,S)$ and strictly increases size, since $S$ contains
+  at least one $J$. This excludes cycles from this subject alone.
+  \Cref{c13} changes the equations to exclude them for every typable subject.
+\end{example}
 
 \subsection{An exact condition on type tables}\label{c10}
 
@@ -557,8 +559,8 @@ define
   \label{eq:type-table-operations}
 \end{equation}
 
-At arity $k$, a head is $P_i$ for $0\leq i<k$, or a product head followed by a full
-table at arity $k$.  A full table is a head or $L$ applied to a full table at arity
+At arity $k$, a head is $P_i$ for $0\leq i<k$, or a product of a head and a full
+table, both at arity $k$.  A full table is a head or $L$ applied to a full table at arity
 $k+1$.  These finite trees are exactly the type tables generated by normal forms.
 
 Evaluate one such full tree at arity zero with $E$ and once without equations.  Call the
@@ -566,7 +568,7 @@ two empty-context values $X$ and $Y$.  Let $J$ be the ordinary value of $L(P_0)$
 set of types of $I$.
 
 \begin{theorem}[Exact type-table criterion]
-  A finite equation set $E$ is safe if and only if, for every full table tree and every
+  A finite equation set $E$ is safe if and only if, for every full table tree of arity zero and every
   nonempty finite intersection
   \[
     D=\bigcap_{i=1}^{k}((a_i\to b_i)\to(a_i\to b_i)),
@@ -613,11 +615,13 @@ $\lambda z.I$ on the left and $\lambda z.z\,\delta\,\delta$ on the right.  The l
 is normal, but applying it to $I$ reaches $\delta\,\delta$, so it has no required
 ordinary match.
 
-For a fixed unsafe equation $E=\{o=o\to o\}$, induction types every term at
-$o$, so the guard construction applies.  A match is equivalent to strong normalization
-of the term.  This shows that one fixed type table can encode strong normalization.
-It does not decide safety from $E$, because the table remains fixed while the earlier
-diagonal reduction varies $E$.
+Fix the unsafe singleton $E=\{o=o\to o\}$. Induction types every $M$ at $o$,
+so the guard construction gives a tree satisfying the premise. A match implies
+strong normalization of $M$. Conversely, if $M$ strongly normalizes, type it in
+ordinary $D$ and repeat the guard construction with the same syntax. The resulting
+ordinary typing of $F I$ supplies a match. Thus testing one tree can encode strong
+normalization. Here the tree varies with $M$ and $E$ stays fixed. The decision
+problem in \cref{c3} varies $E$ itself.
 
 \subsection{The printed equations and a signed model}\label{c11}
 
@@ -644,8 +648,10 @@ The map
   (A,B)\longmapsto(B\Rightarrow A,A\Rightarrow B)
 \]
 is monotone in this mixed order because an arrow reverses inclusion in its domain.
-Candidates have all meets and joins.  Intersect the upper bounds of all post-fixed
-pairs to obtain a least fixed point.  Swapping the two components gives another fixed
+Candidates form a complete lattice: nonempty meets are intersections, the top
+is the set of strongly normalizing terms, and the meet of the upper bounds is a
+join. The mixed order therefore has all meets. Taking the meet of the pairs $x$
+with $F(x)\le x$ gives a least fixed point of the displayed map $F$.  Swapping the two components gives another fixed
 point.  Leastness therefore gives $(A,B)\leq(B,A)$, hence $A\subseteq B$.  A function
 that accepts every $B$ already accepts every $A$, so restoring the omitted conjunct
 does not change the interpretation.
@@ -661,9 +667,9 @@ terms.
   Let $T_i$ be finitely many type expressions.  Split each atom $x_i$ into two
   candidates $A_i$ and $B_i$.  In the equation defining $A_i$, interpret each positive
   occurrence by an $A$ name and each negative occurrence by a $B$ name, reversing the
-  sign at an arrow domain.  Swap the names to define $B_i$.  The resulting equations
-  are safe whenever the first equation is intersected with the all-$A$ interpretation
-  of the corresponding expression.
+  sign at an arrow domain.  Swap the names to define $B_i$.  The resulting equations are safe.
+  They remain safe if, for any selection of the $A_i$ equations, we intersect
+  the right side with $T_i$ written using only $A$ names.
 \end{proposition}
 \begin{proof}
   Apply the mixed-order fixed point argument simultaneously to all atoms.  It gives
@@ -677,11 +683,10 @@ terms.
 \subsection{Balanced counts and the rewriting alternative}\label{c12}
 
 The following equation has matching signed occurrence counts for each atom:
-\begin{equation}
+\[
   a\cap\bigl(a\to(b\to b)\bigr)
     =\bigl(a\cap(a\to b)\bigr)\to b.
-  \label{eq:balanced-counterexample}
-\end{equation}
+\]
 Give $x$ the type $a\cap(a\to b)$.  Then
 $\delta=\lambda x.x\,x$ has the type on the right.  Convert to the left and project
 both components.  The term $\delta\,\delta$ has type $b\to b$ and reduces to
@@ -692,33 +697,36 @@ An earlier independent reduction uses the simple semi-Thue problem SSTS01
 some nonempty word of zeros rewrites to a word of all ones.  A rule $ab\to cd$ acts on
 any adjacent pair.  For instance, $00\to12$ and $20\to11$ give
 $000\to120\to111$.  The construction below is included as a second undecidability
-argument.  The counter-machine construction in \cref{c2}--\cref{c4} does not depend on
+argument. We adapt the parallel tests of Dudenhefner and Rehof
+\cite{dr2017,dr2019} to one trace shared by all positions, with fixed markers
+of all three roles. The counter-machine construction in \crefrange{c2}{c4} does not depend on
 the external SSTS01 theorem.
 
 Use roles $L,R,D$.  Start with demands $(D,P)$ and $(D,Z)$, one position and a guard.
 There are two Grow slots with rows
 \begin{center}
 \begin{tabular}{@{}lccc@{}}
-  parent & first $P$ & other $M$ & guard $Z$\\
-  \hline
+  \toprule
+  Parent & First $P$ & Other $M$ & Guard $Z$\\
+  \midrule
   expand & $(R,M)$ & $(D,M)$ & $(L,P)$ and $(D,Z)$\\
-  start  & $(D,0)$ & $(D,0)$ & $(D,G)$
+  start  & $(D,0)$ & $(D,0)$ & $(D,G)$\\
+  \bottomrule
 \end{tabular}
 \end{center}
 After $k$ expansions there are $k+1$ positions $P,M,\ldots,M$ and a guard $Z$.
-Each expansion copies the guard to create a new first position.  All old edge markers
+Each expansion copies the guard to create a new first position.  At this new position all old edge markers
 are $D$.  The new marker has $L,R$ on its new first pair and $D$ elsewhere, so every
 adjacent pair has its own marker.  Start adds a uniform $D$ and gives zeros and $G$.
 No Move or Stop accepts $Z$, so any successful trace must reach Start.
 
 Give each rewrite rule $ab\to cd$ one Move slot, using labels distinct from $P,M,Z,G$.
 For $x$ equal to $0$, $1$, or a right-hand letter, use rows
-\begin{equation}
+\[
   (L,c,a),\qquad (R,d,b),\qquad (D,x,x),\qquad (D,G,G).
-  \label{eq:semi-thue-rows}
-\end{equation}
+\]
 The guard forbids Grow and forces role $D$ at the chosen index, excluding fixed $L$ and
-$R$.  Fixed-$D$ steps may be dropped.  At length one there is no edge.  Every other
+$R$.  Steps with $D$ at every position may be dropped.  At length one there is no edge.  Every other
 legal choice forces exactly one rewrite at the chosen edge.  Stop accepts only $G$ and
 $1$.  A successful trace therefore gives a rewrite run.  Conversely, expand to the
 required length, use Start, choose the matching rule at each edge, and Stop.  Unchanged
@@ -742,11 +750,11 @@ typing at $A$ into one at $B$.  Consider the three equations
 Declare $h:q\to r$ and put
 $D=\lambda x.h(x\,x)$.  Under $x:X$, the application $x\,x$ has type $q$, so
 $D:X\to r$ and hence $D:X$.  Therefore $D\,D:q$ and
-\[
+\begin{equation}
   D\,D\longrightarrow h(D\,D)\longrightarrow h(h(D\,D))
   \longrightarrow\cdots.
   \label{eq:guarded-growth}
-\]
+\end{equation}
 If one adds $q\leq r$, then $\delta$ also has type $X\to r$ and the term
 $\delta\,\delta$ supplies a one-step cycle.  The three equations in
 \cref{eq:guarded-three} do not.
@@ -758,14 +766,13 @@ lambda or variable.  A head step to a term in $W$ suffices for membership.
 
 Define tests $P_i(A)$ by levels.  At level zero, let $P_0(r)=W$ and let every other
 atom admit every raw term.  At level one, every atom except $X$ denotes $W$.  At $X$
-require both $W(m)$ and $W(m,u)$ for every raw term $u$, including divergent ones.
+require both $W(m)$ and $W(m\,u)$ for every raw term $u$, including divergent ones.
 Interpret meets by intersection.  The arrow clause is
-\begin{equation}
+\[
   f\in P_i(A\to B)
   \quad\Longleftrightarrow\quad
   \forall j\leq i\,\forall u\in P_j(A),\ f\,u\in P_j(B).
-  \label{eq:layered-arrow}
-\end{equation}
+\]
 
 Induction gives $P_1(B)\subseteq P_0(B)$ for every type $B$.  At an arrow, retain the
 $j=0$ test.  At level one, a function passing $X\to r$ has already passed the
@@ -774,11 +781,12 @@ $X$.  Conversely, the $X$ condition gives $X\to q$, and the $r$ condition
 gives $q$.  The three equations therefore identify equal predicates at both levels.
 This equality is a congruence because meets and arrows are defined from these predicates.
 
-All tests admit variable spines and are closed backwards under a head step.  Induction
+All tests admit variable spines and are closed backwards under a head step.
+For arrows, append the test argument to the spine or the step. Induction
 on typing validates every substitution whose variables pass the context tests.  Under a
 lambda, retain the previous tests, extend the context by the offered argument, apply the
-induction, and undo the head contraction.  The identity substitution at level one shows
-that every result has weak-head form.  Thus every typable term reaches weak head form,
+induction, and undo the head contraction.  Use the identity substitution at level one. Membership there implies $W$
+by induction on types: test an arrow on a variable and use $W(f\,u)\Rightarrow W(f)$.  Thus every typable term reaches weak head form,
 while \cref{eq:guarded-growth} gives an infinite reduction.
 
 \subsection{Preservation along the path to a cycle}\label{c14}
@@ -796,7 +804,7 @@ preserve equivalence by conjunction.
 
 Induct on a lambda typing.  Abstraction supplies the body premise.  Pairing and projection
 act on conjunction, and conversion preserves the condition.  No other rule concludes a
-lambda.  When the final result is an arrow, inversion is the only needed inversion step.
+lambda.  We need inversion only when the final result is an arrow.
 The unrestricted atom cases require no assertion about their inhabitants.
 
 At a root contraction, inversion gives a body typed under the domain declaration.
@@ -822,8 +830,8 @@ once, and appending all remaining arguments lifts every path.  These cases are e
 
 Induction on $k$ gives the bound $k+1$ for $n$, and the head step itself also respects
 $k+1$.  Induction on path length proves persistence.  A root contraction strictly
-decreases the least weak-head bound, so no root contraction can occur on a cycle.  Rotating
-any nonempty cycle to a root contraction gives a contradiction.
+decreases the least weak-head bound, so no root contraction can occur on a cycle.  If a cycle
+contained such a step, rotating the cycle to start there would give a contradiction.
 
 \subsection{Transfer to one equation}\label{c15}
 
@@ -862,7 +870,7 @@ three-equation result.
 Thus no search for an exact return, even after an arbitrary finite path from every
 typable term, detects every failure.  The singleton in \cref{eq:single-no-cycle} lies
 outside the covered class of \cref{c4}.  The stronger substitution-return test appears
-in \cref{c16}--\cref{c17}, and the complete nonrecognizability result is in
+in \cref{c16,c17}, and the complete nonrecognizability result is in
 \cref{c27}.
 
 \subsection{A substitution-return certificate}\label{c16}
@@ -901,17 +909,20 @@ through either application child or through a lambda with the lifted substitutio
   normalizing.
 \end{lemma}
 \begin{proof}
-  Every instance $t\rho$ has a path of the same finite length as the displayed path.
-  Prove this uniformly by induction on the length.  At length zero use the empty path.
+  For every $k$, every instance $t\rho$ has a path of length $k$.
+  Induct on $k$ uniformly in $\rho$.  At length zero use the empty path.
   If $t\rho$ had no path of length $k+1$, then $u\rho$ would have none of length $k$,
   and neither would $v\rho$, since the path from $u\rho$ can be prefixed and truncated.
 
   The same bound passes to subterms by lifting every step through the surrounding syntax.
   At the selected occurrence the resulting term is $(t\sigma)\rho'$ for a substitution
-  $\rho'$ obtained by lifting $\rho$ once per enclosing binder.  Equation
-  \cref{eq:substitution-composition} makes this another instance of $t$.  Apply the
-  induction hypothesis with $\rho'$ and use the identity substitution for the original
-  occurrence.  Thus $t$, and its predecessor $M$, are not strongly normalizing.
+  $\rho'$ obtained by lifting $\rho$ once per enclosing binder. By
+  \cref{eq:substitution-composition}, the induction hypothesis applies to $t$
+  with the composite substitution $i\mapsto\sigma(i)\rho'$, a contradiction.
+
+  Taking $\rho$ to be the identity now gives arbitrarily long paths from $t$.
+  Finite branching (\cref{c4}) excludes strong normalization of $t$ and hence of
+  $M$. This argument needs no preservation of typing along the path.
 \end{proof}
 
 The certificates are effectively enumerable.  Check a finite typing derivation, each
@@ -921,28 +932,27 @@ remaining images with identity.  Conversely, every witness supplies these finite
 and a typing packet.  Enumerate by total size and largest index so that every stage is
 finite.  The resulting failure language is $\Sigma^0_1$.
 
-It contains every literal cycle.  The table reduction in \cref{c2} therefore gives
-hardness on the covered family.  The singleton in \cref{c15} proves strict inclusion,
-because it is unsafe but has no reachable nonempty cycle.  The later diagonal argument
+It contains every literal cycle. The table reduction in \cref{c2} therefore
+gives $\Sigma^0_1$-completeness, with hardness already on the covered family.
+The inclusion is strict. In \cref{c15} the term $D\,D$ survives in $h(D\,D)$
+with the identity substitution, yet no typed term can reach a cycle.  The later diagonal argument
 shows that even this stronger certificate test misses some unsafe theories.
 
 \subsection{A path that hides the witness}\label{c17}
 
 The certificate in \cref{c16} is not complete.  Let
-\begin{equation}
+\[
   F\coloneqq\lambda d\,x.x\,(\lambda y.d)\,x,
   \qquad N_0\coloneqq\lambda x.x,
   \qquad N_{n+1}\coloneqq\lambda y.N_n.
-  \label{eq:growing-family}
-\end{equation}
+\]
 Start with $F\,N_0\,F$, associating applications to the left.  Every reduction path is
 unique and alternates between
-\begin{equation}
+\[
   F\,N_n\,F
   \longrightarrow (\lambda x.x\,N_{n+1}\,x)F
   \longrightarrow F\,N_{n+1}\,F.
-  \label{eq:growing-path}
-\end{equation}
+\]
 The function $F$ and every $N_n$ are closed normal forms.  In the first state only
 $F\,N_n$ can contract.  In the second, the function body is normal, so only the whole
 application can contract.  These assertions include reductions under lambdas.  The
@@ -952,15 +962,15 @@ Every proper subterm takes at most one step.  By \cref{c16}, a return certificat
 force divergence, so its focus would have to be a whole state.  All states are closed,
 so an instance of the focused term can only be that same state, and it can occur only at
 the root of a later state.  The two phases have different left children, an application
-and an abstraction.  Within each phase, the number of leading lambdas in the seed reads
-$n$, $n+1$, or $n+2$.  The ranks $2n$ and $2n+1$ strictly increase, so no state recurs.
+and an abstraction.  Within each phase, the number of leading lambdas in the seed is
+$n+1$ or $n+2$, respectively.  The ranks $2n$ and $2n+1$ strictly increase, so no state recurs.
 
 The same equations can nevertheless admit a different subject with a substitution
 witness.  Let $E=\{o=o\to o\}$.  Assign $o$ to every variable, convert each
 function to $o\to o$ at application, and each abstraction back to $o$.  This
 types $F\,N_0\,F$ at $o$.
 
-Suppose any $E$-typing gives $F\,u\,F$.  Replace one chosen occurrence of $u$ by a
+Now let $E$ be arbitrary and suppose that $E$ types $F\,u\,F$.  Replace one chosen occurrence of $u$ by a
 fresh variable $z$.  To justify this inverse substitution, follow the left application
 child and then the right child to that occurrence in the typing derivation, passing
 through conversions and projections.  At an intersection introduction follow both
@@ -971,12 +981,11 @@ a fresh declaration.  The two copies of $F$ are closed, so the new declaration c
 index zero.  Rebuild the original typing rules.
 
 The resulting term has the reduction
-\begin{equation}
+\[
   F\,z\,F
   \longrightarrow(\lambda x.x(\lambda y.z)x)F
   \longrightarrow F(\lambda y.z)F.
-  \label{eq:generalized-family}
-\end{equation}
+\]
 The final term is an instance of the first.  This repairs the certificate for this
 family.  For arbitrary $E$, the missing step is a suitable abstraction when later
 reductions also inspect the changing data.
@@ -986,7 +995,7 @@ reductions also inspect the changing data.
 An encoding of computation must prove safety when the intended computation terminates.
 The following pair shows why one identity demand is not enough.  Let
 \[
-  F\coloneqq\lambda i\,h.h(i\,\delta)(i\,I),
+  F\coloneqq\lambda i\,h.h(i\,\delta)(i\,I\,\delta),
   \qquad \delta\coloneqq\lambda x.x\,x,
   \qquad I\coloneqq\lambda x.x.
 \]
@@ -997,7 +1006,7 @@ Take eleven distinct atoms $x_1,y_1,x_2,y_2,V,A,B,C,a,b,r$.  Write
   \qquad Q\coloneqq D(x_2,y_2).
 \]
 Write $X\leq Y$ for the equation $X=X\cap Y$ and define
-\begin{equation}
+\[
   \begin{aligned}
   L&\coloneqq(P\to A)\cap((V\to V)\to Q\to B),\\
   R&\coloneqq(A\to B\to C)\to C,\\
@@ -1007,8 +1016,7 @@ Write $X\leq Y$ for the equation $X=X\cap Y$ and define
   E_1&\coloneqq\{T\leq U_1\to r\},
   \qquad E_2\coloneqq\{T\leq U_2\to r\}.
   \end{aligned}
-  \label{eq:discarded-argument-theories}
-\end{equation}
+\]
 
 With $i:L$, use $P$ for the first occurrence of $\delta$ and $Q$ for the second.
 Project both arrows of $L$ and give $I$ type $V\to V$.  Then
@@ -1017,10 +1025,9 @@ equations.  Under either equation, convert and project to obtain the correspondi
 to $r$.  Since $I$ has both required identity types, $F I:r$ under both theories.
 
 One demand admits a different input.  Let
-\begin{equation}
+\[
   J\coloneqq\lambda x.(\lambda w.x)\bigl(F(\lambda y.x)\bigr).
-  \label{eq:fake-input}
-\end{equation}
+\]
 At $x:a$, the constant function $\lambda y.x$ has $U_1$.  Under $E_1$, the inner call
 has type $r$.  Give $w:r$, so $J:U_1$ and $FJ:r$.  Its first step exposes $J\delta$
 inside the body under $h$.  With $K\coloneqq\lambda y.\delta$, one possible path is
@@ -1033,7 +1040,7 @@ inside the body under $h$.  With $K\coloneqq\lambda y.\delta$, one possible path
   \label{eq:discarded-cycle}
 \end{equation}
 The inner $\delta\delta$ contracts to itself.  A full reduction may remain there forever.
-The intended input was discarded, so the test on $I$ did not see this loop.
+Discarding $F K$ would hide this cycle. The intended input $I$ does not expose it.
 
 Two identity demands protect every typing in this example.  Use the candidate model from
 \cref{c11}.  Assign the strong-normalization candidate $s$ to
@@ -1054,24 +1061,23 @@ argument.
 \subsection{Two distinct identity demands}\label{c19}
 
 The preceding idea generalizes.  Any finite list of equations of the form
-\begin{equation}
+\[
   U=(a\to a)\cap(b\to b),
   \qquad U=U\cap(A\to A)
-  \label{eq:two-identity-demand}
-\end{equation}
-is safe, where each entry has its own distinct atoms $a,b$, although atoms may recur
+\]
+is safe, where $a\ne b$ in each entry, although atoms may recur
 between entries and inside $A$.  Taking $A=U$ gives
 $i\,i:U$ under $i:U$, so $(\lambda i.i\,i)I$ is typable.
 
-Use worlds and arrow tests as in \cref{c6}--\cref{c8}, changing the realizations.  A
+Use worlds and arrow tests as in \crefrange{c6}{c8}, changing the realizations.  A
 plain index may denote any inert term.  A marked index has one label and may denote any
 strongly normalizing term, independently of the other indices.  Call a term \emph{clean}
 when every realization strongly normalizes, and \emph{quiet} when every realization is
 inert.
 
-Allow a head step backwards when, for every realization, some context gives the ordinary
-typing expansion from the contractum to the source.  In every context supporting this
-expansion, each type of the realized contractum also types the realized source.  The
+Allow a head step backwards if for each realization there is a context $\Gamma$
+such that in every context typing each variable of $\Gamma$ at its declared type,
+every ordinary type of the realized contractum also types the realized source.  The
 head-expansion lemma in \cref{c6} proves this for a clean argument, even when the
 argument is erased and when trailing arguments are present.  Interpret atom $a$ by the
 closure of quiet terms and bare indices marked $a$ under these backwards steps.
@@ -1084,7 +1090,7 @@ Inert terms remain inert on strongly normalizing inputs.
 Take $f$ in $U$, after any world map.  Apply it to a fresh index zero, shifting old
 indices.  The identical application passes test $a$ when zero is marked $a$ and test
 $b$ when zero is marked $b$.  Insert any $u$ in the interpretation of $A$ at zero.  We
-prove $u\in A$ by induction on the first test.
+prove that the resulting application $f\,u$ belongs to $A$ by induction on the first test.
 
 If either test ends in quiet syntax, insertion preserves quietness because $u$ is clean.
 If both end in a bare mark, it must be the fresh index zero, because older indices keep
@@ -1096,7 +1102,7 @@ successor and expand in $A$.  Thus $f u$ belongs to $A$, the equations hold, and
 typing induction gives strong normalization.
 
 Distinctness is necessary.  Reuse the $P$ construction from \cref{c18} and request $P$
-and $P\to P$ from the same atom.  If $a=b$, a variable $i:U$ obtains both arrows
+and $P\to P$ using the same $a,b$ in both equations. If $a=b$, a variable $i:U$ obtains both arrows
 needed by $F$, with both copies of $\delta$ using $P$.  Under $x:a$, the term
 $\lambda y.x$ has $U$, so $J:U$ and $FJ$ reaches the inner cycle in
 \cref{eq:discarded-cycle}.  For this pair, safety is exactly $a\neq b$.
@@ -1111,14 +1117,13 @@ The equations for $S\,S$ below are safe, but the semantic test of
 \cref{c19} cannot validate them.  Semantic membership supplies no typing derivation.
 
 Put $\delta=\lambda x.x\,x$, $I=\lambda x.x$, and define
-\begin{equation}
+\[
   \begin{aligned}
   T(A,B,C,D)&\coloneqq(A\to B\to C)\to
        (D\to B)\to(A\cap D)\to C,\\
   G(u)&\coloneqq\lambda f\,g\,x.(\lambda w.f\,x\,(g\,x))(f\,u\,u).
   \end{aligned}
-  \label{eq:s-probe}
-\end{equation}
+\]
 
 Stable predicates imply cleanliness, admit quiet terms, and respect world maps and
 backwards steps as before.  Suppose $A$ and $B$ each admit a fresh marked variable in
@@ -1140,10 +1145,9 @@ cleanliness of the remaining arrow.
 Three safe equations exclude this model.  Use fresh $L,R,O$ and four copies of $T$ on
 sixteen other distinct atoms.  Let $U$ and $V$ be the meets of the first and last pairs,
 and write $X\leq Y$ for $X=X\cap Y$.  Take
-\begin{equation}
+\[
   U\leq L,\qquad V\leq R,\qquad L\leq R\to O.
-  \label{eq:s-safe-three}
-\end{equation}
+\]
 Only the $A$ and $B$ parameters in each left copy need fresh marks.  With
 $k=\lambda x.\delta$, the equations force $G(k)S$ at $O$.  Under two binders its
 discarded $Skk$ reduces to $\lambda x.\delta\delta$, contradicting cleanliness at the
@@ -1151,7 +1155,7 @@ plain world with identity realization.
 
 In the calculus, $S$ has both $U$ and $V$.  For an ordinary candidate model, let $N$
 denote the set of all strongly normalizing terms and set
-\begin{equation}
+\[
   \begin{aligned}
   X&\coloneqq N\Rightarrow N\Rightarrow N,
   &Y&\coloneqq N\Rightarrow N,
@@ -1159,8 +1163,7 @@ denote the set of all strongly normalizing terms and set
   P&\coloneqq X\Rightarrow Y\Rightarrow Z,
   &W&\coloneqq(N\Rightarrow Y)\Rightarrow(X\cap N)\Rightarrow Z.
   \end{aligned}
-  \label{eq:s-candidate-model}
-\end{equation}
+\]
 In $V$ give both copies $T(N,N,N,N)$ the value $P$.  In $U$ give both copies
 $T(X,Y,Z,N)$ the value $P\Rightarrow W$.  Assign $R=P$, $L=P\Rightarrow W$, and
 $O=W$.  Idempotence gives $U=L$ and $V=R$, while $L=R\Rightarrow O$.  Candidate
@@ -1179,20 +1182,18 @@ $E(M)$ that is safe exactly when $M$ strongly normalizes.  Two copies at each le
 enough, even when reduction duplicates that leaf arbitrarily often.
 
 Let
-\begin{equation}
+\[
   S\coloneqq\lambda f\,g\,x.f\,x\,(g\,x),
   \qquad K\coloneqq\lambda x\,y.x,
-  \label{eq:sk-combinators}
-\end{equation}
+\]
 and define
-\begin{equation}
+\[
   \begin{aligned}
   T(A,B,C,D)&\coloneqq(A\to B\to C)\to
     (D\to B)\to(A\cap D)\to C,\\
   J(A,B)&\coloneqq A\to B\to A.
   \end{aligned}
-  \label{eq:sk-types}
-\end{equation}
+\]
 Safety still quantifies over every term at every type in every context.  Terms are pure
 $\lambda$-terms, $\beta$-reduction is full, and the equations are interpreted in system
 $D$ from \cref{c1}.  Application trees are closed and fully expanded $\lambda$-terms.
@@ -1211,7 +1212,7 @@ print
   f\leq u\to v.
 \]
 At a leaf $q$, print $U\leq q$.  Here $U$ is the meet of two copies of $T$ for $S$,
-or one copy of $J$ for $K$.  Use fresh parameter atoms for every copy, even across
+or the meet of two copies of $J$ for $K$.  Use fresh parameter atoms for every copy, even across
 different leaves.
 
 Ordinary lookup and application give $S$ and $K$ their displayed types.  Pair the two
@@ -1229,7 +1230,7 @@ the two $K$ arguments types
   \qquad\text{and}\qquad
   X\to X\to X.
 \]
-Therefore the thirteen-equation list is safe by the theorem below.
+Therefore the thirteen-equation list is safe by the tree equivalence.
 
 The term $DD$ produces twenty-seven equations.  Since $I$ reduces to $\lambda x.x$,
 $D$ reduces to $\delta=\lambda x.x\,x$.  Hence $DD$ reaches $\delta\delta$, a
@@ -1244,7 +1245,7 @@ needs neither a typing nor a termination bound.
 
 \subsection{Rows, columns, and cylinders}\label{c22}
 
-A row is an infinite bit string.  A column $F$ assigns a type to each row using only a
+A row is an infinite bit string.  A column $F$ assigns a type to each row using a
 fixed finite prefix.  A region is any set of rows decided by such a prefix.  A cylinder
 at depth $n$ fixes the first $n$ bits and leaves bit $n$ free, with indexing beginning at
 zero.
@@ -1349,7 +1350,7 @@ Replace all ordinary atoms by $o$.  At an application typed $V$, collect the fin
 application rules below any final meet rules.  Each gives typings $F,U$ of the children
 with $F\sqsubseteq U\to V$ for that conclusion.  At a pairing, meet the two
 function types and the two input types.  Each old arrow still works on the combined
-input.  Equation \cref{eq:semantic-distribution} gives the required meet of results.
+input.  \Cref{eq:semantic-distribution} gives the required meet of results.
 Projection uses covariance.  Choose one ordinary typing per child and continue
 recursively.
 
@@ -1400,7 +1401,7 @@ constructors.  Induction on the congruence gives the required equation validity.
 
 \subsection{The recursion on columns}\label{c25}
 
-Let $\operatorname{Part}(X,Y)$ denote repeated outer meet projection, including zero projections.  For
+Write $\operatorname{Part}(X,Y)$ if $Y$ follows from $X$ by zero or more outer meet projections. For
 finite-prefix columns $F,G,H$, an exposure chooses a finite-prefix column $Z$ with
 $\operatorname{Part}(F(r),Z(r))$ everywhere.  Put
 $B=G(r)\to H(r)$.  For every $r$, either $Z(r)=B$ or there are an index $i$
@@ -1422,11 +1423,10 @@ Thus in either case
   \leq \operatorname{height}(F(r)).
 \]
 The columns have finite ranges, so taking maxima gives the well-founded recursion
-\begin{equation}
+\[
   P(F)=\mathrm{SN}\cap\{m\mid m\in P(G)\Rightarrow P(H)
        \text{ for every exposed }G\to H\}.
-  \label{eq:column-candidate}
-\end{equation}
+\]
 Closure under steps and renaming holds componentwise.  For an arrow, compose renamings
 and use the fact that a renamed step is a step.  Conversely, inspect the redex to pull
 back every step after renaming.  For neutral expansion, take a non-lambda $f$ whose
@@ -1464,8 +1464,9 @@ $i+dk$ for every $k$, so every finite set of lower bounds on its next use can be
 
 The implications for individual occurrences in $T$ and $J$ hold on the same whole
 cylinder.  Apply arrow variance from the inside out, using the required sign at each
-occurrence and the meet implication \cref{eq:semantic-distribution}.  Pass to arbitrary
-regions by the decomposition in \cref{c25}.  Mutual inclusion on all regions is
+occurrence. For the last domain of $T$ use the special implication from
+$A\cap D$ to $a^*\cap d^*$ proved in \cref{c23}. Pass to arbitrary regions
+by the cylinder decomposition there.  Mutual inclusion on all regions is
 transitive and preserved by both constructors, by variance and the meet law.  Induction
 on an equality proof therefore gives both implications for every conversion, including
 repeated occurrences.
