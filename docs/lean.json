@@ -1602,4 +1602,192 @@
   "FrontierResearch.Total.RegisterTwo FrontierResearch.Total.language ∧\n  ∀ (A : Nat → Prop),\n    FrontierResearch.Total.RegisterTwo A →\n      ∃ f,\n        FrontierResearch.Counter.Prim f ∧\n          ∀ (p : Nat), A p ↔ FrontierResearch.Total.language (f (FrontierResearch.Counter.input p))",
   "name": "FrontierResearch.Total.register_complete",
   "line": 20,
-  "file": "formal/FrontierResearch/Total/Completeness.lean"}]
+  "file": "formal/FrontierResearch/Total/Completeness.lean"},
+ {"type":
+  "∀ (E : FrontierResearch.Theory),\n  FrontierResearch.Equal E (FrontierResearch.OneEquation.pack E).fst (FrontierResearch.OneEquation.pack E).snd",
+  "name": "FrontierResearch.OneEquation.follows",
+  "line": 16,
+  "file": "formal/FrontierResearch/OneEquation/Pack.lean"},
+ {"type":
+  "∀ {E : FrontierResearch.Theory} {g : FrontierResearch.Ctx} {m : FrontierResearch.Term} {a : FrontierResearch.Ty},\n  FrontierResearch.Has [FrontierResearch.OneEquation.pack E] g m a → FrontierResearch.Has E g m a",
+  "name": "FrontierResearch.OneEquation.unpack",
+  "line": 40,
+  "file": "formal/FrontierResearch/OneEquation/Pack.lean"},
+ {"type":
+  "∀ {E : FrontierResearch.Theory},\n  FrontierResearch.FiniteSafe E → FrontierResearch.FiniteSafe [FrontierResearch.OneEquation.pack E]",
+  "name": "FrontierResearch.OneEquation.safe",
+  "line": 50,
+  "file": "formal/FrontierResearch/OneEquation/Pack.lean"},
+ {"type":
+  "∀ {E : FrontierResearch.Theory} {g : FrontierResearch.Ctx} {m : FrontierResearch.Term} {x : FrontierResearch.Ty}\n  {u : FrontierResearch.Term} {y : FrontierResearch.Ty},\n  FrontierResearch.Has E g m x →\n    FrontierResearch.Has E g u y →\n      FrontierResearch.Has E g (FrontierResearch.OneEquation.tuple m u) (FrontierResearch.OneEquation.row x y x y)",
+  "name": "FrontierResearch.OneEquation.tuple_has",
+  "line": 15,
+  "file": "formal/FrontierResearch/OneEquation/Select.lean"},
+ {"type":
+  "∀ (m u : FrontierResearch.Term),\n  FrontierResearch.Steps ((FrontierResearch.OneEquation.tuple m u).app FrontierResearch.OneEquation.takeL) m",
+  "name": "FrontierResearch.OneEquation.take_left",
+  "line": 33,
+  "file": "formal/FrontierResearch/OneEquation/Select.lean"},
+ {"type":
+  "∀ (m u : FrontierResearch.Term),\n  FrontierResearch.Steps ((FrontierResearch.OneEquation.tuple m u).app FrontierResearch.OneEquation.takeR) u",
+  "name": "FrontierResearch.OneEquation.take_right",
+  "line": 39,
+  "file": "formal/FrontierResearch/OneEquation/Select.lean"},
+ {"type":
+  "∀ (E : FrontierResearch.Theory) (a : FrontierResearch.Ty),\n  ∃ m, FrontierResearch.Has E FrontierResearch.Numerical.decode m a",
+  "name": "FrontierResearch.OneEquation.filler",
+  "line": 44,
+  "file": "formal/FrontierResearch/OneEquation/Select.lean"},
+ {"type":
+  "∀ {E : FrontierResearch.Theory} {p q : FrontierResearch.Ty × FrontierResearch.Ty},\n  FrontierResearch.OneEquation.Moves E (FrontierResearch.OneEquation.combine p q) →\n    FrontierResearch.OneEquation.Moves E p",
+  "name": "FrontierResearch.OneEquation.Moves.left",
+  "line": 52,
+  "file": "formal/FrontierResearch/OneEquation/Select.lean"},
+ {"type":
+  "∀ {E : FrontierResearch.Theory} {p q : FrontierResearch.Ty × FrontierResearch.Ty},\n  FrontierResearch.OneEquation.Moves E (FrontierResearch.OneEquation.combine p q) →\n    FrontierResearch.OneEquation.Moves E q",
+  "name": "FrontierResearch.OneEquation.Moves.right",
+  "line": 60,
+  "file": "formal/FrontierResearch/OneEquation/Select.lean"},
+ {"type":
+  "∀ {E F : FrontierResearch.Theory} {t : FrontierResearch.Ty × FrontierResearch.Ty},\n  FrontierResearch.OneEquation.Moves E (FrontierResearch.OneEquation.pack F) →\n    t ∈ F → FrontierResearch.OneEquation.Moves E t",
+  "name": "FrontierResearch.OneEquation.Moves.member",
+  "line": 68,
+  "file": "formal/FrontierResearch/OneEquation/Select.lean"},
+ {"type":
+  "∀ {E : FrontierResearch.Theory} {t : FrontierResearch.Ty × FrontierResearch.Ty},\n  t ∈ E → FrontierResearch.OneEquation.Moves [FrontierResearch.OneEquation.pack E] t",
+  "name": "FrontierResearch.OneEquation.select",
+  "line": 77,
+  "file": "formal/FrontierResearch/OneEquation/Select.lean"},
+ {"type":
+  "∀ {E : FrontierResearch.Theory} {m : FrontierResearch.Term} {a b : FrontierResearch.Ty} {u : FrontierResearch.Term},\n  FrontierResearch.OneEquation.Reaches E m (a.arr b) →\n    FrontierResearch.OneEquation.Reaches E u a → FrontierResearch.OneEquation.Reaches E (m.app u) b",
+  "name": "FrontierResearch.OneEquation.Reaches.apply",
+  "line": 16,
+  "file": "formal/FrontierResearch/OneEquation/Tree.lean"},
+ {"type":
+  "∀ {E : FrontierResearch.Theory} {m : FrontierResearch.Term} {a b : FrontierResearch.Ty},\n  FrontierResearch.OneEquation.Reaches E m a →\n    FrontierResearch.Cube.includeTy a b ∈ E → FrontierResearch.OneEquation.Reaches E m b",
+  "name": "FrontierResearch.OneEquation.Reaches.use",
+  "line": 22,
+  "file": "formal/FrontierResearch/OneEquation/Tree.lean"},
+ {"type":
+  "∀ {E : FrontierResearch.Theory} {m : FrontierResearch.Term} {a : FrontierResearch.Ty},\n  FrontierResearch.OneEquation.Reaches E m a →\n    FrontierResearch.FiniteSafe [FrontierResearch.OneEquation.pack E] → FrontierResearch.Strong m",
+  "name": "FrontierResearch.OneEquation.Reaches.strong",
+  "line": 28,
+  "file": "formal/FrontierResearch/OneEquation/Tree.lean"},
+ {"type":
+  "∀ {E : FrontierResearch.Theory} (t : FrontierResearch.Cube.Tree) (i : Nat),\n  (∀ (p : FrontierResearch.Ty × FrontierResearch.Ty), p ∈ t.code i → p ∈ E) →\n    FrontierResearch.OneEquation.Reaches E t.term (FrontierResearch.Cube.node i)",
+  "name": "FrontierResearch.OneEquation.tree",
+  "line": 34,
+  "file": "formal/FrontierResearch/OneEquation/Tree.lean"},
+ {"type":
+  "∀ (t : FrontierResearch.Cube.Tree) (i : Nat),\n  FrontierResearch.FiniteSafe [FrontierResearch.OneEquation.pack (t.code i)] ↔ FrontierResearch.FiniteSafe (t.code i)",
+  "name": "FrontierResearch.OneEquation.tree_iff",
+  "line": 49,
+  "file": "formal/FrontierResearch/OneEquation/Tree.lean"},
+ {"type":
+  "∀ (t : FrontierResearch.Cube.Tree) (i : Nat),\n  FrontierResearch.FiniteSafe [FrontierResearch.OneEquation.pack (t.code i)] ↔ FrontierResearch.Strong t.term",
+  "name": "FrontierResearch.OneEquation.strong_iff",
+  "line": 53,
+  "file": "formal/FrontierResearch/OneEquation/Tree.lean"},
+ {"type": "FrontierResearch.FiniteSafe [FrontierResearch.OneEquation.pack []]",
+  "name": "FrontierResearch.OneEquation.empty",
+  "line": 7,
+  "file": "formal/FrontierResearch/OneEquation/Controls.lean"},
+ {"type":
+  "∀ (x y z : FrontierResearch.Ty),\n  have E := [(x, y), (x, z)];\n  FrontierResearch.OneEquation.Moves [FrontierResearch.OneEquation.pack E] (x, y) ∧\n    FrontierResearch.OneEquation.Moves [FrontierResearch.OneEquation.pack E] (x, z)",
+  "name": "FrontierResearch.OneEquation.overlap",
+  "line": 12,
+  "file": "formal/FrontierResearch/OneEquation/Controls.lean"},
+ {"type":
+  "∀ (i : Nat),\n  FrontierResearch.FiniteSafe\n    [FrontierResearch.OneEquation.pack ((FrontierResearch.Cube.Tree.S.app FrontierResearch.Cube.Tree.S).code i)]",
+  "name": "FrontierResearch.OneEquation.repeated",
+  "line": 17,
+  "file": "formal/FrontierResearch/OneEquation/Controls.lean"},
+ {"type":
+  "∀ (i : Nat),\n  FrontierResearch.Steps FrontierResearch.OneEquation.erased.term FrontierResearch.Cube.kTerm ∧\n    ¬FrontierResearch.FiniteSafe [FrontierResearch.OneEquation.pack (FrontierResearch.OneEquation.erased.code i)]",
+  "name": "FrontierResearch.OneEquation.discarded",
+  "line": 26,
+  "file": "formal/FrontierResearch/OneEquation/Controls.lean"},
+ {"type":
+  "∀ (i : Nat),\n  List.length (FrontierResearch.Cube.nested.code i) = 13 ∧\n    FrontierResearch.FiniteSafe [FrontierResearch.OneEquation.pack (FrontierResearch.Cube.nested.code i)] ∧\n      List.length (FrontierResearch.Cube.diverging.code i) = 27 ∧\n        ¬FrontierResearch.FiniteSafe [FrontierResearch.OneEquation.pack (FrontierResearch.Cube.diverging.code i)]",
+  "name": "FrontierResearch.OneEquation.controls",
+  "line": 36,
+  "file": "formal/FrontierResearch/OneEquation/Controls.lean"},
+ {"type":
+  "∀ {S : Type} {v : S → FrontierResearch.Counter.Regs} {l : S → FrontierResearch.Theory},\n  (FrontierResearch.Counter.Coding.Can v fun s => FrontierResearch.Counter.Coding.theory (l s)) →\n    FrontierResearch.Counter.Coding.Can v fun s =>\n      FrontierResearch.Counter.Coding.theory [FrontierResearch.OneEquation.pack (l s)]",
+  "name": "FrontierResearch.OneEquation.packed",
+  "line": 8,
+  "file": "formal/FrontierResearch/OneEquation/Code.lean"},
+ {"type":
+  "∃ f,\n  FrontierResearch.Counter.Prim f ∧\n    ∀ (E : FrontierResearch.Theory),\n      f (FrontierResearch.Counter.input (FrontierResearch.Counter.Coding.theory E)) =\n        FrontierResearch.Counter.Coding.theory [FrontierResearch.OneEquation.pack E]",
+  "name": "FrontierResearch.OneEquation.printer",
+  "line": 21,
+  "file": "formal/FrontierResearch/OneEquation/Code.lean"},
+ {"type":
+  "¬∃ R,\n    ∀ (t : FrontierResearch.Cube.Tree),\n      FrontierResearch.Counter.Accept R\n          (FrontierResearch.Counter.Coding.theory [FrontierResearch.OneEquation.pack (t.code 0)]) ↔\n        ¬FrontierResearch.FiniteSafe [FrontierResearch.OneEquation.pack (t.code 0)]",
+  "name": "FrontierResearch.OneEquation.no_packed_recognizer",
+  "line": 10,
+  "file": "formal/FrontierResearch/OneEquation/Conflict.lean"},
+ {"type":
+  "¬∃ R,\n    ∀ (E : FrontierResearch.Theory),\n      List.length E = 1 →\n        (FrontierResearch.Counter.Accept R (FrontierResearch.Counter.Coding.theory E) ↔ ¬FrontierResearch.FiniteSafe E)",
+  "name": "FrontierResearch.OneEquation.no_unsafe_singleton_recognizer",
+  "line": 21,
+  "file": "formal/FrontierResearch/OneEquation/Conflict.lean"},
+ {"type":
+  "∀ {R : FrontierResearch.Counter.Program},\n  (∀ (E : FrontierResearch.Theory),\n      List.length E = 1 →\n        FrontierResearch.Counter.Accept R (FrontierResearch.Counter.Coding.theory E) → ¬FrontierResearch.FiniteSafe E) →\n    ∃ t,\n      ¬FrontierResearch.FiniteSafe [FrontierResearch.OneEquation.pack (t.code 0)] ∧\n        ¬FrontierResearch.Counter.Accept R\n            (FrontierResearch.Counter.Coding.theory [FrontierResearch.OneEquation.pack (t.code 0)])",
+  "name": "FrontierResearch.OneEquation.missed",
+  "line": 28,
+  "file": "formal/FrontierResearch/OneEquation/Conflict.lean"},
+ {"type":
+  "∀ (t : FrontierResearch.Cube.Tree) (n : Nat),\n  FrontierResearch.OneEquation.Reaches (FrontierResearch.Total.rules t)\n    ((FrontierResearch.Total.tower n t.term).app FrontierResearch.Total.z.term) (FrontierResearch.Ty.atom 0)",
+  "name": "FrontierResearch.OneEquation.tower_reaches",
+  "line": 9,
+  "file": "formal/FrontierResearch/OneEquation/Calls.lean"},
+ {"type":
+  "∀ (t : FrontierResearch.Cube.Tree),\n  FrontierResearch.FiniteSafe [FrontierResearch.OneEquation.pack (FrontierResearch.Total.rules t)] →\n    ∀ (n : Nat),\n      FrontierResearch.Strong (t.term.app (FrontierResearch.Bracket.translate (FrontierResearch.SNDiag.num n)).term)",
+  "name": "FrontierResearch.OneEquation.all_calls",
+  "line": 31,
+  "file": "formal/FrontierResearch/OneEquation/Calls.lean"},
+ {"type":
+  "∀ (t : FrontierResearch.Cube.Tree),\n  FrontierResearch.FiniteSafe [FrontierResearch.OneEquation.pack (FrontierResearch.Total.rules t)] ↔\n    FrontierResearch.FiniteSafe (FrontierResearch.Total.rules t)",
+  "name": "FrontierResearch.OneEquation.rules_iff",
+  "line": 8,
+  "file": "formal/FrontierResearch/OneEquation/Degree.lean"},
+ {"type":
+  "∀ (E : FrontierResearch.Theory),\n  FrontierResearch.OneEquation.language (FrontierResearch.Counter.Coding.theory E) ↔\n    List.length E = 1 ∧ FrontierResearch.FiniteSafe E",
+  "name": "FrontierResearch.OneEquation.on_list",
+  "line": 15,
+  "file": "formal/FrontierResearch/OneEquation/Degree.lean"},
+ {"type":
+  "∀ (E : FrontierResearch.Theory),\n  FrontierResearch.OneEquation.shape (FrontierResearch.Counter.Coding.theory E) = 0 ↔ List.length E = 1",
+  "name": "FrontierResearch.OneEquation.shape_iff",
+  "line": 25,
+  "file": "formal/FrontierResearch/OneEquation/Degree.lean"},
+ {"type": "FrontierResearch.Total.PiTwo FrontierResearch.OneEquation.language",
+  "name": "FrontierResearch.OneEquation.membership",
+  "line": 36,
+  "file": "formal/FrontierResearch/OneEquation/Degree.lean"},
+ {"type":
+  "∀ (A : Nat → Prop),\n  FrontierResearch.Total.PiTwo A →\n    ∃ f,\n      FrontierResearch.Counter.Prim f ∧\n        ∀ (p : Nat),\n          ∃ E,\n            f (FrontierResearch.Counter.input p) = FrontierResearch.Counter.Coding.theory E ∧\n              List.length E = 1 ∧ (FrontierResearch.FiniteSafe E ↔ A p)",
+  "name": "FrontierResearch.OneEquation.reduction",
+  "line": 58,
+  "file": "formal/FrontierResearch/OneEquation/Degree.lean"},
+ {"type":
+  "FrontierResearch.Total.PiTwo FrontierResearch.OneEquation.language ∧\n  ∀ (A : Nat → Prop),\n    FrontierResearch.Total.PiTwo A →\n      ∃ f,\n        FrontierResearch.Counter.Prim f ∧\n          ∀ (p : Nat), A p ↔ FrontierResearch.OneEquation.language (f (FrontierResearch.Counter.input p))",
+  "name": "FrontierResearch.OneEquation.pi_two_complete",
+  "line": 69,
+  "file": "formal/FrontierResearch/OneEquation/Degree.lean"},
+ {"type":
+  "FrontierResearch.Total.RegisterTwo FrontierResearch.OneEquation.language ∧\n  ∀ (A : Nat → Prop),\n    FrontierResearch.Total.RegisterTwo A →\n      ∃ f,\n        FrontierResearch.Counter.Prim f ∧\n          ∀ (p : Nat), A p ↔ FrontierResearch.OneEquation.language (f (FrontierResearch.Counter.input p))",
+  "name": "FrontierResearch.OneEquation.register_complete",
+  "line": 77,
+  "file": "formal/FrontierResearch/OneEquation/Degree.lean"},
+ {"type":
+  "FrontierResearch.OneEquation.language (FrontierResearch.Counter.Coding.theory [FrontierResearch.OneEquation.pack []]) ∧\n  ¬FrontierResearch.OneEquation.language 0 ∧\n    FrontierResearch.OneEquation.shape 1 = 0 ∧\n      ¬FrontierResearch.OneEquation.language 1 ∧\n        ¬FrontierResearch.OneEquation.language\n            (FrontierResearch.Counter.Coding.theory\n              [FrontierResearch.OneEquation.pack [], FrontierResearch.OneEquation.pack []])",
+  "name": "FrontierResearch.OneEquation.syntax_controls",
+  "line": 11,
+  "file": "formal/FrontierResearch/OneEquation/Examples.lean"},
+ {"type":
+  "∃ m,\n  FrontierResearch.width m = 0 ∧\n    FrontierResearch.FiniteSafe [FrontierResearch.OneEquation.pack (FrontierResearch.Total.instanceOf m 0)] ∧\n      ¬FrontierResearch.FiniteSafe [FrontierResearch.OneEquation.pack (FrontierResearch.Total.instanceOf m 3)] ∧\n        ∀ (n : Nat),\n          FrontierResearch.Strong ((m.app (FrontierResearch.SNDiag.num 3)).app (FrontierResearch.SNDiag.num n)) ↔ n ≠ 2",
+  "name": "FrontierResearch.OneEquation.trial_controls",
+  "line": 26,
+  "file": "formal/FrontierResearch/OneEquation/Examples.lean"}]

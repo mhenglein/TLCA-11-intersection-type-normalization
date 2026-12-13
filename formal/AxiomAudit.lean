@@ -648,3 +648,79 @@ import FrontierResearch
 #print axioms FrontierResearch.Total.pi_two_complete
 #check FrontierResearch.Total.register_complete
 #print axioms FrontierResearch.Total.register_complete
+#check FrontierResearch.OneEquation.follows
+#print axioms FrontierResearch.OneEquation.follows
+#check FrontierResearch.OneEquation.unpack
+#print axioms FrontierResearch.OneEquation.unpack
+#check FrontierResearch.OneEquation.safe
+#print axioms FrontierResearch.OneEquation.safe
+#check FrontierResearch.OneEquation.tuple_has
+#print axioms FrontierResearch.OneEquation.tuple_has
+#check FrontierResearch.OneEquation.take_left
+#print axioms FrontierResearch.OneEquation.take_left
+#check FrontierResearch.OneEquation.take_right
+#print axioms FrontierResearch.OneEquation.take_right
+#check FrontierResearch.OneEquation.filler
+#print axioms FrontierResearch.OneEquation.filler
+#check FrontierResearch.OneEquation.Moves.left
+#print axioms FrontierResearch.OneEquation.Moves.left
+#check FrontierResearch.OneEquation.Moves.right
+#print axioms FrontierResearch.OneEquation.Moves.right
+#check FrontierResearch.OneEquation.Moves.member
+#print axioms FrontierResearch.OneEquation.Moves.member
+#check FrontierResearch.OneEquation.select
+#print axioms FrontierResearch.OneEquation.select
+#check FrontierResearch.OneEquation.Reaches.apply
+#print axioms FrontierResearch.OneEquation.Reaches.apply
+#check FrontierResearch.OneEquation.Reaches.use
+#print axioms FrontierResearch.OneEquation.Reaches.use
+#check FrontierResearch.OneEquation.Reaches.strong
+#print axioms FrontierResearch.OneEquation.Reaches.strong
+#check FrontierResearch.OneEquation.tree
+#print axioms FrontierResearch.OneEquation.tree
+#check FrontierResearch.OneEquation.tree_iff
+#print axioms FrontierResearch.OneEquation.tree_iff
+#check FrontierResearch.OneEquation.strong_iff
+#print axioms FrontierResearch.OneEquation.strong_iff
+#check FrontierResearch.OneEquation.empty
+#print axioms FrontierResearch.OneEquation.empty
+#check FrontierResearch.OneEquation.overlap
+#print axioms FrontierResearch.OneEquation.overlap
+#check FrontierResearch.OneEquation.repeated
+#print axioms FrontierResearch.OneEquation.repeated
+#check FrontierResearch.OneEquation.discarded
+#print axioms FrontierResearch.OneEquation.discarded
+#check FrontierResearch.OneEquation.controls
+#print axioms FrontierResearch.OneEquation.controls
+#check FrontierResearch.OneEquation.packed
+#print axioms FrontierResearch.OneEquation.packed
+#check FrontierResearch.OneEquation.printer
+#print axioms FrontierResearch.OneEquation.printer
+#check FrontierResearch.OneEquation.no_packed_recognizer
+#print axioms FrontierResearch.OneEquation.no_packed_recognizer
+#check FrontierResearch.OneEquation.no_unsafe_singleton_recognizer
+#print axioms FrontierResearch.OneEquation.no_unsafe_singleton_recognizer
+#check FrontierResearch.OneEquation.missed
+#print axioms FrontierResearch.OneEquation.missed
+#check FrontierResearch.OneEquation.tower_reaches
+#print axioms FrontierResearch.OneEquation.tower_reaches
+#check FrontierResearch.OneEquation.all_calls
+#print axioms FrontierResearch.OneEquation.all_calls
+#check FrontierResearch.OneEquation.rules_iff
+#print axioms FrontierResearch.OneEquation.rules_iff
+#check FrontierResearch.OneEquation.on_list
+#print axioms FrontierResearch.OneEquation.on_list
+#check FrontierResearch.OneEquation.shape_iff
+#print axioms FrontierResearch.OneEquation.shape_iff
+#check FrontierResearch.OneEquation.membership
+#print axioms FrontierResearch.OneEquation.membership
+#check FrontierResearch.OneEquation.reduction
+#print axioms FrontierResearch.OneEquation.reduction
+#check FrontierResearch.OneEquation.pi_two_complete
+#print axioms FrontierResearch.OneEquation.pi_two_complete
+#check FrontierResearch.OneEquation.register_complete
+#print axioms FrontierResearch.OneEquation.register_complete
+#check FrontierResearch.OneEquation.syntax_controls
+#print axioms FrontierResearch.OneEquation.syntax_controls
+#check FrontierResearch.OneEquation.trial_controls
+#print axioms FrontierResearch.OneEquation.trial_controls

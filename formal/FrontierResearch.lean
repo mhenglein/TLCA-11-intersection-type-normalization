@@ -22,3 +22,5 @@ import FrontierResearch.SNDiag.Conflict
 import FrontierResearch.Total.Completeness
 import FrontierResearch.Numerical.Controls
 import FrontierResearch.Total.Examples
+import FrontierResearch.OneEquation.Conflict
+import FrontierResearch.OneEquation.Examples

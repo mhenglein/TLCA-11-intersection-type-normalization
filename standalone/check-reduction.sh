@@ -9,10 +9,10 @@ version="$("$bin/lean" --version)"
 echo "$version"
 work="$(mktemp -d "${TMPDIR:-/tmp}/one-equation.XXXXXXXX")"
 trap 'rm -rf "$work"' EXIT
-mkdir -p "$work/OneRedex" "$work/FrontierResearch"/{Trace,Marker,Probe,Extract,SSTS,Counter,Degree,Period,Guarded,Loops,Drift,Copy,Uniform,SProbe,Cube,Bracket,SNDiag,Suffix,Choices,Total,Fan,Numerical}
+mkdir -p "$work/OneRedex" "$work/FrontierResearch"/{Trace,Marker,Probe,Extract,SSTS,Counter,Degree,Period,Guarded,Loops,Drift,Copy,Uniform,SProbe,Cube,Bracket,SNDiag,Suffix,Choices,Total,Fan,Numerical,OneEquation}
 cp OneRedex/{Terms,Rules,Guard,Controls,Depth,Certificates,Effective}.lean "$work/OneRedex/"
 cp ../formal/FrontierResearch/{Candidates,Contexts,Tables,Sound,Complete}.lean "$work/FrontierResearch/"
-for folder in Trace Marker Probe Extract SSTS Counter Degree Period Guarded Loops Drift Copy Uniform SProbe Cube Bracket SNDiag Suffix Choices Total Fan Numerical; do
+for folder in Trace Marker Probe Extract SSTS Counter Degree Period Guarded Loops Drift Copy Uniform SProbe Cube Bracket SNDiag Suffix Choices Total Fan Numerical OneEquation; do
   cp "../formal/FrontierResearch/$folder/"*.lean "$work/FrontierResearch/$folder/"
 done
 cd "$work"
@@ -45,7 +45,8 @@ for mod in OneRedex/{Terms,Rules,Guard,Controls,Depth,Certificates,Effective} \
     FrontierResearch/Fan/{Sound,Trees,Alphabet,Closure,Safety} \
     FrontierResearch/Total/{Hardness,Examples,Matrix} \
     FrontierResearch/Numerical/{Horn,Types,Rules,Print,Read,Upper,Controls} \
-    FrontierResearch/Total/Completeness; do
+    FrontierResearch/Total/Completeness \
+    FrontierResearch/OneEquation/{Pack,Select,Tree,Controls,Code,Conflict,Calls,Degree,Examples}; do
   "$bin/lean" -DwarningAsError=true -o "$mod.olean" "$mod.lean"
 done
 cat > ReductionAudit.lean <<'LEAN'
@@ -65,6 +66,8 @@ import FrontierResearch.SNDiag.Conflict
 import FrontierResearch.Total.Completeness
 import FrontierResearch.Total.Examples
 import FrontierResearch.Numerical.Controls
+import FrontierResearch.OneEquation.Conflict
+import FrontierResearch.OneEquation.Examples
 LEAN
 # BEGIN GENERATED AUDIT
 pure=(
@@ -89,6 +92,8 @@ pure=(
   Total.comp_typed
   Total.iter_eq_num
   Total.controls
+  OneEquation.follows
+  OneEquation.tuple_has
 )
 prop=(
   growM_typed
@@ -106,6 +111,8 @@ prop=(
   Cube.schedule_exists
   Cube.extendColumn
   Total.tower_fun
+  OneEquation.unpack
+  OneEquation.safe
 )
 small=(
   safe_iff_no_new_terms
@@ -192,6 +199,11 @@ small=(
   Numerical.check_prim
   Numerical.certified
   Numerical.primitive
+  OneEquation.take_left
+  OneEquation.take_right
+  OneEquation.Reaches.apply
+  OneEquation.Reaches.strong
+  OneEquation.empty
 )
 classical=(
   Probe.extract
@@ -339,6 +351,35 @@ classical=(
   Total.member
   Total.pi_two_complete
   Total.register_complete
+  OneEquation.filler
+  OneEquation.Moves.left
+  OneEquation.Moves.right
+  OneEquation.Moves.member
+  OneEquation.select
+  OneEquation.Reaches.use
+  OneEquation.tree
+  OneEquation.tree_iff
+  OneEquation.strong_iff
+  OneEquation.overlap
+  OneEquation.repeated
+  OneEquation.discarded
+  OneEquation.controls
+  OneEquation.packed
+  OneEquation.printer
+  OneEquation.no_packed_recognizer
+  OneEquation.no_unsafe_singleton_recognizer
+  OneEquation.missed
+  OneEquation.tower_reaches
+  OneEquation.all_calls
+  OneEquation.rules_iff
+  OneEquation.on_list
+  OneEquation.shape_iff
+  OneEquation.membership
+  OneEquation.reduction
+  OneEquation.pi_two_complete
+  OneEquation.register_complete
+  OneEquation.syntax_controls
+  OneEquation.trial_controls
 )
 # END GENERATED AUDIT
 for name in "${small[@]}" "${classical[@]}" "${pure[@]}" "${prop[@]}"; do

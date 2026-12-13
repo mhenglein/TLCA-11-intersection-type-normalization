@@ -2954,6 +2954,369 @@
         "Quot.sound"
       ],
       "standalone": true
+    },
+    {
+      "name": "FrontierResearch.OneEquation.follows",
+      "module": "FrontierResearch",
+      "allowed_axioms": [],
+      "standalone": true
+    },
+    {
+      "name": "FrontierResearch.OneEquation.unpack",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "propext"
+      ],
+      "standalone": true
+    },
+    {
+      "name": "FrontierResearch.OneEquation.safe",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "propext"
+      ],
+      "standalone": true
+    },
+    {
+      "name": "FrontierResearch.OneEquation.tuple_has",
+      "module": "FrontierResearch",
+      "allowed_axioms": [],
+      "standalone": true
+    },
+    {
+      "name": "FrontierResearch.OneEquation.take_left",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "standalone": true
+    },
+    {
+      "name": "FrontierResearch.OneEquation.take_right",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "standalone": true
+    },
+    {
+      "name": "FrontierResearch.OneEquation.filler",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standalone": true
+    },
+    {
+      "name": "FrontierResearch.OneEquation.Moves.left",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standalone": true
+    },
+    {
+      "name": "FrontierResearch.OneEquation.Moves.right",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standalone": true
+    },
+    {
+      "name": "FrontierResearch.OneEquation.Moves.member",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standalone": true
+    },
+    {
+      "name": "FrontierResearch.OneEquation.select",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standalone": true
+    },
+    {
+      "name": "FrontierResearch.OneEquation.Reaches.apply",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "standalone": true
+    },
+    {
+      "name": "FrontierResearch.OneEquation.Reaches.use",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standalone": true
+    },
+    {
+      "name": "FrontierResearch.OneEquation.Reaches.strong",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "standalone": true
+    },
+    {
+      "name": "FrontierResearch.OneEquation.tree",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standalone": true
+    },
+    {
+      "name": "FrontierResearch.OneEquation.tree_iff",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standalone": true
+    },
+    {
+      "name": "FrontierResearch.OneEquation.strong_iff",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standalone": true
+    },
+    {
+      "name": "FrontierResearch.OneEquation.empty",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "standalone": true
+    },
+    {
+      "name": "FrontierResearch.OneEquation.overlap",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standalone": true
+    },
+    {
+      "name": "FrontierResearch.OneEquation.repeated",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standalone": true
+    },
+    {
+      "name": "FrontierResearch.OneEquation.discarded",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standalone": true
+    },
+    {
+      "name": "FrontierResearch.OneEquation.controls",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standalone": true
+    },
+    {
+      "name": "FrontierResearch.OneEquation.packed",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standalone": true
+    },
+    {
+      "name": "FrontierResearch.OneEquation.printer",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standalone": true
+    },
+    {
+      "name": "FrontierResearch.OneEquation.no_packed_recognizer",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standalone": true
+    },
+    {
+      "name": "FrontierResearch.OneEquation.no_unsafe_singleton_recognizer",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standalone": true
+    },
+    {
+      "name": "FrontierResearch.OneEquation.missed",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standalone": true
+    },
+    {
+      "name": "FrontierResearch.OneEquation.tower_reaches",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standalone": true
+    },
+    {
+      "name": "FrontierResearch.OneEquation.all_calls",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standalone": true
+    },
+    {
+      "name": "FrontierResearch.OneEquation.rules_iff",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standalone": true
+    },
+    {
+      "name": "FrontierResearch.OneEquation.on_list",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standalone": true
+    },
+    {
+      "name": "FrontierResearch.OneEquation.shape_iff",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standalone": true
+    },
+    {
+      "name": "FrontierResearch.OneEquation.membership",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standalone": true
+    },
+    {
+      "name": "FrontierResearch.OneEquation.reduction",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standalone": true
+    },
+    {
+      "name": "FrontierResearch.OneEquation.pi_two_complete",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standalone": true
+    },
+    {
+      "name": "FrontierResearch.OneEquation.register_complete",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standalone": true
+    },
+    {
+      "name": "FrontierResearch.OneEquation.syntax_controls",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standalone": true
+    },
+    {
+      "name": "FrontierResearch.OneEquation.trial_controls",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standalone": true
     }
   ]
 }
