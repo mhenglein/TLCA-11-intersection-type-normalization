@@ -11,7 +11,8 @@ import build as b
 TITLE = "Safety is undecidable for one equation"
 OUT = b.ROOT / "output/pdf/one-equation.pdf"
 REV = "026f40deea5f4f5015c7d2ce7416e6a1e337c563"
-DR = "https://doi.org/10.3233/FI-2019-1856"
+DR = "https://github.com/mrhaandi/lambda-cap/blob/3b08f0d5d693355b967d26f7560890da030458c8/MainResult.v#L19-L51"
+APPENDIX = "https://github.com/mhenglein/TLCA-11-intersection-type-normalization/blob/55555792a5419a6f4583de4be7423c9d7c9fb31a/research/claims/"
 SSTS = "https://github.com/uds-psl/coq-library-undecidability/blob/11c41e0637f0c5219ad1c4c92d11609b7e072c31/theories/StringRewriting/"
 
 
@@ -46,7 +47,7 @@ def compose():
            "along until the program returns it. A successful program returns δ = λx.x x. "
            "The equation lets us use the result as both function and argument.")
     p.math("A covered table has a shared program    ⇔    { T = T ∩ U } is unsafe.", highlight=True)
-    p.para("Here is the smallest example. Give a Stop input e the label A and ask "
+    p.para("Here is a one-slot example. Give a Stop input e the label A and ask "
            "for A under a fresh marker of role L. Then λe y.e has T = A → L → A. "
            "For a fresh atom n set N = n ∩ (n → n), H = N → n and "
            "Y = (H → H) ∩ (N → N). Now U = H → Y → N.")
@@ -63,9 +64,10 @@ def compose():
            "equivalence above. A safety algorithm would decide the word problem "
            "by one call and negation. Neither the width nor a run is input to the map.")
     p.para("Lean verifies the reduction in both directions. We use the existing "
-           "undecidability theorem for the source problem, linked on page 2.")
+           "undecidability theorem linked on page 2. The two appendices below give full proof details.")
     finish(p, [("Source", [("Original question", b.TLCA), ("Rules", b.core("Rules","Has")),
-                           ("Conversion", b.core("Rules","Equal"))]),
+                           ("Conversion", b.core("Rules","Equal")), ("Full table proof", APPENDIX+"C009.md"),
+                           ("Full reduction", APPENDIX+"C010.md")]),
                ("Lean", [("Main equivalence", lean("Extract/Equivalence","safe_iff_no_program")),
                          ("Reduction", lean("SSTS/Reduction","reduction")),
                          ("Decision transfer", lean("SSTS/Reduction","reverse_correct"))])])
@@ -76,7 +78,8 @@ def compose():
            "any adjacent pair. For example, 00 → 12 and 20 → 11 give 000 → 120 → 111.")
     p.para("A program is a finite list of Grow and Move instructions ending in Stop. "
            "Each instruction names one slot. All tests read the same program. A demand "
-           "(r,A) adds a fresh marker of role r and asks for label A. Grow at A "
+           "(r,A) pushes a marker of role r at index 0 and asks for label A. Older "
+           "indices increase by one. Grow at A "
            "chooses a row for A and tests the suffix on every demand in that row. "
            "Move at A uses a row (r,B,A), checks role r at a marker index named by "
            "the program, then tests the suffix at B. Stop lists allowed labels. "
@@ -96,7 +99,7 @@ def compose():
     p.y += 6
     p.para("After k expansions there are k+1 positions P,M,…,M and a guard Z. "
            "Each expansion copies the guard to make a new first position. All its "
-           "old markers are D apart from fixed slots. The new marker has L,R on "
+           "old edge markers are D. The new marker has L,R on "
            "the new first pair and D elsewhere. Thus each adjacent pair has its own "
            "marker. Start adds a uniform D and gives zeros and G. No Move or Stop "
            "admits Z, so any success must reach Start.")
@@ -105,21 +108,21 @@ def compose():
            "separate from P,M,Z,G. Let x range over 0, 1 and all right-hand letters.")
     p.math("(L,c,a)             (R,d,b)             (D,x,x)             (D,G,G)")
     p.para("G forbids Grow and forces D at the chosen index. This excludes fixed L "
-           "and R. Uniform D changes nothing. Every other choice forces exactly one "
+           "and R. Drop all-D steps. At length one there is no edge. Every other legal choice forces one "
            "rewrite at the chosen edge. The only Stop accepts G and 1. Thus success "
            "gives a run. Conversely expand to the required length, use Start, then "
            "the matching slot and edge for each step, then Stop. Unchanged letters "
            "always belong to the stated alphabet by induction.")
-    finish(p, [("Sources", [("Dudenhefner and Rehof", DR), ("SSTS01", SSTS+"SSTS.v#L21-L36"),
-                            ("Undecidability", SSTS+"SSTS_undec.v#L19-L24")]),
+    finish(p, [("Sources", [("Dudenhefner and Rehof", DR), ("SSTS01", SSTS+"SSTS.v#L23-L38"),
+                            ("Undecidability", SSTS+"SSTS_undec.v#L19-L25")]),
                ("Lean", [("Row rules", lean("Trace/Tables","Checks")), ("Tables", lean("SSTS/Source","ops")),
                          ("Coverage", lean("SSTS/Source","covered")), ("Both directions", lean("SSTS/Reduction","accepts_iff"))])])
 
     p = page(3, "The two interpretations", "What can a free variable fake?")
-    p.para("Build T as an arrow chain over the slots. Use fresh atoms for "
+    p.para("Build T as an arrow chain, last slot outermost. Use distinct fresh atoms for "
            "labels and roles. A bundle of demands means the intersection of r → A "
            "over its entries. The final result is the initial bundle. Intersect the "
-           "rows of each slot. Stop contributes A, Move contributes r → B → A, and "
+           "rows of each slot in fixed order using binary meets. Stop contributes A, Move contributes r → B → A, and "
            "Grow contributes its child bundle → A. A fixed marker has its role.")
     p.para("Use the same slots in U, replacing a fixed marker by Y, Stop by H, "
            "Grow by K and Move by W. The result is Y → N. Define")
@@ -150,8 +153,8 @@ def compose():
            "symbolic input there. Intersections again use both tests.")
     p.para("On types built from n this equals testing all realizations. Induct on "
            "types. In the forward arrow case keep the old world on even indices and "
-           "put ordinary names on odd indices. This supplies any real argument "
-           "unchanged. Conversely pull the realization back along the renaming.")
+           "put ordinary names on odd indices. Copy any real argument onto the odd indices. "
+           "Every realization restores it unchanged. Conversely pull the realization back along the renaming.")
     finish(p, [("Lean", [("Slot types", lean("Trace/Tables","symbolic")), ("Program typing", lean("Trace/Compile","program_typed")),
                         ("Reduction", lean("Trace/Run","accepted_unsafe"))]),
                ("Model", [("Inert terms", lean("Marker/Real","Inert")), ("Arrows", lean("Marker/World","point_arrow")),
@@ -190,7 +193,7 @@ def compose():
            "arrow forces some Y input giving a non-inert child. Push that value "
            "in every demand and recurse on the first child.")
     p.para("For Move the last two W arrows force both marker and child non-inert. "
-           "The marker tree therefore reaches a bare marker at the same index in all "
+           "By unique head steps the marker reaches the same bare index in all "
            "rows. Recurse on the child. Map old operator and used marker indices to fixed "
            "slots of their labels, possible by coverage, and new ones to their binders. "
            "This extracts one program. Without one, T implies U, validating T = T ∩ U.")
@@ -222,7 +225,7 @@ if __name__ == "__main__":
         if key not in text or "\ufffd" in text or len(text) < 1300:
             raise ValueError("Text check failed for " + key)
         actual.extend(ref.get_object()["/A"]["/URI"] for ref in page["/Annots"])
-    if actual != links or len(links) != 27:
+    if actual != links or len(links) != 29:
         raise ValueError("Check annotations")
     if args.check:
         if data != OUT.read_bytes():

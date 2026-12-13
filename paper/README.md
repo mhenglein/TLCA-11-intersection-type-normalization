@@ -1,3 +1,9 @@
+# Safety is undecidable for one equation
+
+[Read the four-page proof](../output/pdf/one-equation.pdf). [C009](../research/claims/C009.md) gives the detailed model argument and [C010](../research/claims/C010.md) gives the source reduction. The [source guide](../sources/README.md#source-of-the-lower-bound) explains the external theorem. Lean checks the reduction, including the converse for every open term.
+
+With the environment below, run `.venv/bin/python paper/reduction.py --check` from the root. The [builder](reduction.py) pins [the checked Lean revision](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/tree/026f40deea5f4f5015c7d2ce7416e6a1e337c563) separately from the appendices. It checks text, margins, 29 links and byte identity.
+
 # One redex is enough
 
 [Read the four-page PDF](../output/pdf/one-redex-is-enough.pdf). This is a short research note, with [proof details](../research/claims/C004.md) and [literature](../sources/README.md). It states the calculus we use, explains the one-call reduction, gives the condition on types, and works two examples. The project is AI-assisted. This is not a peer-reviewed publication.

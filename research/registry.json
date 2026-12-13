@@ -94,18 +94,23 @@
     {
       "id": "Q007",
       "title": "Is there an effective test on finite equations?",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q007.md",
-      "owner": "Codex p11-markers",
-      "next_step": "Attack the proposed single-equation reduction in issue 22.",
+      "owner": "",
+      "next_step": "No general algorithm exists. See C010.",
       "depends_on": [
         "Q001"
       ],
       "evidence": [
         "research/claims/C008.md",
-        "notes/2026-12-13-finite-attacks.md"
+        "notes/2026-12-13-finite-attacks.md",
+        "research/claims/C009.md",
+        "research/claims/C010.md",
+        "results/reduction-check.json"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/2026-12-13-reduction.md"
+      ]
     },
     {
       "id": "Q008",
@@ -142,7 +147,7 @@
       "status": "completed",
       "path": "research/approaches/A002.md",
       "owner": "",
-      "next_step": "See Q007 for effective recognition.",
+      "next_step": "See C010 for the decision result.",
       "depends_on": [
         "Q003"
       ],
@@ -229,7 +234,7 @@
       "path": "research/claims/C003.md",
       "status": "established",
       "owner": "",
-      "next_step": "Use this as a control for Q007.",
+      "next_step": "See C010 for the decision result.",
       "depends_on": [
         "Q009"
       ],
@@ -263,7 +268,7 @@
       "path": "research/claims/C004.md",
       "status": "established",
       "owner": "",
-      "next_step": "Investigate the effective version in Q007.",
+      "next_step": "See C010 for the decision result.",
       "depends_on": [
         "A002",
         "Q011"
@@ -288,7 +293,7 @@
       "path": "research/claims/C005.md",
       "status": "established",
       "owner": "",
-      "next_step": "Use this as a positive control for Q007.",
+      "next_step": "See C010 for the decision result.",
       "depends_on": [
         "Q010",
         "C001"
@@ -309,7 +314,7 @@
       "path": "research/questions/Q012.md",
       "status": "resolved",
       "owner": "",
-      "next_step": "The algorithm question remains with Q007.",
+      "next_step": "See C010 for the decision result.",
       "depends_on": [
         "C004"
       ],
@@ -455,7 +460,7 @@
       "path": "research/claims/C007.md",
       "status": "established",
       "owner": "",
-      "next_step": "Keep decidability of safety separate in Q007.",
+      "next_step": "See C010 for the decision result.",
       "depends_on": [
         "Q012",
         "C004"
@@ -477,7 +482,7 @@
       "path": "research/approaches/A004.md",
       "status": "completed",
       "owner": "",
-      "next_step": "See Q007 for the unrestricted decision question.",
+      "next_step": "See C010 for the decision result.",
       "depends_on": [
         "Q007"
       ],
@@ -493,7 +498,7 @@
       "path": "research/claims/C008.md",
       "status": "established",
       "owner": "",
-      "next_step": "See Q007 for the unrestricted decision question.",
+      "next_step": "See C010 for the decision result.",
       "depends_on": [
         "A004"
       ],
@@ -506,6 +511,85 @@
       ],
       "reviews": [
         "reviews/2026-12-13-depth.md"
+      ]
+    },
+    {
+      "id": "A005",
+      "title": "Recognize shared programs by one equation",
+      "path": "research/approaches/A005.md",
+      "status": "completed",
+      "owner": "",
+      "next_step": "No remaining obligation in this scope.",
+      "depends_on": [
+        "Q007"
+      ],
+      "evidence": [
+        "notes/2026-12-13-markers.md",
+        "notes/2026-12-13-worlds.md",
+        "notes/2026-12-13-probes.md",
+        "notes/2026-12-13-extract.md",
+        "notes/2026-12-13-tape.md",
+        "notes/2026-12-13-ssts.md",
+        "results/reduction-check.json"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-reduction.md"
+      ]
+    },
+    {
+      "id": "C009",
+      "title": "A single equation recognizes one shared program",
+      "path": "research/claims/C009.md",
+      "status": "established",
+      "owner": "",
+      "next_step": "No remaining obligation in this scope.",
+      "depends_on": [
+        "A005"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Trace/Tables.lean",
+        "formal/FrontierResearch/Trace/Run.lean",
+        "formal/FrontierResearch/Trace/Controls.lean",
+        "formal/FrontierResearch/Marker/Real.lean",
+        "formal/FrontierResearch/Marker/Sound.lean",
+        "formal/FrontierResearch/Marker/Transfer.lean",
+        "formal/FrontierResearch/Probe/Trees.lean",
+        "formal/FrontierResearch/Probe/Slots.lean",
+        "formal/FrontierResearch/Extract/Invert.lean",
+        "formal/FrontierResearch/Extract/Program.lean",
+        "formal/FrontierResearch/Extract/Equivalence.lean",
+        "results/reduction-check.json"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-reduction.md"
+      ]
+    },
+    {
+      "id": "C010",
+      "title": "Safety is undecidable even for a single equation",
+      "path": "research/claims/C010.md",
+      "status": "established",
+      "owner": "",
+      "next_step": "No remaining obligation in this scope.",
+      "depends_on": [
+        "C009",
+        "Q001"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/SSTS/Source.lean",
+        "formal/FrontierResearch/SSTS/Columns.lean",
+        "formal/FrontierResearch/SSTS/Word.lean",
+        "formal/FrontierResearch/SSTS/Decode.lean",
+        "formal/FrontierResearch/SSTS/Growth.lean",
+        "formal/FrontierResearch/SSTS/Reduction.lean",
+        "formal/FrontierResearch/SSTS/Controls.lean",
+        "sources/README.md",
+        "standalone/check-reduction.sh",
+        "output/pdf/one-equation.pdf",
+        "results/reduction-check.json"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-reduction.md"
       ]
     }
   ]

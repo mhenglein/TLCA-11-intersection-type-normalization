@@ -1,3 +1,21 @@
+# Safety is undecidable for one equation
+
+With Lean 4.33.1 installed, run this command from the repository root.
+
+```sh
+./standalone/check-reduction.sh
+```
+
+The [script](check-reduction.sh) needs Bash, standard shell utilities and the pinned Lean toolchain. It builds 29 source modules in a temporary directory without Lake or mathlib. It checks 13 exact axiom reports and runs `leanchecker --fresh ReductionAudit`. See [the reduction](../formal/FrontierResearch/SSTS/Reduction.lean), [source theorem](../sources/README.md#source-of-the-lower-bound) and [scope](../reviews/2026-12-13-reduction.md).
+
+For a smaller source checkout, these two paths suffice.
+
+```sh
+dest="$(mktemp -d)"
+git archive HEAD standalone formal/FrontierResearch | tar -x -C "$dest"
+"$dest/standalone/check-reduction.sh"
+```
+
 # One redex is enough
 
 From the repository root with Lean 4.33.1 installed, run

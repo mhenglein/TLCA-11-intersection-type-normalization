@@ -12,7 +12,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A002: Compare type tables by a local application test](../research/approaches/A002.md) (completed)
   - Owner: unassigned
-  - Next: See Q007 for effective recognition.
+  - Next: See C010 for the decision result.
 
 - [A003: What can one application to the identity conceal?](../research/approaches/A003.md) (completed)
   - Owner: unassigned
@@ -20,7 +20,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A004: Finite certificates and reduction depth](../research/approaches/A004.md) (completed)
   - Owner: unassigned
-  - Next: See Q007 for the unrestricted decision question.
+  - Next: See C010 for the decision result.
+
+- [A005: Recognize shared programs by one equation](../research/approaches/A005.md) (completed)
+  - Owner: unassigned
+  - Next: No remaining obligation in this scope.
 
 ## Claims
 
@@ -34,15 +38,15 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C003: A size-preserving equation can type a self-loop](../research/claims/C003.md) (established)
   - Owner: unassigned
-  - Next: Use this as a control for Q007.
+  - Next: See C010 for the decision result.
 
 - [C004: One normal function and one identity argument suffice](../research/claims/C004.md) (established)
   - Owner: unassigned
-  - Next: Investigate the effective version in Q007.
+  - Next: See C010 for the decision result.
 
 - [C005: Signed pairs with an optional extra conjunct are safe](../research/claims/C005.md) (established)
   - Owner: unassigned
-  - Next: Use this as a positive control for Q007.
+  - Next: See C010 for the decision result.
 
 - [C006: Every failure has a witness with shortest normalizing path three](../research/claims/C006.md) (established)
   - Owner: unassigned
@@ -50,11 +54,19 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C007: One ordinary match can encode strong normalization of any term](../research/claims/C007.md) (established)
   - Owner: unassigned
-  - Next: Keep decidability of safety separate in Q007.
+  - Next: See C010 for the decision result.
 
 - [C008: Safety has a computable universal-existential test](../research/claims/C008.md) (established)
   - Owner: unassigned
-  - Next: See Q007 for the unrestricted decision question.
+  - Next: See C010 for the decision result.
+
+- [C009: A single equation recognizes one shared program](../research/claims/C009.md) (established)
+  - Owner: unassigned
+  - Next: No remaining obligation in this scope.
+
+- [C010: Safety is undecidable even for a single equation](../research/claims/C010.md) (established)
+  - Owner: unassigned
+  - Next: No remaining obligation in this scope.
 
 ## Experiments
 
@@ -86,9 +98,9 @@ No records yet.
   - Owner: unassigned
   - Next: Recheck if a direct prior solution appears.
 
-- [Q007: Is there an effective test on finite equations?](../research/questions/Q007.md) (open)
-  - Owner: Codex p11-markers
-  - Next: Attack the proposed single-equation reduction in issue 22.
+- [Q007: Is there an effective test on finite equations?](../research/questions/Q007.md) (resolved)
+  - Owner: unassigned
+  - Next: No general algorithm exists. See C010.
 
 - [Q008: Can the unrestricted conversion rule type a looping term?](../research/questions/Q008.md) (resolved)
   - Owner: unassigned
@@ -108,7 +120,7 @@ No records yet.
 
 - [Q012: How much of the original question does the semantic criterion answer?](../research/questions/Q012.md) (resolved)
   - Owner: unassigned
-  - Next: The algorithm question remains with Q007.
+  - Next: See C010 for the decision result.
 
 - [Q013: Is three the shortest normalizing path for a divergent call F I?](../research/questions/Q013.md) (resolved)
   - Owner: unassigned
