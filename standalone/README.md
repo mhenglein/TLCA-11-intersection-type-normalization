@@ -6,7 +6,7 @@ With Lean 4.33.1 installed, run this command from the repository root.
 ./standalone/check-reduction.sh
 ```
 
-The [script](check-reduction.sh) needs Bash, standard shell utilities and the pinned Lean toolchain. It builds 60 source modules in a temporary directory without Lake or mathlib. It checks 58 exact axiom reports and runs `leanchecker --fresh ReductionAudit`. The [direct diagonal](../formal/FrontierResearch/Counter/Diagonal.lean) proves nonrecognizability for the explicit register model. The [earlier SSTS01 route](../formal/FrontierResearch/SSTS/Reduction.lean) is independent of that contradiction. See the [decision review](../reviews/2026-12-13-register.md) and the [singleton cycle separation](../reviews/2026-12-13-cycles.md).
+The [script](check-reduction.sh) needs Bash, standard shell utilities and the pinned Lean toolchain. It builds 67 source modules in a temporary directory without Lake or mathlib. It checks 71 exact axiom reports and runs `leanchecker --fresh ReductionAudit`. The [direct diagonal](../formal/FrontierResearch/Counter/Diagonal.lean) proves nonrecognizability for the explicit register model. The [earlier SSTS01 route](../formal/FrontierResearch/SSTS/Reduction.lean) is independent of that contradiction. See the [decision review](../reviews/2026-12-13-register.md) and the [singleton cycle separation](../reviews/2026-12-13-cycles.md). The same command checks [returns to instances](../reviews/2026-12-13-loops.md).
 
 For a smaller source checkout, these two paths suffice.
 

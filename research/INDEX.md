@@ -34,6 +34,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: No remaining obligation in this scope.
 
+- [A008: Check finite returns under substitutions and test the same-subject shortcut](../research/approaches/A008.md) (completed)
+  - Owner: unassigned
+  - Next: See Q019 for completeness on arbitrary theories.
+
 ## Claims
 
 - [C001: The printed equations preserve strong normalization](../research/claims/C001.md) (established)
@@ -95,6 +99,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C015: One unsafe equation can exclude every reachable finite cycle](../research/claims/C015.md) (established)
   - Owner: unassigned
   - Next: No remaining obligation in this scope.
+
+- [C016: Finite returns to substitution instances certify more failures than cycles](../research/claims/C016.md) (established)
+  - Owner: unassigned
+  - Next: See Q019 for completeness on arbitrary theories.
 
 ## Experiments
 
@@ -168,12 +176,12 @@ No records yet.
 
 - [Q017: Is failure of safety recognizable for all finite equation lists?](../research/questions/Q017.md) (open)
   - Owner: Codex p11-recog (#52)
-  - Next: Test growth under contexts and substitution, or prove nonrecognizability by a new reduction.
+  - Next: Prove completeness of Q019 or test the computation encoding in issue 64.
 
 - [Q018: Must some typable term under each unsafe theory reach a finite beta cycle?](../research/questions/Q018.md) (resolved)
   - Owner: unassigned
   - Next: See C015 for the counterexample and Q019 for the stronger test.
 
 - [Q019: Can a substitution instance returning within a context witness every failure?](../research/questions/Q019.md) (open)
-  - Owner: Codex p11-growthtest (#60)
-  - Next: Prove soundness, then prove completeness for theories or give a counterexample.
+  - Owner: unassigned
+  - Next: Handle uses that inspect a changing argument, or rule out every witness for some unsafe theory.

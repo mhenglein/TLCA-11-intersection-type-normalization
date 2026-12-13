@@ -8,9 +8,9 @@ For example, take a program that must decrement a counter twice to succeed. Star
 
 Now suppose a program could recognize safe equations. Feed it the equation for a program running on its own code. Running the resulting program on its own code gives a contradiction. [The proof](research/claims/C012.md) checks the number encoding, the finite implementation of preprocessing and the contradiction in Lean. It uses no external undecidability theorem.
 
-**What remains open here?** [One decidable family](research/claims/C013.md) has a complete Π⁰₁ safety problem. On that family a program can recognize every failure. Whether this works [for all finite inputs](research/questions/Q017.md) is still open. [One unsafe equation](research/claims/C015.md) rules out the cycle test. Its terms can grow forever, yet no typable term can ever reach a finite cycle.
+**What remains open here?** [One decidable family](research/claims/C013.md) has a complete Π⁰₁ safety problem. On that family a program can recognize every failure. Whether this works [for all finite inputs](research/questions/Q017.md) is still open. [One unsafe equation](research/claims/C015.md) rules out the cycle test. Its terms can grow forever, yet no typable term can ever reach a finite cycle. [A stronger test](research/claims/C016.md) finds a copy of the term inside a later expression, allowing substitutions. It catches this example. Its completeness is open.
 
-[Decision review](reviews/2026-12-13-register.md) · [Cycle review](reviews/2026-12-13-cycles.md) · [Clean receipt](results/guarded-check.json) · [Issue 7](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/7)
+[Decision review](reviews/2026-12-13-register.md) · [Cycle review](reviews/2026-12-13-cycles.md) · [Instance test review](reviews/2026-12-13-loops.md) · [Clean receipt](results/loop-check.json) · [Issue 7](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/7)
 
 ## The semantic characterization
 
@@ -41,6 +41,7 @@ The tables still encode normal forms. [Even one match](research/claims/C007.md) 
 | Nonrecognizability on singletons | [Direct diagonal](research/claims/C012.md) | [no_singleton_recognizer](formal/FrontierResearch/Counter/Diagonal.lean) |
 | Register simulation | [Control, guard and units](research/claims/C011.md) | [safe_iff](formal/FrontierResearch/Counter/Equivalence.lean) |
 | Exact degree of the covered family | [Recover a table](research/claims/C013.md) | [universal and hard](formal/FrontierResearch/Degree/Boundary.lean) |
+| A finite test for growing terms | [Returns and changing arguments](research/claims/C016.md) | [certificate_iff](formal/FrontierResearch/Loops/Check.lean) |
 | One unsafe equation without any reachable cycle | [Two tests for head termination](research/claims/C015.md) | [singleton_separation](formal/FrontierResearch/Guarded/Singleton.lean) |
 | Cycle witnesses and their limits | [Divergence without repetition](research/claims/C014.md) | [Covered](formal/FrontierResearch/Period/TraceCycle.lean) and [growing](formal/FrontierResearch/Period/Growing.lean) |
 | Earlier proof from rewriting | [SSTS01 reduction](research/claims/C010.md) | [reduction and reverse_correct](formal/FrontierResearch/SSTS/Reduction.lean) |

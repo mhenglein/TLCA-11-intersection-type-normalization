@@ -731,7 +731,7 @@
       "path": "research/questions/Q017.md",
       "status": "open",
       "owner": "Codex p11-recog (#52)",
-      "next_step": "Test growth under contexts and substitution, or prove nonrecognizability by a new reduction.",
+      "next_step": "Prove completeness of Q019 or test the computation encoding in issue 64.",
       "depends_on": [
         "C008",
         "C012",
@@ -809,16 +809,62 @@
       "title": "Can a substitution instance returning within a context witness every failure?",
       "path": "research/questions/Q019.md",
       "status": "open",
-      "owner": "Codex p11-growthtest (#60)",
-      "next_step": "Prove soundness, then prove completeness for theories or give a counterexample.",
+      "owner": "",
+      "next_step": "Handle uses that inspect a changing argument, or rule out every witness for some unsafe theory.",
+      "depends_on": [
+        "C016"
+      ],
+      "evidence": [
+        "research/claims/C016.md"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-loops.md"
+      ]
+    },
+    {
+      "id": "A008",
+      "title": "Check finite returns under substitutions and test the same-subject shortcut",
+      "status": "completed",
+      "path": "research/approaches/A008.md",
+      "owner": "",
+      "next_step": "See Q019 for completeness on arbitrary theories.",
       "depends_on": [
         "C014",
         "C015"
       ],
       "evidence": [
-        "research/claims/C015.md"
+        "notes/2026-12-13-loops.md",
+        "notes/2026-12-13-drift.md",
+        "research/claims/C016.md"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/2026-12-13-loops.md"
+      ]
+    },
+    {
+      "id": "C016",
+      "title": "Finite returns to substitution instances certify more failures than cycles",
+      "status": "established",
+      "path": "research/claims/C016.md",
+      "owner": "",
+      "next_step": "See Q019 for completeness on arbitrary theories.",
+      "depends_on": [
+        "C008",
+        "C013",
+        "C014",
+        "C015"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Loops/Sound.lean",
+        "formal/FrontierResearch/Loops/Check.lean",
+        "formal/FrontierResearch/Loops/Controls.lean",
+        "formal/FrontierResearch/Drift/Example.lean",
+        "output/pdf/tlca11-safety.pdf",
+        "results/loop-check.json"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-loops.md"
+      ]
     }
   ]
 }
