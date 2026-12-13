@@ -47,17 +47,23 @@
     {
       "id": "Q004",
       "title": "Must every normalizing equation set have a solution in reducibility candidates?",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q004.md",
       "owner": "",
-      "next_step": "Seek an interpretation beyond fixed-context typability or a counterexample to necessity.",
+      "next_step": "C032 gives one safe equation without a valuation into the specified candidates.",
       "depends_on": [
-        "Q001"
+        "Q001",
+        "C031",
+        "C032"
       ],
       "evidence": [
-        "notes/2026-12-12-candidates.md"
+        "notes/2026-12-12-candidates.md",
+        "formal/FrontierResearch/ShapeTest/Equation.lean",
+        "formal/FrontierResearch/ShapeTest/Separation.lean"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/2026-12-13-models.md"
+      ]
     },
     {
       "id": "Q005",
@@ -136,7 +142,7 @@
       "status": "completed",
       "path": "research/approaches/A001.md",
       "owner": "",
-      "next_step": "See Q004 for candidate necessity.",
+      "next_step": "Candidate soundness stands. C032 refutes necessity in Q004.",
       "depends_on": [
         "Q002",
         "Q008"
@@ -1453,6 +1459,73 @@
       ],
       "reviews": [
         "reviews/2026-12-13-single.md"
+      ]
+    },
+    {
+      "id": "A016",
+      "title": "Test exact candidate models with idempotence",
+      "status": "completed",
+      "path": "research/approaches/A016.md",
+      "owner": "",
+      "next_step": "Q004 is resolved. Alternative interpretations remain separate.",
+      "depends_on": [
+        "Q001",
+        "C001",
+        "C018",
+        "C027"
+      ],
+      "evidence": [
+        "notes/2026-12-13-shape.md",
+        "research/claims/C031.md",
+        "research/claims/C032.md",
+        "results/models-check.json"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-models.md"
+      ]
+    },
+    {
+      "id": "C031",
+      "title": "Candidate idempotence forces an unsafe extension",
+      "status": "established",
+      "path": "research/claims/C031.md",
+      "owner": "",
+      "next_step": "C032 proves the original singleton safe.",
+      "depends_on": [
+        "Q001",
+        "C001"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/ShapeTest/Equation.lean",
+        "formal/FrontierResearch/Sound.lean",
+        "notes/2026-12-13-shape.md"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-models.md"
+      ]
+    },
+    {
+      "id": "C032",
+      "title": "A safe singleton has no exact candidate model",
+      "status": "established",
+      "path": "research/claims/C032.md",
+      "owner": "",
+      "next_step": "Refutes the universal statement of Q004 with the fixed arrow and meet.",
+      "depends_on": [
+        "C018",
+        "C027",
+        "C031"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/ShapeTest/Probe.lean",
+        "formal/FrontierResearch/ShapeTest/Semantics.lean",
+        "formal/FrontierResearch/ShapeTest/Separation.lean",
+        "paper/tlca11.tex",
+        "output/pdf/tlca11.pdf",
+        "results/models-check.json"
+      ],
+      "reviews": [
+        "reviews/2026-12-13-models.md"
       ]
     }
   ]

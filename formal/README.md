@@ -1,10 +1,11 @@
 # Lean verification
 
-For the exact complexity and both recognition results use `./standalone/check-reduction.sh` at the root. For the sharp-witness theorem alone, [run the standalone proof](../standalone/README.md). For the full development, from the root use `python3.12 scripts/check_formal.py`. The script builds the library, checks the exact axioms of the [listed declarations](audit.json) against [Lean's reports](AxiomAudit.lean), then replays their import closure with `lake env leanchecker --fresh AxiomAudit`. The pin is [Lean 4.33.1](lean-toolchain). There are no third-party Lean dependencies. To inspect the theorem types directly, run `lake build && lake env lean AxiomAudit.lean` here.
+For the exact complexity, recognition and candidate results use `./standalone/check-reduction.sh` at the root. For the sharp-witness theorem alone, [run the standalone proof](../standalone/README.md). For the full development, from the root use `python3.12 scripts/check_formal.py`. The script builds the library, checks the exact axioms of the [listed declarations](audit.json) against [Lean's reports](AxiomAudit.lean), then replays their import closure with `lake env leanchecker --fresh AxiomAudit`. The pin is [Lean 4.33.1](lean-toolchain). There are no third-party Lean dependencies. To inspect the theorem types directly, run `lake build && lake env lean AxiomAudit.lean` here.
 
 | Read in this order | What to check |
 | --- | --- |
 | [Term inclusion](FrontierResearch/Complete.lean) and [exact test](FrontierResearch/Identity.lean) | [C027](../research/claims/C027.md) compares the same term. [C004](../research/claims/C004.md) compares the same type-table construction. |
+| [ShapeTest](FrontierResearch/ShapeTest/Separation.lean) | [C031](../research/claims/C031.md) excludes every exact candidate model. [C032](../research/claims/C032.md) proves the singleton safe. See [the review](../reviews/2026-12-13-models.md). |
 | [One equation](FrontierResearch/OneEquation/Conflict.lean), [tree](FrontierResearch/OneEquation/Tree.lean) and [all calls](FrontierResearch/OneEquation/Degree.lean) | [C028](../research/claims/C028.md) gives a typed expansion. [C029](../research/claims/C029.md) excludes a recognizer even with a promise. [C030](../research/claims/C030.md) gives the full degree and excludes invalid codes from the language. |
 | [Completeness](FrontierResearch/Total/Completeness.lean), [two conventions](FrontierResearch/Total/Matrix.lean) and [reduction](FrontierResearch/Total/Hardness.lean) | [C026](../research/claims/C026.md) proves membership and hardness by primitive recursive maps. Read [the ordinary computability step](../sources/README.md#exact-degree-for-finite-lists) separately. |
 | [Numerical checker](FrontierResearch/Numerical/Horn.lean), [rules](FrontierResearch/Numerical/Rules.lean), [inclusion](FrontierResearch/Numerical/Upper.lean) and [controls](FrontierResearch/Numerical/Controls.lean) | [C025](../research/claims/C025.md) compares proofs of the same subject and rejects numbers outside the list encoding. |
@@ -51,13 +52,13 @@ For the exact complexity and both recognition results use `./standalone/check-re
 | [Depth](../standalone/OneRedex/Depth.lean) | All beta successors and finite bounds. |
 | [Effective](../standalone/OneRedex/Effective.lean) | Packet theorem and executable controls. |
 
-The [earlier clean receipt](../results/complexity-check.json) records the infrastructure and formal checks at the earlier complexity revision. The current [inventory](audit.json) lists 362 declarations. Their only reported axioms are `propext`, `Classical.choice` and `Quot.sound`, with smaller sets for some. The template's top-level `INFRASTRUCTURE_ONLY` label reflects the absence of registered numerical experiments. Read the separate `formal` field for the kernel replay.
+The [clean proof receipt](../results/models-check.json) records the infrastructure and formal checks at the proof revision. The current [inventory](audit.json) lists 391 declarations. Their only reported axioms are `propext`, `Classical.choice` and `Quot.sound`, with smaller sets for some. The template's top-level `INFRASTRUCTURE_ONLY` label reflects the absence of registered numerical experiments. Read the separate `formal` field for the kernel replay.
 
 The [dependency comparison](../reviews/2026-12-12-sharpness-and-scope.md) counts lines in each import closure, including the source defining the theorem. The proof checker validates formal declarations. Compare them separately with [the source question](../research/problem.md).
 
 ## Browse and maintain the proof index
 
-[Search all 362 checked statements](https://mhenglein.github.io/TLCA-11-intersection-type-normalization/proofs.html) or read the [generated statements](../docs/lean.json). Each record names its source file and location. The audit inventory owns the expected axiom sets and the `standalone` flag. From the root, regenerate the full audit and the marked shell block with `python3.12 scripts/generate_audits.py --write`. Run `python3.12 scripts/check.py` to catch drift. The standalone script needs no Python.
+[Search all 391 checked statements](https://mhenglein.github.io/TLCA-11-intersection-type-normalization/proofs.html) or read the [generated statements](../docs/lean.json). Each record names its source file and location. The audit inventory owns the expected axiom sets and the `standalone` flag. From the root, regenerate the full audit and the marked shell block with `python3.12 scripts/generate_audits.py --write`. Run `python3.12 scripts/check.py` to catch drift. The standalone script needs no Python.
 
 After building the library, run these commands in `formal/` to regenerate and compare the index without network access.
 

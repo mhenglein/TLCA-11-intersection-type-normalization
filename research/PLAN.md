@@ -1,6 +1,6 @@
 # Proof routes and next work
 
-Start with the [original target and conventions](problem.md). The [claims](INDEX.md) and [latest review](../reviews/2026-12-13-single.md) record the completed steps.
+Start with the [original target and conventions](problem.md). The [claims](INDEX.md) and [latest review](../reviews/2026-12-13-models.md) record the completed steps.
 
 - [A001](approaches/A001.md) interprets equations by candidates. It gives the example and a family of finite sufficient certificates.
 - [A002](approaches/A002.md) compares type tables. Its restricted form gives [the exact semantic test](claims/C004.md).
@@ -17,10 +17,11 @@ Start with the [original target and conventions](problem.md). The [claims](INDEX
 - [A013](approaches/A013.md) resolves [Q022](questions/Q022.md). [One finite list](claims/C024.md) tests every input. A [proof comparison](claims/C025.md) supplies numerical membership. [C026](claims/C026.md) gives the exact degree and connects the two conventions.
 - [A014](approaches/A014.md) separates [term inclusion](claims/C027.md) and the one-redex test from the complexity theorem. It checks shared proofs, readable accounts and the precise public artifact.
 - [A015](approaches/A015.md) resolves [Q021](questions/Q021.md). [Two typed projections](claims/C028.md) give a [direct impossibility result](claims/C029.md) and [the full degree for one equation](claims/C030.md). The [outline](../notes/2026-12-13-single.md) and [extension](../notes/2026-12-13-single-degree.md) record the two reductions.
+- [A016](approaches/A016.md) resolves [Q004](questions/Q004.md). The [candidate law](claims/C031.md) admits a divergent call when added to [a safe singleton](claims/C032.md). This separates safety from the exact model criterion.
 
-## Open question
+## Review status
 
-[Q004](questions/Q004.md) remains separate. Does every safe theory have a candidate interpretation of the specified kind? The symbolic model for A005 only handles the generated theories. Before claiming work check [the state](../STATE.md), the relevant record and issue comments.
+The [academic edition](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/119) leads with the single-equation classification, states the input promise and separates the semantic condition from the decision question. See [the reviews](../reviews/2026-12-13-models.md) and [the proof receipt](../results/models-check.json). Further work on alternative candidate operations would require a separate statement and issue. No submission or external review is implied.
 
 ## Publication requirement
 

@@ -8,7 +8,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A001: Interpret the equations by sets of terms](../research/approaches/A001.md) (completed)
   - Owner: unassigned
-  - Next: See Q004 for candidate necessity.
+  - Next: Candidate soundness stands. C032 refutes necessity in Q004.
 
 - [A002: Compare type tables by a local application test](../research/approaches/A002.md) (completed)
   - Owner: unassigned
@@ -65,6 +65,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [A015: Compress the S,K equations with two projections](../research/approaches/A015.md) (completed)
   - Owner: unassigned
   - Next: Q021 is resolved. See C028 to C030 for the scope.
+
+- [A016: Test exact candidate models with idempotence](../research/approaches/A016.md) (completed)
+  - Owner: unassigned
+  - Next: Q004 is resolved. Alternative interpretations remain separate.
 
 ## Claims
 
@@ -188,6 +192,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Both conventions are proved. The tape comparison is an ordinary argument.
 
+- [C031: Candidate idempotence forces an unsafe extension](../research/claims/C031.md) (established)
+  - Owner: unassigned
+  - Next: C032 proves the original singleton safe.
+
+- [C032: A safe singleton has no exact candidate model](../research/claims/C032.md) (established)
+  - Owner: unassigned
+  - Next: Refutes the universal statement of Q004 with the fixed arrow and meet.
+
 ## Experiments
 
 No records yet.
@@ -206,9 +218,9 @@ No records yet.
   - Owner: unassigned
   - Next: No remaining obligation in this scope.
 
-- [Q004: Must every normalizing equation set have a solution in reducibility candidates?](../research/questions/Q004.md) (open)
+- [Q004: Must every normalizing equation set have a solution in reducibility candidates?](../research/questions/Q004.md) (resolved)
   - Owner: unassigned
-  - Next: Seek an interpretation beyond fixed-context typability or a counterexample to necessity.
+  - Next: C032 gives one safe equation without a valuation into the specified candidates.
 
 - [Q005: Can every failure be concentrated at one application to the identity?](../research/questions/Q005.md) (resolved)
   - Owner: unassigned
