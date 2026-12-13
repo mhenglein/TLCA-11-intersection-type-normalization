@@ -95,3 +95,43 @@ Record commands, inputs, seeds, limits, tool versions, source hashes, and the
 commit used. Run the repository checks after organizational changes and the
 experiment commands relevant to changed files. Run `scripts/reproduce.py` from
 a clean committed checkout before calling a result reproducible.
+
+## Publishing the papers
+
+These rules apply to the main article, technical companion, appendices and
+future revisions. Keep the editable manuscripts under `paper/` authoritative.
+The shared style uses the standard single-column `article` class on A4 at
+11pt, Latin Modern text and mathematics, black ink, 3 cm margins, justified
+indented paragraphs, simple page numbers and unobtrusive clickable links.
+Use a conventional title, byline, date and abstract. Let LaTeX paginate.
+Avoid fixed page boxes, forced page counts, banners, coloured panels and
+per-page links or disclosures.
+
+1. State the question, scope, contribution and idea early. Give a worked
+   example. Preserve the exact quantifiers, proof dependencies, limitations,
+   prior attribution, controls and negative results. Keep the main argument
+   independently readable. Put technical expansions in appendices or the
+   companion. Distinguish formal theorems, paper arguments and open questions.
+2. Use numbered sections and native theorem, lemma, definition, example
+   and proof environments. Use math mode throughout mathematical notation.
+   Use labels, cross-references and BibTeX citations. Keep the bibliography
+   in `sources/references.bib`. Use minimal shared macros. Check all inputs
+   into the source archive, including local styles and any figures.
+3. Preserve authorship and disclose AI assistance once in each paper. Group
+   direct links to exact Lean declarations in a verification appendix.
+   Include toolchain versions and checks. If a linked source changes, verify
+   that the chosen immutable proof revision, declaration, line, signature
+   and hypotheses agree. Preserve axiom and kernel audits.
+4. Before publication compare both manuscripts to the preceding edition,
+   review the mathematics and request independent review. Resolve substantive
+   objections and record remaining limits. Run the [paper checks](paper/README.md#rebuild)
+   from clean source and rebuild the standalone download. Inspect every
+   rendered page, formulas, references, page breaks, link targets and glyphs.
+   Update page references in the live reading guide, README and research
+   records. Keep dated reviews and receipts tied to the edition reviewed.
+5. Keep `output/pdf/tlca11.pdf` and `output/pdf/tlca11-safety.pdf` stable.
+   Link the PDFs, editable sources, download and reproduction instructions
+   from the README. Follow the ownership, verification and integration rules
+   above. Check the published bytes, archive and workflows on public main.
+   Report the exact revision and limitations. A repository update grants
+   no permission for external submission, outreach or authorship changes.

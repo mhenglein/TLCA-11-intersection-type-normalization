@@ -1,73 +1,25 @@
-% Common page, theorem, source and verification layout for the two papers.
+% Shared typography and mathematical conventions of the article and companion.
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{tlca11}[2026/12/13 TLCA 11]
-\RequirePackage{fontspec}
-\RequirePackage{amsmath,amssymb,lmodern}
-\RequirePackage{xcolor}
-\RequirePackage[a4paper,left=49bp,right=49bp,top=32bp,bottom=26bp]{geometry}
-\RequirePackage[unicode,bookmarksopen=true,bookmarksnumbered=false]{hyperref}
-
-\setmainfont{DejaVuSerif.ttf}[BoldFont=DejaVuSerif-Bold.ttf,ItalicFont=DejaVuSerif-Italic.ttf,Ligatures=NoCommon]
-\setsansfont{DejaVuSans.ttf}[BoldFont=DejaVuSans-Bold.ttf,Ligatures=NoCommon]
-\definecolor{Ink}{HTML}{172943}
-\definecolor{Sea}{HTML}{006960}
-\definecolor{Grey}{HTML}{40576A}
-\definecolor{Faint}{HTML}{BFCFD3}
-\definecolor{Tint}{HTML}{EEF6F4}
-\hypersetup{colorlinks=true,urlcolor=Sea,linkcolor=Sea,pdfauthor={Marcus Henglein},
+\ProvidesPackage{tlca11}[2026/12/13 Normalization of intersection types]
+\RequirePackage[a4paper,margin=3cm]{geometry}
+\RequirePackage{lmodern}
+\RequirePackage{amsmath,amssymb,amsthm,mathtools}
+\RequirePackage{booktabs,microtype}
+\RequirePackage[unicode,hidelinks]{hyperref}
+\RequirePackage[noabbrev,capitalise]{cleveref}
+\hypersetup{pdfauthor={Marcus Henglein},
   pdfsubject={Intersection types and strong normalization in Curry-style system D}}
-\pagestyle{empty}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{0pt}
-\newcommand{\Size}[2]{\fontsize{#1bp}{#2bp}\selectfont}
-\newcommand{\PaperTitle}[2]{%
-  \hypersetup{pdftitle={#1}}%
-  \def\PaperTotal{#2}%
-  \ifnum#2<30 \def\BodyStyle{\Size{11}{15.5}}\else\def\BodyStyle{\Size{10.75}{14.7}}\fi}
-\newcommand{\Divider}{\nointerlineskip{\color{Faint}\hrule height .65bp}\nointerlineskip}
-
-% Natural paragraphs inside fixed page boundaries preserve the companion's page references.
-\newenvironment{PaperPage}[2]{%
-  \clearpage\pdfbookmark[1]{#2}{part\thepage}%
-  \vbox to \dimexpr\textheight-1bp\relax\bgroup
-    \color{Ink}%
-    \hbox to \textwidth{\sffamily\bfseries\Size{9}{11}\color{Sea}TLCA\enspace / \enspace 11\quad •\quad INTERSECTION TYPES\hfil\color{Grey}\MakeUppercase{#1}}%
-    \vskip 11bp\Divider
-    \vskip 17bp\hbox{\rmfamily\bfseries\Size{21.2}{25}#2}\vskip 10bp
-    \rmfamily\BodyStyle\raggedright\parskip=5.5bp\relax
-    \hyphenpenalty=10000\exhyphenpenalty=10000
-    \ignorespaces
-}{%
-    \par\egroup\par
-}
-\newcommand{\Lead}[1]{{\sffamily\Size{12}{16.4}#1\par}}
-\newcommand{\Heading}[1]{\par\vskip 2bp{\sffamily\bfseries\Size{11.8}{14}\color{Sea}#1\par}}
-\newcommand{\Line}[1]{\hbox to \linewidth{\hfil\strut#1\hfil}}
-\newcommand{\MathLine}[1]{\Line{\(\displaystyle #1\)}}
-\newcommand{\Formula}[2][12.7]{%
-  \par\vskip 3bp\nointerlineskip
-  \vbox{\sffamily\Size{#1}{18}#2}\par}
-\newcommand{\Result}[2][12.7]{%
-  \par\vskip 3bp\nointerlineskip
-  \hbox{\setlength{\fboxsep}{0pt}\colorbox{Tint}{\vbox{%
-    \sffamily\Size{#1}{18}\color{Sea}\vskip 5bp#2\vskip 5bp}}}\par}
-
-% The proof revision is immutable. Each Lean link names its file, declaration,
-% source line and display label. The build checks the first three against the checkout.
+\raggedbottom
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
 \newcommand{\ProofRevision}{47b350d482f499d27d9d6abe51e9d43ae28f4d04}
-\newcommand{\Lean}[4]{%
-  \href{https://github.com/mhenglein/TLCA-11-intersection-type-normalization/blob/\ProofRevision/#1\#L#3}{#4}\hskip 13bp}
-\newcommand{\External}[2]{\href{#1}{#2}\hskip 13bp}
-\newcommand{\Refs}[2]{%
-  \nointerlineskip\hbox to \textwidth{%
-    \makebox[64bp][l]{\bfseries\Size{8.7}{10}\color{Grey}#1}%
-    \Size{9}{11}#2\unskip\hfil}\vskip 9bp}
-\newenvironment{Notes}{%
-  \par\vfill\nointerlineskip\vbox to 70bp\bgroup
-  \Divider\vskip 11bp\sffamily\ignorespaces
-}{%
-  \vfill\nointerlineskip
-  \hbox to \textwidth{\Size{8.6}{10}\color{Grey}13 December 2026\quad / \quad Marcus Henglein\quad / \quad AI-assisted research, proofs and writing\hfil
-    \color{Ink}\bfseries\Size{9}{11}\thepage\enspace / \enspace\PaperTotal}%
-  \egroup
-}
+\newcommand{\Lean}[4]{\href{https://github.com/mhenglein/TLCA-11-intersection-type-normalization/blob/\ProofRevision/#1\#L#3}{#4}}

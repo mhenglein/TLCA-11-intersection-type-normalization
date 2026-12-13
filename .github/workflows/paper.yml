@@ -3,9 +3,9 @@ name: Paper checks
 on:
   push:
     branches: [main]
-    paths: ["paper/**", "output/pdf/**", ".github/workflows/paper.yml"]
+    paths: ["paper/**", "sources/references.bib", "output/pdf/**", ".github/workflows/paper.yml"]
   pull_request:
-    paths: ["paper/**", "output/pdf/**", ".github/workflows/paper.yml"]
+    paths: ["paper/**", "sources/references.bib", "output/pdf/**", ".github/workflows/paper.yml"]
   workflow_dispatch:
 
 permissions:

@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Typeset the two manuscripts in isolation. Verify before replacing either PDF."""
+"""Build both articles in isolation and verify the finished PDF files."""
 import argparse
 from hashlib import sha256
+from itertools import groupby
 import os
 from pathlib import Path
 import re
@@ -17,18 +18,17 @@ OUT = ROOT / "output/pdf"
 REPO = "https://github.com/mhenglein/TLCA-11-intersection-type-normalization"
 STYLE = HERE / "tlca11.sty"
 REV = re.search(r"\\newcommand\{\\ProofRevision\}\{([a-f0-9]{40})\}", STYLE.read_text())[1]
-PAPERS = {"tlca11": 20, "tlca11-safety": 51}
-PROOF_PAGE = {"tlca11": 19, "tlca11-safety": 12}
-LINK = re.compile(r"\\Lean\{([^}]+)\}\{([^}]+)\}\{(\d+)\}|\\External\{([^}]+)\}")
+PAPERS = {
+    "tlca11": "Strong normalization with one intersection-type equation",
+    "tlca11-safety": "Safety of equations on intersection types: Technical companion",
+}
+LINK = re.compile(r"\\Lean\{([^}]+)\}\{([^}]+)\}\{(\d+)\}")
 
 
-def targets(source, checkout):
-    for file, name, number, url in LINK.findall(source):
-        if url:
-            yield url.replace(r"\#", "#")
-            continue
+def proof_links(source, checkout):
+    for file, name, number in LINK.findall(source):
         if not re.fullmatch(r"(?:formal|standalone)/[A-Za-z0-9_/]+\.lean", file):
-            raise ValueError(f"Invalid Lean source path {file}")
+            raise ValueError(f"Invalid proof path {file}")
         if checkout:
             lines = (ROOT / file).read_text().splitlines()
             pattern = r"(?:theorem|def|noncomputable def|abbrev|inductive|structure) "
@@ -38,39 +38,74 @@ def targets(source, checkout):
         yield f"{REPO}/blob/{REV}/{file}#L{number}"
 
 
-def verify(pdf, source, count, checkout):
+def outline_items(outline):
+    for item in outline:
+        if isinstance(item, list):
+            yield from outline_items(item)
+        else:
+            yield item
+
+
+def verify(pdf, folder, checkout):
     doc = PdfReader(pdf, strict=True)
-    title, total = re.search(r"\\PaperTitle\{([^}]+)\}\{(\d+)\}", source).groups()
-    pages = re.split(r"\\begin\{PaperPage\}\{[^}]+\}\{([^}]+)\}", source)
-    if doc.metadata.author != "Marcus Henglein" or doc.metadata.title != title:
+    if doc.metadata.author != "Marcus Henglein" or doc.metadata.title != PAPERS[pdf.stem]:
         raise ValueError(f"Unexpected metadata in {pdf.name}")
-    if not int(total) == len(doc.pages) == len(doc.outline) == len(pages[1::2]) == count:
-        raise ValueError(f"Check page count and bookmarks in {pdf.name}")
-    links = 0
-    for i, (page, mark, heading, body) in enumerate(zip(
-            doc.pages, doc.outline, pages[1::2], pages[2::2], strict=True)):
-        label = f"{pdf.name} page {i + 1}"
-        if mark.title != heading or doc.get_destination_page_number(mark) != i:
-            raise ValueError(f"Wrong bookmark on {label}")
+    marks = list(outline_items(doc.outline))
+    if not marks or marks[-1].title != "References":
+        raise ValueError(f"Incomplete outline in {pdf.name}")
+    for mark in marks:
+        if not mark.title or doc.get_destination_page_number(mark) not in range(len(doc.pages)):
+            raise ValueError(f"Broken bookmark {mark.title!r}")
+
+    source = (folder / f"{pdf.stem}.tex").read_text()
+    for part in re.findall(r"\\input\{([a-z-]+)\}", source):
+        source += (folder / f"{part}.tex").read_text()
+    if r"\documentclass[11pt,a4paper]{article}" not in source or r"\begin{PaperPage}" in source:
+        raise ValueError(f"Check article layout in {pdf.stem}.tex")
+    names = doc.named_destinations
+    urls, texts = [], []
+    internal = 0
+    for i, page in enumerate(doc.pages, 1):
+        label = f"{pdf.name} page {i}"
         text = "".join(page.extract_text().split())
-        if "".join(heading.split()) not in text or not text.endswith(f"{i+1}/{count}") or len(text) < 500:
-            raise ValueError(f"Incomplete text on {label}")
-        if i + 1 == PROOF_PAGE[pdf.stem] and REV[:12] not in text:
-            raise ValueError(f"Update the visible proof revision on {label}")
-        annotations = [a.get_object() for a in page["/Annots"]]
-        if [a["/A"]["/URI"] for a in annotations] != list(targets(body, checkout)):
-            raise ValueError(f"Links differ from the manuscript on {label}")
-        for link in annotations:
-            x, y, right, top = link["/Rect"]
+        texts.append(text)
+        if not text.endswith(str(i)) or len(text) <= len(str(i)) or "??" in text:
+            raise ValueError(f"Check text, references and page number on {label}")
+        if abs(page.mediabox.width - 595.28) > 1 or abs(page.mediabox.height - 841.89) > 1:
+            raise ValueError(f"Not A4 on {label}")
+        for ref in page.get("/Annots", []):
+            annotation = ref.get_object()
+            x, y, right, top = annotation["/Rect"]
             if not (0 <= x < right <= page.mediabox.width and 0 <= y < top <= page.mediabox.height):
                 raise ValueError(f"Link outside {label}")
-        links += len(annotations)
-    print(f"{pdf.name}: {count} pages and bookmarks, {links} links, SHA-256 {sha256(pdf.read_bytes()).hexdigest()}")
+            action = annotation["/A"]
+            if action["/S"] == "/GoTo":
+                dest = names.get(action["/D"])
+                if dest is None or doc.get_destination_page_number(dest) not in range(len(doc.pages)):
+                    raise ValueError(f"Broken internal link on {label}")
+                internal += 1
+            elif action["/S"] == "/URI" and action["/URI"].startswith("https://"):
+                urls.append(action["/URI"])
+            else:
+                raise ValueError(f"Unexpected link on {label}")
+
+    if not internal or REV[:12] not in "".join(texts):
+        raise ValueError(f"Check citations and proof revision in {pdf.name}")
+    # A link spanning several lines has one annotation per line.
+    actual = [url for url in urls if ".lean#L" in url]
+    expected = list(proof_links(source, checkout))
+    if not expected or [u for u, _ in groupby(actual)] != [u for u, _ in groupby(expected)]:
+        raise ValueError(f"Check Lean links in {pdf.name}")
+    for url in re.findall(r"\\href\{(https://[^}]+)\}", source):
+        if url.replace(r"\#", "#") not in urls:
+            raise ValueError(f"Missing link {url} in {pdf.name}")
+    print(f"{pdf.name}: {len(doc.pages)} pages, {len(marks)} bookmarks, {internal} internal, "
+          f"{len(urls)} external, {len(expected)} Lean references, SHA-256 {sha256(pdf.read_bytes()).hexdigest()}")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--check", action="store_true", help="verify the checkout and compare PDF bytes")
+    parser.add_argument("--check", action="store_true", help="compare both PDFs with the checkout")
     parser.add_argument("--offline", action="store_true", help="use only cached TeX packages and fonts")
     args = parser.parse_args()
     checkout = (ROOT / "formal").is_dir() or (ROOT / "standalone").is_dir()
@@ -79,23 +114,25 @@ def main():
     version = subprocess.check_output(["tectonic", "--version"], text=True, timeout=10).strip()
     if version != "Tectonic 0.17.0":
         parser.error(f"expected Tectonic 0.17.0, found {version}")
-    cmd = ["tectonic", "-Z", "deterministic-mode", "--keep-logs"]
+    cmd = ["tectonic", "-Z", "deterministic-mode", "--keep-logs", "--keep-intermediates"]
     if args.offline:
         cmd.append("--only-cached")
     env = dict(os.environ, SOURCE_DATE_EPOCH="1797120000", TZ="UTC")
     with TemporaryDirectory() as scratch:
         folder = Path(scratch)
         copyfile(STYLE, folder / STYLE.name)
-        for name, count in PAPERS.items():
-            tex = HERE / f"{name}.tex"
+        copyfile(ROOT / "sources/references.bib", folder / "references.bib")
+        for tex in HERE.glob("*.tex"):
             copyfile(tex, folder / tex.name)
-            subprocess.run([*cmd, tex.name], cwd=folder, check=True, env=env, timeout=180)
-            log = (folder / f"{name}.log").read_text()
-            problem = re.search(r"(?m)^(?:Overfull|Missing character|.*Warning:).*", log)
-            if problem:
-                raise ValueError(f"{tex.name}: {problem[0]}")
+        for name in PAPERS:
+            subprocess.run([*cmd, f"{name}.tex"], cwd=folder, check=True, env=env, timeout=180)
+            for suffix in ("log", "blg"):
+                log = (folder / f"{name}.{suffix}").read_text()
+                problem = re.search(r"(?m)^(?:Overfull|Missing character|.*Warning:|Warning--).*", log)
+                if problem:
+                    raise ValueError(f"{name}.{suffix}: {problem[0]}")
             pdf = folder / f"{name}.pdf"
-            verify(pdf, tex.read_text(), count, checkout)
+            verify(pdf, folder, checkout)
             if args.check and pdf.read_bytes() != (OUT / pdf.name).read_bytes():
                 raise ValueError(f"Committed {pdf.name} differs from this rebuild")
         if not args.check:

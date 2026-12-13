@@ -15,6 +15,7 @@ ASSETS = ("paths.svg", "style.css", "search.js")
 PAPERS = ("tlca11.pdf", "tlca11-safety.pdf")
 MANUSCRIPTS = (
     "paper/tlca11.tex", "paper/tlca11-safety.tex", "paper/tlca11.sty",
+    "paper/traces.tex", "paper/search.tex",
     "paper/build.py", "paper/requirements.txt", "paper/README.md", "sources/references.bib", "LICENSE",
 )
 
