@@ -70,9 +70,9 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: unassigned
   - Next: Q004 is resolved. Alternative interpretations remain separate.
 
-- [A017: Test one argument at two types with an auxiliary term](../research/approaches/A017.md) (active)
-  - Owner: Codex p11-short (#128)
-  - Next: Verify the aggregate audit and replay from clean source.
+- [A017: Test one argument at two types with an auxiliary term](../research/approaches/A017.md) (completed)
+  - Owner: unassigned
+  - Next: Determine the minimum size of a safe singleton without an exact model. The upper bound is 44 nodes.
 
 ## Claims
 

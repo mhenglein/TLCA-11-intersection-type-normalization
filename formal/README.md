@@ -53,7 +53,7 @@ For the exact complexity, recognition and candidate results use `./standalone/ch
 | [Depth](../standalone/OneRedex/Depth.lean) | All beta successors and finite bounds. |
 | [Effective](../standalone/OneRedex/Effective.lean) | Packet theorem and executable controls. |
 
-The [earlier proof receipt](../results/models-check.json) covers the 391 declarations in the published edition. The current [inventory](audit.json) lists 402 declarations including eleven for the short proof. Their only reported axioms are `propext`, `Classical.choice` and `Quot.sound`, with smaller sets for some. The template's top-level `INFRASTRUCTURE_ONLY` label reflects the absence of registered numerical experiments. Read the separate `formal` field for the kernel replay.
+The [earlier proof receipt](../results/models-check.json) covers the 391 declarations in the published edition. The [current audit](../results/2026-12-14-short.json) covers all 402 [listed declarations](audit.json), including eleven for the [short proof](../reviews/2026-12-14-short.md). Their only reported axioms are `propext`, `Classical.choice` and `Quot.sound`, with smaller sets for some. The template's top-level `INFRASTRUCTURE_ONLY` label reflects the absence of registered numerical experiments. Read the separate `formal` field for the kernel replay.
 
 The [dependency comparison](../reviews/2026-12-12-sharpness-and-scope.md) counts lines in each import closure, including the source defining the theorem. The proof checker validates formal declarations. Compare them separately with [the source question](../research/problem.md).
 

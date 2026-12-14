@@ -47,7 +47,7 @@ python3.12 scripts/check_formal.py
 
 With Tectonic 0.17.0 and Python 3.12, follow the [setup instructions](paper/README.md#rebuild) and run `.venv/bin/python paper/build.py --check` to compare both PDFs with clean builds.
 
-[Build both PDFs](paper/README.md#rebuild) · [Publication checks](reviews/2026-12-13-journal.md) · [Standalone Bash checks](standalone/README.md) · [Clean reproduction](docs/reproduction.md) · [Axiom inventory](formal/audit.json) · [Review](reviews/2026-12-13-models.md) · [Research state](STATE.md) · [Contribute](CONTRIBUTING.md)
+[Build both PDFs](paper/README.md#rebuild) · [Publication checks](reviews/2026-12-13-journal.md) · [Standalone Bash checks](standalone/README.md) · [Clean reproduction](docs/reproduction.md) · [Axiom inventory](formal/audit.json) · [Short proof review](reviews/2026-12-14-short.md) · [Clean audit](results/2026-12-14-short.json) · [Research state](STATE.md) · [Contribute](CONTRIBUTING.md)
 
 [![Lean checks](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/actions/workflows/formal.yml/badge.svg?branch=main)](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/actions/workflows/formal.yml)
 

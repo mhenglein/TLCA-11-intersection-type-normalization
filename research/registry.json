@@ -63,7 +63,8 @@
         "formal/FrontierResearch/ShapeTest/Short.lean"
       ],
       "reviews": [
-        "reviews/2026-12-13-models.md"
+        "reviews/2026-12-13-models.md",
+        "reviews/2026-12-14-short.md"
       ]
     },
     {
@@ -1503,7 +1504,8 @@
         "standalone/OneRedex/Controls.lean"
       ],
       "reviews": [
-        "reviews/2026-12-13-models.md"
+        "reviews/2026-12-13-models.md",
+        "reviews/2026-12-14-short.md"
       ]
     },
     {
@@ -1524,28 +1526,33 @@
         "formal/FrontierResearch/ShapeTest/Separation.lean",
         "paper/tlca11.tex",
         "output/pdf/tlca11.pdf",
-        "results/models-check.json"
+        "results/models-check.json",
+        "results/2026-12-14-short.json"
       ],
       "reviews": [
-        "reviews/2026-12-13-models.md"
+        "reviews/2026-12-13-models.md",
+        "reviews/2026-12-14-short.md"
       ]
     },
     {
       "id": "A017",
       "title": "Test one argument at two types with an auxiliary term",
-      "status": "active",
+      "status": "completed",
       "path": "research/approaches/A017.md",
-      "owner": "Codex p11-short (#128)",
-      "next_step": "Verify the aggregate audit and replay from clean source.",
+      "owner": "",
+      "next_step": "Determine the minimum size of a safe singleton without an exact model. The upper bound is 44 nodes.",
       "depends_on": [
         "C031"
       ],
       "evidence": [
         "notes/2026-12-14-short.md",
         "research/claims/C032.md",
-        "formal/FrontierResearch/ShapeTest/Short.lean"
+        "formal/FrontierResearch/ShapeTest/Short.lean",
+        "results/2026-12-14-short.json"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/2026-12-14-short.md"
+      ]
     }
   ]
 }

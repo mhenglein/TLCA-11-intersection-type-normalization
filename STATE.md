@@ -30,11 +30,11 @@ Neither safety nor unsafety is recognizable for arbitrary finite equation lists.
 
 ## Scope and remaining work
 
-All questions in the current [registry](research/INDEX.md) have an outcome. The [answer to issue 4](output/pdf/tlca11.pdf#page=11) concerns literal intersection and the specified arrow on candidates. Other operations or a different congruence would be separate problems. The [fixed-context attempt](notes/2026-12-12-candidates.md) remains a useful failed construction. External peer review is outstanding.
+The original [questions Q001–Q022](research/INDEX.md#questions) have outcomes. The [minimum size](research/approaches/A017.md#next-question) of the candidate counterexample remains open. The [answer to issue 4](output/pdf/tlca11.pdf#page=11) concerns literal intersection and the specified arrow on candidates. Other operations or a different congruence would be separate problems. The [fixed-context attempt](notes/2026-12-12-candidates.md) remains a useful failed construction. External peer review is outstanding.
 
 ## Evidence and ownership
 
-[Issue 128](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/128) · [A017](research/approaches/A017.md) · Codex p11-short on `codex/tlca-11-20261214` is verifying a [shorter proof](research/claims/C032.md#short-proof) with [eight project modules](formal/FrontierResearch/ShapeTest/Short.lean). The new proof uses the same ground equation and loop as §7. The published edition and its original proof remain available.
+[A017](research/approaches/A017.md) gives a [shorter proof](research/claims/C032.md#short-proof) of the same example as §7. [Short.separation and Short.union_loop](formal/FrontierResearch/ShapeTest/Short.lean#L142) need eight project modules. The [review](reviews/2026-12-14-short.md) compares the proofs and records a failed shortcut. [Issue 128](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/128) tracks the local handoff. The proof revision is `c956f0df85c3d0467dccbf7325bda78a7c108dce`. The [clean audit](results/2026-12-14-short.json) covers 402 statements. The two [standalone checks](standalone/README.md) cover 343 and 15. All passed fresh replay.
 
 [Issue 123](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/123) records the journal-style edition, the [internal reading and checks](reviews/2026-12-13-journal.md) and the public source archive. The [publication rules](AGENTS.md#publishing-the-papers) apply to both manuscripts. That edition left the mathematical claims and audited Lean sources unchanged.
 
