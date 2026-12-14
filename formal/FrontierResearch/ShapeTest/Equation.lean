@@ -1,4 +1,4 @@
-import FrontierResearch.Copy.Identity
+import FrontierResearch.Sound
 import OneRedex.Controls
 
 /-! Adding a single instance of idempotence makes the call I δ δ typable. -/
@@ -10,9 +10,9 @@ def c := Ty.atom 2
 def F := Ty.arr b c
 def G := Ty.arr (.meet b b) c
 def H := Ty.meet (.arr p p) (.arr F G)
-def D := Copy.selfTy b b
+def D := Ty.arr (.meet b (.arr b b)) b
 def V := Ty.arr D (.arr D b)
-def exampleE : Theory := [Guarded.incl H V]
+def exampleE : Theory := [(H, .meet H V)]
 def idem : Ty × Ty := (b, .meet b b)
 def call := Term.app (.app ident d) d
 
@@ -23,13 +23,13 @@ theorem call_diverges : ¬ Strong call :=
   fun sn => not_strong_omega (sn.inv call_reduces)
 
 theorem typed_call (g : Ctx) : Has (idem :: exampleE) g call b := by
-  have eq : Equal (idem :: exampleE) F G :=
-    .arr (.given List.mem_cons_self) (.refl _)
+  have eq : Equal (idem :: exampleE) F G := .arr (.given List.mem_cons_self) (.refl _)
   have i : Has (idem :: exampleE) g ident H :=
-    .pair Copy.id_typing (.conv (Copy.id_typing (x := F)) (.arr (.refl _) eq))
+    .pair (.lam (.var _ _)) (.conv (.lam (.var (push F g) 0)) (.arr (.refl F) eq))
   have v : Has (idem :: exampleE) g ident V :=
-    Guarded.useIncl (a := H) (List.mem_cons_of_mem _ List.mem_cons_self) i
-  exact .app (.app v Copy.self_typing) Copy.self_typing
+    .right (.conv i (.given (List.mem_cons_of_mem _ List.mem_cons_self)))
+  have delta : Has (idem :: exampleE) g d D := .lam (.app (.right (.var _ _)) (.left (.var _ _)))
+  exact .app (.app v delta) delta
 
 theorem augmented_unsafe : ¬ FiniteSafe (idem :: exampleE) :=
   fun ok => call_diverges ((finite_iff _).mp ok (typed_call (fun _ => p)))

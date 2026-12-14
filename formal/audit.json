@@ -3566,6 +3566,102 @@
         "Quot.sound"
       ],
       "standalone": true
+    },
+    {
+      "name": "FrontierResearch.ShapeTest.Short.hit_app",
+      "module": "FrontierResearch",
+      "allowed_axioms": [],
+      "standalone": true
+    },
+    {
+      "name": "FrontierResearch.ShapeTest.Short.observe",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "standalone": true
+    },
+    {
+      "name": "FrontierResearch.ShapeTest.Short.probe",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "standalone": true
+    },
+    {
+      "name": "FrontierResearch.ShapeTest.Short.accepts",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "standalone": true
+    },
+    {
+      "name": "FrontierResearch.ShapeTest.Short.respects",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "standalone": true
+    },
+    {
+      "name": "FrontierResearch.ShapeTest.Short.interpret",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "standalone": true
+    },
+    {
+      "name": "FrontierResearch.ShapeTest.Short.safe",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "standalone": true
+    },
+    {
+      "name": "FrontierResearch.ShapeTest.Short.separation",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "standalone": true
+    },
+    {
+      "name": "FrontierResearch.ShapeTest.Short.union_unsafe",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "standalone": true
+    },
+    {
+      "name": "FrontierResearch.ShapeTest.Short.union_loop",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "standalone": true
+    },
+    {
+      "name": "FrontierResearch.ShapeTest.Short.index_matters",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "standalone": true
     }
   ]
 }

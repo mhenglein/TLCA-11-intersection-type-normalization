@@ -782,3 +782,25 @@ import FrontierResearch
 #print axioms FrontierResearch.ShapeTest.identity_excluded
 #check FrontierResearch.ShapeTest.union_unsafe
 #print axioms FrontierResearch.ShapeTest.union_unsafe
+#check FrontierResearch.ShapeTest.Short.hit_app
+#print axioms FrontierResearch.ShapeTest.Short.hit_app
+#check FrontierResearch.ShapeTest.Short.observe
+#print axioms FrontierResearch.ShapeTest.Short.observe
+#check FrontierResearch.ShapeTest.Short.probe
+#print axioms FrontierResearch.ShapeTest.Short.probe
+#check FrontierResearch.ShapeTest.Short.accepts
+#print axioms FrontierResearch.ShapeTest.Short.accepts
+#check FrontierResearch.ShapeTest.Short.respects
+#print axioms FrontierResearch.ShapeTest.Short.respects
+#check FrontierResearch.ShapeTest.Short.interpret
+#print axioms FrontierResearch.ShapeTest.Short.interpret
+#check FrontierResearch.ShapeTest.Short.safe
+#print axioms FrontierResearch.ShapeTest.Short.safe
+#check FrontierResearch.ShapeTest.Short.separation
+#print axioms FrontierResearch.ShapeTest.Short.separation
+#check FrontierResearch.ShapeTest.Short.union_unsafe
+#print axioms FrontierResearch.ShapeTest.Short.union_unsafe
+#check FrontierResearch.ShapeTest.Short.union_loop
+#print axioms FrontierResearch.ShapeTest.Short.union_loop
+#check FrontierResearch.ShapeTest.Short.index_matters
+#print axioms FrontierResearch.ShapeTest.Short.index_matters

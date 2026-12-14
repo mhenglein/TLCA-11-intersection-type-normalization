@@ -31,5 +31,6 @@ for name in two_steps_force_strong two_example; do
   grep -Fxq "'FrontierResearch.$name' does not depend on any axioms" Audit.log ||
     { echo "Unexpected axioms or missing theorem: $name" >&2; exit 1; }
 done
-"$bin/leanchecker" --fresh Audit
+# The replay subprocess also needs the pinned lean outside the source tree.
+PATH="$bin:$PATH" "$bin/leanchecker" --fresh Audit
 echo "Standalone proof: PASS (15 exact axiom checks, fresh kernel replay)"

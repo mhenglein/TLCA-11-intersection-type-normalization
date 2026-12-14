@@ -59,7 +59,8 @@
       "evidence": [
         "notes/2026-12-12-candidates.md",
         "formal/FrontierResearch/ShapeTest/Equation.lean",
-        "formal/FrontierResearch/ShapeTest/Separation.lean"
+        "formal/FrontierResearch/ShapeTest/Separation.lean",
+        "formal/FrontierResearch/ShapeTest/Short.lean"
       ],
       "reviews": [
         "reviews/2026-12-13-models.md"
@@ -1492,13 +1493,14 @@
       "owner": "",
       "next_step": "C032 proves the original singleton safe.",
       "depends_on": [
-        "Q001",
-        "C001"
+        "Q001"
       ],
       "evidence": [
         "formal/FrontierResearch/ShapeTest/Equation.lean",
         "formal/FrontierResearch/Sound.lean",
-        "notes/2026-12-13-shape.md"
+        "notes/2026-12-13-shape.md",
+        "formal/FrontierResearch/Candidates.lean",
+        "standalone/OneRedex/Controls.lean"
       ],
       "reviews": [
         "reviews/2026-12-13-models.md"
@@ -1512,11 +1514,11 @@
       "owner": "",
       "next_step": "Refutes the universal statement of Q004 with the fixed arrow and meet.",
       "depends_on": [
-        "C018",
-        "C027",
         "C031"
       ],
       "evidence": [
+        "formal/FrontierResearch/ShapeTest/Short.lean",
+        "standalone/OneRedex/Depth.lean",
         "formal/FrontierResearch/ShapeTest/Probe.lean",
         "formal/FrontierResearch/ShapeTest/Semantics.lean",
         "formal/FrontierResearch/ShapeTest/Separation.lean",
@@ -1527,6 +1529,23 @@
       "reviews": [
         "reviews/2026-12-13-models.md"
       ]
+    },
+    {
+      "id": "A017",
+      "title": "Test one argument at two types with an auxiliary term",
+      "status": "active",
+      "path": "research/approaches/A017.md",
+      "owner": "Codex p11-short (#128)",
+      "next_step": "Verify the aggregate audit and replay from clean source.",
+      "depends_on": [
+        "C031"
+      ],
+      "evidence": [
+        "notes/2026-12-14-short.md",
+        "research/claims/C032.md",
+        "formal/FrontierResearch/ShapeTest/Short.lean"
+      ],
+      "reviews": []
     }
   ]
 }

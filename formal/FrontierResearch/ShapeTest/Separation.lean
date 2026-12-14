@@ -1,5 +1,5 @@
 import FrontierResearch.ShapeTest.Semantics
-
+import FrontierResearch.Copy.Identity
 /-! One safe ground equation has no solution in reducibility candidates. -/
 namespace FrontierResearch.ShapeTest
 open Marker Uniform

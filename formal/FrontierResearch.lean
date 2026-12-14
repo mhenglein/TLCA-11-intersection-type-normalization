@@ -25,3 +25,4 @@ import FrontierResearch.Total.Examples
 import FrontierResearch.OneEquation.Conflict
 import FrontierResearch.OneEquation.Examples
 import FrontierResearch.ShapeTest.Separation
+import FrontierResearch.ShapeTest.Short

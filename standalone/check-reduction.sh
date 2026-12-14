@@ -47,7 +47,7 @@ for mod in OneRedex/{Terms,Rules,Guard,Controls,Depth,Certificates,Effective} \
     FrontierResearch/Numerical/{Horn,Types,Rules,Print,Read,Upper,Controls} \
     FrontierResearch/Total/Completeness \
     FrontierResearch/OneEquation/{Pack,Select,Tree,Controls,Code,Conflict,Calls,Degree,Examples} \
-    FrontierResearch/ShapeTest/{Equation,Probe,Semantics,Separation}; do
+    FrontierResearch/ShapeTest/{Equation,Probe,Semantics,Separation,Short}; do
   "$bin/lean" -DwarningAsError=true -o "$mod.olean" "$mod.lean"
 done
 cat > ReductionAudit.lean <<'LEAN'
@@ -70,6 +70,7 @@ import FrontierResearch.Numerical.Controls
 import FrontierResearch.OneEquation.Conflict
 import FrontierResearch.OneEquation.Examples
 import FrontierResearch.ShapeTest.Separation
+import FrontierResearch.ShapeTest.Short
 LEAN
 # BEGIN GENERATED AUDIT
 pure=(
@@ -100,6 +101,7 @@ pure=(
   ShapeTest.call_diverges
   ShapeTest.typed_call
   ShapeTest.open_call
+  ShapeTest.Short.hit_app
 )
 prop=(
   growM_typed
@@ -235,6 +237,16 @@ small=(
   ShapeTest.not_typable
   ShapeTest.identity_excluded
   ShapeTest.union_unsafe
+  ShapeTest.Short.observe
+  ShapeTest.Short.probe
+  ShapeTest.Short.accepts
+  ShapeTest.Short.respects
+  ShapeTest.Short.interpret
+  ShapeTest.Short.safe
+  ShapeTest.Short.separation
+  ShapeTest.Short.union_unsafe
+  ShapeTest.Short.union_loop
+  ShapeTest.Short.index_matters
 )
 classical=(
   Probe.extract
@@ -434,6 +446,7 @@ done
 for name in "${prop[@]}"; do
   check_axioms "$name" 'depends on axioms: [propext]'
 done
-"$bin/leanchecker" --fresh ReductionAudit
+# The replay subprocess also needs the pinned lean outside the source tree.
+PATH="$bin:$PATH" "$bin/leanchecker" --fresh ReductionAudit
 count=$((${#small[@]} + ${#classical[@]} + ${#pure[@]} + ${#prop[@]}))
 echo "Decision proof PASS ($count exact axiom checks, fresh kernel replay)"

@@ -1929,4 +1929,58 @@
   "FrontierResearch.FiniteSafe FrontierResearch.ShapeTest.exampleE ∧\n  FrontierResearch.FiniteSafe [FrontierResearch.ShapeTest.idem] ∧\n    ¬FrontierResearch.FiniteSafe ([FrontierResearch.ShapeTest.idem] ++ FrontierResearch.ShapeTest.exampleE)",
   "name": "FrontierResearch.ShapeTest.union_unsafe",
   "line": 66,
-  "file": "formal/FrontierResearch/ShapeTest/Separation.lean"}]
+  "file": "formal/FrontierResearch/ShapeTest/Separation.lean"},
+ {"type":
+  "∀ {f u : FrontierResearch.Term} {xs : List FrontierResearch.Term},\n  FrontierResearch.ShapeTest.Short.Hit (f.app u) xs ↔ FrontierResearch.ShapeTest.Short.Hit f (u :: xs)",
+  "name": "FrontierResearch.ShapeTest.Short.hit_app",
+  "line": 40,
+  "file": "formal/FrontierResearch/ShapeTest/Short.lean"},
+ {"type":
+  "∀ {m n : FrontierResearch.Term} (a : FrontierResearch.Ty),\n  (∀ (xs : List FrontierResearch.Term),\n      FrontierResearch.ShapeTest.Short.Hit m xs ↔ FrontierResearch.ShapeTest.Short.Hit n xs) →\n    FrontierResearch.ShapeTest.Short.read a m = FrontierResearch.ShapeTest.Short.read a n",
+  "name": "FrontierResearch.ShapeTest.Short.observe",
+  "line": 57,
+  "file": "formal/FrontierResearch/ShapeTest/Short.lean"},
+ {"type":
+  "∀ {m f x u : FrontierResearch.Term},\n  (FrontierResearch.ShapeTest.Short.read FrontierResearch.ShapeTest.H m).holds f →\n    ∀ (r : Nat → Nat),\n      (FrontierResearch.ShapeTest.Short.read FrontierResearch.ShapeTest.D x).holds u →\n        FrontierResearch.ShapeTest.Short.least.holds ((FrontierResearch.rename r f).app u)",
+  "name": "FrontierResearch.ShapeTest.Short.probe",
+  "line": 67,
+  "file": "formal/FrontierResearch/ShapeTest/Short.lean"},
+ {"type":
+  "∀ {m f : FrontierResearch.Term},\n  (FrontierResearch.ShapeTest.Short.read FrontierResearch.ShapeTest.H m).holds f →\n    (FrontierResearch.ShapeTest.Short.read FrontierResearch.ShapeTest.V m).holds f",
+  "name": "FrontierResearch.ShapeTest.Short.accepts",
+  "line": 80,
+  "file": "formal/FrontierResearch/ShapeTest/Short.lean"},
+ {"type":
+  "∀ {a z : FrontierResearch.Ty},\n  FrontierResearch.Equal FrontierResearch.ShapeTest.exampleE a z →\n    FrontierResearch.ShapeTest.Short.isMeet a = FrontierResearch.ShapeTest.Short.isMeet z ∧\n      FrontierResearch.ShapeTest.Short.read a = FrontierResearch.ShapeTest.Short.read z",
+  "name": "FrontierResearch.ShapeTest.Short.respects",
+  "line": 90,
+  "file": "formal/FrontierResearch/ShapeTest/Short.lean"},
+ {"type":
+  "∀ {g : FrontierResearch.Ctx} {m : FrontierResearch.Term} {a : FrontierResearch.Ty},\n  FrontierResearch.Has FrontierResearch.ShapeTest.exampleE g m a →\n    ∀ (q s : Nat → FrontierResearch.Term),\n      (∀ (i : Nat), (FrontierResearch.ShapeTest.Short.read (g i) (q i)).holds (s i)) →\n        (FrontierResearch.ShapeTest.Short.read a (FrontierResearch.subst q m)).holds (FrontierResearch.subst s m)",
+  "name": "FrontierResearch.ShapeTest.Short.interpret",
+  "line": 104,
+  "file": "formal/FrontierResearch/ShapeTest/Short.lean"},
+ {"type": "FrontierResearch.FiniteSafe FrontierResearch.ShapeTest.exampleE",
+  "name": "FrontierResearch.ShapeTest.Short.safe",
+  "line": 135,
+  "file": "formal/FrontierResearch/ShapeTest/Short.lean"},
+ {"type":
+  "List.length FrontierResearch.ShapeTest.exampleE = 1 ∧\n  FrontierResearch.FiniteSafe FrontierResearch.ShapeTest.exampleE ∧\n    ¬∃ v, FrontierResearch.Models FrontierResearch.ShapeTest.exampleE v",
+  "name": "FrontierResearch.ShapeTest.Short.separation",
+  "line": 142,
+  "file": "formal/FrontierResearch/ShapeTest/Short.lean"},
+ {"type":
+  "FrontierResearch.FiniteSafe FrontierResearch.ShapeTest.exampleE ∧\n  FrontierResearch.FiniteSafe [FrontierResearch.ShapeTest.idem] ∧\n    ¬FrontierResearch.FiniteSafe ([FrontierResearch.ShapeTest.idem] ++ FrontierResearch.ShapeTest.exampleE)",
+  "name": "FrontierResearch.ShapeTest.Short.union_unsafe",
+  "line": 146,
+  "file": "formal/FrontierResearch/ShapeTest/Short.lean"},
+ {"type":
+  "FrontierResearch.FiniteSafe FrontierResearch.ShapeTest.exampleE ∧\n  FrontierResearch.FiniteSafe [FrontierResearch.ShapeTest.idem] ∧\n    FrontierResearch.width FrontierResearch.ShapeTest.call = 0 ∧\n      FrontierResearch.Has ([FrontierResearch.ShapeTest.idem] ++ FrontierResearch.ShapeTest.exampleE)\n          (FrontierResearch.lookup []) FrontierResearch.ShapeTest.call FrontierResearch.ShapeTest.b ∧\n        FrontierResearch.Step FrontierResearch.ShapeTest.call FrontierResearch.omegaTerm ∧\n          FrontierResearch.Step FrontierResearch.omegaTerm FrontierResearch.omegaTerm",
+  "name": "FrontierResearch.ShapeTest.Short.union_loop",
+  "line": 152,
+  "file": "formal/FrontierResearch/ShapeTest/Short.lean"},
+ {"type":
+  "(FrontierResearch.ShapeTest.Short.read FrontierResearch.ShapeTest.D FrontierResearch.ident).holds FrontierResearch.d ∧\n  ¬(FrontierResearch.ShapeTest.Short.read FrontierResearch.ShapeTest.D (FrontierResearch.Term.var 0)).holds\n      FrontierResearch.d",
+  "name": "FrontierResearch.ShapeTest.Short.index_matters",
+  "line": 158,
+  "file": "formal/FrontierResearch/ShapeTest/Short.lean"}]

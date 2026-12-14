@@ -1,6 +1,6 @@
 # Research state
 
-13 December 2026 · [Main paper](output/pdf/tlca11.pdf) · [Companion](output/pdf/tlca11-safety.pdf) · [LaTeX and build](paper/README.md) · [Original problem](research/problem.md) · [Proof revision](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/tree/47b350d482f499d27d9d6abe51e9d43ae28f4d04) · [Latest review](reviews/2026-12-13-journal.md)
+14 December 2026 · [Main paper](output/pdf/tlca11.pdf) · [Companion](output/pdf/tlca11-safety.pdf) · [LaTeX and build](paper/README.md) · [Original problem](research/problem.md) · [Paper proof revision](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/tree/47b350d482f499d27d9d6abe51e9d43ae28f4d04) · [Paper review](reviews/2026-12-13-journal.md)
 
 **Which equations are safe?** In the chosen Curry-style system D, exactly those that type [no new terms](research/claims/C027.md). The [test on type tables](research/claims/C004.md) checks one shape of call. It is exact and infinite. The [original sheet](https://tlca.di.unito.it/opltlca/problem11.pdf) asks for a condition and leaves the base typing rules implicit.
 
@@ -34,9 +34,11 @@ All questions in the current [registry](research/INDEX.md) have an outcome. The 
 
 ## Evidence and ownership
 
-[Issue 123](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/123) records the journal-style edition, the [internal reading and checks](reviews/2026-12-13-journal.md) and the public source archive. The [publication rules](AGENTS.md#publishing-the-papers) apply to both manuscripts. The mathematical claims and audited Lean sources are unchanged.
+[Issue 128](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/128) · [A017](research/approaches/A017.md) · Codex p11-short on `codex/tlca-11-20261214` is verifying a [shorter proof](research/claims/C032.md#short-proof) with [eight project modules](formal/FrontierResearch/ShapeTest/Short.lean). The new proof uses the same ground equation and loop as §7. The published edition and its original proof remain available.
 
-[A016](research/approaches/A016.md) records [issue 4](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/4). [Issue 119](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/119) records the academic edition. The [full audit](formal/audit.json) checks 391 declarations with Lean 4.33.1. The [standalone checks](standalone/README.md) cover 332 decision and model results and 15 witness results. All three include fresh kernel replay. See the [clean proof receipt](results/models-check.json), [model review](reviews/2026-12-13-models.md), [singleton review](reviews/2026-12-13-single.md), [branch inventory](notes/2026-12-13-branches.md) and [proof guide](https://mhenglein.github.io/TLCA-11-intersection-type-normalization/proofs.html).
+[Issue 123](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/123) records the journal-style edition, the [internal reading and checks](reviews/2026-12-13-journal.md) and the public source archive. The [publication rules](AGENTS.md#publishing-the-papers) apply to both manuscripts. That edition left the mathematical claims and audited Lean sources unchanged.
+
+[A016](research/approaches/A016.md) records [issue 4](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/4). [Issue 119](https://github.com/mhenglein/TLCA-11-intersection-type-normalization/issues/119) records the academic edition. At the paper proof revision the full audit checked 391 declarations with Lean 4.33.1. The two standalone checks covered 332 decision and model results and 15 witness results. All three included fresh kernel replay. See the [clean proof receipt](results/models-check.json), [model review](reviews/2026-12-13-models.md), [singleton review](reviews/2026-12-13-single.md), [branch inventory](notes/2026-12-13-branches.md) and [proof guide](https://mhenglein.github.io/TLCA-11-intersection-type-normalization/proofs.html).
 
 The [earlier receipt](results/complexity-check.json) and [its review](reviews/2026-12-13-complexity.md) concern the previous version with 321 full reports and 262 decision reports. No numerical experiment is registered.
 
